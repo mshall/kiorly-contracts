@@ -1273,7 +1273,7 @@
           },
           "event": {
             "type": "object",
-            "description": "The @kiorex/contracts envelope {eventId,type,aggregateType,aggregateId,occurredAt,data}",
+            "description": "The @kiorly/contracts envelope {eventId,type,aggregateType,aggregateId,occurredAt,data}",
             "required": [
               "eventId",
               "type",

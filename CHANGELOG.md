@@ -2,6 +2,17 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.88.0 (minor; registry publish deferred, consumers use the vendored tarball)
+
+Package rename (founder rule, 12 Dec 2026): `@kiorex/contracts` is now `@kiorly/contracts`; GitHub repo `mshall/kiorly-contracts`. Tarball is `kiorly-contracts-1.88.0.tgz` (from `npm run pack:local`).
+
+### Changed
+- `package.json` name, repository URL, README, docs, CI publish scope (`@kiorly`) and in-text package references use the new name. `./notify` and every other subpath export are unchanged.
+- No wire change: event types, schema ids, flag keys (`kiorex.*`), headers (`X-Kiorex-Contract-Version`) and enum values are untouched. Kiorly-named aliases for those wire ids are a later additive step and are not in this release.
+
+### Migration
+- Consumers still on `@kiorex/contracts` keep working from their vendored old tarballs (`kiorex-contracts-<version>.tgz`); nothing was removed or republished. Switch by changing the dependency to `file:...kiorly-contracts-1.88.0.tgz` and imports from `@kiorex/contracts` to `@kiorly/contracts`; do not delete the old tarballs until every consumer has moved.
+
 ## 1.87.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
 Depth Master section 06 events (2026-12-12). Four events and four flags, all default OFF and launch-locked.

@@ -4015,7 +4015,7 @@ export const ACQUISITION_BLOCK_SCHEMA = {
     "evidenceHash": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$",
-      "description": "sha256 hex of the canonical decision inputs (see computeAttributionInputsHash in @kiorex/contracts)."
+      "description": "sha256 hex of the canonical decision inputs (see computeAttributionInputsHash in @kiorly/contracts)."
     },
     "touch": {
       "type": "object",

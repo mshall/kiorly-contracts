@@ -1110,7 +1110,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Kiorly-Signature",
-        "description": "Kiorly request HMAC (signKiorlyRequest / verifyKiorlyRequest in @kiorex/contracts): X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature."
+        "description": "Kiorly request HMAC (signKiorlyRequest / verifyKiorlyRequest in @kiorly/contracts): X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature."
       },
       "patientSession": {
         "type": "http",

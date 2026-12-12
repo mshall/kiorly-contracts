@@ -1,6 +1,6 @@
 # Identity adoption matrix (Universal Identity Framework §79), 11 Dec 2026
 
-Contract: `@kiorex/contracts` 1.84.0, `LocalIdentityRecord` v1 (`identity/identity-mapping.v1.schema.json`). Every adapter is read-only: no migration, link, write, schema change or product behaviour change. Product ids stay authoritative. A dry run prints mapping keys and counts only.
+Contract: `@kiorly/contracts` 1.84.0, `LocalIdentityRecord` v1 (`identity/identity-mapping.v1.schema.json`). Every adapter is read-only: no migration, link, write, schema change or product behaviour change. Product ids stay authoritative. A dry run prints mapping keys and counts only.
 
 ## Domains
 

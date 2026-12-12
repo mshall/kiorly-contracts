@@ -9,7 +9,7 @@ export interface paths {
         };
         /**
          * Signed flag snapshot for one product
-         * @description HMAC-authenticated. Sign exactly like the marketplace scheme: base64url(HMAC-SHA256(secret, TIMESTAMP\nNONCE\nMETHOD\nPATH\nsha256hex(BODY))) where PATH is the request path without query string and BODY is empty. The secret itself is NOT sent. Use signKiorlyRequest / signControlPlaneRequest from @kiorex/contracts. Dev key `ff_<product>_dev`, secret `ff_dev_secret_change_me`.
+         * @description HMAC-authenticated. Sign exactly like the marketplace scheme: base64url(HMAC-SHA256(secret, TIMESTAMP\nNONCE\nMETHOD\nPATH\nsha256hex(BODY))) where PATH is the request path without query string and BODY is empty. The secret itself is NOT sent. Use signKiorlyRequest / signControlPlaneRequest from @kiorly/contracts. Dev key `ff_<product>_dev`, secret `ff_dev_secret_change_me`.
          */
         get: operations["controlGetFlagsSnapshot"];
         put?: never;

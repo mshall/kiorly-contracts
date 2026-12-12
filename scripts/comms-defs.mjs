@@ -246,7 +246,7 @@ export const SCHEMAS = {
   },
   StatusEventEnvelope: {
     type: "object", required: ["eventId", "type", "aggregateType", "aggregateId", "occurredAt", "data"],
-    description: "Standard event envelope (events/envelope.schema.json); `data` validates against events/<type>.schema.json (validateEvent in @kiorex/contracts).",
+    description: "Standard event envelope (events/envelope.schema.json); `data` validates against events/<type>.schema.json (validateEvent in @kiorly/contracts).",
     properties: { eventId: { type: "string" }, type: { enum: ["CommunicationDelivered", "CommunicationRead", "CommunicationFailed", "CommunicationOptOutRecorded"] }, aggregateType: { type: "string" }, aggregateId: { type: "string" }, occurredAt: TS, data: { type: "object" } },
   },
   PurposeCatalogue: { type: "object", required: ["version", "purposes"], properties: { version: { type: "string" }, purposes: { type: "array", items: { type: "object" } } } },
@@ -262,7 +262,7 @@ const AUTH_ERR = { 401: err(["PRODUCT_KEY_REQUIRED", "UNKNOWN_PRODUCT_KEY", "HMA
 const idParam = { name: "communicationId", in: "path", required: true, schema: ID };
 const WEBHOOK_HEADERS = [
   { name: "X-Kiorly-Timestamp", in: "header", required: true, schema: { type: "string" }, description: "Unix SECONDS." },
-  { name: "X-Kiorly-Signature", in: "header", required: true, schema: { type: "string", pattern: "^sha256=[0-9a-f]{64}$" }, description: "sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorex/contracts). Verify on the RAW body; accept the current and the previous secret during rotation." },
+  { name: "X-Kiorly-Signature", in: "header", required: true, schema: { type: "string", pattern: "^sha256=[0-9a-f]{64}$" }, description: "sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorly/contracts). Verify on the RAW body; accept the current and the previous secret during rotation." },
   { name: "X-Kiorly-Event", in: "header", required: false, schema: { type: "string" } },
   { name: "X-Kiorly-Event-Id", in: "header", required: false, schema: { type: "string" }, description: "De-duplicate on it (at-least-once)." },
 ];
@@ -274,7 +274,7 @@ export function buildOpenApi(contractsVersion) {
     info: {
       title: "Kiorex Communications API (single communication layer)",
       version: COMMS_API_VERSION,
-      description: `ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorex MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorex is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorex/contracts; @kiorex/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store.`,
+      description: `ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorex MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorex is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorly/contracts; @kiorex/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store.`,
     },
     servers: [{ url: "http://localhost:4000/api/v1", description: "Local Kiorex API" }],
     tags: [{ name: "communications" }, { name: "product-receiver", description: "Implemented by each product, called by the hub (see webhooks)." }],
@@ -335,7 +335,7 @@ export function buildOpenApi(contractsVersion) {
         Timestamp: { name: "X-Kiorly-Timestamp", in: "header", required: true, schema: { type: "string" }, description: "Unix epoch MILLISECONDS." },
         Nonce: { name: "X-Kiorly-Nonce", in: "header", required: true, schema: { type: "string", minLength: 16, maxLength: 64 } },
         Signature: { name: "X-Kiorly-Signature", in: "header", required: true, schema: { type: "string" } },
-        ContractVersion: { name: "X-Kiorex-Contract-Version", in: "header", required: false, schema: { type: "string" }, description: "The @kiorex/contracts version the caller was built against (diagnostics)." },
+        ContractVersion: { name: "X-Kiorex-Contract-Version", in: "header", required: false, schema: { type: "string" }, description: "The @kiorly/contracts version the caller was built against (diagnostics)." },
       },
       schemas: SCHEMAS,
     },
