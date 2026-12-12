@@ -568,6 +568,76 @@ export const EVENTS = [
     example: { aggregateId: "rx_01JF3ZC000", data: { prescriptionId: "rx_01JF3ZC000", encounterId: "enc_01JF3ZB000", clinicId: "clinic_01JF3Z7ZZZ", patientRef: "sub_01JF3Z0001", version: 1, reasonCode: "ISSUED_IN_ERROR", cancelledAt: "2027-03-05T13:00:00.000Z", cancelledBy: { id: "clin_01JF3Z7AAA" }, aggregateType: "Prescription", aggregateId: "rx_01JF3ZC000" } },
   },
   {
+    type: "ResultReviewed", producer: "kiorly-clinic", producers: ["kiorly-clinic", "kiorly-lab"], aggregateType: "Referral", status: "v2-draft",
+    description: "The responsible team recorded that a released result or report was reviewed (1.87.0, additive; Depth Master 06.07). A patient message being sent proves nothing about review: only this event closes the review obligation, and only for the version it names (an amended result needs a new event). Identifiers, a closed outcome code and times only: no result values, no free text, no patient name. Idempotent on eventId and on (referralRef, version). The Platform continuity queue is the consumer; sending is behind clinic.continuity_events and lab.continuity_events (default OFF).",
+    data: {
+      properties: {
+        referralRef: { ...ID, description: "lab:<labOrderId> or img:<referralId>, the same reference the Platform continuity queue uses." },
+        version: { type: "integer", minimum: 1, description: "Result or report version that was reviewed." },
+        clinicId: ID,
+        reviewedAt: TS,
+        reviewedBy: { type: "object", properties: { id: ID, team: { enum: ["ORDERING", "PERFORMING"] } }, required: ["id", "team"], description: "Reviewer user id and the responsible team (no name)." },
+        outcomeCode: { enum: ["NO_ACTION", "FOLLOW_UP_NEEDED", "PATIENT_CONTACTED", "ESCALATED"], description: "Closed list; the clinical detail stays in the Clinic." },
+        ...AGG,
+      },
+      required: ["referralRef", "version", "clinicId", "reviewedAt", "reviewedBy"],
+    },
+    example: { aggregateId: "lab:lo_01JF3ZE000", data: { referralRef: "lab:lo_01JF3ZE000", version: 2, clinicId: "clinic_01JF3Z7ZZZ", reviewedAt: "2027-03-06T10:00:00.000Z", reviewedBy: { id: "clin_01JF3Z7AAA", team: "ORDERING" }, outcomeCode: "NO_ACTION", aggregateType: "Referral", aggregateId: "lab:lo_01JF3ZE000" } },
+  },
+  {
+    type: "RecallInstructionIssued", producer: "kiorly-clinic", aggregateType: "Recall", status: "v2-draft",
+    description: "A clinician instructed a recall: follow-up, repeat care or vaccination (1.87.0, additive; Depth Master 06.08). It is the clinician approval the Platform requires before it may remind the patient; without it no repeat-care or vaccination reminder exists. Identifiers, a closed kind and a due date only: no condition, medicine, vaccine or free text. Idempotent on eventId and on approvalRef. The patient can opt out and the Platform sends nothing without consent.",
+    data: {
+      properties: {
+        approvalRef: { type: "string", minLength: 6, maxLength: 80, pattern: "^[A-Za-z0-9:_-]+$", description: "The clinician approval reference kept in the Clinic." },
+        clinicId: ID,
+        patientRef: { type: "string", minLength: 1, description: "Same opaque reference as in PrescriptionIssued; never a national ID." },
+        kind: { enum: ["FOLLOW_UP", "REPEAT_CARE", "VACCINATION"] },
+        dueAt: TS,
+        issuedAt: TS,
+        ...AGG,
+      },
+      required: ["approvalRef", "clinicId", "patientRef", "kind", "dueAt", "issuedAt"],
+    },
+    example: { aggregateId: "rc_01JF3ZF000", data: { approvalRef: "CLN-APPR-0001", clinicId: "clinic_01JF3Z7ZZZ", patientRef: "sub_01JF3Z0001", kind: "FOLLOW_UP", dueAt: "2027-04-01T00:00:00.000Z", issuedAt: "2027-03-06T10:00:00.000Z", aggregateType: "Recall", aggregateId: "rc_01JF3ZF000" } },
+  },
+  {
+    type: "PrescriptionClarificationRequested", producer: "kiorly-pharmacy", aggregateType: "Prescription", status: "v2-draft",
+    description: "An authorised pharmacy asks the prescribing Clinic to clarify a prescription before it can be filled (1.87.0, additive; Depth Master 06.06). A closed reason code only: no free text, no drug names, no patient name. The pharmacy never changes, substitutes or fills the prescription on its own; the answer is a new version, a cancellation or a confirmation by the prescriber. Relayed by the Platform rx-relay. Idempotent on eventId and clarificationId.",
+    data: {
+      properties: {
+        clarificationId: ID,
+        prescriptionId: ID,
+        clinicId: ID,
+        pharmacyRef: { type: "string", minLength: 1 },
+        version: { type: "integer", minimum: 1 },
+        reasonCode: { enum: ["ILLEGIBLE_OR_INCOMPLETE", "DOSE_OR_QUANTITY_QUERY", "INTERACTION_OR_SAFETY_QUERY", "NOT_AVAILABLE_ALTERNATIVE_NEEDED", "OTHER"] },
+        requestedAt: TS,
+        ...AGG,
+      },
+      required: ["clarificationId", "prescriptionId", "clinicId", "pharmacyRef", "version", "reasonCode", "requestedAt"],
+    },
+    example: { aggregateId: "rx_01JF3ZC000", data: { clarificationId: "clr_01JF3ZG000", prescriptionId: "rx_01JF3ZC000", clinicId: "clinic_01JF3Z7ZZZ", pharmacyRef: "ph_01JF3ZD000", version: 1, reasonCode: "DOSE_OR_QUANTITY_QUERY", requestedAt: "2027-03-05T14:00:00.000Z", aggregateType: "Prescription", aggregateId: "rx_01JF3ZC000" } },
+  },
+  {
+    type: "PrescriptionClarificationAnswered", producer: "kiorly-clinic", aggregateType: "Prescription", status: "v2-draft",
+    description: "The prescribing Clinic answered a pharmacy clarification request (1.87.0, additive; Depth Master 06.06). Closed outcome only; when the prescriber amends or cancels, the usual PrescriptionSuperseded or PrescriptionCancelled event carries it. No free text. Idempotent on eventId and clarificationId.",
+    data: {
+      properties: {
+        clarificationId: ID,
+        prescriptionId: ID,
+        clinicId: ID,
+        pharmacyRef: { type: "string", minLength: 1 },
+        outcome: { enum: ["CONFIRMED_AS_WRITTEN", "AMENDED_NEW_VERSION", "CANCELLED", "DECLINED_TO_CLARIFY"] },
+        answeredAt: TS,
+        answeredBy: { type: "object", properties: { id: ID }, required: ["id"] },
+        ...AGG,
+      },
+      required: ["clarificationId", "prescriptionId", "clinicId", "pharmacyRef", "outcome", "answeredAt"],
+    },
+    example: { aggregateId: "rx_01JF3ZC000", data: { clarificationId: "clr_01JF3ZG000", prescriptionId: "rx_01JF3ZC000", clinicId: "clinic_01JF3Z7ZZZ", pharmacyRef: "ph_01JF3ZD000", outcome: "CONFIRMED_AS_WRITTEN", answeredAt: "2027-03-05T15:00:00.000Z", answeredBy: { id: "clin_01JF3Z7AAA" }, aggregateType: "Prescription", aggregateId: "rx_01JF3ZC000" } },
+  },
+  {
     type: "PrescriptionPharmacyChosen", producer: "kiorex", aggregateType: "Prescription", status: "v2-draft",
     description: "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorex sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
     data: {

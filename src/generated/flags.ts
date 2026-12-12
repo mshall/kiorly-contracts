@@ -4833,6 +4833,62 @@ export const FLAG_CATALOGUE = [
     "gate": "V5.1 workforce: employer/accountant review; draft only, never pays or files payroll tax (NEEDS_HUMAN)",
     "edition": "NURSE",
     "keyPattern": false
+  },
+  {
+    "key": "clinic.continuity_events",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "No ResultReviewed or RecallInstructionIssued event is sent; the Platform continuity queue is filled by operations only",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Clinical operations confirm review protocol and recall wording; counsel (NEEDS_HUMAN)",
+    "keyPattern": false
+  },
+  {
+    "key": "lab.continuity_events",
+    "product": "kiorly-lab",
+    "scopes": [
+      "global",
+      "market"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "No ResultReviewed event is sent by the Lab",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Clinical operations confirm review protocol (NEEDS_HUMAN)",
+    "keyPattern": false
+  },
+  {
+    "key": "pharmacy.rx_clarification",
+    "product": "kiorly-pharmacy",
+    "scopes": [
+      "global",
+      "market"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "The pharmacy cannot request a clarification; no clarification event is sent or accepted",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Clinical governance approves the clarification reason list and prescriber SLA (NEEDS_HUMAN)",
+    "keyPattern": false
+  },
+  {
+    "key": "clinic.rx_clarification",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "The Clinic does not show or answer pharmacy clarification requests",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Clinical governance approves the clarification flow (NEEDS_HUMAN)",
+    "keyPattern": false
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5111,7 +5167,11 @@ export const FLAG_KEYS = [
   "kiorex.surgical_care",
   "kiorex.surgical_travel",
   "nurse.replacement_suggestions",
-  "nurse.payroll_draft"
+  "nurse.payroll_draft",
+  "clinic.continuity_events",
+  "lab.continuity_events",
+  "pharmacy.rx_clarification",
+  "clinic.rx_clarification"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5391,6 +5451,10 @@ export const FLAGS = {
   KIOREX_SURGICAL_TRAVEL: "kiorex.surgical_travel",
   NURSE_REPLACEMENT_SUGGESTIONS: "nurse.replacement_suggestions",
   NURSE_PAYROLL_DRAFT: "nurse.payroll_draft",
+  CLINIC_CONTINUITY_EVENTS: "clinic.continuity_events",
+  LAB_CONTINUITY_EVENTS: "lab.continuity_events",
+  PHARMACY_RX_CLARIFICATION: "pharmacy.rx_clarification",
+  CLINIC_RX_CLARIFICATION: "clinic.rx_clarification",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

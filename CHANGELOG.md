@@ -2,6 +2,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.87.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+Depth Master section 06 events (2026-12-12). Four events and four flags, all default OFF and launch-locked.
+
+### Added
+- Events `ResultReviewed` (Clinic or Lab: the responsible team reviewed a released result version; a sent message never closes a review), `RecallInstructionIssued` (clinician-approved follow-up, repeat care or vaccination), `PrescriptionClarificationRequested` (Pharmacy to Clinic) and `PrescriptionClarificationAnswered` (Clinic to Pharmacy). Identifiers, closed codes and times only: no free text, no clinical content, no names.
+- Flags `clinic.continuity_events`, `lab.continuity_events`, `pharmacy.rx_clarification`, `clinic.rx_clarification`.
+
 ## 1.86.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
 `openapi/kiorly-entitlement-ledger.v1.openapi.json` (draft 0.1.0): the Dispensing Entitlement ledger API of the e-Prescription and Digital Trust programme (WP5): `register`, `reserve`, `commit`, `release`, `correct` and a balance read. Prescription- and line-level authorised, dispensed, reserved and remaining quantities; per-call idempotency keys; reservation expiry; refill interval; stable rejection codes. Quantities and validity only (closed objects, no patient or clinical content). Nothing else changes. Pharmacy ships the first implementation behind an OFF flag; the Platform verification gateway (WP4) hosts the issuer-of-record ledger. A client that cannot reach the ledger must block digital dispensing.

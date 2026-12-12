@@ -1,0 +1,21 @@
+{
+  "eventId": "01JF3ZEVTPRESCRIP",
+  "type": "PrescriptionClarificationAnswered",
+  "aggregateType": "Prescription",
+  "aggregateId": "rx_01JF3ZC000",
+  "target": "KIOREX",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "clarificationId": "clr_01JF3ZG000",
+    "prescriptionId": "rx_01JF3ZC000",
+    "clinicId": "clinic_01JF3Z7ZZZ",
+    "pharmacyRef": "ph_01JF3ZD000",
+    "outcome": "CONFIRMED_AS_WRITTEN",
+    "answeredAt": "2027-03-05T15:00:00.000Z",
+    "answeredBy": {
+      "id": "clin_01JF3Z7AAA"
+    },
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000"
+  }
+}
