@@ -188,6 +188,42 @@
       "status": "v2-draft"
     },
     {
+      "type": "ResultReviewed",
+      "aliases": [],
+      "file": "ResultReviewed",
+      "producer": "kiorly-clinic",
+      "producers": [
+        "kiorly-clinic",
+        "kiorly-lab"
+      ],
+      "aggregateType": "Referral",
+      "status": "v2-draft"
+    },
+    {
+      "type": "RecallInstructionIssued",
+      "aliases": [],
+      "file": "RecallInstructionIssued",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Recall",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionClarificationRequested",
+      "aliases": [],
+      "file": "PrescriptionClarificationRequested",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionClarificationAnswered",
+      "aliases": [],
+      "file": "PrescriptionClarificationAnswered",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
       "type": "PrescriptionPharmacyChosen",
       "aliases": [],
       "file": "PrescriptionPharmacyChosen",

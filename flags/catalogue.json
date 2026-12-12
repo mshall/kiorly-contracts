@@ -4810,6 +4810,62 @@
       "gate": "V5.1 workforce: employer/accountant review; draft only, never pays or files payroll tax (NEEDS_HUMAN)",
       "edition": "NURSE",
       "keyPattern": false
+    },
+    {
+      "key": "clinic.continuity_events",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "No ResultReviewed or RecallInstructionIssued event is sent; the Platform continuity queue is filled by operations only",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical operations confirm review protocol and recall wording; counsel (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "lab.continuity_events",
+      "product": "kiorly-lab",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "No ResultReviewed event is sent by the Lab",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical operations confirm review protocol (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "pharmacy.rx_clarification",
+      "product": "kiorly-pharmacy",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "The pharmacy cannot request a clarification; no clarification event is sent or accepted",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical governance approves the clarification reason list and prescriber SLA (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "clinic.rx_clarification",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "The Clinic does not show or answer pharmacy clarification requests",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical governance approves the clarification flow (NEEDS_HUMAN)",
+      "keyPattern": false
     }
   ]
 }

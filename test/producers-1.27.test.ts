@@ -16,7 +16,7 @@ describe("1.27.0 producer metadata (G-P1-03)", () => {
   });
   it("events with a single producer carry no producers key (1.26.0 readers see the same entries)", () => {
     const multi = idx.events.filter((e) => e.producers).map((e) => e.type).sort();
-    expect(multi).toEqual(["AssessmentScored", "FormSubmitted", "InsuranceClaimStateChanged", "PatientIdentityConflictDetected", "PatientIdentityMerged", "ProviderCredentialStatusChanged", "ReferralLinkCreated", "ReferralLinkRevoked", "VerticalBookingHeld", "VerticalBookingHoldResolved", "VerticalVisitOutcome"]); // 1.56.0: vertical facts emitted by several products // 1.37.0 (G-P1-07): the Lab also merges patients
+    expect(multi).toEqual(["AssessmentScored", "FormSubmitted", "InsuranceClaimStateChanged", "PatientIdentityConflictDetected", "PatientIdentityMerged", "ProviderCredentialStatusChanged", "ReferralLinkCreated", "ReferralLinkRevoked", "ResultReviewed", "VerticalBookingHeld", "VerticalBookingHoldResolved", "VerticalVisitOutcome"]); // 1.56.0: vertical facts emitted by several products // 1.37.0 (G-P1-07): the Lab also merges patients
     for (const e of idx.events.filter((x) => x.producers)) expect(e.producers).toContain(e.producer);
   });
   it("LabFacilityRecordUpdated stays out of the event index (it is a REST call)", () => {
