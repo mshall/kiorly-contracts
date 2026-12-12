@@ -6,13 +6,13 @@ How to consume the contracts, test them and upgrade.
 
 ## Contents
 
-1. Using and developing @kiorex/contracts
+1. Using and developing @kiorly/contracts
 2. Kiorex contracts test guide (DEV ONLY)
-3. Upgrade notes (kiorex-contracts)
+3. Upgrade notes (kiorly-contracts)
 
 ---
 
-## Using and developing @kiorex/contracts
+## Using and developing @kiorly/contracts
 
 _Former file: `docs/USAGE.md`_
 
@@ -24,7 +24,7 @@ Full usage, pinning and release notes (moved out of the README so the landing pa
 import {
   signKiorlyRequest, verifyKiorlyRequest, signWebhook, verifyWebhook,
   validateEvent, evaluateFlag, featureDisabledBody, FLAGS,
-} from "@kiorex/contracts";
+} from "@kiorly/contracts";
 
 // Kiorex -> Kiorly (path = the path the server receives, query ignored). The marketplace API is NOT under /api/v1: it answers at /marketplace/v1/...
 // (signing "/marketplace/v1/providers" gets 200 from the Kiorly API; "/api/v1/marketplace/v1/providers" is a 404)
@@ -39,13 +39,13 @@ const d = evaluateFlag(snapshot, FLAGS.KIOREX_MARKETPLACE, { market: "EG", orgId
 if (!d.enabled) throw new ForbiddenException(featureDisabledBody(d)); // 403 FEATURE_DISABLED {key,scope}
 ```
 
-Types from the OpenAPI files: `import type { KiorlyMarketplaceApi, ControlPlaneApi, WebhooksApi } from "@kiorex/contracts"`
-(`KiorlyMarketplaceApi.paths`, `.components`, `.operations`). Raw files are importable as `@kiorex/contracts/openapi/<file>`,
+Types from the OpenAPI files: `import type { KiorlyMarketplaceApi, ControlPlaneApi, WebhooksApi } from "@kiorly/contracts"`
+(`KiorlyMarketplaceApi.paths`, `.components`, `.operations`). Raw files are importable as `@kiorly/contracts/openapi/<file>`,
 `/events/<file>`, `/flags/<file>`, `/consumer/<file>`.
 
 ### Pinning and versions (producers and consumers)
 
-- **Pin an exact version** (no `^`/`~`) in every repo: `"@kiorex/contracts": "1.0.0"`. Upgrades are an explicit PR that runs the
+- **Pin an exact version** (no `^`/`~`) in every repo: `"@kiorly/contracts": "1.0.0"`. Upgrades are an explicit PR that runs the
   repo's contract tests. Both producer and consumer CI fail on drift (KX-09 §01/§07).
 - **Semver per contract.** Additive (new optional field, new event, new endpoint) = **minor**. Removing/renaming a field, event type,
   path or enum value, or tightening a schema = **major**. Docs-only/bugfix = patch.
@@ -69,15 +69,15 @@ Types from the OpenAPI files: `import type { KiorlyMarketplaceApi, ControlPlaneA
 #### Consuming locally before anything is published (`file:`)
 
 ```
-cd kiorex-contracts && npm run pack:local
-# -> kiorex-contracts/dist-pack/kiorex-contracts-<version>.tgz
+cd kiorly-contracts && npm run pack:local
+# -> kiorly-contracts/dist-pack/kiorly-contracts-<version>.tgz
 ```
 
 In another repo (adjust the relative path), either of:
 
 ```jsonc
-"@kiorex/contracts": "file:../kiorex-contracts/dist-pack/kiorex-contracts-1.0.0.tgz"
-// monorepo apps (e.g. kiorex-platform/apps/api): "file:../../../kiorex-contracts/dist-pack/kiorex-contracts-1.0.0.tgz"
+"@kiorly/contracts": "file:../kiorly-contracts/dist-pack/kiorly-contracts-1.0.0.tgz"
+// monorepo apps (e.g. kiorex-platform/apps/api): "file:../../../kiorly-contracts/dist-pack/kiorly-contracts-1.0.0.tgz"
 ```
 
 then `npm install`. Re-run `pack:local` and `npm install` after contract changes. The tarball is gitignored; the version string stays
@@ -139,7 +139,7 @@ This repo seeds nothing and has no sign-in screen, so there is no quick-pick pan
 ### Run the checks
 
 ```bash
-cd kiorex-contracts
+cd kiorly-contracts
 npm install
 npm test                  # vitest: schema validation, OpenAPI drift, fixtures, HMAC, flag evaluator (needs no stack); 116 tests on 21 Nov 2026
 npm run build             # generate events/flags/types + tsup
@@ -164,7 +164,7 @@ For the product flows (booking, deposits, reschedule, cancel, lab, pharmacy, tel
 
 ---
 
-## Upgrade notes (kiorex-contracts)
+## Upgrade notes (kiorly-contracts)
 
 _Former file: `docs/USAGE.md`_
 
@@ -199,7 +199,7 @@ Toolchain and dependency refresh of 20 Nov 2026. Runtime: **Node 26.13.1 (Lithiu
 nvm use            # reads .nvmrc (26.13.1)
 rm -rf node_modules && npm ci
 npm run lint && npm test && npm run build
-npm run pack:local # vendored tarball recipe: dist-pack/kiorex-contracts-<version>.tgz
+npm run pack:local # vendored tarball recipe: dist-pack/kiorly-contracts-<version>.tgz
 npm audit          # 0 vulnerabilities at upgrade time
 ```
 

@@ -854,7 +854,7 @@ export interface components {
             policyVersion: string;
             /** @description EXPLICIT_PROVIDER_CHANNEL, PRIOR_PROVIDER_TOUCH, PATIENT_REFERRAL, MARKETPLACE_TOUCH, NO_PROVIDER_EVIDENCE. Receivers must tolerate unknown codes. */
             reason: string;
-            /** @description sha256 hex of the canonical decision inputs (see computeAttributionInputsHash in @kiorex/contracts). */
+            /** @description sha256 hex of the canonical decision inputs (see computeAttributionInputsHash in @kiorly/contracts). */
             evidenceHash: string;
             /** @description The winning touch, when there is one. Opaque ref: never a visitor key, IP, or patient identifier. */
             touch?: {
@@ -967,7 +967,7 @@ export interface components {
             amountMinor?: number;
             reason?: string;
         };
-        /** @description COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorex sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorex/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels. */
+        /** @description COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorex sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels. */
         CommissionRateView: {
             /** @description Kiorex's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorex partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation. */
             orgRef: string;

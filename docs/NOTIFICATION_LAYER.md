@@ -1,4 +1,4 @@
-# Notification layer (`@kiorex/contracts/notify`, since 1.7.0)
+# Notification layer (`@kiorly/contracts/notify`, since 1.7.0)
 
 > **1.28.0 (ADR-101, 2 Dec 2026):** the Kiorex MessagingHub is now the single communication layer. This package keeps running INSIDE the hub (routing, templates, consent gate, status model); products stop wiring their own SMS/WhatsApp/e-mail/push adapters and call the hub through `openapi/kiorex-communications.v1.openapi.json` with the `commsClient` of `@kiorex/engines`. Products may keep the INAPP adapter locally (in-app inbox, staff dashboard, safety fallback).
 
@@ -7,7 +7,7 @@ One shared, pure-TypeScript layer that sits **above** the per-channel adapters (
 It is a **package, not a service** (founder decision): no network hop, no shared database, no new deployable. Each product injects its own adapters, preference store, audit sink and clock. Nothing in the package performs I/O.
 
 ```ts
-import { NotificationService, TemplateRegistry, simpleTemplate, MockChannelAdapter } from "@kiorex/contracts/notify";
+import { NotificationService, TemplateRegistry, simpleTemplate, MockChannelAdapter } from "@kiorly/contracts/notify";
 ```
 
 Subpath export (ESM + CJS + types; `typesVersions` covers `moduleResolution: node`). Source: `src/notify/`. Tests: `test/notify/` (100 % statements, branches, functions, lines).
@@ -218,7 +218,7 @@ sequenceDiagram
 
 ## Adoption: kiorex-platform (done)
 
-`kiorex-platform` consumes the vendored tarball `vendor/kiorex-contracts-1.7.0.tgz` (same mechanism as the rest of `@kiorex/contracts`).
+`kiorex-platform` consumes the vendored tarball `vendor/kiorly-contracts-1.7.0.tgz` (same mechanism as the rest of `@kiorly/contracts`).
 
 - `apps/api/src/messaging/notification.bridge.ts`: `HubChannelAdapter` (implements `ChannelAdapter` over `MessagingHub`, which still owns the `MessageLog` row, the mock/real choice and the vendor mapping) and `InboxChannelAdapter`.
 - `apps/api/src/engagement/notification.layer.ts`: the 25 `NotifyKind` templates as a `TemplateRegistry` (same copy), the Prisma-backed `PreferenceStore` (consent, `NotificationPreference`, quiet hours), and `outcomeOf` which maps a `DispatchState` back to the engagement statuses (`SENT`, `SKIPPED_CONSENT`, `SKIPPED_OPTOUT`, `DEFERRED`, `FAILED`).
@@ -239,6 +239,6 @@ Do not migrate several products at once; each step is one repo, behind unchanged
 | 4 | **kiorly-pharmacy** | same provider layout as lab; order-ready, refill reminder, consent-gated dispensing | REMINDER / TRANSACTIONAL templates; wire the existing consent registry into `PreferenceStore` |
 | 5 | **clinics-management** | largest and most entangled (`apps/api/src/messaging`: appointment outbox, reminder scheduler, email outbox, digests, WhatsApp replies, MS-03 consent) | migrate one flow at a time behind the outbox: appointment reminders first, then transactional email, then installment reminders and digests; keep its `OutboundMessage` worker as the `DispatchStore`-backed scheduler that calls `tick()` |
 
-Per-repo checklist: implement `ChannelAdapter` over the existing client; port templates with explicit `allowedParams`; implement `PreferenceStore` over the product's consent and opt-out tables; persist `DispatchStore` and `AuditSink` (one table each); call `tick()` from the existing job runner; run `registry.validate()` in unit tests; vendor `@kiorex/contracts` 1.7.0 or newer.
+Per-repo checklist: implement `ChannelAdapter` over the existing client; port templates with explicit `allowedParams`; implement `PreferenceStore` over the product's consent and opt-out tables; persist `DispatchStore` and `AuditSink` (one table each); call `tick()` from the existing job runner; run `registry.validate()` in unit tests; vendor `@kiorly/contracts` 1.7.0 or newer.
 
 Back to the [README](../README.md) · [Docs index](INDEX.md)

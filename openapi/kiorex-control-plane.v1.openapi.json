@@ -3,7 +3,7 @@
   "info": {
     "title": "Kiorex Control Plane API",
     "version": "1.0.0",
-    "description": "Feature-flag control plane (ADR-023/024/025, KX-08 \u00a708-09). Owned by kiorex-platform. Products poll the signed snapshot every 30 s (ETag / If-None-Match) and receive a `flag.changed` push for immediate refresh. Evaluation is local in each product (see evaluateFlag in @kiorex/contracts); products never call the control plane per request."
+    "description": "Feature-flag control plane (ADR-023/024/025, KX-08 \u00a708-09). Owned by kiorex-platform. Products poll the signed snapshot every 30 s (ETag / If-None-Match) and receive a `flag.changed` push for immediate refresh. Evaluation is local in each product (see evaluateFlag in @kiorly/contracts); products never call the control plane per request."
   },
   "servers": [
     {
@@ -28,7 +28,7 @@
         ],
         "operationId": "controlGetFlagsSnapshot",
         "summary": "Signed flag snapshot for one product",
-        "description": "HMAC-authenticated. Sign exactly like the marketplace scheme: base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))) where PATH is the request path without query string and BODY is empty. The secret itself is NOT sent. Use signKiorlyRequest / signControlPlaneRequest from @kiorex/contracts. Dev key `ff_<product>_dev`, secret `ff_dev_secret_change_me`.",
+        "description": "HMAC-authenticated. Sign exactly like the marketplace scheme: base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))) where PATH is the request path without query string and BODY is empty. The secret itself is NOT sent. Use signKiorlyRequest / signControlPlaneRequest from @kiorly/contracts. Dev key `ff_<product>_dev`, secret `ff_dev_secret_change_me`.",
         "security": [
           {
             "productKeyHmac": []

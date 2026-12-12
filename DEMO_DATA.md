@@ -1,6 +1,6 @@
 # Kiorex contracts: fixtures and dev defaults (DEV ONLY)
 
-> **DEV ONLY / synthetic.** This repo **seeds nothing and runs no service**: it is the versioned contract package (`@kiorex/contracts` 1.6.0: OpenAPI, event JSON Schemas, flag catalogue, HMAC helpers, TS SDK). Its "demo data" is a set of example payloads and shared fixtures that the real seeds of the other repos must agree on. Workspace index: [../DEMO_DATA.md](../DEMO_DATA.md) · shared tables: [../TEST_DATA.md](../TEST_DATA.md) · repo note: [TEST_DATA.md](TEST_DATA.md).
+> **DEV ONLY / synthetic.** This repo **seeds nothing and runs no service**: it is the versioned contract package (`@kiorly/contracts` 1.6.0: OpenAPI, event JSON Schemas, flag catalogue, HMAC helpers, TS SDK). Its "demo data" is a set of example payloads and shared fixtures that the real seeds of the other repos must agree on. Workspace index: [../DEMO_DATA.md](../DEMO_DATA.md) · shared tables: [../TEST_DATA.md](../TEST_DATA.md) · repo note: [TEST_DATA.md](TEST_DATA.md).
 > Checked on 21 Nov 2026: `npm test` passes (5 files, 116 tests).
 
 ## 1. What this demo is for
@@ -12,7 +12,7 @@
 ## 2. Run
 
 ```bash
-cd kiorex-contracts
+cd kiorly-contracts
 npm install
 npm test                 # vitest: schema validation, OpenAPI drift, fixtures, HMAC, flag evaluator (needs no stack)
 npm run build            # generate events/flags/types + tsup (writes dist/; dist is git-ignored)
@@ -36,7 +36,7 @@ Nothing to seed and no reset. To see the fixtures live, run the workspace seeds 
 
 ## 4. Manual test scripts
 
-**CT1. Contract tests.** `cd kiorex-contracts && npm test`. *Expected:* 116 tests pass (schemas, OpenAPI drift, flags, HMAC, fixtures).
+**CT1. Contract tests.** `cd kiorly-contracts && npm test`. *Expected:* 116 tests pass (schemas, OpenAPI drift, flags, HMAC, fixtures).
 
 **CT2. Validate an example event.** After `npm run build`: `node -e "import('./dist/index.js').then(m=>{const e=require('./events/examples/APPOINTMENT_CONFIRMED.example.json');console.log(m.validateEvent(e.type,e).valid)})"`. *Expected:* `true` (verified 21 Nov 2026). Remove a required field from the JSON and rerun: `valid: false` plus the validation errors.
 
