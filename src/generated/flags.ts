@@ -4889,6 +4889,102 @@ export const FLAG_CATALOGUE = [
     "launchLocked": true,
     "gate": "Clinical governance approves the clarification flow (NEEDS_HUMAN)",
     "keyPattern": false
+  },
+  {
+    "key": "migration.hub.enabled",
+    "product": "kiorly-migration-hub",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Independent Migration Hub API rejects new projects; Clinic façade alias may still gate legacy Nest module",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "legal_residency_connector_cert",
+    "keyPattern": false
+  },
+  {
+    "key": "migration.router.enabled",
+    "product": "kiorly-migration-hub",
+    "scopes": [
+      "global",
+      "market"
+    ],
+    "class": "Module",
+    "whenOff": "Intelligent Execution Router disabled; only explicitly selected providers run",
+    "dependsOn": [
+      "migration.hub.enabled"
+    ],
+    "launchLocked": true,
+    "gate": null,
+    "keyPattern": false
+  },
+  {
+    "key": "migration.execution.browser_files",
+    "product": "kiorly-migration-hub",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Browser file import execution provider unavailable",
+    "dependsOn": [
+      "migration.hub.enabled"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false
+  },
+  {
+    "key": "migration.execution.windows_agent",
+    "product": "kiorly-migration-hub",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Windows Desktop Migration Agent enrollment blocked",
+    "dependsOn": [
+      "migration.hub.enabled"
+    ],
+    "launchLocked": true,
+    "gate": "code_signing_and_security_review",
+    "keyPattern": false
+  },
+  {
+    "key": "migration.execution.cloud_browser",
+    "product": "kiorly-migration-hub",
+    "scopes": [
+      "global",
+      "market"
+    ],
+    "class": "Module",
+    "whenOff": "Cloud Browser RPA workers not scheduled",
+    "dependsOn": [
+      "migration.hub.enabled"
+    ],
+    "launchLocked": true,
+    "gate": "ssrf_and_cost_controls",
+    "keyPattern": false
+  },
+  {
+    "key": "clinic.migration_hub_v1",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Clinic Nest Migration Hub façade disabled (temporary alias during extraction)",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "superseded_by_migration.hub.enabled",
+    "keyPattern": false
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5171,7 +5267,13 @@ export const FLAG_KEYS = [
   "clinic.continuity_events",
   "lab.continuity_events",
   "pharmacy.rx_clarification",
-  "clinic.rx_clarification"
+  "clinic.rx_clarification",
+  "migration.hub.enabled",
+  "migration.router.enabled",
+  "migration.execution.browser_files",
+  "migration.execution.windows_agent",
+  "migration.execution.cloud_browser",
+  "clinic.migration_hub_v1"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5455,6 +5557,12 @@ export const FLAGS = {
   LAB_CONTINUITY_EVENTS: "lab.continuity_events",
   PHARMACY_RX_CLARIFICATION: "pharmacy.rx_clarification",
   CLINIC_RX_CLARIFICATION: "clinic.rx_clarification",
+  MIGRATION_HUB_ENABLED: "migration.hub.enabled",
+  MIGRATION_ROUTER_ENABLED: "migration.router.enabled",
+  MIGRATION_EXECUTION_BROWSER_FILES: "migration.execution.browser_files",
+  MIGRATION_EXECUTION_WINDOWS_AGENT: "migration.execution.windows_agent",
+  MIGRATION_EXECUTION_CLOUD_BROWSER: "migration.execution.cloud_browser",
+  CLINIC_MIGRATION_HUB_V1: "clinic.migration_hub_v1",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
