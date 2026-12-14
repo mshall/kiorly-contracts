@@ -4875,7 +4875,7 @@
         "market",
         "org"
       ],
-      "class": "Module",
+      "class": "Launch-locked",
       "whenOff": "Independent Migration Hub API rejects new projects; Clinic fa\u00e7ade alias may still gate legacy Nest module",
       "dependsOn": [],
       "launchLocked": true,
@@ -4889,13 +4889,13 @@
         "global",
         "market"
       ],
-      "class": "Module",
+      "class": "Launch-locked",
       "whenOff": "Intelligent Execution Router disabled; only explicitly selected providers run",
       "dependsOn": [
         "migration.hub.enabled"
       ],
       "launchLocked": true,
-      "gate": null,
+      "gate": "router_activation_review",
       "keyPattern": false
     },
     {
@@ -4923,7 +4923,7 @@
         "market",
         "org"
       ],
-      "class": "Module",
+      "class": "Launch-locked",
       "whenOff": "Windows Desktop Migration Agent enrollment blocked",
       "dependsOn": [
         "migration.hub.enabled"
@@ -4939,7 +4939,7 @@
         "global",
         "market"
       ],
-      "class": "Module",
+      "class": "Launch-locked",
       "whenOff": "Cloud Browser RPA workers not scheduled",
       "dependsOn": [
         "migration.hub.enabled"
@@ -4956,7 +4956,7 @@
         "market",
         "org"
       ],
-      "class": "Module",
+      "class": "Launch-locked",
       "whenOff": "Clinic Nest Migration Hub fa\u00e7ade disabled (temporary alias during extraction)",
       "dependsOn": [],
       "launchLocked": true,

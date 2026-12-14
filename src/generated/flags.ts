@@ -4898,7 +4898,7 @@ export const FLAG_CATALOGUE = [
       "market",
       "org"
     ],
-    "class": "Module",
+    "class": "Launch-locked",
     "whenOff": "Independent Migration Hub API rejects new projects; Clinic façade alias may still gate legacy Nest module",
     "dependsOn": [],
     "launchLocked": true,
@@ -4912,13 +4912,13 @@ export const FLAG_CATALOGUE = [
       "global",
       "market"
     ],
-    "class": "Module",
+    "class": "Launch-locked",
     "whenOff": "Intelligent Execution Router disabled; only explicitly selected providers run",
     "dependsOn": [
       "migration.hub.enabled"
     ],
     "launchLocked": true,
-    "gate": null,
+    "gate": "router_activation_review",
     "keyPattern": false
   },
   {
@@ -4946,7 +4946,7 @@ export const FLAG_CATALOGUE = [
       "market",
       "org"
     ],
-    "class": "Module",
+    "class": "Launch-locked",
     "whenOff": "Windows Desktop Migration Agent enrollment blocked",
     "dependsOn": [
       "migration.hub.enabled"
@@ -4962,7 +4962,7 @@ export const FLAG_CATALOGUE = [
       "global",
       "market"
     ],
-    "class": "Module",
+    "class": "Launch-locked",
     "whenOff": "Cloud Browser RPA workers not scheduled",
     "dependsOn": [
       "migration.hub.enabled"
@@ -4979,7 +4979,7 @@ export const FLAG_CATALOGUE = [
       "market",
       "org"
     ],
-    "class": "Module",
+    "class": "Launch-locked",
     "whenOff": "Clinic Nest Migration Hub façade disabled (temporary alias during extraction)",
     "dependsOn": [],
     "launchLocked": true,
