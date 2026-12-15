@@ -4,7 +4,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { CONTRACTS_VERSION } from "../src/index.js";
 
-/** G-XP-01 (decisions 2a-A, 2b-A): the Radiology partner API Kiorly calls, 1.35.0 (additive). */
+/** G-XP-01 (decisions 2a-A, 2b-A): the Radiology partner API Kiorex calls, 1.35.0 (additive). */
 const json = (p: string) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const doc = json("openapi/kiorly-radiology-partner.v1.openapi.json");
 const compile = (name: string) => { const ajv = new (Ajv2020 as any)({ strict: false }); (addFormats as any)(ajv); return ajv.compile({ components: doc.components, $ref: `#/components/schemas/${name}` }); };

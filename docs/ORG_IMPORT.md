@@ -1,12 +1,12 @@
-# Org onboarding import (DRAFT, additive, Kiorly → Kiorly Clinic)
+# Org onboarding import (DRAFT, additive, Kiorex → Kiorly Clinic)
 
-Status: **draft**, not in the OpenAPI document and not published. The Clinic receiver is built (clinics-management, branch `kiorex`: `apps/api/src/marketplace/kiorex-import.*`). Source of truth for the Kiorly side: `kiorex-platform/Docs/ORG_ONBOARDING_IMPORT.md`.
+Status: **draft**, not in the OpenAPI document and not published. The Clinic receiver is built (clinics-management, branch `kiorex`: `apps/api/src/marketplace/kiorex-import.*`). Source of truth for the Kiorex side: `kiorex-platform/Docs/ORG_ONBOARDING_IMPORT.md`.
 
-HMAC-signed like every Kiorly → Kiorly call (KX-09 §02). The integration client additionally needs the **`ONBOARDING_IMPORT`** scope (403 `IMPORT_SCOPE_REQUIRED` otherwise); `MARKETPLACE` alone is not enough.
+HMAC-signed like every Kiorex → Kiorly call (KX-09 §02). The integration client additionally needs the **`ONBOARDING_IMPORT`** scope (403 `IMPORT_SCOPE_REQUIRED` otherwise); `MARKETPLACE` alone is not enough.
 
 ## POST /marketplace/v1/imports/{batchId}/records
 ```json
-{ "orgId": "string (Kiorly-side organization reference)", "orgName": "string (required on the first call for an org)", "orgNameAr": "string?", "entity": "patients|appointments|visits|billing|documents",
+{ "orgId": "string (Kiorex-side organization reference)", "orgName": "string (required on the first call for an org)", "orgNameAr": "string?", "entity": "patients|appointments|visits|billing|documents",
   "items": [{ "idempotencyKey": "imp:<batchId>:<entity>:<sourceKey>", "sourceKey": "string",
               "data": { "...entity fields; child entities carry patientTargetId": "..." },
               "file": { "name": "string", "contentBase64": "string" } }] }

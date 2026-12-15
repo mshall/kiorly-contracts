@@ -75,7 +75,7 @@ describe("1.12.0 events", () => {
     expect(validateEvent(t, ex).valid, JSON.stringify(validateEvent(t, ex))).toBe(true);
     expect(listDir("fixtures/events-v2.4")).toContain(`${t}.json`);
   });
-  it("producers: Clinic produces the verification request and the waitlist offers, Kiorly everything else", () => {
+  it("producers: Clinic produces the verification request and the waitlist offers, Kiorex everything else", () => {
     expect(EVENT_META.ProviderVerificationUpdateRequested.producer).toBe("kiorly-clinic");
     expect(EVENT_META.WAITLIST_OFFER_CREATED.producer).toBe("kiorly-clinic");
     expect(EVENT_META.ProviderVerificationDecided.producer).toBe("kiorex");

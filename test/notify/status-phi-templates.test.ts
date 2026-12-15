@@ -116,7 +116,7 @@ describe("TemplateRegistry", () => {
     expect((email as any).body.html).toContain('dir="rtl"');
     expect((reg.render("APPOINTMENT_REMINDER", "EMAIL", "en", p) as any).body.html).toContain('dir="ltr"');
     expect(reg.render("APPOINTMENT_REMINDER", "WHATSAPP", "en", p)).toMatchObject({ ok: true, body: { template: { name: "appt_reminder", language: "en", vars: { doctor: "Dr Omar", time: "10:00", bookingId: "b1" } } } });
-    expect(reg.render("APPOINTMENT_REMINDER", "PUSH", "en", p)).toMatchObject({ ok: true, body: { title: "Kiorly", body: "Reminder: visit with Dr Omar at 10:00.", data: { deepLink: "kiorex://bookings/b1" } } });
+    expect(reg.render("APPOINTMENT_REMINDER", "PUSH", "en", p)).toMatchObject({ ok: true, body: { title: "Kiorex", body: "Reminder: visit with Dr Omar at 10:00.", data: { deepLink: "kiorex://bookings/b1" } } });
     expect(reg.render("APPOINTMENT_REMINDER", "PUSH", "ar", p)).toMatchObject({ body: { title: "كيوريكس" } });
     expect(reg.render("APPOINTMENT_REMINDER", "INAPP", "en", p)).toMatchObject({ ok: true, body: { deepLink: "kiorex://bookings/b1" } });
   });
