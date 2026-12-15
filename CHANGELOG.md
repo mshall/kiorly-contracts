@@ -1,3 +1,7 @@
+## 1.88.1
+
+- Add platform \`migration.*\` flags and Clinic \`clinic.migration_hub_v1\` façade alias for independent Migration Hub (ADR-211).
+
 # Changelog
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
