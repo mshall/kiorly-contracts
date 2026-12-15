@@ -1,0 +1,979 @@
+{
+  "openapi": "3.0.3",
+  "x-status": "draft",
+  "info": {
+    "title": "Kiorly Dispensing Entitlement Ledger API (draft)",
+    "version": "0.1.0",
+    "description": "DRAFT (x-status: draft; additive in contracts 1.86.0). Strongly consistent, durable ledger of how much of an e-prescription may still be dispensed: prescription- and line-level authorised, dispensed, reserved and remaining quantities, with reserve, commit, release and correct operations and per-call idempotency keys. Owned by WP5 (Pharmacy defines the contract and a local implementation); the Platform verification gateway (WP4) hosts it as the issuer-of-record ledger. It carries quantities and validity only, no patient or clinical content. Reservation here is distinct from an inventory reservation, a payment authorisation, a dispensing and a physical handover; payment never authorises dispensing. The ledger cannot see dispensing outside the connected network: duplicate dispensing elsewhere is NOT prevented unless a national registry port reports it (NationalDuplicateCheck returns UNAVAILABLE, never CLEAR, until one exists). Offline or unreachable ledger = block. Requests are signed with the Kiorly HMAC scheme."
+  },
+  "servers": [
+    {
+      "url": "https://{host}",
+      "variables": {
+        "host": {
+          "default": "platform.invalid"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "kiorlyHmac": []
+    }
+  ],
+  "paths": {
+    "/entitlements/v1/register": {
+      "post": {
+        "operationId": "registerEntitlement",
+        "summary": "Issuer of record registers the entitlement for a signed prescription",
+        "parameters": [
+          {
+            "name": "X-Kiorly-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Client-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterEntitlementRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome (a REJECTED outcome is still HTTP 200 with a stable code)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntitlementState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Bad signature"
+          },
+          "403": {
+            "description": "Client not allowed for this entitlement"
+          },
+          "503": {
+            "description": "Ledger unavailable: the client must block digital dispensing"
+          }
+        }
+      }
+    },
+    "/entitlements/v1/reserve": {
+      "post": {
+        "operationId": "reserveEntitlement",
+        "summary": "Reserve quantity for one pharmacy; exactly one of N concurrent reservations of the same remaining quantity wins",
+        "parameters": [
+          {
+            "name": "X-Kiorly-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Client-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReserveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome (a REJECTED outcome is still HTTP 200 with a stable code)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReserveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Bad signature"
+          },
+          "403": {
+            "description": "Client not allowed for this entitlement"
+          },
+          "503": {
+            "description": "Ledger unavailable: the client must block digital dispensing"
+          }
+        }
+      }
+    },
+    "/entitlements/v1/commit": {
+      "post": {
+        "operationId": "commitEntitlement",
+        "summary": "Commit the dispensed quantity of a reservation",
+        "parameters": [
+          {
+            "name": "X-Kiorly-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Client-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome (a REJECTED outcome is still HTTP 200 with a stable code)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Bad signature"
+          },
+          "403": {
+            "description": "Client not allowed for this entitlement"
+          },
+          "503": {
+            "description": "Ledger unavailable: the client must block digital dispensing"
+          }
+        }
+      }
+    },
+    "/entitlements/v1/release": {
+      "post": {
+        "operationId": "releaseEntitlement",
+        "summary": "Release an open reservation",
+        "parameters": [
+          {
+            "name": "X-Kiorly-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Client-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome (a REJECTED outcome is still HTTP 200 with a stable code)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Bad signature"
+          },
+          "403": {
+            "description": "Client not allowed for this entitlement"
+          },
+          "503": {
+            "description": "Ledger unavailable: the client must block digital dispensing"
+          }
+        }
+      }
+    },
+    "/entitlements/v1/correct": {
+      "post": {
+        "operationId": "correctEntitlement",
+        "summary": "Append a pharmacist-approved correction after fulfilment",
+        "parameters": [
+          {
+            "name": "X-Kiorly-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Client-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business outcome (a REJECTED outcome is still HTTP 200 with a stable code)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CorrectResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Bad signature"
+          },
+          "403": {
+            "description": "Client not allowed for this entitlement"
+          },
+          "503": {
+            "description": "Ledger unavailable: the client must block digital dispensing"
+          }
+        }
+      }
+    },
+    "/entitlements/v1/{entitlementRef}": {
+      "get": {
+        "operationId": "getEntitlement",
+        "summary": "Current balances",
+        "parameters": [
+          {
+            "name": "entitlementRef",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Kiorly-Client-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Balances",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntitlementState"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown entitlement"
+          },
+          "503": {
+            "description": "Ledger unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "kiorlyHmac": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Kiorly-Signature",
+        "description": "See operation header parameters."
+      }
+    },
+    "schemas": {
+      "EntitlementErrorCode": {
+        "enum": [
+          "NOT_FOUND",
+          "LINE_UNKNOWN",
+          "QUANTITY_INVALID",
+          "EXCEEDS_REMAINING",
+          "ENTITLEMENT_REVOKED",
+          "ENTITLEMENT_SUSPENDED",
+          "ENTITLEMENT_EXPIRED",
+          "NOT_YET_VALID",
+          "REFILL_INTERVAL_NOT_ELAPSED",
+          "FILL_BOUNDARY_CROSSED",
+          "RESERVATION_NOT_FOUND",
+          "RESERVATION_NOT_OPEN",
+          "RESERVATION_EXPIRED",
+          "COMMIT_EXCEEDS_RESERVED",
+          "CORRECTION_INVALID",
+          "IDEMPOTENCY_KEY_REUSED",
+          "ENTITLEMENT_EXISTS_DIFFERENT"
+        ],
+        "description": "Stable rejection codes. A client that cannot reach the ledger must treat the result as UNAVAILABLE (client side, never sent by the server) and must not dispense digitally."
+      },
+      "LineBalance": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lineNo",
+          "authorisedQty",
+          "dispensedQty",
+          "reservedQty",
+          "remainingQty",
+          "fillSize"
+        ],
+        "properties": {
+          "lineNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "authorisedQty": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total authorised on the line across all permitted fills (quantity x (1 + refills))."
+          },
+          "dispensedQty": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reservedQty": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "remainingQty": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "authorisedQty - dispensedQty - reservedQty, never negative."
+          },
+          "fillSize": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Quantity of one fill; a reservation may not cross a fill boundary."
+          },
+          "lastFillCompletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "EntitlementTotals": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authorisedQty",
+          "dispensedQty",
+          "reservedQty",
+          "remainingQty"
+        ],
+        "properties": {
+          "authorisedQty": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dispensedQty": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reservedQty": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "remainingQty": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "description": "Prescription-level sums over the lines."
+      },
+      "EntitlementState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entitlementRef",
+          "status",
+          "version",
+          "validFrom",
+          "validUntil",
+          "refillsAuthorised",
+          "lines",
+          "totals"
+        ],
+        "properties": {
+          "entitlementRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED",
+              "REVOKED",
+              "EXPIRED",
+              "EXHAUSTED"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Increments on every change; optimistic-concurrency token for audit and reconciliation."
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refillsAuthorised": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refillIntervalDays": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/LineBalance"
+            }
+          },
+          "totals": {
+            "$ref": "#/components/schemas/EntitlementTotals"
+          }
+        },
+        "description": "Quantities and validity only. No patient, doctor, drug-name or clinical content ever travels through the ledger."
+      },
+      "RegisterEntitlementRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entitlementRef",
+          "idempotencyKey",
+          "issuerRef",
+          "country",
+          "validFrom",
+          "validUntil",
+          "refillsAuthorised",
+          "lines"
+        ],
+        "properties": {
+          "entitlementRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Caller-chosen idempotency key. Same key and same payload returns the first outcome with replayed=true; same key with a different payload is IDEMPOTENCY_KEY_REUSED."
+          },
+          "issuerRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refillsAuthorised": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refillIntervalDays": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lineNo",
+                "fillSize",
+                "authorisedQty"
+              ],
+              "properties": {
+                "lineNo": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "fillSize": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "authorisedQty": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "description": "Only the issuer of record registers an entitlement, once per prescription; a second call with the same payload replays, with different values it is ENTITLEMENT_EXISTS_DIFFERENT."
+      },
+      "ReserveRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entitlementRef",
+          "idempotencyKey",
+          "pharmacyRef",
+          "ttlSeconds",
+          "lines"
+        ],
+        "properties": {
+          "entitlementRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Caller-chosen idempotency key. Same key and same payload returns the first outcome with replayed=true; same key with a different payload is IDEMPOTENCY_KEY_REUSED."
+          },
+          "pharmacyRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacistRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "ttlSeconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 86400,
+            "description": "Reservation lifetime; an unconfirmed reservation expires and its quantity returns to remaining."
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lineNo",
+                "quantity"
+              ],
+              "properties": {
+                "lineNo": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "description": "Entitlement reservation only: not an inventory reservation, not a payment authorisation, not a dispensing."
+      },
+      "ReserveResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "replayed"
+        ],
+        "properties": {
+          "outcome": {
+            "enum": [
+              "RESERVED",
+              "REJECTED"
+            ]
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "reservationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "code": {
+            "$ref": "#/components/schemas/EntitlementErrorCode"
+          },
+          "state": {
+            "$ref": "#/components/schemas/EntitlementState"
+          }
+        }
+      },
+      "CommitRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reservationId",
+          "idempotencyKey",
+          "dispensingRef",
+          "lines"
+        ],
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Caller-chosen idempotency key. Same key and same payload returns the first outcome with replayed=true; same key with a different payload is IDEMPOTENCY_KEY_REUSED."
+          },
+          "dispensingRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lineNo",
+                "quantity"
+              ],
+              "properties": {
+                "lineNo": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "description": "Commit what was actually dispensed (never more than reserved). Any unused part of the reservation returns to remaining. Quantity 0 on every line is a full release."
+      },
+      "CommitResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "replayed"
+        ],
+        "properties": {
+          "outcome": {
+            "enum": [
+              "COMMITTED",
+              "REJECTED"
+            ]
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "code": {
+            "$ref": "#/components/schemas/EntitlementErrorCode"
+          },
+          "state": {
+            "$ref": "#/components/schemas/EntitlementState"
+          }
+        }
+      },
+      "ReleaseRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reservationId",
+          "idempotencyKey",
+          "reasonCode"
+        ],
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Caller-chosen idempotency key. Same key and same payload returns the first outcome with replayed=true; same key with a different payload is IDEMPOTENCY_KEY_REUSED."
+          },
+          "reasonCode": {
+            "enum": [
+              "PHARMACIST_CANCELLED",
+              "PAYMENT_FAILED",
+              "PATIENT_DECLINED",
+              "OUT_OF_STOCK",
+              "CLARIFICATION_REQUESTED",
+              "OTHER"
+            ]
+          }
+        }
+      },
+      "ReleaseResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "replayed"
+        ],
+        "properties": {
+          "outcome": {
+            "enum": [
+              "RELEASED",
+              "REJECTED"
+            ]
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "code": {
+            "$ref": "#/components/schemas/EntitlementErrorCode"
+          },
+          "state": {
+            "$ref": "#/components/schemas/EntitlementState"
+          }
+        }
+      },
+      "CorrectRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entitlementRef",
+          "idempotencyKey",
+          "dispensingRef",
+          "lineNo",
+          "deltaDispensedQty",
+          "reasonCode",
+          "approvedByRef"
+        ],
+        "properties": {
+          "entitlementRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Caller-chosen idempotency key. Same key and same payload returns the first outcome with replayed=true; same key with a different payload is IDEMPOTENCY_KEY_REUSED."
+          },
+          "dispensingRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "lineNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "deltaDispensedQty": {
+            "type": "integer",
+            "description": "Non-zero. Negative reverses part of a committed dispensing (error or permitted return); positive records an under-recorded dispensing. Appended to the journal, never overwrites."
+          },
+          "reasonCode": {
+            "enum": [
+              "DISPENSING_ERROR",
+              "RETURN_PERMITTED",
+              "WRONG_QUANTITY",
+              "OTHER"
+            ]
+          },
+          "approvedByRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Licensed pharmacist who approved the correction."
+          }
+        }
+      },
+      "CorrectResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "replayed"
+        ],
+        "properties": {
+          "outcome": {
+            "enum": [
+              "CORRECTED",
+              "REJECTED"
+            ]
+          },
+          "replayed": {
+            "type": "boolean"
+          },
+          "code": {
+            "$ref": "#/components/schemas/EntitlementErrorCode"
+          },
+          "state": {
+            "$ref": "#/components/schemas/EntitlementState"
+          }
+        }
+      }
+    }
+  }
+}

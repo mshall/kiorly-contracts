@@ -1,7 +1,7 @@
 {
-  "name": "@kiorex/contracts",
-  "version": "1.85.0",
-  "description": "Kiorex v2 integration contracts: OpenAPI specs, event JSON Schemas, feature-flag catalogue, HMAC helpers, flag evaluator (KX-09) and the shared notification layer (@kiorex/contracts/notify).",
+  "name": "@kiorly/contracts",
+  "version": "1.89.0",
+  "description": "Kiorly integration contracts: OpenAPI specs, event JSON Schemas, feature-flag catalogue, HMAC helpers, flag evaluator (KX-09) and the shared notification layer (@kiorly/contracts/notify).",
   "license": "UNLICENSED",
   "private": false,
   "type": "module",
@@ -65,7 +65,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mshall/kiorex-contracts.git"
+    "url": "git+https://github.com/mshall/kiorly-contracts.git"
   },
   "scripts": {
     "generate": "node scripts/generate-provider-onboarding.mjs && node scripts/generate-events.mjs && node scripts/generate-flags.mjs && node scripts/generate-growth.mjs && node scripts/generate-comms.mjs && node scripts/generate-types.mjs",

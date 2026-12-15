@@ -3,7 +3,7 @@
   "$id": "https://contracts.kiorex.com/events/SigningProviderUnavailable.schema.json",
   "title": "SigningProviderUnavailable",
   "description": "A signing provider is unavailable (circuit open or health check failed). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly-platform",
   "x-status": "v2-draft",
   "allOf": [
     {

@@ -1,0 +1,21 @@
+{
+  "eventId": "01JF3ZEVTRESULTRE",
+  "type": "ResultReviewed",
+  "aggregateType": "Referral",
+  "aggregateId": "lab:lo_01JF3ZE000",
+  "target": "KIOREX",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "referralRef": "lab:lo_01JF3ZE000",
+    "version": 2,
+    "clinicId": "clinic_01JF3Z7ZZZ",
+    "reviewedAt": "2027-03-06T10:00:00.000Z",
+    "reviewedBy": {
+      "id": "clin_01JF3Z7AAA",
+      "team": "ORDERING"
+    },
+    "outcomeCode": "NO_ACTION",
+    "aggregateType": "Referral",
+    "aggregateId": "lab:lo_01JF3ZE000"
+  }
+}

@@ -4,7 +4,7 @@
   "info": {
     "title": "Kiorex Communications API (single communication layer)",
     "version": "1.1.0",
-    "description": "ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorex MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorex is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorex/contracts; @kiorex/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store."
+    "description": "ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorex MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorex is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorly/contracts; @kiorex/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store."
   },
   "servers": [
     {
@@ -874,7 +874,7 @@
               "type": "string",
               "pattern": "^sha256=[0-9a-f]{64}$"
             },
-            "description": "sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorex/contracts). Verify on the RAW body; accept the current and the previous secret during rotation."
+            "description": "sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorly/contracts). Verify on the RAW body; accept the current and the previous secret during rotation."
           },
           {
             "name": "X-Kiorly-Event",
@@ -940,7 +940,7 @@
               "type": "string",
               "pattern": "^sha256=[0-9a-f]{64}$"
             },
-            "description": "sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorex/contracts). Verify on the RAW body; accept the current and the previous secret during rotation."
+            "description": "sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorly/contracts). Verify on the RAW body; accept the current and the previous secret during rotation."
           },
           {
             "name": "X-Kiorly-Event",
@@ -1093,7 +1093,7 @@
         "schema": {
           "type": "string"
         },
-        "description": "The @kiorex/contracts version the caller was built against (diagnostics)."
+        "description": "The @kiorly/contracts version the caller was built against (diagnostics)."
       }
     },
     "schemas": {
@@ -1974,7 +1974,7 @@
           "occurredAt",
           "data"
         ],
-        "description": "Standard event envelope (events/envelope.schema.json); `data` validates against events/<type>.schema.json (validateEvent in @kiorex/contracts).",
+        "description": "Standard event envelope (events/envelope.schema.json); `data` validates against events/<type>.schema.json (validateEvent in @kiorly/contracts).",
         "properties": {
           "eventId": {
             "type": "string"

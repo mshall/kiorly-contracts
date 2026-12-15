@@ -3,7 +3,7 @@
   "$id": "https://contracts.kiorex.com/events/PrescriptionVerificationFailed.schema.json",
   "title": "PrescriptionVerificationFailed",
   "description": "A verification did not return a valid verdict (not found, expired, revoked, modified, signature or policy failure). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly-platform",
   "x-status": "v2-draft",
   "allOf": [
     {

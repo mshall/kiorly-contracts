@@ -1,6 +1,6 @@
 {
   "$schema": "./catalogue.schema.json",
-  "source": "KX-08 §09 (Rev 2.1) + §10 Rev 2.3 (15 keys: home visits, physiotherapy, Kiorly Nurse), KX-23 §09, KX-05 §11 + growth engine flags (ARCH section 16, contracts 1.10.0)",
+  "source": "KX-08 \u00a709 (Rev 2.1) + \u00a710 Rev 2.3 (15 keys: home visits, physiotherapy, Kiorly Nurse), KX-23 \u00a709, KX-05 \u00a711 + growth engine flags (ARCH section 16, contracts 1.10.0)",
   "defaultState": "ON",
   "flags": [
     {
@@ -307,7 +307,7 @@
       "dependsOn": [],
       "launchLocked": true,
       "gate": "Specialty board sign-off (NH010); physio: GPR2",
-      "note": "Pattern key: <code> is the specialty template code; physio template code `physio` is launch-locked until GPR2 (KX-05 §07)",
+      "note": "Pattern key: <code> is the specialty template code; physio template code `physio` is launch-locked until GPR2 (KX-05 \u00a707)",
       "keyPattern": true,
       "gateIds": [
         "NH010",
@@ -695,7 +695,7 @@
       "dependsOn": [],
       "launchLocked": false,
       "gate": null,
-      "note": "KX-05 §06-07; the physiotherapy pack template itself is gated by clinic.specialty_templates.physio (GPR2)",
+      "note": "KX-05 \u00a706-07; the physiotherapy pack template itself is gated by clinic.specialty_templates.physio (GPR2)",
       "keyPattern": false
     },
     {
@@ -4775,6 +4775,192 @@
       "launchLocked": true,
       "gate": "Surgical travel: partner contracts + tourism licensing review + MANUAL mode ops rehearsal before any sandbox partner (NEEDS_HUMAN)",
       "note": "Surgical Care travel gateway. MANUAL mode is the supported ops path until partner APIs are contracted. Default OFF.",
+      "keyPattern": false
+    },
+    {
+      "key": "nurse.replacement_suggestions",
+      "product": "kiorly-nurse",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Replacement suggestions endpoint answers 403; assignment unchanged",
+      "dependsOn": [
+        "nurse.edition"
+      ],
+      "launchLocked": true,
+      "gate": "V5.1 workforce: clinical safety review of eligibility rules + nursing coordinator pilot (NEEDS_HUMAN)",
+      "edition": "NURSE",
+      "keyPattern": false
+    },
+    {
+      "key": "nurse.payroll_draft",
+      "product": "kiorly-nurse",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Payroll draft report answers 403; attendance and visits unchanged",
+      "dependsOn": [
+        "nurse.edition"
+      ],
+      "launchLocked": true,
+      "gate": "V5.1 workforce: employer/accountant review; draft only, never pays or files payroll tax (NEEDS_HUMAN)",
+      "edition": "NURSE",
+      "keyPattern": false
+    },
+    {
+      "key": "clinic.continuity_events",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "No ResultReviewed or RecallInstructionIssued event is sent; the Platform continuity queue is filled by operations only",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical operations confirm review protocol and recall wording; counsel (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "lab.continuity_events",
+      "product": "kiorly-lab",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "No ResultReviewed event is sent by the Lab",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical operations confirm review protocol (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "pharmacy.rx_clarification",
+      "product": "kiorly-pharmacy",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "The pharmacy cannot request a clarification; no clarification event is sent or accepted",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical governance approves the clarification reason list and prescriber SLA (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "clinic.rx_clarification",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "The Clinic does not show or answer pharmacy clarification requests",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Clinical governance approves the clarification flow (NEEDS_HUMAN)",
+      "keyPattern": false
+    },
+    {
+      "key": "migration.hub.enabled",
+      "product": "kiorly-migration-hub",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Independent Migration Hub API rejects new projects; Clinic fa\u00e7ade alias may still gate legacy Nest module",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "legal_residency_connector_cert",
+      "keyPattern": false
+    },
+    {
+      "key": "migration.router.enabled",
+      "product": "kiorly-migration-hub",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Intelligent Execution Router disabled; only explicitly selected providers run",
+      "dependsOn": [
+        "migration.hub.enabled"
+      ],
+      "launchLocked": true,
+      "gate": "router_activation_review",
+      "keyPattern": false
+    },
+    {
+      "key": "migration.execution.browser_files",
+      "product": "kiorly-migration-hub",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Browser file import execution provider unavailable",
+      "dependsOn": [
+        "migration.hub.enabled"
+      ],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false
+    },
+    {
+      "key": "migration.execution.windows_agent",
+      "product": "kiorly-migration-hub",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Windows Desktop Migration Agent enrollment blocked",
+      "dependsOn": [
+        "migration.hub.enabled"
+      ],
+      "launchLocked": true,
+      "gate": "code_signing_and_security_review",
+      "keyPattern": false
+    },
+    {
+      "key": "migration.execution.cloud_browser",
+      "product": "kiorly-migration-hub",
+      "scopes": [
+        "global",
+        "market"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Cloud Browser RPA workers not scheduled",
+      "dependsOn": [
+        "migration.hub.enabled"
+      ],
+      "launchLocked": true,
+      "gate": "ssrf_and_cost_controls",
+      "keyPattern": false
+    },
+    {
+      "key": "clinic.migration_hub_v1",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Clinic Nest Migration Hub fa\u00e7ade disabled (temporary alias during extraction)",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "superseded_by_migration.hub.enabled",
       "keyPattern": false
     }
   ]

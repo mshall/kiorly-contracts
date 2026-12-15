@@ -188,6 +188,42 @@
       "status": "v2-draft"
     },
     {
+      "type": "ResultReviewed",
+      "aliases": [],
+      "file": "ResultReviewed",
+      "producer": "kiorly-clinic",
+      "producers": [
+        "kiorly-clinic",
+        "kiorly-lab"
+      ],
+      "aggregateType": "Referral",
+      "status": "v2-draft"
+    },
+    {
+      "type": "RecallInstructionIssued",
+      "aliases": [],
+      "file": "RecallInstructionIssued",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Recall",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionClarificationRequested",
+      "aliases": [],
+      "file": "PrescriptionClarificationRequested",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionClarificationAnswered",
+      "aliases": [],
+      "file": "PrescriptionClarificationAnswered",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
       "type": "PrescriptionPharmacyChosen",
       "aliases": [],
       "file": "PrescriptionPharmacyChosen",
@@ -1626,7 +1662,7 @@
       "type": "PrescriptionVerified",
       "aliases": [],
       "file": "PrescriptionVerified",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "Prescription",
       "status": "v2-draft"
     },
@@ -1634,7 +1670,7 @@
       "type": "PrescriptionVerificationFailed",
       "aliases": [],
       "file": "PrescriptionVerificationFailed",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "Prescription",
       "status": "v2-draft"
     },
@@ -1786,7 +1822,7 @@
       "type": "DigitalCertificateExpiring",
       "aliases": [],
       "file": "DigitalCertificateExpiring",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "Certificate",
       "status": "v2-draft"
     },
@@ -1794,7 +1830,7 @@
       "type": "DigitalCertificateRevoked",
       "aliases": [],
       "file": "DigitalCertificateRevoked",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "Certificate",
       "status": "v2-draft"
     },
@@ -1802,7 +1838,7 @@
       "type": "SigningProviderUnavailable",
       "aliases": [],
       "file": "SigningProviderUnavailable",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "Provider",
       "status": "v2-draft"
     },
@@ -1810,7 +1846,7 @@
       "type": "NationalPrescriptionSubmissionRequested",
       "aliases": [],
       "file": "NationalPrescriptionSubmissionRequested",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "NationalSubmission",
       "status": "v2-draft"
     },
@@ -1818,7 +1854,7 @@
       "type": "NationalPrescriptionAcknowledged",
       "aliases": [],
       "file": "NationalPrescriptionAcknowledged",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "NationalSubmission",
       "status": "v2-draft"
     },
@@ -1826,7 +1862,7 @@
       "type": "NationalPrescriptionRejected",
       "aliases": [],
       "file": "NationalPrescriptionRejected",
-      "producer": "kiorex",
+      "producer": "kiorly-platform",
       "aggregateType": "NationalSubmission",
       "status": "v2-draft"
     }

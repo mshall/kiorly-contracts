@@ -403,7 +403,7 @@ export interface components {
             /** Format: date-time */
             receivedAt: string;
         };
-        /** @description Standard event envelope (events/envelope.schema.json); `data` validates against events/<type>.schema.json (validateEvent in @kiorex/contracts). */
+        /** @description Standard event envelope (events/envelope.schema.json); `data` validates against events/<type>.schema.json (validateEvent in @kiorly/contracts). */
         StatusEventEnvelope: {
             eventId: string;
             /** @enum {unknown} */
@@ -434,7 +434,7 @@ export interface components {
         Timestamp: string;
         Nonce: string;
         Signature: string;
-        /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+        /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
         ContractVersion: string;
     };
     requestBodies: never;
@@ -452,7 +452,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
                 /** @description Must equal body.idempotencyKey. */
                 "Idempotency-Key": string;
@@ -578,7 +578,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path: {
@@ -656,7 +656,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path: {
@@ -732,7 +732,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path: {
@@ -817,7 +817,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path?: never;
@@ -895,7 +895,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path?: never;
@@ -964,7 +964,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path?: never;
@@ -1026,7 +1026,7 @@ export interface operations {
             header: {
                 /** @description Unix SECONDS. */
                 "X-Kiorly-Timestamp": string;
-                /** @description sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorex/contracts). Verify on the RAW body; accept the current and the previous secret during rotation. */
+                /** @description sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorly/contracts). Verify on the RAW body; accept the current and the previous secret during rotation. */
                 "X-Kiorly-Signature": string;
                 "X-Kiorly-Event"?: string;
                 /** @description De-duplicate on it (at-least-once). */
@@ -1063,7 +1063,7 @@ export interface operations {
             header: {
                 /** @description Unix SECONDS. */
                 "X-Kiorly-Timestamp": string;
-                /** @description sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorex/contracts). Verify on the RAW body; accept the current and the previous secret during rotation. */
+                /** @description sha256=hex(HMAC-SHA256(commsWebhookSecret, `${timestamp}.${rawBody}`)) (signWebhook in @kiorly/contracts). Verify on the RAW body; accept the current and the previous secret during rotation. */
                 "X-Kiorly-Signature": string;
                 "X-Kiorly-Event"?: string;
                 /** @description De-duplicate on it (at-least-once). */
@@ -1105,7 +1105,7 @@ export interface operations {
                 "X-Kiorly-Timestamp": components["parameters"]["Timestamp"];
                 "X-Kiorly-Nonce": components["parameters"]["Nonce"];
                 "X-Kiorly-Signature": components["parameters"]["Signature"];
-                /** @description The @kiorex/contracts version the caller was built against (diagnostics). */
+                /** @description The @kiorly/contracts version the caller was built against (diagnostics). */
                 "X-Kiorex-Contract-Version"?: components["parameters"]["ContractVersion"];
             };
             path: {

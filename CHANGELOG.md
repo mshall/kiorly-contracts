@@ -1,10 +1,48 @@
+## 1.88.1
+
+- Add platform \`migration.*\` flags and Clinic \`clinic.migration_hub_v1\` façade alias for independent Migration Hub (ADR-211).
+
 # Changelog
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.89.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+e-Prescription and Digital Trust domain events (spec section 34). These events were authored as 1.85.0 on the `etrust/wp9-events` branch; main moved on to 1.88.1 before the branch merged, so they are re-versioned to 1.89.0. Content is unchanged by the re-version.
+
+### Added
+- 34 new `v2-draft` event schemas with examples, all `NO_PATIENT_REFERENCE` and `CROSS_PRODUCT`. Closed objects with ids, closed codes and times only; no patient reference, drug names, free text, tokens or keys. `PrescriptionIssued` and `PrescriptionSuperseded` are unchanged. New Kiorly names `PrescriptionShared`, `PrescriptionRevoked` and `MedicationFullyDispensed` sit beside `PRESCRIPTION_SHARED`, `PrescriptionCancelled` and `DispenseCompleted`, which keep their wire names and are co-emitted until a reviewed major retires them. No producer emits any of these yet.
+
+## 1.88.0 (minor; registry publish deferred, consumers use the vendored tarball)
+
+Package rename (founder rule, 12 Dec 2026): `@kiorex/contracts` is now `@kiorly/contracts`; GitHub repo `mshall/kiorly-contracts`. Tarball is `kiorly-contracts-1.88.0.tgz` (from `npm run pack:local`).
+
+### Changed
+- `package.json` name, repository URL, README, docs, CI publish scope (`@kiorly`) and in-text package references use the new name. `./notify` and every other subpath export are unchanged.
+- No wire change: event types, schema ids, flag keys (`kiorex.*`), headers (`X-Kiorex-Contract-Version`) and enum values are untouched. Kiorly-named aliases for those wire ids are a later additive step and are not in this release.
+
+### Migration
+- Consumers still on `@kiorex/contracts` keep working from their vendored old tarballs (`kiorex-contracts-<version>.tgz`); nothing was removed or republished. Switch by changing the dependency to `file:...kiorly-contracts-1.88.0.tgz` and imports from `@kiorex/contracts` to `@kiorly/contracts`; do not delete the old tarballs until every consumer has moved.
+
+## 1.87.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+Depth Master section 06 events (2026-12-12). Four events and four flags, all default OFF and launch-locked.
+
+### Added
+- Events `ResultReviewed` (Clinic or Lab: the responsible team reviewed a released result version; a sent message never closes a review), `RecallInstructionIssued` (clinician-approved follow-up, repeat care or vaccination), `PrescriptionClarificationRequested` (Pharmacy to Clinic) and `PrescriptionClarificationAnswered` (Clinic to Pharmacy). Identifiers, closed codes and times only: no free text, no clinical content, no names.
+- Flags `clinic.continuity_events`, `lab.continuity_events`, `pharmacy.rx_clarification`, `clinic.rx_clarification`.
+
+## 1.86.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+`openapi/kiorly-entitlement-ledger.v1.openapi.json` (draft 0.1.0): the Dispensing Entitlement ledger API of the e-Prescription and Digital Trust programme (WP5): `register`, `reserve`, `commit`, `release`, `correct` and a balance read. Prescription- and line-level authorised, dispensed, reserved and remaining quantities; per-call idempotency keys; reservation expiry; refill interval; stable rejection codes. Quantities and validity only (closed objects, no patient or clinical content). Nothing else changes. Pharmacy ships the first implementation behind an OFF flag; the Platform verification gateway (WP4) hosts the issuer-of-record ledger. A client that cannot reach the ledger must block digital dispensing.
+
 ## 1.85.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
-e-Prescription and Digital Trust domain events (spec section 34): 34 new `v2-draft` event schemas with examples, all `NO_PATIENT_REFERENCE` and `CROSS_PRODUCT`. Closed objects with ids, closed codes and times only; no patient reference, drug names, free text, tokens or keys. `PrescriptionIssued` and `PrescriptionSuperseded` are unchanged. New Kiorly names `PrescriptionShared`, `PrescriptionRevoked` and `MedicationFullyDispensed` sit beside `PRESCRIPTION_SHARED`, `PrescriptionCancelled` and `DispenseCompleted`, which keep their wire names and are co-emitted until a reviewed major retires them. No producer emits any of these yet.
+V5.1 workforce flags (2026-12-12). Default OFF, launch-locked; recommend or draft only.
+
+### Added
+- `nurse.replacement_suggestions` (kiorly-nurse, Launch-locked, depends on `nurse.edition`): read-only replacement candidate ranking over the shared workforcePlan engine; clinical eligibility is a hard rule; never assigns by itself.
+- `nurse.payroll_draft` (kiorly-nurse, Launch-locked, depends on `nurse.edition`): payroll DRAFT report; never pays, never files payroll tax.
 
 ## 1.84.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
