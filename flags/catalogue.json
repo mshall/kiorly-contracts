@@ -4962,6 +4962,21 @@
       "launchLocked": true,
       "gate": "superseded_by_migration.hub.enabled",
       "keyPattern": false
+    },
+    {
+      "key": "clinic.free_forever_v1",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "No Free Forever plan: entitlements, patient and appointment creation unchanged; /free-forever routes answer 403",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "founder_approval_of_limits_and_per_org_enablement_no_money_collected",
+      "keyPattern": false
     }
   ]
 }

@@ -115,7 +115,7 @@ describe("flag catalogue (KX-08 §09)", () => {
       "nurse.replacement_suggestions", "nurse.payroll_draft",
       "clinic.continuity_events", "lab.continuity_events", "pharmacy.rx_clarification", "clinic.rx_clarification",
       // 1.88.1: independent Migration Hub (ADR-211) — platform flags + Clinic façade alias
-      "clinic.migration_hub_v1",
+      "clinic.migration_hub_v1", "clinic.free_forever_v1",
       "migration.hub.enabled", "migration.router.enabled",
       "migration.execution.browser_files",
       "migration.execution.cloud_browser", "migration.execution.windows_agent",
@@ -201,7 +201,7 @@ describe("flag catalogue (KX-08 §09)", () => {
       "nurse.replacement_suggestions", "nurse.payroll_draft",
       "clinic.continuity_events", "lab.continuity_events", "pharmacy.rx_clarification", "clinic.rx_clarification",
       // 1.88.1: Migration Hub platform + Clinic façade (launch-locked until Hub activation)
-      "clinic.migration_hub_v1",
+      "clinic.migration_hub_v1", "clinic.free_forever_v1",
       "migration.hub.enabled", "migration.router.enabled",
       "migration.execution.cloud_browser", "migration.execution.windows_agent",
     ].sort());
