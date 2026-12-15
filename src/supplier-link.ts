@@ -1,5 +1,5 @@
 /**
- * Supplier order link (1.43.0, additive). A product (Kiorly Pharmacy first; Lab and Dental may reuse it) sends a supplier, through the Kiorex hub as
+ * Supplier order link (1.43.0, additive). A product (Kiorly Pharmacy first; Lab and Dental may reuse it) sends a supplier, through the Kiorly hub as
  * purpose SUPPLIER_ORDER (template variable `link`), a signed, expiring link to a read-only order page. The supplier can accept, decline with a
  * reason, or propose quantity and date changes; proposals go back to the buyer for approval. The page carries business data only: never a patient,
  * a prescription or anything that identifies one.

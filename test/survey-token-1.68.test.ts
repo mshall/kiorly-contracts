@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COMMS_VARIABLE_TYPES, CONTRACTS_VERSION, readSurveyToken, signSurveyToken, verifySurveyToken } from "../src/index.js";
 
 // 1.68.0 (wc-pharmacy report): real names did not fit. Arabic is ~2.7 token characters per letter, so a 30-letter Arabic pharmacy name or any providerRef
-// with cuid ids overflowed 256. The limit is now 512 and the name is optional (Kiorex shows the listing or registration name when the token carries none).
+// with cuid ids overflowed 256. The limit is now 512 and the name is optional (Kiorly shows the listing or registration name when the token carries none).
 // Tokens signed before 1.68.0 still verify.
 const SECRET = "whs_pharmacy_test_0123456789";
 const cuid = (c: string) => `c${c.repeat(24)}`; // 25 characters, like a cuid

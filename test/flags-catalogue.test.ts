@@ -79,13 +79,13 @@ describe("flag catalogue (KX-08 §09)", () => {
       "clinic.kiorly_pay_gateway", "clinic.session_plans",
       // 1.56.0 vertical world-class programme (wave 0): one flag per gap row and vertical
       "dental.online_booking", "radiology.online_booking", "nurse.online_booking", "clinic.physio_online_booking", "dental.waitlist", "radiology.waitlist", "clinic.physio_waitlist", "dental.digital_forms", "radiology.digital_forms", "pharmacy.digital_forms", "nurse.digital_forms", "clinic.physio_digital_forms", "clinic.digital_forms", "dental.instalments", "nurse.instalments", "clinic.physio_instalments", "dental.insurance_claims", "radiology.insurance_claims", "clinic.physio_insurance", "dental.followup_reminders", "pharmacy.followup_reminders", "radiology.followup_reminders", "clinic.physio_followup_reminders", "dental.feedback", "radiology.feedback", "pharmacy.feedback", "nurse.feedback", "clinic.physio_feedback", "clinic.feedback", "dental.analytics", "radiology.analytics", "pharmacy.analytics", "nurse.analytics", "clinic.physio_analytics", "dental.inventory", "radiology.inventory", "nurse.inventory", "clinic.physio_inventory", "dental.equipment", "radiology.equipment", "clinic.physio_equipment", "dental.credential_alerts", "radiology.credential_alerts", "pharmacy.credential_alerts", "nurse.credential_alerts", "clinic.physio_credential_alerts", "clinic.credential_alerts", "clinic.field_offline", "dental.telehealth", "nurse.telehealth", "clinic.physio_telehealth", "kiorex.patient_plan_acceptance", "dental.data_requests", "radiology.data_requests", "pharmacy.data_requests", "nurse.data_requests", "clinic.physio_data_requests", "clinic.data_requests", "dental.referrer_portal", "radiology.referrer_portal", "clinic.physio_referrer_portal", "dental.dictation", "radiology.dictation", "nurse.dictation", "clinic.physio_dictation", "dental.self_checkin", "radiology.self_checkin", "clinic.physio_self_checkin", "nurse.route_planning", "pharmacy.route_planning", "dental.provider_splits", "dental.rx_templates", "radiology.structured_reporting", "radiology.dose_tracking", "radiology.protocolling", "radiology.outside_import", "radiology.prep_instructions", "radiology.screening_programme", "pharmacy.serial_scan", "pharmacy.delivery", "pharmacy.med_sync", "pharmacy.refill_requests", "pharmacy.clinical_services", "radiology.edge_gateway", "radiology.teleradiology", "pharmacy.storefront", "nurse.assessments", "nurse.wound_care", "nurse.visit_verification", "nurse.family_portal", "nurse.shift_offers", "nurse.procedure_checklists", "clinic.physio_outcomes", "clinic.physio_hep_app", "clinic.group_sessions",
-      // 1.58.0 wave 2 (N04): products verify a Kiorex family grant
+      // 1.58.0 wave 2 (N04): products verify a Kiorly family grant
       "kiorex.vertical_grant_verify",
-      // 1.59.0 wave 2: Kiorex consumes the six vertical events
+      // 1.59.0 wave 2: Kiorly consumes the six vertical events
       "kiorex.vertical_events",
       // 1.62.0 FC-WC: S06 for general clinics
       "clinic.insurance_claims",
-      // 1.63.0: the shared Kiorex survey page
+      // 1.63.0: the shared Kiorly survey page
       "kiorex.survey_page",
       // 1.64.0: vertical-event emission per product (launch-locked)
       "dental.vertical_events", "radiology.vertical_events", "pharmacy.vertical_events", "clinic.vertical_events",

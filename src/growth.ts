@@ -1,9 +1,9 @@
 /**
  * Growth and patient acquisition engine contract (1.10.0, additive; ARCH sections 6, 8, 16).
  *
- * - The signed `acquisition` block Kiorex adds to POST /marketplace/v1/bookings (the request HMAC already signs the body).
+ * - The signed `acquisition` block Kiorly adds to POST /marketplace/v1/bookings (the request HMAC already signs the body).
  * - `computeAttributionInputsHash`: the deterministic fingerprint stored on every decision and carried as `evidenceHash`.
- * - Names, codes and kinds shared by Kiorex (decision function, ops config) and Kiorly Clinic (intake, commission decision).
+ * - Names, codes and kinds shared by Kiorly (decision function, ops config) and Kiorly Clinic (intake, commission decision).
  *
  * Kiorly Clinic keeps its own copy of the small pieces it needs (its Docker build context cannot reach this package) and proves
  * them against the fixed vectors in `fixtures/growth-v1.10/vectors.json` (see CHANGELOG 1.10.0).
@@ -73,7 +73,7 @@ export const GROWTH_CONFIG_KINDS = [
   "ATTRIBUTION_POLICY", "SEO", "WIDGET_POLICY", "CONSENT_DEFAULTS", "COMMS_CAPS", "CAMPAIGN_GUARDRAILS", "REWARDS", "INTEGRATIONS", "EXPERIMENT_GUARDRAILS", "MARKET_GROWTH",
   // 1.12.0 (additive): Phase 2 kinds. The older proposed names above stay for compatibility; Phase 2 uses the names below.
   "CAMPAIGN_POLICY", "REFERRAL_RULES", "REWARD_RULES", "LIFECYCLE_POLICY", "ASSISTANT_POLICY", "INTEGRATION", "SPONSORED_PROMOTION_POLICY",
-  // 1.13.0 (additive, consolidated): Phase 3 kinds the Kiorex ops console already validates locally, plus Phase 4 corporate (GRW-P4-C)
+  // 1.13.0 (additive, consolidated): Phase 3 kinds the Kiorly ops console already validates locally, plus Phase 4 corporate (GRW-P4-C)
   "FRAUD_RULES", "SEO_AUTOMATION", "LTV_POLICY", "MARKET_PROFILE", "ATTRIBUTION_MODELS", "EXPERIMENT_POLICY", "AUTOMATION_POLICY", "CORPORATE_POLICY",
   // Phase 4 (1.13.0 branch, GRW-P4-D)
   "LOYALTY_RULES",
@@ -194,7 +194,7 @@ export function acquisitionOriginOf(block: unknown): AcquisitionOrigin {
 /** Products of the ecosystem for the `product` discriminator on link events and acquisition facts (Phase 4). Absent on 1.11.0 payloads means CLINIC. */
 export const PRODUCTS = ["CLINIC", "PHARMACY", "LAB", "NURSE"] as const;
 export type Product = (typeof PRODUCTS)[number];
-/** Products that can receive a ProductAcquisitionFact from Kiorex (the Clinic keeps its signed booking block). */
+/** Products that can receive a ProductAcquisitionFact from Kiorly (the Clinic keeps its signed booking block). */
 export const PARTNER_FACT_PRODUCTS = ["PHARMACY", "LAB", "NURSE"] as const;
 export const PRODUCT_ACQUISITION_OUTCOMES = ["ORDERED", "COMPLETED", "CANCELLED"] as const;
 export function productOf(value: unknown): Product { return (PRODUCTS as readonly unknown[]).includes(value) ? (value as Product) : "CLINIC"; }
@@ -287,7 +287,7 @@ export const CORPORATE_ERROR_CODES = [
 ] as const;
 
 // ── 1.13.0 consolidated additive vocabulary (waves 7 to 9)
-/** Error codes of the journey builder and the recommendation engine (Kiorex ops API). Additive. */
+/** Error codes of the journey builder and the recommendation engine (Kiorly ops API). Additive. */
 export const PHASE3_ERROR_CODES = ["JOURNEY_INVALID", "RECOMMENDATION_NOT_AGGREGATE"] as const;
 export const PHASE3_ERROR_STATUS: Record<(typeof PHASE3_ERROR_CODES)[number], number> = { JOURNEY_INVALID: 422, RECOMMENDATION_NOT_AGGREGATE: 422 };
 /** Flags new in 1.13.0 (the other flag keys stay in `FLAGS`). */

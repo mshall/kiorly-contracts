@@ -27,7 +27,7 @@ export function makeRegistry(): TemplateRegistry {
     allowedParams: ["doctor", "time", "bookingId"], requiredParams: ["doctor", "time"], sampleParams: { doctor: "Dr Omar", time: "10:00", bookingId: "b1" },
   }));
   r.register(simpleTemplate({
-    type: "OTP_ALERT", purpose: "SECURITY", en: "Your Kiorex code was used.", ar: "تم استخدام رمز كيوريكس.", channels: ["SMS", "PUSH", "INAPP", "EMAIL", "WHATSAPP"],
+    type: "OTP_ALERT", purpose: "SECURITY", en: "Your Kiorly code was used.", ar: "تم استخدام رمز كيوريكس.", channels: ["SMS", "PUSH", "INAPP", "EMAIL", "WHATSAPP"],
   }));
   r.register(simpleTemplate({
     type: "WA_FREE_ONLY", purpose: "TRANSACTIONAL", en: "Hello {name}", ar: "مرحبا {name}", channels: ["WHATSAPP"],

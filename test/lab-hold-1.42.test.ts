@@ -6,7 +6,7 @@ const env = (type: string, data: Record<string, unknown>) => ({ eventId: "e1", t
 const held = { holdId: "lrh_1", labId: "lab_01", orderId: "lab_ord_01", reportId: "rep_1", reportVersion: 1, reasonCode: "ACCOUNT_MISMATCH", heldAt: "2027-03-06T08:00:00.000Z" };
 const resolved = { holdId: "lrh_1", labId: "lab_01", orderId: "lab_ord_01", reportId: "rep_1", reportVersion: 1, resolution: "REJECTED", resolvedAt: "2027-03-06T09:00:00.000Z" };
 
-describe("1.42.0 held lab results (G-P1-07 Lab merges): Kiorex tells the laboratory, ids and closed codes only", () => {
+describe("1.42.0 held lab results (G-P1-07 Lab merges): Kiorly tells the laboratory, ids and closed codes only", () => {
   it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(4[2-9]|5\d|6\d|7\d|8\d)\./); expect(JSON.parse(readFileSync("package.json", "utf8")).version).toMatch(/^1\.(4[2-9]|5\d|6\d|7\d|8\d)\./); });
   it("LabResultDeliveryHeld: valid with and without a merge id; a patient reference, values or an unknown reason are refused", () => {
     expect(validateEvent("LabResultDeliveryHeld", env("LabResultDeliveryHeld", held)).valid).toBe(true);
@@ -21,7 +21,7 @@ describe("1.42.0 held lab results (G-P1-07 Lab merges): Kiorex tells the laborat
     expect(validateEvent("LabResultDeliveryResolved", env("LabResultDeliveryResolved", { ...resolved, resolution: "DELIVERED_TO_ORDER_ACCOUNT" })).valid).toBe(true);
     expect(validateEvent("LabResultDeliveryResolved", env("LabResultDeliveryResolved", { ...resolved, resolution: "MOVED" })).valid).toBe(false);
   });
-  it("flag kiorex.lab_identity_events is launch-locked, Kiorex-owned", () => {
+  it("flag kiorex.lab_identity_events is launch-locked, Kiorly-owned", () => {
     expect(FLAG_CATALOGUE.find((f) => f.key === "kiorex.lab_identity_events")).toMatchObject({ product: "kiorex", launchLocked: true });
   });
 });

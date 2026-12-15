@@ -143,7 +143,7 @@ describe("growth events", () => {
     expect(validateEvent(t as EventType, ex).valid).toBe(true);
     expect(readJson(`fixtures/events-v2.4/${t}.json`)).toEqual(ex);
   });
-  it("producers: Clinic emits CommissionAdjusted and ReferralLinkCreated, Kiorex the rest", () => {
+  it("producers: Clinic emits CommissionAdjusted and ReferralLinkCreated, Kiorly the rest", () => {
     expect(EVENT_META.CommissionAdjusted.producer).toBe("kiorly-clinic");
     expect(EVENT_META.ReferralLinkCreated.producer).toBe("kiorly-clinic");
     for (const t of ["PatientConsentUpdated", "AttributionAssigned", "PatientAcquisitionRecorded"]) expect(EVENT_META[t as EventType].producer).toBe("kiorex");

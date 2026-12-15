@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMMS_VARIABLE_TYPES, CONTRACTS_VERSION, FLAG_CATALOGUE, readSurveyToken, signSurveyToken, verifySurveyToken } from "../src/index.js";
 
-// 1.63.0: the shared Kiorex survey page. Products sign a self-contained survey token with their webhook secret; Kiorex verifies it, shows the page and calls
+// 1.63.0: the shared Kiorly survey page. Products sign a self-contained survey token with their webhook secret; Kiorly verifies it, shows the page and calls
 // the product back (POST /vertical/v1/surveys/{surveyRef}/responses). No patient data in the token or the callback beyond the score and the patient's comment.
 const SECRET = "whs_pharmacy_test_0123456789";
 const claims = { product: "PHARMACY" as const, clientKey: "kp_pharm_1", orgRef: "org_01JG0D0001", orgName: "Demo Pharmacy, Maadi", surveyRef: "fb_01JG0D0000ABCDEFGH", expiresAt: "2030-01-15T00:00:00Z", locale: "ar" as const };
