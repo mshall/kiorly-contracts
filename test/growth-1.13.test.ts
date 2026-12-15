@@ -159,7 +159,7 @@ describe("1.13.0 vocabulary, OpenAPI and vectors", () => {
     expect(m.components.schemas.StaffPhoneMatchResult.properties).toEqual({ match: { type: "boolean" } });
     expect(m.paths["/bookings"].post.responses["201"].content["application/json"].schema.properties.sponsoredDiscount.$ref).toContain("SponsoredDiscountAnswer");
   });
-  it("staff phone match hash vectors (the Clinic and Kiorly copies must produce these exact values)", () => {
+  it("staff phone match hash vectors (the Clinic and Kiorex copies must produce these exact values)", () => {
     const v = readJson("fixtures/growth-v1.13/staff-phone-match-vectors.json");
     for (const c of v.cases) expect(staffPhoneMatchHash(c.phone, v.secret), c.phone).toBe(c.hash);
     expect(v.cases[0].hash).toBe(v.cases[1].hash);
@@ -168,7 +168,7 @@ describe("1.13.0 vocabulary, OpenAPI and vectors", () => {
     expect(staffPhoneMatchHash("+201012345678", "another-secret")).not.toBe(v.cases[0].hash);
   });
 
-  it("the loyalty set (GRW-P4-D) is inside 1.13.0 and purely additive: new flag, kind and three Kiorly-internal events", () => {
+  it("the loyalty set (GRW-P4-D) is inside 1.13.0 and purely additive: new flag, kind and three Kiorex-internal events", () => {
     expect(FLAG_CATALOGUE.find((x) => x.key === "growth.loyalty")?.launchLocked).toBe(true);
     expect(GROWTH_CONFIG_KINDS).toContain("LOYALTY_RULES");
     for (const t of ["LoyaltyPointsAccrued", "LoyaltyPointsConverted", "PartnershipCodeRedeemed"]) expect(isEventType(t), t).toBe(true);

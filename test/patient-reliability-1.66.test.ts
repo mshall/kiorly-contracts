@@ -18,7 +18,7 @@ describe("1.66.0 patient reliability", () => {
     expect(String(FLAG_CATALOGUE.find((x) => x.key === "kiorex.patient_reliability")!.gate)).toMatch(/151\/2020.*medical ethics/);
     expect(FLAG_CATALOGUE.find((x) => x.key === "kiorex.reliability_deposit_rule")).toMatchObject({ gateIds: ["GREL1", "GREL2"], dependsOn: ["kiorex.patient_reliability", "kiorex.pay_deposits"] });
   });
-  it("signed, Kiorly-hosted product routes; the indicator answers facts only", () => {
+  it("signed, Kiorex-hosted product routes; the indicator answers facts only", () => {
     expect(api.servers).toEqual([{ url: "/api/v1/vertical" }]);
     for (const p of ["/reliability/indicator", "/reliability/excuse", "/reliability/badge", "/reliability/conduct-reports"]) {
       const o = api.paths[p].post;

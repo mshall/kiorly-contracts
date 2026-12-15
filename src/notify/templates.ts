@@ -163,7 +163,7 @@ export function simpleTemplate(i: SimpleTemplateInput): TemplateDefinition {
   const allowed = i.allowedParams ?? [...new Set([...placeholders(i.en), ...placeholders(i.ar)])];
   const channels = i.channels ?? ["SMS", "PUSH", "INAPP"];
   const text = (c: RenderContext) => c.t(c.locale === "ar" ? i.ar : i.en);
-  const title = (c: RenderContext) => (i.title ? c.t(i.title[c.locale]) : c.locale === "ar" ? "كيوريكس" : "Kiorly");
+  const title = (c: RenderContext) => (i.title ? c.t(i.title[c.locale]) : c.locale === "ar" ? "كيوريكس" : "Kiorex");
   const link = (c: RenderContext) => (i.deepLink ? c.t(i.deepLink) : undefined);
   const r: ChannelRenderers = {};
   if (channels.includes("SMS")) r.SMS = (c) => ({ text: text(c) });

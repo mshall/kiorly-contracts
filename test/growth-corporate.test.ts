@@ -11,7 +11,7 @@ describe("corporate programme contracts", () => {
     expect(validateEvent(t, ex).valid).toBe(true);
     expect(Object.keys(ex.data).join(" ")).not.toMatch(/\bname\b|phone|email|\bsub\b|patient|national|booking|provider|specialty|diagnos/i);
   });
-  it("the lead event comes from the Clinic and the two account events stay Kiorly-internal", () => {
+  it("the lead event comes from the Clinic and the two account events stay Kiorex-internal", () => {
     expect(readJson("events/CorporateLeadReferred.schema.json")["x-producer"]).toBe("kiorly-clinic");
     for (const t of ["CorporateAccountCreated", "CorporateCodeRedeemed"]) expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorex");
   });
