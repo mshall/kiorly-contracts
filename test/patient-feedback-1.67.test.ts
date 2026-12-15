@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CONTRACTS_VERSION, FLAG_CATALOGUE, readSurveyToken, signSurveyToken, verifySurveyToken } from "../src/index.js";
 
-// 1.67.0: the patient feedback engine. Survey links may name the provider's public Kiorex listing; Kiorex tells products the public rating (ids and numbers only).
+// 1.67.0: the patient feedback engine. Survey links may name the provider's public Kiorly listing; Kiorly tells products the public rating (ids and numbers only).
 const SECRET = "whs_radiology_test_0123456789";
 const claims = { product: "RADIOLOGY" as const, clientKey: "kp_rad_1", orgRef: "org_01JG0F0002", orgName: "Demo Imaging, Nasr City", surveyRef: "ex_01JG0F0000ABCDEFGH", expiresAt: "2030-01-15T00:00:00Z", locale: "en" as const };
 const json = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -21,7 +21,7 @@ describe("1.67.0 patient feedback", () => {
     expect(verifySurveyToken(t, [SECRET], Date.parse("2030-01-01T00:00:00Z"))).toMatchObject({ ok: true, claims: { providerRef: "fac_01JG0F0001", surveyRef: claims.surveyRef } });
     expect(() => signSurveyToken(SECRET, { ...claims, providerRef: "has space" })).toThrow();
   });
-  it("ProviderRatingUpdated: Kiorex produces it, no patient reference, numbers and ids only", () => {
+  it("ProviderRatingUpdated: Kiorly produces it, no patient reference, numbers and ids only", () => {
     const s = json("../events/ProviderRatingUpdated.schema.json");
     expect(s["x-producer"]).toBe("kiorex");
     const d = s.properties.data;

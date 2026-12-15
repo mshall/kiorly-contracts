@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { CONTRACTS_VERSION, evaluateFlag } from "../src/index.js";
 
-/** 1.70.1 (patch): AI-class flags never evaluate ON by default. Founder rule: clinical AI is OFF until the founder approves each feature (gate recorded in a Kiorex snapshot). */
+/** 1.70.1 (patch): AI-class flags never evaluate ON by default. Founder rule: clinical AI is OFF until the founder approves each feature (gate recorded in a Kiorly snapshot). */
 const cat = JSON.parse(readFileSync("flags/catalogue.json", "utf8")) as { flags: Array<{ key: string; class: string; launchLocked: boolean; gate: string | null }> };
 const ai = cat.flags.filter((f) => f.class === "AI");
 

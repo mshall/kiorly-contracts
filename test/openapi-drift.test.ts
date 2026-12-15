@@ -85,7 +85,7 @@ function supersetOf(ext: any, base: any, at = "$", root: any = ext): string[] {
   return ext === base ? [] : [at];
 }
 
-/** Request bodies Kiorex sends (and the Clinic receives): the sender may be stricter than the receiver's own copy. */
+/** Request bodies Kiorly sends (and the Clinic receives): the sender may be stricter than the receiver's own copy. */
 const SENDER_NARROWING = /^\$\.paths\.\/commission-(collections|rates)\.post\.requestBody\./;
 
 function normaliseNullable(schema: any): any {
@@ -239,7 +239,7 @@ describe("Nurse-edition ratified additions (1.6.0, KNLAB01 / KLORD05)", () => {
     const ev = lab.components.schemas.LabOrderCustody.properties.specimens.items.properties.custody.items.properties.by;
     expect(ev.enum).toEqual(["NURSE", "LAB"]);
   });
-  it("marketplace spec carries the Kiorex -> Kiorly lab status push", () => {
+  it("marketplace spec carries the Kiorly -> Kiorly lab status push", () => {
     expect(spec.paths["/lab-orders/{orderId}/status"].post.operationId).toBe("marketplaceLabOrderStatus");
   });
 });
@@ -255,7 +255,7 @@ describe("Kiorly Pharmacy draft OpenAPI + partner addressing (1.4.0)", () => {
     expect(JSON.stringify(ph)).not.toContain("X-Kiorex-Org-Id\"");
     for (const m of JSON.stringify(ph).matchAll(/#\/components\/schemas\/(\w+)/g)) expect(ph.components.schemas[m[1]], m[1]).toBeTruthy();
   });
-  it("lab has catalogue/quote/slots and Kiorex receives pharmacy + lab webhooks", () => {
+  it("lab has catalogue/quote/slots and Kiorly receives pharmacy + lab webhooks", () => {
     const lab = readJson("openapi/kiorly-lab.v1.openapi.json");
     for (const p of ["/integration/v1/tests", "/integration/v1/tests/quote", "/integration/v1/labs/{labId}/slots", "/integration/v1/labs"]) expect(lab.paths[p], p).toBeTruthy();
     expect(hooks.paths["/webhooks/pharmacy"].post.operationId).toBe("receivePharmacyWebhook");

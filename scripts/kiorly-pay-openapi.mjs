@@ -1,5 +1,5 @@
 // Builds openapi/kiorly-pay.v1.openapi.json: the Kiorly Pay PRODUCT payment API (1.46.0, WS1). Served by the orchestration core in kiorex-platform (WS2);
-// the typed client is @kiorex/pay-contract/client (same shapes). Run: node scripts/kiorly-pay-openapi.mjs. test/kiorly-pay-1.46.test.ts fails on drift.
+// the typed client is @kiorly/pay-contract/client (same shapes). Run: node scripts/kiorly-pay-openapi.mjs. test/kiorly-pay-1.46.test.ts fails on drift.
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,7 +20,7 @@ export const ERROR_CODES_BY_STATUS = {
 };
 export const ERROR_CODES = Object.values(ERROR_CODES_BY_STATUS).flat();
 export const CHANNELS = ["web", "ios", "android", "pos"];
-/** Method families the API accepts today (1.47.0). The catalogue in @kiorex/pay-contract lists more; they are added here when served. */
+/** Method families the API accepts today (1.47.0). The catalogue in @kiorly/pay-contract lists more; they are added here when served. */
 export const SERVED_FAMILIES = ["card", "wallet", "cash_reference", "bank_transfer", "qr", "bnpl", "pos"];
 
 const ref = (n) => ({ $ref: `#/components/schemas/${n}` });
@@ -100,8 +100,8 @@ export function buildKiorlyPayOpenApi(version) {
   return {
     openapi: "3.1.0",
     info: { title: "Kiorly Pay product payment API", version: "1.0.0", "x-contracts-version": version,
-      description: "The only way products (Kiorex marketplace, Clinic, Nurse, Pharmacy, Lab, Radiology, Dental, staff app) take payments. Owned by the Kiorly Pay orchestration core in kiorex-platform. Products send a merchant reference, a subject, an amount in integer minor units and a method family; they never name a provider or hold provider credentials. Fulfil only on SUCCEEDED (or AUTHORIZED with MANUAL capture) as returned by this API or the PaymentIntentStatusChanged event; never on a redirect return. Typed client: @kiorex/pay-contract/client." },
-    servers: [{ url: "/api/v1/kiorly-pay/v1", description: "Relative to the Kiorex API origin (global prefix api/v1)" }],
+      description: "The only way products (Kiorly marketplace, Clinic, Nurse, Pharmacy, Lab, Radiology, Dental, staff app) take payments. Owned by the Kiorly Pay orchestration core in kiorex-platform. Products send a merchant reference, a subject, an amount in integer minor units and a method family; they never name a provider or hold provider credentials. Fulfil only on SUCCEEDED (or AUTHORIZED with MANUAL capture) as returned by this API or the PaymentIntentStatusChanged event; never on a redirect return. Typed client: @kiorex/pay-contract/client." },
+    servers: [{ url: "/api/v1/kiorly-pay/v1", description: "Relative to the Kiorly API origin (global prefix api/v1)" }],
     security: [{ productKeyHmac: [] }],
     tags: [{ name: "Kiorly Pay" }],
     paths: {

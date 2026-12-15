@@ -1,9 +1,9 @@
 /**
  * Partner connection intake (1.9.0): how a partner product (Clinic, Nurse, Pharmacy, Lab) signs `POST /partners/v1/connection-requests`.
  *
- * Secrets: ops at Kiorex creates a one-time ENROLMENT CODE per partner (`kxe_<id>.<secret>`, shown once, single use, expiring, revocable).
- * The first request is signed with the enrolment code; Kiorex answers with an ISSUED INTAKE KEY (`kxi_<secret>`, shown once) which signs
- * every later request (re-submit, credential rotation). Kiorex stores only the derived signing key (sha256 hex of the secret), never the secret.
+ * Secrets: ops at Kiorly creates a one-time ENROLMENT CODE per partner (`kxe_<id>.<secret>`, shown once, single use, expiring, revocable).
+ * The first request is signed with the enrolment code; Kiorly answers with an ISSUED INTAKE KEY (`kxi_<secret>`, shown once) which signs
+ * every later request (re-submit, credential rotation). Kiorly stores only the derived signing key (sha256 hex of the secret), never the secret.
  *
  * Signature: `X-Kiorly-Signature: sha256=HMAC-SHA256(signingKey, "<X-Kiorly-Timestamp>.<rawBody>")`, signingKey = hex(sha256(secret)).
  * The body carries a single-use `nonce`; the timestamp (unix seconds) must be within 5 minutes.
@@ -19,7 +19,7 @@ export const INTAKE_NONCE_PATTERN = /^[A-Za-z0-9_-]{16,64}$/;
 export const INTAKE_ERROR_CODES = ["INVALID_JSON", "INVALID_REQUEST", "INVALID_KIND", "INVALID_BASE_URL", "CREDENTIALS_REQUIRED", "READINESS_TOO_LARGE", "INTAKE_UNAUTHORIZED", "PAYLOAD_TOO_LARGE", "RATE_LIMITED", "PARTNER_CONNECTION_NOT_FOUND"] as const;
 export type IntakeErrorCode = (typeof INTAKE_ERROR_CODES)[number];
 
-/** hex(sha256(secret)): the HMAC key for the intake signature; the only form Kiorex keeps. */
+/** hex(sha256(secret)): the HMAC key for the intake signature; the only form Kiorly keeps. */
 export function deriveIntakeSigningKey(secret: string): string {
   return createHash("sha256").update(secret, "utf8").digest("hex");
 }
@@ -30,7 +30,7 @@ export function enrolmentIdOf(code: string): string | undefined {
   return m?.[1];
 }
 
-/** Used by Kiorex ops tooling and tests: a fresh enrolment code and what Kiorex stores for it. */
+/** Used by Kiorly ops tooling and tests: a fresh enrolment code and what Kiorly stores for it. */
 export function generateEnrolmentCode(): { id: string; code: string; signingKey: string } {
   const id = `kxe_${randomBytes(6).toString("base64url")}`;
   const code = `${id}.${randomBytes(32).toString("base64url")}`;
@@ -51,7 +51,7 @@ export function signIntakeRequest(input: { secret: string; body: string; timesta
   return headers;
 }
 
-/** Kiorex side: `signingKey` is what Kiorex stored (hex sha256 of the secret). Timestamp window only; nonce de-duplication is the receiver's job. */
+/** Kiorly side: `signingKey` is what Kiorly stored (hex sha256 of the secret). Timestamp window only; nonce de-duplication is the receiver's job. */
 export function verifyIntakeSignature(input: { signingKey: string; body: string | Uint8Array; timestamp: string | undefined; signature: string | undefined; now?: number }): boolean {
   return verifyWebhook({ secret: input.signingKey, body: input.body, timestamp: input.timestamp, signature: input.signature, now: input.now, toleranceSeconds: INTAKE_MAX_SKEW_SECONDS }).ok;
 }

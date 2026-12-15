@@ -1,8 +1,8 @@
 /**
- * COM-2 commission rate (additive, contracts 1.13.0): the vocabulary and the reference resolution shared by Kiorex, Kiorly Clinic, Pharmacy and Lab.
+ * COM-2 commission rate (additive, contracts 1.13.0): the vocabulary and the reference resolution shared by Kiorly, Kiorly Clinic, Pharmacy and Lab.
  *
- * The commission / fee rate is set by default PER ORGANISATION TYPE (product) and may be overridden for ONE organisation, both by Kiorex super admins under maker-checker, append-only and effective-dated.
- * Kiorex then reports each organisation's view to its product (`CommissionRateView`); the product only displays it. NO numeric rate is part of this package: an unset default means NO CHARGE and a
+ * The commission / fee rate is set by default PER ORGANISATION TYPE (product) and may be overridden for ONE organisation, both by Kiorly super admins under maker-checker, append-only and effective-dated.
+ * Kiorly then reports each organisation's view to its product (`CommissionRateView`); the product only displays it. NO numeric rate is part of this package: an unset default means NO CHARGE and a
  * visible "rate not set" state. `fixtures/commission-v1.13/rate-vectors.json` proves every implementation against the same cases.
  */
 export const COMMISSION_RATE_PRODUCTS = ["CLINIC", "PHARMACY", "LAB"] as const;
@@ -45,14 +45,14 @@ export interface CommissionRateHistoryRow {
   reason: string | null;
   spec: CommissionRateSpec | null;
 }
-/** What Kiorex pushes to the product (POST commission-rates). `version` is a numeric string, monotonic: the newest wins. No actor identity ever travels. */
+/** What Kiorly pushes to the product (POST commission-rates). `version` is a numeric string, monotonic: the newest wins. No actor identity ever travels. */
 export interface CommissionRateView {
   orgRef: string;
   product: CommissionRateProduct;
   version: string;
   mode?: CommissionCollectionMode | null;
   history: CommissionRateHistoryRow[];
-  /** COM-3 (additive, optional): disclosure texts as entered by the Kiorex super admin; empty = "wording not set" (hide the block, keep the numbers). Read only. */
+  /** COM-3 (additive, optional): disclosure texts as entered by the Kiorly super admin; empty = "wording not set" (hide the block, keep the numbers). Read only. */
   disclosure?: { rateDisclosure: { en: string; ar: string }; termsSummary: { en: string; ar: string }; showOverrideReason: boolean; wordingSet: boolean };
   /** COM-3 (additive, optional): funds-flow counsel status of the organisation's market. Informational. */
   counsel?: { status: "NOT_REVIEWED" | "APPROVED_WITH_CONDITIONS" | "APPROVED" | "REJECTED"; reviewedOn: string | null };

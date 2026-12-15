@@ -2,7 +2,7 @@
 
 > **1.28.0 (ADR-101, 2 Dec 2026):** the Kiorex MessagingHub is now the single communication layer. This package keeps running INSIDE the hub (routing, templates, consent gate, status model); products stop wiring their own SMS/WhatsApp/e-mail/push adapters and call the hub through `openapi/kiorex-communications.v1.openapi.json` with the `commsClient` of `@kiorex/engines`. Products may keep the INAPP adapter locally (in-app inbox, staff dashboard, safety fallback).
 
-One shared, pure-TypeScript layer that sits **above** the per-channel adapters (SMS, Email, WhatsApp, Push, in-app inbox) of every Kiorex product. A product says *what happened and to whom* (an intent); the layer decides **which channels, in which order, with which words, and whether it is allowed**, then hands a rendered message to the product's own adapter and records one audit shape.
+One shared, pure-TypeScript layer that sits **above** the per-channel adapters (SMS, Email, WhatsApp, Push, in-app inbox) of every Kiorly product. A product says *what happened and to whom* (an intent); the layer decides **which channels, in which order, with which words, and whether it is allowed**, then hands a rendered message to the product's own adapter and records one audit shape.
 
 It is a **package, not a service** (founder decision): no network hop, no shared database, no new deployable. Each product injects its own adapters, preference store, audit sink and clock. Nothing in the package performs I/O.
 

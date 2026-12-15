@@ -1,5 +1,5 @@
 /**
- * Reference catalogues feed (contracts 1.14.0, additive). The Kiorex platform holds the master national reference lists (medicines of the Egyptian Drug Authority, lab tests
+ * Reference catalogues feed (contracts 1.14.0, additive). The Kiorly platform holds the master national reference lists (medicines of the Egyptian Drug Authority, lab tests
  * based on LOINC) and publishes them as a signed, versioned, paged snapshot that Kiorly Pharmacy and Kiorly Lab PULL into read-only mirror tables. The feed carries NO tenant data
  * and no patient data; a product only ever reads it. See ADR-063 and kiorex-platform Docs/REFERENCE_CATALOGUES.md.
  *
@@ -11,7 +11,7 @@ import { signSnapshot, verifySnapshot } from "./hmac.js";
 
 /**
  * 1.70.0 (additive): RAD_LOINC_PLAYBOOK, the LOINC/RSNA Radiology Playbook (imaging procedure codes: LOINC codes with their RadLex Playbook attributes), for Kiorly Radiology; and
- * DENTAL_PROCEDURE_CURATED, a Kiorex-curated dental procedure list for Kiorly Dental. No free dental procedure coding system fits Egypt (CDT is licensed by the ADA for a fee; SNOMED CT needs a
+ * DENTAL_PROCEDURE_CURATED, a Kiorly-curated dental procedure list for Kiorly Dental. No free dental procedure coding system fits Egypt (CDT is licensed by the ADA for a fee; SNOMED CT needs a
  * national or affiliate licence, and Egypt is not a SNOMED International member), so the dental kind carries codes the platform curates itself (prefix KXD-), with optional mappings to an
  * external system only where a licence is on file. Neither kind ships content: the import path is empty until the founder records the dataset file and its licence check.
  */

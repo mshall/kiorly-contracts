@@ -7,7 +7,7 @@ How to consume the contracts, test them and upgrade.
 ## Contents
 
 1. Using and developing @kiorly/contracts
-2. Kiorex contracts test guide (DEV ONLY)
+2. Kiorly contracts test guide (DEV ONLY)
 3. Upgrade notes (kiorly-contracts)
 
 ---
@@ -26,11 +26,11 @@ import {
   validateEvent, evaluateFlag, featureDisabledBody, FLAGS,
 } from "@kiorly/contracts";
 
-// Kiorex -> Kiorly (path = the path the server receives, query ignored). The marketplace API is NOT under /api/v1: it answers at /marketplace/v1/...
+// Kiorly -> Kiorly (path = the path the server receives, query ignored). The marketplace API is NOT under /api/v1: it answers at /marketplace/v1/...
 // (signing "/marketplace/v1/providers" gets 200 from the Kiorly API; "/api/v1/marketplace/v1/providers" is a 404)
 const { headers } = signKiorlyRequest({ clientKey, clientSecret, method: "POST", path: "/marketplace/v1/holds", body: json });
 
-// Kiorly -> Kiorex receiver: verify the RAW body, then de-duplicate on eventId
+// Kiorly -> Kiorly receiver: verify the RAW body, then de-duplicate on eventId
 const ok = verifyWebhook({ secret, body: rawBody, timestamp: req.headers["x-kiorly-timestamp"], signature: req.headers["x-kiorly-signature"] });
 const parsed = validateEvent(envelope.type, envelope); // unknown type => { valid:false } -> log + 2xx
 
@@ -53,7 +53,7 @@ Types from the OpenAPI files: `import type { KiorlyMarketplaceApi, ControlPlaneA
   announced in the Kiorly Docs hub and the ops console banner. Consumers must tolerate unknown fields and unknown event types
   (log + 2xx); schemas never set `additionalProperties: false` on `data`.
 - **Breaking a published contract needs a human decision** (CLAUDE.md "Stop and ask").
-- Producers (Kiorly, Kiorex Pay, Account, control plane) validate outgoing payloads against `events/*.schema.json` in non-production;
+- Producers (Kiorly, Kiorly Pay, Account, control plane) validate outgoing payloads against `events/*.schema.json` in non-production;
   consumers validate on receipt.
 
 #### Consuming from GitHub Packages (not available yet)
@@ -113,10 +113,10 @@ repo is present the test also compares live.
 | Path | What |
 |---|---|
 | `openapi/kiorly-marketplace.v1.openapi.json` | Kiorly Clinic marketplace API (copied from clinics-management; Kiorly stays the producer) |
-| `consumer/kiorex-consumer-contract.json` | Kiorex's consumer-driven expectations of the Kiorly API |
+| `consumer/kiorex-consumer-contract.json` | Kiorly's consumer-driven expectations of the Kiorly API |
 | `openapi/kiorex-control-plane.v1.openapi.json` | Flag snapshot (`GET /control/v1/flags/snapshot`, HMAC, ETag/304), `flag.changed` push, universal `403 FEATURE_DISABLED {key,scope}` |
-| `openapi/kiorex-webhooks.v1.openapi.json` | Kiorly -> Kiorex receiver `POST /api/v1/webhooks/kiorly`, PSP webhook shape, OIDC back-channel logout |
-| `openapi/kiorly-pharmacy.v1.openapi.json`, `openapi/kiorly-lab.v1.openapi.json` | Kiorex -> Kiorly Pharmacy / Lab machine APIs (draft, reconciled against the running services in 1.4.0) |
+| `openapi/kiorex-webhooks.v1.openapi.json` | Kiorly -> Kiorly receiver `POST /api/v1/webhooks/kiorly`, PSP webhook shape, OIDC back-channel logout |
+| `openapi/kiorly-pharmacy.v1.openapi.json`, `openapi/kiorly-lab.v1.openapi.json` | Kiorly -> Kiorly Pharmacy / Lab machine APIs (draft, reconciled against the running services in 1.4.0) |
 | `events/*.schema.json` (+ `examples/`) | JSON Schema 2020-12: envelope + one schema per event |
 | `fixtures/events-v2.3/*.json`, `fixtures/marketplace-v1.2-home-visit.json` | Example JSON for the Rev 2.3 events and marketplace additions (validated in tests; not shipped in the package) |
 | `flags/catalogue.json`, `flags/safety-never-flags.json` | KX-08 §09 flag catalogue; ADR-025 never-a-flag list |
@@ -127,7 +127,7 @@ Back to the [README](../README.md) · [Docs index](INDEX.md)
 
 ---
 
-## Kiorex contracts test guide (DEV ONLY)
+## Kiorly contracts test guide (DEV ONLY)
 
 _Former file: `docs/USAGE.md`_
 
@@ -158,7 +158,7 @@ npm run pack:local        # tarball into dist-pack/ for the file: dependency use
 1. Bring the stack up and seed it (above).
 2. Signed marketplace call: `GET http://localhost:3010/marketplace/v1/providers` signed with the dev key from `DEMO_DATA.md` returns 200 (the path is `/marketplace/v1/...`; the `/api/v1/marketplace/...` form is 404).
 3. Paste an example from `events/examples/` into a consumer contract test, or `curl` it, to see what a producer emits and a consumer must accept.
-4. After changing a schema run `npm test` here, then each consumer's contract tests (Clinic, Kiorex platform).
+4. After changing a schema run `npm test` here, then each consumer's contract tests (Clinic, Kiorly platform).
 
 For the product flows (booking, deposits, reschedule, cancel, lab, pharmacy, telemedicine, records, family, reviews, ops flags, onboarding import, staff app, Passport sign-in/out, Arabic/RTL) with every user and credential, see the workspace `USAGE.md` and the guides in the product repos.
 

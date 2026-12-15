@@ -37,7 +37,7 @@ describe("1.11.0 is an additive minor over 1.10.0", () => {
   });
 });
 
-describe("SEO config extension keys (GRW-P1-F, validated by Kiorex validateSeoExtensions)", () => {
+describe("SEO config extension keys (GRW-P1-F, validated by Kiorly validateSeoExtensions)", () => {
   it("every 1.10.0 SEO key and the required list are unchanged", () => {
     expect(seoSchema.required).toEqual(baseline.seo.required);
     for (const [k, v] of Object.entries<any>(baseline.seo.properties)) expect(seoSchema.properties[k], k).toEqual(v);
