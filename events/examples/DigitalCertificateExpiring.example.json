@@ -1,0 +1,20 @@
+{
+  "eventId": "01JF3ZEVTDIGITALC",
+  "type": "DigitalCertificateExpiring",
+  "aggregateType": "Certificate",
+  "aggregateId": "crt_01JF3ZCB00",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3Z0001",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZC001",
+    "eventVersion": 1,
+    "actorRole": "SYSTEM",
+    "certificateRef": "crt_01JF3ZCB00",
+    "providerId": "prov_mock",
+    "expiresAt": "2027-04-01T00:00:00.000Z",
+    "daysLeft": 28,
+    "aggregateType": "Certificate",
+    "aggregateId": "crt_01JF3ZCB00"
+  }
+}

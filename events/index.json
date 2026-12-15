@@ -1593,6 +1593,278 @@
       "producer": "kiorex",
       "aggregateType": "ProviderActivation",
       "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionCreated",
+      "aliases": [],
+      "file": "PrescriptionCreated",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionUpdated",
+      "aliases": [],
+      "file": "PrescriptionUpdated",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionClinicalReviewCompleted",
+      "aliases": [],
+      "file": "PrescriptionClinicalReviewCompleted",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionReadyForSignature",
+      "aliases": [],
+      "file": "PrescriptionReadyForSignature",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionSignatureRequested",
+      "aliases": [],
+      "file": "PrescriptionSignatureRequested",
+      "producer": "kiorly-clinic",
+      "aggregateType": "SigningSession",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionSignatureCompleted",
+      "aliases": [],
+      "file": "PrescriptionSignatureCompleted",
+      "producer": "kiorly-clinic",
+      "aggregateType": "SigningSession",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionSignatureFailed",
+      "aliases": [],
+      "file": "PrescriptionSignatureFailed",
+      "producer": "kiorly-clinic",
+      "aggregateType": "SigningSession",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionShared",
+      "aliases": [],
+      "file": "PrescriptionShared.v1",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionVerified",
+      "aliases": [],
+      "file": "PrescriptionVerified",
+      "producer": "kiorly-platform",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionVerificationFailed",
+      "aliases": [],
+      "file": "PrescriptionVerificationFailed",
+      "producer": "kiorly-platform",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionRevoked",
+      "aliases": [],
+      "file": "PrescriptionRevoked",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionExpired",
+      "aliases": [],
+      "file": "PrescriptionExpired",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Prescription",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PharmacyPrescriptionAccepted",
+      "aliases": [],
+      "file": "PharmacyPrescriptionAccepted",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "PharmacyOrder",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PharmacyPrescriptionRejected",
+      "aliases": [],
+      "file": "PharmacyPrescriptionRejected",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "PharmacyOrder",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PharmacistClarificationRequested",
+      "aliases": [],
+      "file": "PharmacistClarificationRequested",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "Clarification",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationAvailabilityConfirmed",
+      "aliases": [],
+      "file": "MedicationAvailabilityConfirmed",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "PharmacyOrder",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationReserved",
+      "aliases": [],
+      "file": "MedicationReserved",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingReservation",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationReservationExpired",
+      "aliases": [],
+      "file": "MedicationReservationExpired",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingReservation",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationSubstitutionApproved",
+      "aliases": [],
+      "file": "MedicationSubstitutionApproved",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "Substitution",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationDispensingAuthorized",
+      "aliases": [],
+      "file": "MedicationDispensingAuthorized",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingReservation",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationPartiallyDispensed",
+      "aliases": [],
+      "file": "MedicationPartiallyDispensed",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingRecord",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationFullyDispensed",
+      "aliases": [],
+      "file": "MedicationFullyDispensed",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingRecord",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationDispensingCorrected",
+      "aliases": [],
+      "file": "MedicationDispensingCorrected",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingRecord",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationPickupCompleted",
+      "aliases": [],
+      "file": "MedicationPickupCompleted",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingRecord",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationDeliveryCompleted",
+      "aliases": [],
+      "file": "MedicationDeliveryCompleted",
+      "producer": "kiorly-pharmacy",
+      "aggregateType": "DispensingRecord",
+      "status": "v2-draft"
+    },
+    {
+      "type": "MedicationReminderScheduled",
+      "aliases": [],
+      "file": "MedicationReminderScheduled",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Reminder",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionRefillRequested",
+      "aliases": [],
+      "file": "PrescriptionRefillRequested",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Refill",
+      "status": "v2-draft"
+    },
+    {
+      "type": "PrescriptionRefillAuthorized",
+      "aliases": [],
+      "file": "PrescriptionRefillAuthorized",
+      "producer": "kiorly-clinic",
+      "aggregateType": "Refill",
+      "status": "v2-draft"
+    },
+    {
+      "type": "DigitalCertificateExpiring",
+      "aliases": [],
+      "file": "DigitalCertificateExpiring",
+      "producer": "kiorly-platform",
+      "aggregateType": "Certificate",
+      "status": "v2-draft"
+    },
+    {
+      "type": "DigitalCertificateRevoked",
+      "aliases": [],
+      "file": "DigitalCertificateRevoked",
+      "producer": "kiorly-platform",
+      "aggregateType": "Certificate",
+      "status": "v2-draft"
+    },
+    {
+      "type": "SigningProviderUnavailable",
+      "aliases": [],
+      "file": "SigningProviderUnavailable",
+      "producer": "kiorly-platform",
+      "aggregateType": "Provider",
+      "status": "v2-draft"
+    },
+    {
+      "type": "NationalPrescriptionSubmissionRequested",
+      "aliases": [],
+      "file": "NationalPrescriptionSubmissionRequested",
+      "producer": "kiorly-platform",
+      "aggregateType": "NationalSubmission",
+      "status": "v2-draft"
+    },
+    {
+      "type": "NationalPrescriptionAcknowledged",
+      "aliases": [],
+      "file": "NationalPrescriptionAcknowledged",
+      "producer": "kiorly-platform",
+      "aggregateType": "NationalSubmission",
+      "status": "v2-draft"
+    },
+    {
+      "type": "NationalPrescriptionRejected",
+      "aliases": [],
+      "file": "NationalPrescriptionRejected",
+      "producer": "kiorly-platform",
+      "aggregateType": "NationalSubmission",
+      "status": "v2-draft"
     }
   ]
 }

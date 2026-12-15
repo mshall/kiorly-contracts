@@ -1,0 +1,20 @@
+{
+  "eventId": "01JF3ZEVTPRESCRIP",
+  "type": "PrescriptionRefillAuthorized",
+  "aggregateType": "Refill",
+  "aggregateId": "rx_01JF3ZC000",
+  "target": "KIOREX",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3Z0001",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZC001",
+    "eventVersion": 1,
+    "actorRole": "SYSTEM",
+    "prescriptionId": "rx_01JF3ZC000",
+    "refillId": "rfl_01JF3ZC900",
+    "newPrescriptionId": "rx_01JF3ZCA00",
+    "aggregateType": "Refill",
+    "aggregateId": "rx_01JF3ZC000"
+  }
+}

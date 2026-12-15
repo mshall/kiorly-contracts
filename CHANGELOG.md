@@ -6,6 +6,13 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.89.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+e-Prescription and Digital Trust domain events (spec section 34). These events were authored as 1.85.0 on the `etrust/wp9-events` branch; main moved on to 1.88.1 before the branch merged, so they are re-versioned to 1.89.0. Content is unchanged by the re-version.
+
+### Added
+- 34 new `v2-draft` event schemas with examples, all `NO_PATIENT_REFERENCE` and `CROSS_PRODUCT`. Closed objects with ids, closed codes and times only; no patient reference, drug names, free text, tokens or keys. `PrescriptionIssued` and `PrescriptionSuperseded` are unchanged. New Kiorly names `PrescriptionShared`, `PrescriptionRevoked` and `MedicationFullyDispensed` sit beside `PRESCRIPTION_SHARED`, `PrescriptionCancelled` and `DispenseCompleted`, which keep their wire names and are co-emitted until a reviewed major retires them. No producer emits any of these yet.
+
 ## 1.88.0 (minor; registry publish deferred, consumers use the vendored tarball)
 
 Package rename (founder rule, 12 Dec 2026): `@kiorex/contracts` is now `@kiorly/contracts`; GitHub repo `mshall/kiorly-contracts`. Tarball is `kiorly-contracts-1.88.0.tgz` (from `npm run pack:local`).

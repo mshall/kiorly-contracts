@@ -268,6 +268,7 @@ const RAD_DENTAL_EVENTS = [
 ];
 
 // ---- 1.28.0 single communication layer (ADR-101, additive). Opaque ids, closed codes and times only: no address, no name, no text, no rendered body. ----
+import { ERX_TRUST_EVENTS } from "./erx-trust-defs.mjs";
 import { COMMS_CHANNELS, COMMS_PURPOSES, COMMS_FAILURE_CODES, COMMS_RECIPIENT_KINDS, COMMS_CONSENT_BASES, COMMS_DEEP_LINK_KINDS, COMMS_OPT_OUT_SOURCES, COMMS_OPT_OUT_SCOPES } from "./comms-defs.mjs";
 const CM_ID = { type: "string", minLength: 1, maxLength: 128 };
 const CM_IDEM = { type: "string", minLength: 8, maxLength: 128, pattern: "^[A-Za-z0-9._:-]+$" };
@@ -1621,6 +1622,7 @@ export const EVENTS = [
     ];
   })(),
   ...PROVIDER_ONBOARDING_EVENTS,
+  ...ERX_TRUST_EVENTS,
 ];
 
 export const ENVELOPE = {

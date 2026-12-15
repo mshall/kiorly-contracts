@@ -1,0 +1,20 @@
+{
+  "eventId": "01JF3ZEVTMEDICATI",
+  "type": "MedicationAvailabilityConfirmed",
+  "aggregateType": "PharmacyOrder",
+  "aggregateId": "rx_01JF3ZC000",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3Z0001",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZC001",
+    "eventVersion": 1,
+    "actorRole": "SYSTEM",
+    "prescriptionId": "rx_01JF3ZC000",
+    "pharmacyId": "ph_01JF3ZC200",
+    "linesTotal": 3,
+    "linesAvailable": 3,
+    "aggregateType": "PharmacyOrder",
+    "aggregateId": "rx_01JF3ZC000"
+  }
+}

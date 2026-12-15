@@ -17511,6 +17511,4197 @@ export const EVENT_SCHEMAS = {
       "aggregateType",
       "data"
     ]
+  },
+  "PrescriptionCreated": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionCreated.schema.json",
+    "title": "PrescriptionCreated",
+    "description": "A draft prescription was created. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionCreated"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "versionNo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionUpdated": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionUpdated.schema.json",
+    "title": "PrescriptionUpdated",
+    "description": "A draft prescription was changed. A signed prescription is never updated: a change creates a new version that supersedes it. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionUpdated"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "versionNo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionClinicalReviewCompleted": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionClinicalReviewCompleted.schema.json",
+    "title": "PrescriptionClinicalReviewCompleted",
+    "description": "Clinical safety review finished for a version. Counts and a closed outcome only. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionClinicalReviewCompleted"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reviewOutcome": {
+            "enum": [
+              "CLEAR",
+              "ALERTS_ACKNOWLEDGED",
+              "ALERTS_OVERRIDDEN",
+              "BLOCKED",
+              "UNKNOWN"
+            ],
+            "description": "UNKNOWN is never treated as clear."
+          },
+          "alertCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "overrideCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "versionNo",
+          "reviewOutcome",
+          "alertCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionReadyForSignature": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionReadyForSignature.schema.json",
+    "title": "PrescriptionReadyForSignature",
+    "description": "The version is complete and waiting for the prescriber to sign. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionReadyForSignature"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "digestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "versionNo",
+          "digestSha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionSignatureRequested": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionSignatureRequested.schema.json",
+    "title": "PrescriptionSignatureRequested",
+    "description": "A signing session was opened with a trust provider. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionSignatureRequested"
+      },
+      "aggregateType": {
+        "const": "SigningSession"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "signingSessionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Digital trust provider id from the provider registry."
+          },
+          "assuranceLevel": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "signingSessionId",
+          "providerId",
+          "versionNo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionSignatureCompleted": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionSignatureCompleted.schema.json",
+    "title": "PrescriptionSignatureCompleted",
+    "description": "The provider returned a valid signature. Evidence stays in the owning product. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionSignatureCompleted"
+      },
+      "aggregateType": {
+        "const": "SigningSession"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "signingSessionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Digital trust provider id from the provider registry."
+          },
+          "assuranceLevel": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "digestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "signedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "signingSessionId",
+          "providerId",
+          "digestSha256",
+          "signedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionSignatureFailed": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionSignatureFailed.schema.json",
+    "title": "PrescriptionSignatureFailed",
+    "description": "A signing attempt failed. Closed failure code, no provider message. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionSignatureFailed"
+      },
+      "aggregateType": {
+        "const": "SigningSession"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "signingSessionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Digital trust provider id from the provider registry."
+          },
+          "failureCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "signingSessionId",
+          "failureCode",
+          "retryable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionShared": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionShared.v1.schema.json",
+    "title": "PrescriptionShared.v1",
+    "description": "The prescription was shared with the patient or a chosen pharmacy. Kiorly name for PRESCRIPTION_SHARED, which is co-emitted until retired. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionShared"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "audience": {
+            "enum": [
+              "PATIENT",
+              "PHARMACY",
+              "OTHER_AUTHORISED"
+            ]
+          },
+          "channel": {
+            "enum": [
+              "KIORLY_APP",
+              "LINK",
+              "QR",
+              "PRINT",
+              "RELAY"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "audience"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionVerified": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionVerified.schema.json",
+    "title": "PrescriptionVerified",
+    "description": "A verification returned a positive verdict. The verifier is a class, never a person. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionVerified"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "verdict": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "callerClass": {
+            "enum": [
+              "PUBLIC",
+              "PHARMACY",
+              "PROFESSIONAL",
+              "NATIONAL_GATEWAY"
+            ]
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "verdict",
+          "callerClass"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionVerificationFailed": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionVerificationFailed.schema.json",
+    "title": "PrescriptionVerificationFailed",
+    "description": "A verification did not return a valid verdict (not found, expired, revoked, modified, signature or policy failure). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionVerificationFailed"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "verdict": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "callerClass": {
+            "enum": [
+              "PUBLIC",
+              "PHARMACY",
+              "PROFESSIONAL",
+              "NATIONAL_GATEWAY"
+            ]
+          },
+          "suspicious": {
+            "type": "boolean",
+            "description": "True when the pattern matched a scan-abuse rule."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "verdict",
+          "callerClass"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionRevoked": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionRevoked.schema.json",
+    "title": "PrescriptionRevoked",
+    "description": "The prescriber revoked the prescription. Kiorly name for PrescriptionCancelled, which is co-emitted until retired. A dispense that already happened is not undone. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionRevoked"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "versionNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revokedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "versionNo",
+          "revokedAt",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionExpired": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionExpired.schema.json",
+    "title": "PrescriptionExpired",
+    "description": "The validity window ended without full dispensing. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionExpired"
+      },
+      "aggregateType": {
+        "const": "Prescription"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "expiredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "expiredAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PharmacyPrescriptionAccepted": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PharmacyPrescriptionAccepted.schema.json",
+    "title": "PharmacyPrescriptionAccepted",
+    "description": "A pharmacy accepted the prescription for fulfilment. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PharmacyPrescriptionAccepted"
+      },
+      "aggregateType": {
+        "const": "PharmacyOrder"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "acceptedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "pharmacyId",
+          "acceptedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PharmacyPrescriptionRejected": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PharmacyPrescriptionRejected.schema.json",
+    "title": "PharmacyPrescriptionRejected",
+    "description": "A pharmacy rejected the prescription. Closed reason code only. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PharmacyPrescriptionRejected"
+      },
+      "aggregateType": {
+        "const": "PharmacyOrder"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "pharmacyId",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PharmacistClarificationRequested": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PharmacistClarificationRequested.schema.json",
+    "title": "PharmacistClarificationRequested",
+    "description": "The pharmacist asked the prescriber a question. The text stays in the product; only a topic code travels. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PharmacistClarificationRequested"
+      },
+      "aggregateType": {
+        "const": "Clarification"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "clarificationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "topic": {
+            "enum": [
+              "DOSE",
+              "QUANTITY",
+              "ALLERGY_OR_INTERACTION",
+              "SUBSTITUTION",
+              "ILLEGIBLE_OR_INCOMPLETE",
+              "OTHER"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "clarificationId",
+          "pharmacyId",
+          "topic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationAvailabilityConfirmed": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationAvailabilityConfirmed.schema.json",
+    "title": "MedicationAvailabilityConfirmed",
+    "description": "The pharmacy confirmed which lines it can supply. Counts only. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationAvailabilityConfirmed"
+      },
+      "aggregateType": {
+        "const": "PharmacyOrder"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "linesTotal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "linesAvailable": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "pharmacyId",
+          "linesTotal",
+          "linesAvailable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationReserved": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationReserved.schema.json",
+    "title": "MedicationReserved",
+    "description": "A dispensing entitlement was reserved (ledger reserve). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationReserved"
+      },
+      "aggregateType": {
+        "const": "DispensingReservation"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "reservationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "reservationId",
+          "pharmacyId",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationReservationExpired": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationReservationExpired.schema.json",
+    "title": "MedicationReservationExpired",
+    "description": "A reservation expired without commit and the entitlement was released. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationReservationExpired"
+      },
+      "aggregateType": {
+        "const": "DispensingReservation"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "reservationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "reservationId",
+          "pharmacyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationSubstitutionApproved": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationSubstitutionApproved.schema.json",
+    "title": "MedicationSubstitutionApproved",
+    "description": "A substitution was approved by the permitted party under policy. Never decided by AI. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationSubstitutionApproved"
+      },
+      "aggregateType": {
+        "const": "Substitution"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "substitutionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "approvedByRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT"
+            ]
+          },
+          "linesAffected": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "substitutionId",
+          "pharmacyId",
+          "approvedByRole",
+          "linesAffected"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationDispensingAuthorized": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationDispensingAuthorized.schema.json",
+    "title": "MedicationDispensingAuthorized",
+    "description": "Dispensing was authorised after the verification and ledger checks passed. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationDispensingAuthorized"
+      },
+      "aggregateType": {
+        "const": "DispensingReservation"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "reservationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "reservationId",
+          "pharmacyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationPartiallyDispensed": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationPartiallyDispensed.schema.json",
+    "title": "MedicationPartiallyDispensed",
+    "description": "Part of the prescription was dispensed. Remaining entitlement stays on the ledger. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationPartiallyDispensed"
+      },
+      "aggregateType": {
+        "const": "DispensingRecord"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "dispensingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "linesDispensed": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "linesRemaining": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dispensedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "dispensingId",
+          "pharmacyId",
+          "linesDispensed",
+          "linesRemaining",
+          "dispensedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationFullyDispensed": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationFullyDispensed.schema.json",
+    "title": "MedicationFullyDispensed",
+    "description": "The prescription was fully dispensed. Co-emitted with DispenseCompleted. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationFullyDispensed"
+      },
+      "aggregateType": {
+        "const": "DispensingRecord"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "dispensingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "dispensedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "dispensingId",
+          "pharmacyId",
+          "dispensedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationDispensingCorrected": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationDispensingCorrected.schema.json",
+    "title": "MedicationDispensingCorrected",
+    "description": "A committed dispense was corrected through the ledger correct operation. The original record stays. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationDispensingCorrected"
+      },
+      "aggregateType": {
+        "const": "DispensingRecord"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "dispensingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "correctionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "dispensingId",
+          "pharmacyId",
+          "correctionId",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationPickupCompleted": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationPickupCompleted.schema.json",
+    "title": "MedicationPickupCompleted",
+    "description": "The patient or an authorised person collected the medication. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationPickupCompleted"
+      },
+      "aggregateType": {
+        "const": "DispensingRecord"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "dispensingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pickedUpAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "dispensingId",
+          "pharmacyId",
+          "pickedUpAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationDeliveryCompleted": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationDeliveryCompleted.schema.json",
+    "title": "MedicationDeliveryCompleted",
+    "description": "An authorised delivery completed. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-pharmacy",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationDeliveryCompleted"
+      },
+      "aggregateType": {
+        "const": "DispensingRecord"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "dispensingId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pharmacyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "deliveredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "dispensingId",
+          "pharmacyId",
+          "deliveredAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "MedicationReminderScheduled": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/MedicationReminderScheduled.schema.json",
+    "title": "MedicationReminderScheduled",
+    "description": "A medication reminder schedule was created. Delivery goes through the Messaging Hub; no schedule content travels here. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "MedicationReminderScheduled"
+      },
+      "aggregateType": {
+        "const": "Reminder"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "reminderPlanId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reminderCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "reminderPlanId",
+          "reminderCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionRefillRequested": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionRefillRequested.schema.json",
+    "title": "PrescriptionRefillRequested",
+    "description": "A refill was requested. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionRefillRequested"
+      },
+      "aggregateType": {
+        "const": "Refill"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "refillId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "requestedByRole": {
+            "enum": [
+              "PATIENT",
+              "PHARMACIST"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "refillId",
+          "requestedByRole"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "PrescriptionRefillAuthorized": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/PrescriptionRefillAuthorized.schema.json",
+    "title": "PrescriptionRefillAuthorized",
+    "description": "The prescriber authorised a refill. Only the prescriber can; AI cannot. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-clinic",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "PrescriptionRefillAuthorized"
+      },
+      "aggregateType": {
+        "const": "Refill"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "refillId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "newPrescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "refillId",
+          "newPrescriptionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "DigitalCertificateExpiring": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/DigitalCertificateExpiring.schema.json",
+    "title": "DigitalCertificateExpiring",
+    "description": "A signing certificate expires soon. Subject is an opaque id. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "DigitalCertificateExpiring"
+      },
+      "aggregateType": {
+        "const": "Certificate"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "certificateRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Digital trust provider id from the provider registry."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "daysLeft": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "certificateRef",
+          "providerId",
+          "expiresAt",
+          "daysLeft"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "DigitalCertificateRevoked": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/DigitalCertificateRevoked.schema.json",
+    "title": "DigitalCertificateRevoked",
+    "description": "A signing certificate was revoked. New signings with it stop at once; earlier signatures follow the provider's revocation semantics. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "DigitalCertificateRevoked"
+      },
+      "aggregateType": {
+        "const": "Certificate"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "certificateRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Digital trust provider id from the provider registry."
+          },
+          "revokedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "certificateRef",
+          "providerId",
+          "revokedAt",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "SigningProviderUnavailable": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/SigningProviderUnavailable.schema.json",
+    "title": "SigningProviderUnavailable",
+    "description": "A signing provider is unavailable (circuit open or health check failed). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "SigningProviderUnavailable"
+      },
+      "aggregateType": {
+        "const": "Provider"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Digital trust provider id from the provider registry."
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "circuit": {
+            "enum": [
+              "OPEN",
+              "HALF_OPEN",
+              "CLOSED"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "providerId",
+          "since",
+          "circuit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "NationalPrescriptionSubmissionRequested": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/NationalPrescriptionSubmissionRequested.schema.json",
+    "title": "NationalPrescriptionSubmissionRequested",
+    "description": "A submission to a national gateway was requested. Only emitted when a country policy enables a gateway; none is assumed. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "NationalPrescriptionSubmissionRequested"
+      },
+      "aggregateType": {
+        "const": "NationalSubmission"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "submissionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "gatewayId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "submissionId",
+          "gatewayId",
+          "attempt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "NationalPrescriptionAcknowledged": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/NationalPrescriptionAcknowledged.schema.json",
+    "title": "NationalPrescriptionAcknowledged",
+    "description": "The national gateway acknowledged a submission. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "NationalPrescriptionAcknowledged"
+      },
+      "aggregateType": {
+        "const": "NationalSubmission"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "submissionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "gatewayId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "acknowledgedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "submissionId",
+          "gatewayId",
+          "acknowledgedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "NationalPrescriptionRejected": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorex.com/events/NationalPrescriptionRejected.schema.json",
+    "title": "NationalPrescriptionRejected",
+    "description": "The national gateway rejected a submission. Closed code only; gateway text stays in the product. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "NationalPrescriptionRejected"
+      },
+      "aggregateType": {
+        "const": "NationalSubmission"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the record."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the policy context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PRESCRIBER",
+              "PHARMACIST",
+              "PATIENT",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER",
+              "NATIONAL_GATEWAY"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Country policy version in force when the action was decided."
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque pointer to the evidence record in the owning product; resolvable only by an authorised reader."
+          },
+          "prescriptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Protected reference. Resolving it needs an authorised, audited call to the owning product."
+          },
+          "submissionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "gatewayId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "prescriptionId",
+          "submissionId",
+          "gatewayId",
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
   }
 } as const;
 
@@ -21009,6 +25200,692 @@ export const EVENT_EXAMPLES = {
       "aggregateType": "ProviderActivation",
       "aggregateId": "pap_01JG2A0001"
     }
+  },
+  "PrescriptionCreated": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionCreated",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "versionNo": 1,
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionUpdated": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionUpdated",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "versionNo": 2,
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionClinicalReviewCompleted": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionClinicalReviewCompleted",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "versionNo": 1,
+      "reviewOutcome": "CLEAR",
+      "alertCount": 0,
+      "overrideCount": 0,
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionReadyForSignature": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionReadyForSignature",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "versionNo": 1,
+      "digestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionSignatureRequested": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionSignatureRequested",
+    "aggregateType": "SigningSession",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "signingSessionId": "sgn_01JF3ZC100",
+      "providerId": "prov_mock",
+      "assuranceLevel": "ADVANCED",
+      "versionNo": 1,
+      "aggregateType": "SigningSession",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionSignatureCompleted": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionSignatureCompleted",
+    "aggregateType": "SigningSession",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "signingSessionId": "sgn_01JF3ZC100",
+      "providerId": "prov_mock",
+      "assuranceLevel": "ADVANCED",
+      "digestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "signedAt": "2027-03-04T09:12:00.000Z",
+      "aggregateType": "SigningSession",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionSignatureFailed": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionSignatureFailed",
+    "aggregateType": "SigningSession",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "signingSessionId": "sgn_01JF3ZC100",
+      "providerId": "prov_mock",
+      "failureCode": "PROVIDER_TIMEOUT",
+      "retryable": true,
+      "aggregateType": "SigningSession",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionShared": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionShared",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "audience": "PATIENT",
+      "channel": "KIORLY_APP",
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionVerified": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionVerified",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "verdict": "VALID",
+      "callerClass": "PHARMACY",
+      "latencyMs": 120,
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionVerificationFailed": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionVerificationFailed",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "verdict": "SIGNATURE_INVALID",
+      "callerClass": "PUBLIC",
+      "suspicious": false,
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionRevoked": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionRevoked",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "versionNo": 1,
+      "revokedAt": "2027-03-05T13:00:00.000Z",
+      "reasonCode": "ISSUED_IN_ERROR",
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionExpired": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionExpired",
+    "aggregateType": "Prescription",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "expiredAt": "2027-04-03T00:00:00.000Z",
+      "aggregateType": "Prescription",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PharmacyPrescriptionAccepted": {
+    "eventId": "01JF3ZEVTPHARMACY",
+    "type": "PharmacyPrescriptionAccepted",
+    "aggregateType": "PharmacyOrder",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "pharmacyId": "ph_01JF3ZC200",
+      "acceptedAt": "2027-03-04T10:00:00.000Z",
+      "aggregateType": "PharmacyOrder",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PharmacyPrescriptionRejected": {
+    "eventId": "01JF3ZEVTPHARMACY",
+    "type": "PharmacyPrescriptionRejected",
+    "aggregateType": "PharmacyOrder",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "pharmacyId": "ph_01JF3ZC200",
+      "reasonCode": "OUT_OF_STOCK",
+      "aggregateType": "PharmacyOrder",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PharmacistClarificationRequested": {
+    "eventId": "01JF3ZEVTPHARMACI",
+    "type": "PharmacistClarificationRequested",
+    "aggregateType": "Clarification",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "clarificationId": "clr_01JF3ZC300",
+      "pharmacyId": "ph_01JF3ZC200",
+      "topic": "DOSE",
+      "aggregateType": "Clarification",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationAvailabilityConfirmed": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationAvailabilityConfirmed",
+    "aggregateType": "PharmacyOrder",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "pharmacyId": "ph_01JF3ZC200",
+      "linesTotal": 3,
+      "linesAvailable": 3,
+      "aggregateType": "PharmacyOrder",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationReserved": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationReserved",
+    "aggregateType": "DispensingReservation",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "reservationId": "res_01JF3ZC400",
+      "pharmacyId": "ph_01JF3ZC200",
+      "expiresAt": "2027-03-04T12:00:00.000Z",
+      "aggregateType": "DispensingReservation",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationReservationExpired": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationReservationExpired",
+    "aggregateType": "DispensingReservation",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "reservationId": "res_01JF3ZC400",
+      "pharmacyId": "ph_01JF3ZC200",
+      "aggregateType": "DispensingReservation",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationSubstitutionApproved": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationSubstitutionApproved",
+    "aggregateType": "Substitution",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "substitutionId": "sub_01JF3ZC500",
+      "pharmacyId": "ph_01JF3ZC200",
+      "approvedByRole": "PHARMACIST",
+      "linesAffected": 1,
+      "aggregateType": "Substitution",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationDispensingAuthorized": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationDispensingAuthorized",
+    "aggregateType": "DispensingReservation",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "reservationId": "res_01JF3ZC400",
+      "pharmacyId": "ph_01JF3ZC200",
+      "aggregateType": "DispensingReservation",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationPartiallyDispensed": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationPartiallyDispensed",
+    "aggregateType": "DispensingRecord",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "dispensingId": "dsp_01JF3ZC600",
+      "pharmacyId": "ph_01JF3ZC200",
+      "linesDispensed": 1,
+      "linesRemaining": 2,
+      "dispensedAt": "2027-03-04T11:00:00.000Z",
+      "aggregateType": "DispensingRecord",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationFullyDispensed": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationFullyDispensed",
+    "aggregateType": "DispensingRecord",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "dispensingId": "dsp_01JF3ZC601",
+      "pharmacyId": "ph_01JF3ZC200",
+      "dispensedAt": "2027-03-04T11:30:00.000Z",
+      "aggregateType": "DispensingRecord",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationDispensingCorrected": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationDispensingCorrected",
+    "aggregateType": "DispensingRecord",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "dispensingId": "dsp_01JF3ZC601",
+      "pharmacyId": "ph_01JF3ZC200",
+      "correctionId": "cor_01JF3ZC700",
+      "reasonCode": "QUANTITY_ERROR",
+      "aggregateType": "DispensingRecord",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationPickupCompleted": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationPickupCompleted",
+    "aggregateType": "DispensingRecord",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "dispensingId": "dsp_01JF3ZC601",
+      "pharmacyId": "ph_01JF3ZC200",
+      "pickedUpAt": "2027-03-04T14:00:00.000Z",
+      "aggregateType": "DispensingRecord",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationDeliveryCompleted": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationDeliveryCompleted",
+    "aggregateType": "DispensingRecord",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "dispensingId": "dsp_01JF3ZC601",
+      "pharmacyId": "ph_01JF3ZC200",
+      "deliveredAt": "2027-03-04T16:00:00.000Z",
+      "aggregateType": "DispensingRecord",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "MedicationReminderScheduled": {
+    "eventId": "01JF3ZEVTMEDICATI",
+    "type": "MedicationReminderScheduled",
+    "aggregateType": "Reminder",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "reminderPlanId": "rpl_01JF3ZC800",
+      "reminderCount": 14,
+      "aggregateType": "Reminder",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionRefillRequested": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionRefillRequested",
+    "aggregateType": "Refill",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "refillId": "rfl_01JF3ZC900",
+      "requestedByRole": "PATIENT",
+      "aggregateType": "Refill",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "PrescriptionRefillAuthorized": {
+    "eventId": "01JF3ZEVTPRESCRIP",
+    "type": "PrescriptionRefillAuthorized",
+    "aggregateType": "Refill",
+    "aggregateId": "rx_01JF3ZC000",
+    "target": "KIOREX",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "refillId": "rfl_01JF3ZC900",
+      "newPrescriptionId": "rx_01JF3ZCA00",
+      "aggregateType": "Refill",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "DigitalCertificateExpiring": {
+    "eventId": "01JF3ZEVTDIGITALC",
+    "type": "DigitalCertificateExpiring",
+    "aggregateType": "Certificate",
+    "aggregateId": "crt_01JF3ZCB00",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "certificateRef": "crt_01JF3ZCB00",
+      "providerId": "prov_mock",
+      "expiresAt": "2027-04-01T00:00:00.000Z",
+      "daysLeft": 28,
+      "aggregateType": "Certificate",
+      "aggregateId": "crt_01JF3ZCB00"
+    }
+  },
+  "DigitalCertificateRevoked": {
+    "eventId": "01JF3ZEVTDIGITALC",
+    "type": "DigitalCertificateRevoked",
+    "aggregateType": "Certificate",
+    "aggregateId": "crt_01JF3ZCB00",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "certificateRef": "crt_01JF3ZCB00",
+      "providerId": "prov_mock",
+      "revokedAt": "2027-03-04T09:00:00.000Z",
+      "reasonCode": "KEY_COMPROMISE",
+      "aggregateType": "Certificate",
+      "aggregateId": "crt_01JF3ZCB00"
+    }
+  },
+  "SigningProviderUnavailable": {
+    "eventId": "01JF3ZEVTSIGNINGP",
+    "type": "SigningProviderUnavailable",
+    "aggregateType": "Provider",
+    "aggregateId": "prov_mock",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "providerId": "prov_mock",
+      "since": "2027-03-04T09:00:00.000Z",
+      "circuit": "OPEN",
+      "aggregateType": "Provider",
+      "aggregateId": "prov_mock"
+    }
+  },
+  "NationalPrescriptionSubmissionRequested": {
+    "eventId": "01JF3ZEVTNATIONAL",
+    "type": "NationalPrescriptionSubmissionRequested",
+    "aggregateType": "NationalSubmission",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "submissionId": "nat_01JF3ZCC00",
+      "gatewayId": "gw_mock",
+      "attempt": 1,
+      "aggregateType": "NationalSubmission",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "NationalPrescriptionAcknowledged": {
+    "eventId": "01JF3ZEVTNATIONAL",
+    "type": "NationalPrescriptionAcknowledged",
+    "aggregateType": "NationalSubmission",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "submissionId": "nat_01JF3ZCC00",
+      "gatewayId": "gw_mock",
+      "acknowledgedAt": "2027-03-04T09:05:00.000Z",
+      "aggregateType": "NationalSubmission",
+      "aggregateId": "rx_01JF3ZC000"
+    }
+  },
+  "NationalPrescriptionRejected": {
+    "eventId": "01JF3ZEVTNATIONAL",
+    "type": "NationalPrescriptionRejected",
+    "aggregateType": "NationalSubmission",
+    "aggregateId": "rx_01JF3ZC000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZC001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "prescriptionId": "rx_01JF3ZC000",
+      "submissionId": "nat_01JF3ZCC00",
+      "gatewayId": "gw_mock",
+      "reasonCode": "SCHEMA_REJECTED",
+      "aggregateType": "NationalSubmission",
+      "aggregateId": "rx_01JF3ZC000"
+    }
   }
 } as const;
 
@@ -22224,10 +27101,214 @@ export const EVENT_META = {
     "aggregateType": "ProviderActivation",
     "status": "v2-draft",
     "schemaFile": "ProviderActivationChanged.schema.json"
+  },
+  "PrescriptionCreated": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionCreated.schema.json"
+  },
+  "PrescriptionUpdated": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionUpdated.schema.json"
+  },
+  "PrescriptionClinicalReviewCompleted": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionClinicalReviewCompleted.schema.json"
+  },
+  "PrescriptionReadyForSignature": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionReadyForSignature.schema.json"
+  },
+  "PrescriptionSignatureRequested": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "SigningSession",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionSignatureRequested.schema.json"
+  },
+  "PrescriptionSignatureCompleted": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "SigningSession",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionSignatureCompleted.schema.json"
+  },
+  "PrescriptionSignatureFailed": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "SigningSession",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionSignatureFailed.schema.json"
+  },
+  "PrescriptionShared": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionShared.v1.schema.json"
+  },
+  "PrescriptionVerified": {
+    "producer": "kiorly-platform",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionVerified.schema.json"
+  },
+  "PrescriptionVerificationFailed": {
+    "producer": "kiorly-platform",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionVerificationFailed.schema.json"
+  },
+  "PrescriptionRevoked": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionRevoked.schema.json"
+  },
+  "PrescriptionExpired": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Prescription",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionExpired.schema.json"
+  },
+  "PharmacyPrescriptionAccepted": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "PharmacyOrder",
+    "status": "v2-draft",
+    "schemaFile": "PharmacyPrescriptionAccepted.schema.json"
+  },
+  "PharmacyPrescriptionRejected": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "PharmacyOrder",
+    "status": "v2-draft",
+    "schemaFile": "PharmacyPrescriptionRejected.schema.json"
+  },
+  "PharmacistClarificationRequested": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "Clarification",
+    "status": "v2-draft",
+    "schemaFile": "PharmacistClarificationRequested.schema.json"
+  },
+  "MedicationAvailabilityConfirmed": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "PharmacyOrder",
+    "status": "v2-draft",
+    "schemaFile": "MedicationAvailabilityConfirmed.schema.json"
+  },
+  "MedicationReserved": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingReservation",
+    "status": "v2-draft",
+    "schemaFile": "MedicationReserved.schema.json"
+  },
+  "MedicationReservationExpired": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingReservation",
+    "status": "v2-draft",
+    "schemaFile": "MedicationReservationExpired.schema.json"
+  },
+  "MedicationSubstitutionApproved": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "Substitution",
+    "status": "v2-draft",
+    "schemaFile": "MedicationSubstitutionApproved.schema.json"
+  },
+  "MedicationDispensingAuthorized": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingReservation",
+    "status": "v2-draft",
+    "schemaFile": "MedicationDispensingAuthorized.schema.json"
+  },
+  "MedicationPartiallyDispensed": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingRecord",
+    "status": "v2-draft",
+    "schemaFile": "MedicationPartiallyDispensed.schema.json"
+  },
+  "MedicationFullyDispensed": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingRecord",
+    "status": "v2-draft",
+    "schemaFile": "MedicationFullyDispensed.schema.json"
+  },
+  "MedicationDispensingCorrected": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingRecord",
+    "status": "v2-draft",
+    "schemaFile": "MedicationDispensingCorrected.schema.json"
+  },
+  "MedicationPickupCompleted": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingRecord",
+    "status": "v2-draft",
+    "schemaFile": "MedicationPickupCompleted.schema.json"
+  },
+  "MedicationDeliveryCompleted": {
+    "producer": "kiorly-pharmacy",
+    "aggregateType": "DispensingRecord",
+    "status": "v2-draft",
+    "schemaFile": "MedicationDeliveryCompleted.schema.json"
+  },
+  "MedicationReminderScheduled": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Reminder",
+    "status": "v2-draft",
+    "schemaFile": "MedicationReminderScheduled.schema.json"
+  },
+  "PrescriptionRefillRequested": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Refill",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionRefillRequested.schema.json"
+  },
+  "PrescriptionRefillAuthorized": {
+    "producer": "kiorly-clinic",
+    "aggregateType": "Refill",
+    "status": "v2-draft",
+    "schemaFile": "PrescriptionRefillAuthorized.schema.json"
+  },
+  "DigitalCertificateExpiring": {
+    "producer": "kiorly-platform",
+    "aggregateType": "Certificate",
+    "status": "v2-draft",
+    "schemaFile": "DigitalCertificateExpiring.schema.json"
+  },
+  "DigitalCertificateRevoked": {
+    "producer": "kiorly-platform",
+    "aggregateType": "Certificate",
+    "status": "v2-draft",
+    "schemaFile": "DigitalCertificateRevoked.schema.json"
+  },
+  "SigningProviderUnavailable": {
+    "producer": "kiorly-platform",
+    "aggregateType": "Provider",
+    "status": "v2-draft",
+    "schemaFile": "SigningProviderUnavailable.schema.json"
+  },
+  "NationalPrescriptionSubmissionRequested": {
+    "producer": "kiorly-platform",
+    "aggregateType": "NationalSubmission",
+    "status": "v2-draft",
+    "schemaFile": "NationalPrescriptionSubmissionRequested.schema.json"
+  },
+  "NationalPrescriptionAcknowledged": {
+    "producer": "kiorly-platform",
+    "aggregateType": "NationalSubmission",
+    "status": "v2-draft",
+    "schemaFile": "NationalPrescriptionAcknowledged.schema.json"
+  },
+  "NationalPrescriptionRejected": {
+    "producer": "kiorly-platform",
+    "aggregateType": "NationalSubmission",
+    "status": "v2-draft",
+    "schemaFile": "NationalPrescriptionRejected.schema.json"
   }
 } as const;
 
-export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged";
+export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected";
 
 export interface EventEnvelope<T extends string = string, D = Record<string, unknown>> {
   eventId: string;
@@ -22619,6 +27700,74 @@ export type ProviderCredentialStatusChangedData = { "evidenceId": string; "subje
 export type ProviderCredentialStatusChangedEvent = EventEnvelope<"ProviderCredentialStatusChanged", ProviderCredentialStatusChangedData>;
 export type ProviderActivationChangedData = { "applicationId": string; "scope": { "level": "ORGANISATION" | "FACILITY" | "SERVICE" | "PROFESSIONAL"; "ref": string; [k: string]: unknown }; "gate": "SOFTWARE_SUBSCRIPTION" | "MARKETPLACE_PARTICIPATION" | "PAYMENT_ACCEPTANCE" | "PAYOUT_ELIGIBILITY" | "REGULATED_CLINICAL"; "state": "ACTIVE" | "RESTRICTED" | "SUSPENDED" | "INACTIVE"; "reasonCodes"?: Array<string>; "approvedBy"?: Array<string>; "at": string; "eventVersion": 1; "correlationId": string; "causationId"?: string; "actor"?: { "type": "SYSTEM" | "OPS" | "PARTNER" | "PRODUCT"; "ref"?: string; [k: string]: unknown }; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ProviderActivationChangedEvent = EventEnvelope<"ProviderActivationChanged", ProviderActivationChangedData>;
+export type PrescriptionCreatedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "versionNo": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionCreatedEvent = EventEnvelope<"PrescriptionCreated", PrescriptionCreatedData>;
+export type PrescriptionUpdatedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "versionNo": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionUpdatedEvent = EventEnvelope<"PrescriptionUpdated", PrescriptionUpdatedData>;
+export type PrescriptionClinicalReviewCompletedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "versionNo": number; "reviewOutcome": "CLEAR" | "ALERTS_ACKNOWLEDGED" | "ALERTS_OVERRIDDEN" | "BLOCKED" | "UNKNOWN"; "alertCount": number; "overrideCount"?: number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionClinicalReviewCompletedEvent = EventEnvelope<"PrescriptionClinicalReviewCompleted", PrescriptionClinicalReviewCompletedData>;
+export type PrescriptionReadyForSignatureData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "versionNo": number; "digestSha256": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionReadyForSignatureEvent = EventEnvelope<"PrescriptionReadyForSignature", PrescriptionReadyForSignatureData>;
+export type PrescriptionSignatureRequestedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "signingSessionId": string; "providerId": string; "assuranceLevel"?: string; "versionNo": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionSignatureRequestedEvent = EventEnvelope<"PrescriptionSignatureRequested", PrescriptionSignatureRequestedData>;
+export type PrescriptionSignatureCompletedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "signingSessionId": string; "providerId": string; "assuranceLevel"?: string; "digestSha256": string; "signedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionSignatureCompletedEvent = EventEnvelope<"PrescriptionSignatureCompleted", PrescriptionSignatureCompletedData>;
+export type PrescriptionSignatureFailedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "signingSessionId": string; "providerId"?: string; "failureCode": string; "retryable": boolean; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionSignatureFailedEvent = EventEnvelope<"PrescriptionSignatureFailed", PrescriptionSignatureFailedData>;
+export type PrescriptionsharedV1Data = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "audience": "PATIENT" | "PHARMACY" | "OTHER_AUTHORISED"; "channel"?: "KIORLY_APP" | "LINK" | "QR" | "PRINT" | "RELAY"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionsharedV1Event = EventEnvelope<"PrescriptionShared", PrescriptionsharedV1Data>;
+export type PrescriptionVerifiedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "verdict": string; "callerClass": "PUBLIC" | "PHARMACY" | "PROFESSIONAL" | "NATIONAL_GATEWAY"; "latencyMs"?: number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionVerifiedEvent = EventEnvelope<"PrescriptionVerified", PrescriptionVerifiedData>;
+export type PrescriptionVerificationFailedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "verdict": string; "callerClass": "PUBLIC" | "PHARMACY" | "PROFESSIONAL" | "NATIONAL_GATEWAY"; "suspicious"?: boolean; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionVerificationFailedEvent = EventEnvelope<"PrescriptionVerificationFailed", PrescriptionVerificationFailedData>;
+export type PrescriptionRevokedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "versionNo": number; "revokedAt": string; "reasonCode": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionRevokedEvent = EventEnvelope<"PrescriptionRevoked", PrescriptionRevokedData>;
+export type PrescriptionExpiredData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "expiredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionExpiredEvent = EventEnvelope<"PrescriptionExpired", PrescriptionExpiredData>;
+export type PharmacyPrescriptionAcceptedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "pharmacyId": string; "acceptedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PharmacyPrescriptionAcceptedEvent = EventEnvelope<"PharmacyPrescriptionAccepted", PharmacyPrescriptionAcceptedData>;
+export type PharmacyPrescriptionRejectedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "pharmacyId": string; "reasonCode": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PharmacyPrescriptionRejectedEvent = EventEnvelope<"PharmacyPrescriptionRejected", PharmacyPrescriptionRejectedData>;
+export type PharmacistClarificationRequestedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "clarificationId": string; "pharmacyId": string; "topic": "DOSE" | "QUANTITY" | "ALLERGY_OR_INTERACTION" | "SUBSTITUTION" | "ILLEGIBLE_OR_INCOMPLETE" | "OTHER"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PharmacistClarificationRequestedEvent = EventEnvelope<"PharmacistClarificationRequested", PharmacistClarificationRequestedData>;
+export type MedicationAvailabilityConfirmedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "pharmacyId": string; "linesTotal": number; "linesAvailable": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationAvailabilityConfirmedEvent = EventEnvelope<"MedicationAvailabilityConfirmed", MedicationAvailabilityConfirmedData>;
+export type MedicationReservedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "reservationId": string; "pharmacyId": string; "expiresAt": string; "idempotencyKey"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationReservedEvent = EventEnvelope<"MedicationReserved", MedicationReservedData>;
+export type MedicationReservationExpiredData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "reservationId": string; "pharmacyId": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationReservationExpiredEvent = EventEnvelope<"MedicationReservationExpired", MedicationReservationExpiredData>;
+export type MedicationSubstitutionApprovedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "substitutionId": string; "pharmacyId": string; "approvedByRole": "PRESCRIBER" | "PHARMACIST" | "PATIENT"; "linesAffected": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationSubstitutionApprovedEvent = EventEnvelope<"MedicationSubstitutionApproved", MedicationSubstitutionApprovedData>;
+export type MedicationDispensingAuthorizedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "reservationId": string; "pharmacyId": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationDispensingAuthorizedEvent = EventEnvelope<"MedicationDispensingAuthorized", MedicationDispensingAuthorizedData>;
+export type MedicationPartiallyDispensedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "dispensingId": string; "pharmacyId": string; "linesDispensed": number; "linesRemaining": number; "dispensedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationPartiallyDispensedEvent = EventEnvelope<"MedicationPartiallyDispensed", MedicationPartiallyDispensedData>;
+export type MedicationFullyDispensedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "dispensingId": string; "pharmacyId": string; "dispensedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationFullyDispensedEvent = EventEnvelope<"MedicationFullyDispensed", MedicationFullyDispensedData>;
+export type MedicationDispensingCorrectedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "dispensingId": string; "pharmacyId": string; "correctionId": string; "reasonCode": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationDispensingCorrectedEvent = EventEnvelope<"MedicationDispensingCorrected", MedicationDispensingCorrectedData>;
+export type MedicationPickupCompletedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "dispensingId": string; "pharmacyId": string; "pickedUpAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationPickupCompletedEvent = EventEnvelope<"MedicationPickupCompleted", MedicationPickupCompletedData>;
+export type MedicationDeliveryCompletedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "dispensingId": string; "pharmacyId": string; "deliveredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationDeliveryCompletedEvent = EventEnvelope<"MedicationDeliveryCompleted", MedicationDeliveryCompletedData>;
+export type MedicationReminderScheduledData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "reminderPlanId": string; "reminderCount": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type MedicationReminderScheduledEvent = EventEnvelope<"MedicationReminderScheduled", MedicationReminderScheduledData>;
+export type PrescriptionRefillRequestedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "refillId": string; "requestedByRole": "PATIENT" | "PHARMACIST"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionRefillRequestedEvent = EventEnvelope<"PrescriptionRefillRequested", PrescriptionRefillRequestedData>;
+export type PrescriptionRefillAuthorizedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "refillId": string; "newPrescriptionId": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PrescriptionRefillAuthorizedEvent = EventEnvelope<"PrescriptionRefillAuthorized", PrescriptionRefillAuthorizedData>;
+export type DigitalCertificateExpiringData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "certificateRef": string; "providerId": string; "expiresAt": string; "daysLeft": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type DigitalCertificateExpiringEvent = EventEnvelope<"DigitalCertificateExpiring", DigitalCertificateExpiringData>;
+export type DigitalCertificateRevokedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "certificateRef": string; "providerId": string; "revokedAt": string; "reasonCode": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type DigitalCertificateRevokedEvent = EventEnvelope<"DigitalCertificateRevoked", DigitalCertificateRevokedData>;
+export type SigningProviderUnavailableData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "providerId": string; "since": string; "circuit": "OPEN" | "HALF_OPEN" | "CLOSED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type SigningProviderUnavailableEvent = EventEnvelope<"SigningProviderUnavailable", SigningProviderUnavailableData>;
+export type NationalPrescriptionSubmissionRequestedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "submissionId": string; "gatewayId": string; "attempt": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type NationalPrescriptionSubmissionRequestedEvent = EventEnvelope<"NationalPrescriptionSubmissionRequested", NationalPrescriptionSubmissionRequestedData>;
+export type NationalPrescriptionAcknowledgedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "submissionId": string; "gatewayId": string; "acknowledgedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type NationalPrescriptionAcknowledgedEvent = EventEnvelope<"NationalPrescriptionAcknowledged", NationalPrescriptionAcknowledgedData>;
+export type NationalPrescriptionRejectedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "submissionId": string; "gatewayId": string; "reasonCode": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type NationalPrescriptionRejectedEvent = EventEnvelope<"NationalPrescriptionRejected", NationalPrescriptionRejectedData>;
 
 export interface EventMap {
   "APPOINTMENT_CONFIRMED": AppointmentConfirmedEvent;
@@ -22811,4 +27960,38 @@ export interface EventMap {
   "ProviderApplicationStatusChanged": ProviderApplicationStatusChangedEvent;
   "ProviderCredentialStatusChanged": ProviderCredentialStatusChangedEvent;
   "ProviderActivationChanged": ProviderActivationChangedEvent;
+  "PrescriptionCreated": PrescriptionCreatedEvent;
+  "PrescriptionUpdated": PrescriptionUpdatedEvent;
+  "PrescriptionClinicalReviewCompleted": PrescriptionClinicalReviewCompletedEvent;
+  "PrescriptionReadyForSignature": PrescriptionReadyForSignatureEvent;
+  "PrescriptionSignatureRequested": PrescriptionSignatureRequestedEvent;
+  "PrescriptionSignatureCompleted": PrescriptionSignatureCompletedEvent;
+  "PrescriptionSignatureFailed": PrescriptionSignatureFailedEvent;
+  "PrescriptionShared": PrescriptionsharedV1Event;
+  "PrescriptionVerified": PrescriptionVerifiedEvent;
+  "PrescriptionVerificationFailed": PrescriptionVerificationFailedEvent;
+  "PrescriptionRevoked": PrescriptionRevokedEvent;
+  "PrescriptionExpired": PrescriptionExpiredEvent;
+  "PharmacyPrescriptionAccepted": PharmacyPrescriptionAcceptedEvent;
+  "PharmacyPrescriptionRejected": PharmacyPrescriptionRejectedEvent;
+  "PharmacistClarificationRequested": PharmacistClarificationRequestedEvent;
+  "MedicationAvailabilityConfirmed": MedicationAvailabilityConfirmedEvent;
+  "MedicationReserved": MedicationReservedEvent;
+  "MedicationReservationExpired": MedicationReservationExpiredEvent;
+  "MedicationSubstitutionApproved": MedicationSubstitutionApprovedEvent;
+  "MedicationDispensingAuthorized": MedicationDispensingAuthorizedEvent;
+  "MedicationPartiallyDispensed": MedicationPartiallyDispensedEvent;
+  "MedicationFullyDispensed": MedicationFullyDispensedEvent;
+  "MedicationDispensingCorrected": MedicationDispensingCorrectedEvent;
+  "MedicationPickupCompleted": MedicationPickupCompletedEvent;
+  "MedicationDeliveryCompleted": MedicationDeliveryCompletedEvent;
+  "MedicationReminderScheduled": MedicationReminderScheduledEvent;
+  "PrescriptionRefillRequested": PrescriptionRefillRequestedEvent;
+  "PrescriptionRefillAuthorized": PrescriptionRefillAuthorizedEvent;
+  "DigitalCertificateExpiring": DigitalCertificateExpiringEvent;
+  "DigitalCertificateRevoked": DigitalCertificateRevokedEvent;
+  "SigningProviderUnavailable": SigningProviderUnavailableEvent;
+  "NationalPrescriptionSubmissionRequested": NationalPrescriptionSubmissionRequestedEvent;
+  "NationalPrescriptionAcknowledged": NationalPrescriptionAcknowledgedEvent;
+  "NationalPrescriptionRejected": NationalPrescriptionRejectedEvent;
 }
