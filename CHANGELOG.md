@@ -6,6 +6,11 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.89.1 (patch, additive)
+
+### Added
+- Flag `clinic.free_forever_v1` (kiorly-clinic, Launch-locked, global/market/org, default OFF): Free Forever plan overlay with intent-only upgrade and a never-delete downgrade. No payment is collected by this flag.
+
 ## 1.89.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
 e-Prescription and Digital Trust domain events (spec section 34). These events were authored as 1.85.0 on the `etrust/wp9-events` branch; main moved on to 1.88.1 before the branch merged, so they are re-versioned to 1.89.0. Content is unchanged by the re-version.

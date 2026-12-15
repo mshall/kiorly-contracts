@@ -4985,6 +4985,21 @@ export const FLAG_CATALOGUE = [
     "launchLocked": true,
     "gate": "superseded_by_migration.hub.enabled",
     "keyPattern": false
+  },
+  {
+    "key": "clinic.free_forever_v1",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "No Free Forever plan: entitlements, patient and appointment creation unchanged; /free-forever routes answer 403",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "founder_approval_of_limits_and_per_org_enablement_no_money_collected",
+    "keyPattern": false
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5273,7 +5288,8 @@ export const FLAG_KEYS = [
   "migration.execution.browser_files",
   "migration.execution.windows_agent",
   "migration.execution.cloud_browser",
-  "clinic.migration_hub_v1"
+  "clinic.migration_hub_v1",
+  "clinic.free_forever_v1"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5563,6 +5579,7 @@ export const FLAGS = {
   MIGRATION_EXECUTION_WINDOWS_AGENT: "migration.execution.windows_agent",
   MIGRATION_EXECUTION_CLOUD_BROWSER: "migration.execution.cloud_browser",
   CLINIC_MIGRATION_HUB_V1: "clinic.migration_hub_v1",
+  CLINIC_FREE_FOREVER_V1: "clinic.free_forever_v1",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
