@@ -7,7 +7,7 @@ const cat = JSON.parse(readFileSync("flags/catalogue.json", "utf8")) as { flags:
 const ai = cat.flags.filter((f) => f.class === "AI");
 
 describe("AI-class flags are OFF by default (1.70.1)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(70\.[1-9]|7[1-9]\.|8\d\.)/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(70\.[1-9]|7[1-9]\.|[89]\d\.)/); });
   it("the catalogue has AI-class flags, and each is launch-locked with a written gate", () => {
     expect(ai.length).toBeGreaterThanOrEqual(7);
     for (const f of ai) { expect(f.launchLocked, f.key).toBe(true); expect((f.gate ?? "").length, f.key).toBeGreaterThan(10); }

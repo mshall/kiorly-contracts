@@ -6,6 +6,23 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.90.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+Shared four-language contract for programme KIORLY_I18N_FR_ES (Arabic, English, French, Spanish). New subpath `@kiorly/contracts/i18n` (also `import { i18n } from "@kiorly/contracts"`). Isomorphic: no Node-only imports. No wire change: existing `locale: "ar" | "en"` fields in events, OpenAPI and generated schemas are untouched, and no flag was added (the per-language rollout switches are the `LocaleSupport` data type; flag wiring is a later additive step).
+
+### Added
+- Language registry (`ar`, `en`, `fr`, `es`): stable ids, autonyms (no flags), direction, CLDR plural categories, numbering (Western digits by default), formality (`vous` / `usted`), approved fallback order, `extendRegistry` for a fifth language, `LocaleSupport` rollout switches (default: ar and en on, fr and es off), `toLegacyLocale` for older ar/en-only clients.
+- BCP 47 parsing and normalisation (`fr-FR`, `fr-CA`, `es-ES`, `es-MX`, `es-419`, `ar-EG`, `en-GB`), allowlist match to a language id, regional-to-base tag chains.
+- Accept-Language parsing with q-values (RFC 9110, bounded) and negotiation over selectable languages.
+- Preference resolution: explicit URL language (this view only) > saved account > device > browser/OS > market default (Arabic for Egypt) > platform default; only `explicitLocaleChoice` may persist.
+- Fallback policy per content domain (`ui`, `error`, `marketing`, `seo`, `messaging`, `clinical`, `consent`, `financial`, `legal`): regional > base > approved source; critical domains never serve unreviewed text (`pickText`, `ReviewStatus`).
+- Versioned bundle manifest (`kiorly.i18n.bundle/1`), validation, selection, staleness and a non-cryptographic content fingerprint.
+- Number, money (minor-unit safe, integer arithmetic, EGP exponent from Intl), date (Africa/Cairo, Gregorian) and plural helpers; `parseFormattedMinorUnits` proves 699 / 6,990 / 29,990 EGP survive display in every language.
+- Pseudo-localisation (`pseudoLocalize`, `pseudoLocalizeTree`) and the L01 coverage-matrix builder (`buildCoverageRows`, `renderCoverageMarkdown`); CLI `scripts/i18n-tools.mjs` (`npm run i18n:pseudo`, `npm run i18n:coverage`).
+
+### Compatibility
+- Older clients keep working unchanged. A response for an ar/en-only client maps fr and es to `en` with `toLegacyLocale`. Bundles for fr and es carry `minClientContract >= 2`.
+
 ## 1.89.1 (patch, additive)
 
 ### Added

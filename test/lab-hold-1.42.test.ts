@@ -7,7 +7,7 @@ const held = { holdId: "lrh_1", labId: "lab_01", orderId: "lab_ord_01", reportId
 const resolved = { holdId: "lrh_1", labId: "lab_01", orderId: "lab_ord_01", reportId: "rep_1", reportVersion: 1, resolution: "REJECTED", resolvedAt: "2027-03-06T09:00:00.000Z" };
 
 describe("1.42.0 held lab results (G-P1-07 Lab merges): Kiorex tells the laboratory, ids and closed codes only", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(4[2-9]|5\d|6\d|7\d|8\d)\./); expect(JSON.parse(readFileSync("package.json", "utf8")).version).toMatch(/^1\.(4[2-9]|5\d|6\d|7\d|8\d)\./); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(4[2-9]|5\d|6\d|7\d|[89]\d)\./); expect(JSON.parse(readFileSync("package.json", "utf8")).version).toMatch(/^1\.(4[2-9]|5\d|6\d|7\d|[89]\d)\./); });
   it("LabResultDeliveryHeld: valid with and without a merge id; a patient reference, values or an unknown reason are refused", () => {
     expect(validateEvent("LabResultDeliveryHeld", env("LabResultDeliveryHeld", held)).valid).toBe(true);
     expect(validateEvent("LabResultDeliveryHeld", env("LabResultDeliveryHeld", { ...held, mergeId: "mrg_pat_1" })).valid).toBe(true);

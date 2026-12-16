@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/contracts",
-  "version": "1.89.1",
+  "version": "1.90.0",
   "description": "Kiorly integration contracts: OpenAPI specs, event JSON Schemas, feature-flag catalogue, HMAC helpers, flag evaluator (KX-09) and the shared notification layer (@kiorly/contracts/notify).",
   "license": "UNLICENSED",
   "private": false,
@@ -39,7 +39,17 @@
     "./types/*": "./types/*",
     "./consumer/*": "./consumer/*",
     "./growth-config/*": "./src/growth-config/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./i18n": {
+      "import": {
+        "types": "./dist/i18n.d.ts",
+        "default": "./dist/i18n.js"
+      },
+      "require": {
+        "types": "./dist/i18n.d.cts",
+        "default": "./dist/i18n.cjs"
+      }
+    }
   },
   "files": [
     "dist",
@@ -55,6 +65,7 @@
     "fixtures/growth-v1.12",
     "fixtures/growth-v1.13",
     "fixtures/commission-v1.13",
+    "scripts/i18n-tools.mjs",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -75,7 +86,9 @@
     "pack:local": "npm run build && mkdir -p dist-pack && npm pack --pack-destination dist-pack",
     "prepublishOnly": "npm run lint && npm test && npm run build",
     "generate:supplier-link": "node scripts/generate-supplier-link.mjs",
-    "generate:kiorly-pay": "node scripts/kiorly-pay-openapi.mjs"
+    "generate:kiorly-pay": "node scripts/kiorly-pay-openapi.mjs",
+    "i18n:pseudo": "node scripts/i18n-tools.mjs pseudo",
+    "i18n:coverage": "node scripts/i18n-tools.mjs coverage"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
@@ -93,6 +106,9 @@
     "*": {
       "notify": [
         "./dist/notify.d.ts"
+      ],
+      "i18n": [
+        "./dist/i18n.d.ts"
       ]
     }
   }
