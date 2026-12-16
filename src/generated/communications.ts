@@ -1131,7 +1131,9 @@ export const COMMUNICATION_REQUEST_SCHEMA = {
     "locale": {
       "enum": [
         "ar",
-        "en"
+        "en",
+        "fr",
+        "es"
       ],
       "description": "Default: the recipient preference held by the hub, else the market default (ar for EG)."
     },

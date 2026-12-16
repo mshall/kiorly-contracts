@@ -250,7 +250,7 @@ describe("render failures and PHI at the service level", () => {
     const b = await svc.dispatch(intent({ type: "NOPE", idempotencyKey: "b" }));
     const c = await svc.dispatch(intent({ idempotencyKey: "" }));
     const d = await svc.dispatch(intent({ idempotencyKey: "d", recipient: recipient({ id: "" }) }));
-    const e = await svc.dispatch(intent({ idempotencyKey: "e", recipient: recipient({ locale: "fr" as any }) }));
+    const e = await svc.dispatch(intent({ idempotencyKey: "e", recipient: recipient({ locale: "de" as any }) }));
     const f = await svc.dispatch(intent({ idempotencyKey: "f", params: { doctor: "a" } }));
     expect([a, b, c, d, e, f].every((s) => s.phase === "EXHAUSTED")).toBe(true);
     expect(audit.records.map((r) => [r.channel, r.reason, r.detail])).toEqual([
@@ -415,7 +415,7 @@ describe("locale and defaults", () => {
     svc.setAdapter(replacement);
     await svc.dispatch(intent({ channels: ["PUSH"], idempotencyKey: "again" }));
     expect(replacement.sent).toHaveLength(1);
-    expect(NOTIFY_LAYER_VERSION).toBe("1.7.0");
+    expect(NOTIFY_LAYER_VERSION).toBe("1.8.0");
   });
   it("MockChannelAdapter failTo and createMockAdapters subset", async () => {
     const m = createMockAdapters(["SMS"]);

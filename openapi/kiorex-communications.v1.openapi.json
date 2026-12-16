@@ -1174,7 +1174,9 @@
           "locale": {
             "enum": [
               "ar",
-              "en"
+              "en",
+              "fr",
+              "es"
             ],
             "description": "Default: the recipient preference held by the hub, else the market default (ar for EG)."
           },
@@ -1895,7 +1897,9 @@
           "locale": {
             "enum": [
               "ar",
-              "en"
+              "en",
+              "fr",
+              "es"
             ]
           },
           "preferredChannels": {

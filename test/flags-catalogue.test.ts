@@ -119,6 +119,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "migration.hub.enabled", "migration.router.enabled",
       "migration.execution.browser_files",
       "migration.execution.cloud_browser", "migration.execution.windows_agent",
+      // 1.91.0 four-language programme (KIORLY_I18N_FR_ES): French and Spanish rollout switches, default OFF
+      "platform.i18n_fr", "platform.i18n_es",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });
@@ -204,6 +206,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "clinic.migration_hub_v1", "clinic.free_forever_v1",
       "migration.hub.enabled", "migration.router.enabled",
       "migration.execution.cloud_browser", "migration.execution.windows_agent",
+      // 1.91.0: four-language programme rollout switches (default OFF, founder-gated per environment)
+      "platform.i18n_fr", "platform.i18n_es",
     ].sort());
   });
 });

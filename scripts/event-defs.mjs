@@ -295,7 +295,7 @@ const cmEvent = (type, producer, aggregateType, description, properties, require
 const COMMS_EVENTS = [
   cmEvent("CommunicationRequested", "kiorly-products", "CommunicationRequest",
     "A product asks the Kiorex hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert",
-    { idempotencyKey: CM_IDEM, orgId: CM_ID, branchId: CM_ID, market: { type: "string", pattern: "^[A-Z]{2}$" }, purpose: CM_PURPOSE, templateKey: { type: "string", pattern: "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,4}$", maxLength: 120 }, templateVersion: { type: "integer", minimum: 1 }, locale: { enum: ["ar", "en"] },
+    { idempotencyKey: CM_IDEM, orgId: CM_ID, branchId: CM_ID, market: { type: "string", pattern: "^[A-Z]{2}$" }, purpose: CM_PURPOSE, templateKey: { type: "string", pattern: "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,4}$", maxLength: 120 }, templateVersion: { type: "integer", minimum: 1 }, locale: { enum: ["ar", "en", "fr", "es"] },
       recipientRef: CM_ID, recipientKind: { enum: COMMS_RECIPIENT_KINDS }, subjectRef: CM_ID, contactRef: CM_ID, variables: CM_VARS, consentBasis: { enum: COMMS_CONSENT_BASES }, consentRef: { type: "string", maxLength: 128 },
       channels: { type: "array", items: CM_CHANNEL, minItems: 1, maxItems: 4, uniqueItems: true }, notBefore: { type: "string", format: "date-time" }, expiresAt: { type: "string", format: "date-time" },
       dedupeKey: { type: "string", maxLength: 128 }, dedupeWindowSeconds: { type: "integer", minimum: 60, maximum: 604800 }, deepLinkKind: { enum: COMMS_DEEP_LINK_KINDS }, deepLinkRef: { type: "string", maxLength: 128 }, dryRun: { type: "boolean" } },
@@ -692,7 +692,7 @@ export const EVENTS = [
         identifiersChecked: { type: "array", minItems: 2, items: { enum: ["fullName", "dateOfBirth", "phone", "nationalId", "externalId"] }, description: "Kinds of the >= 2 DISTINCT identifiers the nurse verified against the patient record at collection (the Lab's vocabulary, plus fullName for nurse intake). Kinds only, never values." },
         patient: {
           type: "object", description: "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorex relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
-          properties: { fullName: { type: "string", minLength: 2 }, dateOfBirth: S, sex: { enum: ["M", "F", "OTHER", "UNKNOWN"] }, phone: S, preferredLocale: { enum: ["ar", "en"] } }, required: ["fullName"],
+          properties: { fullName: { type: "string", minLength: 2 }, dateOfBirth: S, sex: { enum: ["M", "F", "OTHER", "UNKNOWN"] }, phone: S, preferredLocale: { enum: ["ar", "en", "fr", "es"] } }, required: ["fullName"],
         },
         nurseCollection: {
           type: "object", description: "The collection facts recorded by the nurse (tube labels become specimen barcodes; chain of custody starts at collectedAt).",
@@ -1425,7 +1425,7 @@ export const EVENTS = [
   {
     type: "SeoQualityGateFailed", producer: "kiorex", aggregateType: "SeoPage", status: "v2-draft", group: "growth",
     description: "INTERNAL (Kiorex outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
-    data: { properties: { market: MARKET, pageKey: { type: "string", minLength: 1, maxLength: 300 }, locale: { enum: ["ar", "en"] }, templateKind: { type: "string", maxLength: 40 }, score: { type: "number", minimum: 0, maximum: 100 }, failedChecks: { type: "array", items: { type: "string", maxLength: 60 }, maxItems: 30 }, wouldNoindex: { type: "boolean" }, at: TS, ...AGG }, required: ["market", "pageKey", "locale", "failedChecks", "at"] },
+    data: { properties: { market: MARKET, pageKey: { type: "string", minLength: 1, maxLength: 300 }, locale: { enum: ["ar", "en", "fr", "es"] }, templateKind: { type: "string", maxLength: 40 }, score: { type: "number", minimum: 0, maximum: 100 }, failedChecks: { type: "array", items: { type: "string", maxLength: 60 }, maxItems: 30 }, wouldNoindex: { type: "boolean" }, at: TS, ...AGG }, required: ["market", "pageKey", "locale", "failedChecks", "at"] },
     example: { aggregateId: "doctor/dr-sample|ar", data: { market: "EG", pageKey: "doctor/dr-sample", locale: "ar", templateKind: "doctor", score: 61, failedChecks: ["thin-content"], wouldNoindex: true, at: "2027-03-04T09:12:44.000Z", aggregateType: "SeoPage", aggregateId: "doctor/dr-sample|ar" } },
   },
   {

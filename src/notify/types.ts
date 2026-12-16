@@ -7,8 +7,15 @@
 export const CHANNELS = ["SMS", "EMAIL", "WHATSAPP", "PUSH", "INAPP"] as const;
 export type Channel = (typeof CHANNELS)[number];
 
-export const LOCALES = ["ar", "en"] as const;
-export type Locale = (typeof LOCALES)[number];
+import { LOCALE_IDS, type LocaleId } from "../i18n/registry.js";
+
+/**
+ * Recipient languages (widened from ar|en in 1.91.0 to the four-language contract, `@kiorly/contracts/i18n`). Additive: every earlier "ar" or "en"
+ * value stays valid. A language only renders when its template exists, its review status allows messaging, and the environment's LocaleSupport enables it
+ * for messaging; otherwise the recipient gets the approved source language (see resolveTemplateLocale).
+ */
+export const LOCALES = LOCALE_IDS;
+export type Locale = LocaleId;
 
 export const SEVERITIES = ["ROUTINE", "IMPORTANT", "CRITICAL"] as const;
 export type Severity = (typeof SEVERITIES)[number];
@@ -46,6 +53,11 @@ export interface NotificationIntent {
   channels?: Channel[];
   /** Opaque, PHI-free pass-through for adapters and audit (for example a booking id). */
   metadata?: Record<string, string>;
+  /**
+   * Who started this (1.91.0). Audit-only: the language of the staff member who triggered the message is NEVER used to pick the recipient's language.
+   * The recipient's language comes only from `recipient.locale` (resolve it with resolveRecipientLocale).
+   */
+  initiator?: { id?: string; locale?: string };
 }
 
 /** Normalized delivery status. FAILED and SKIPPED are terminal. */
@@ -84,7 +96,12 @@ export interface RenderedMessage<C extends Channel = Channel> {
   /** Phone, email address, device token or account id (INAPP). */
   to: string;
   type: string;
+  /** The language this message was rendered in (may differ from `requestedLocale` after a fallback). */
   locale: Locale;
+  /** The recipient's language before fallback (1.91.0). Absent from messages built by older producers. */
+  requestedLocale?: Locale;
+  /** Version of the template that produced `body` (1.91.0). */
+  templateVersion?: number;
   body: ChannelBodyMap[C];
   severity: Severity;
   attempt: number;

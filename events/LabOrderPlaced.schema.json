@@ -142,7 +142,9 @@
             "preferredLocale": {
               "enum": [
                 "ar",
-                "en"
+                "en",
+                "fr",
+                "es"
               ]
             }
           },

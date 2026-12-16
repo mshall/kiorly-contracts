@@ -33,7 +33,9 @@
         "locale": {
           "enum": [
             "ar",
-            "en"
+            "en",
+            "fr",
+            "es"
           ]
         },
         "templateKind": {

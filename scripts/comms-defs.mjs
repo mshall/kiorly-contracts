@@ -167,7 +167,7 @@ export const SCHEMAS = {
       purpose: { enum: COMMS_PURPOSES.map((p) => p.code) },
       templateKey: { type: "string", pattern: "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,4}$", maxLength: 120, description: "Hub template registry key, e.g. `clinic.appointment_reminder`. Templates are EN/AR, per channel, versioned, and declare every variable they accept." },
       templateVersion: { type: "integer", minimum: 1, description: "Pin a version; default is the active version." },
-      locale: { enum: ["ar", "en"], description: "Default: the recipient preference held by the hub, else the market default (ar for EG)." },
+      locale: { enum: ["ar", "en", "fr", "es"], description: "Default: the recipient preference held by the hub, else the market default (ar for EG)." },
       recipient: { $ref: "#/components/schemas/Recipient" },
       variables: { type: "object", maxProperties: COMMS_LIMITS.maxVariables, propertyNames: { pattern: VAR_KEY }, additionalProperties: { anyOf: [{ type: "string", maxLength: COMMS_LIMITS.maxVariableLength }, { type: "number" }] }, description: "Typed template values (dates, times, organisation and professional names, amounts, opaque link tokens, the OTP code). Never clinical content: no results, findings, diagnoses or drug names." },
       consent: { $ref: "#/components/schemas/ConsentAssertion" },
@@ -237,7 +237,7 @@ export const SCHEMAS = {
   RecipientLookup: {
     type: "object", additionalProperties: false, required: ["ref"],
     description: "What a product returns to the hub's signed recipient lookup (async path). Contact points only; 404 when the person is gone or the consent was withdrawn.",
-    properties: { ref: ID, phone: { type: "string" }, email: { type: "string" }, push: { $ref: "#/components/schemas/Recipient/properties/push" }, webPush: { $ref: "#/components/schemas/Recipient/properties/webPush" }, firstName: { type: "string", maxLength: 60 }, locale: { enum: ["ar", "en"] }, preferredChannels: { type: "array", items: CHANNEL } },
+    properties: { ref: ID, phone: { type: "string" }, email: { type: "string" }, push: { $ref: "#/components/schemas/Recipient/properties/push" }, webPush: { $ref: "#/components/schemas/Recipient/properties/webPush" }, firstName: { type: "string", maxLength: 60 }, locale: { enum: ["ar", "en", "fr", "es"] }, preferredChannels: { type: "array", items: CHANNEL } },
   },
   InboundReply: {
     type: "object", required: ["communicationId", "orgId", "channel", "receivedAt"],

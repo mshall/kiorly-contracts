@@ -6,6 +6,25 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.91.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
+
+Wave 1 package W1-CON-2 of programme KIORLY_I18N_FR_ES: rollout flags, additive wire widening to `ar | en | fr | es`, and a four-language notify layer (1.8.0). Arabic and English behave exactly as before; nothing in this release turns French or Spanish on.
+
+### Added
+- Flags `platform.i18n_fr` and `platform.i18n_es` (product `all`, scopes global/market/org, class Launch-locked so the code default is OFF, gate NEEDS_HUMAN). The plan names class Module; the catalogue invariant allows a default-OFF code default only for launch-locked flags.
+- `localeSupportFromFlags` and `I18N_LANGUAGE_FLAGS` in `@kiorly/contracts/i18n`: computes `LocaleSupport` from the evaluated flags (fails closed; selectable only, messaging and indexing are separate options).
+- Notify: `resolveRecipientLocale`, `resolveTemplateLocale`, `templateLocales`; `simpleTemplate` accepts optional `fr`, `es`, `review`, `version`, and per-language `subject` / `title`; `TemplateDefinition.version` and `localeReview`; `NotificationServiceOptions.localeSupport`; `NotificationIntent.initiator` (audit-only); `templateVersion` on `RenderedMessage`, `Attempt` and `AuditRecord`, `requestedLocale` on `RenderedMessage` and `AuditRecord`; `TemplateRegistry.versionOf`.
+
+### Changed (additive)
+- Wire: `locale` / `preferredLocale` enums in `CommunicationRequested`, `LabOrderPlaced`, `SeoQualityGateFailed`, the communications OpenAPI request and recipient, and the survey token claim now read `ar | en | fr | es` (values appended; old values keep their meaning; generated types regenerated). Older consumers that validate against 1.90.0 or earlier must not be sent `fr` or `es` (use `toLegacyLocale`).
+- Notify `LOCALES` / `Locale` now come from the language registry (`ar | en | fr | es`). A recipient locale outside the four is still refused (`PARAM_MISSING recipient.locale`). Rendering resolves the language per template (see docs/NOTIFICATION_LAYER.md); with the default support map a French or Spanish recipient is rendered in English (audited as requested fr, rendered en).
+- Notify default push / in-app title: `Kiorly` (Arabic `كيورلي`), replacing the retired brand word. Email HTML direction comes from the registry.
+- `NOTIFY_LAYER_VERSION` 1.8.0, `CONTRACTS_VERSION` 1.91.0.
+- Test helper `additiveOf` accepts an append-only `enum` growth (the earlier-baseline additive proofs otherwise reject any widened value set).
+
+### Not changed
+- Growth-config schemas (`MARKET_PROFILE`, `SEO`, `MARKET_GROWTH`, `ASSISTANT_POLICY`) and the supplier / Pay `{ en, ar }` instruction objects: they are separate data models (a market's content languages), not the wire `locale` field; a later package widens them with their consumers.
+
 ## 1.90.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
 Shared four-language contract for programme KIORLY_I18N_FR_ES (Arabic, English, French, Spanish). New subpath `@kiorly/contracts/i18n` (also `import { i18n } from "@kiorly/contracts"`). Isomorphic: no Node-only imports. No wire change: existing `locale: "ar" | "en"` fields in events, OpenAPI and generated schemas are untouched, and no flag was added (the per-language rollout switches are the `LocaleSupport` data type; flag wiring is a later additive step).

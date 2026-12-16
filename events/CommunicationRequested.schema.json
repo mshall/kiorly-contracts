@@ -79,7 +79,9 @@
         "locale": {
           "enum": [
             "ar",
-            "en"
+            "en",
+            "fr",
+            "es"
           ]
         },
         "recipientRef": {

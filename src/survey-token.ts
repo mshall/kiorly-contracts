@@ -23,7 +23,7 @@ export interface SurveyClaims {
   /** Public name shown on the page (organisation or branch, never a person). Optional since 1.68.0: without it Kiorex shows the listing or registration name. */ orgName?: string;
   /** Opaque survey reference at the product (one per visit or order). */ surveyRef: string;
   expiresAt: Date | string;
-  /** Page language preference. */ locale?: "ar" | "en";
+  /** Page language preference. */ locale?: "ar" | "en" | "fr" | "es";
   /**
    * 1.67.0 (optional): the provider's public Kiorex listing reference (pharmacy id, lab id, imaging facility id, Clinic listing id or dental organisation), so the
    * patient's review lands on that public profile. Without it Kiorex files the review under the product organisation. Opaque; never a person.
@@ -55,7 +55,7 @@ export function readSurveyToken(token: unknown): (SurveyClaims & { expiresAt: Da
   let w: Wire;
   try { w = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as Wire; } catch { return null; }
   if (!w || typeof w !== "object" || !(SURVEY_PRODUCTS as readonly string[]).includes(w.p) || !REF.test(w.k ?? "") || !REF.test(w.o ?? "") || !REF.test(w.s ?? "") || (w.n !== undefined && (typeof w.n !== "string" || !w.n || w.n.length > 60)) || !Number.isInteger(w.e) || (w.r !== undefined && !REF.test(w.r))) return null;
-  return { product: w.p as SurveyProduct, clientKey: w.k, orgRef: w.o, ...(w.n ? { orgName: w.n } : {}), surveyRef: w.s, expiresAt: new Date(w.e * 1000), ...(w.l === "ar" || w.l === "en" ? { locale: w.l } : {}), ...(w.r ? { providerRef: w.r } : {}) };
+  return { product: w.p as SurveyProduct, clientKey: w.k, orgRef: w.o, ...(w.n ? { orgName: w.n } : {}), surveyRef: w.s, expiresAt: new Date(w.e * 1000), ...(w.l === "ar" || w.l === "en" || w.l === "fr" || w.l === "es" ? { locale: w.l } : {}), ...(w.r ? { providerRef: w.r } : {}) };
 }
 
 /** Verify with the current secret and, during rotation, the previous one. `EXPIRED` only after a valid signature; anything else is `INVALID` (indistinguishable on purpose). */

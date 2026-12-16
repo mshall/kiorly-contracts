@@ -1,4 +1,4 @@
-import type { Channel, DeliveryStatus, NotificationIntent, Reason } from "./types.js";
+import type { Channel, DeliveryStatus, Locale, NotificationIntent, Reason } from "./types.js";
 
 export interface Attempt {
   /** 1-based, per notification. */
@@ -13,6 +13,10 @@ export interface Attempt {
   updatedAt: number;
   /** Quiet hours: when the deferred send runs. */
   deferredUntil?: number;
+  /** Language the message was rendered in (1.91.0); absent until the attempt reached rendering. */
+  locale?: Locale;
+  /** Version of the template that was rendered (1.91.0). */
+  templateVersion?: number;
 }
 
 export type DispatchPhase = "IN_PROGRESS" | "DEFERRED" | "DELIVERED" | "EXHAUSTED" | "SUPPRESSED";
