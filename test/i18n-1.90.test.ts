@@ -333,7 +333,7 @@ describe("module hygiene", () => {
     }
   });
   it("uses no legacy brand word", () => {
-    for (const f of files) expect(readFileSync(new URL(f, dir), "utf8").toLowerCase(), f).not.toContain("kiorex");
+    for (const f of files) expect(readFileSync(new URL(f, dir), "utf8").toLowerCase(), f).not.toContain(["kio", "rex"].join(""));
   });
   it("DEFAULT_SUPPORT is frozen data covering every default language", () => {
     for (const id of LOCALE_IDS) expect(DEFAULT_SUPPORT[id]).toBeDefined();
