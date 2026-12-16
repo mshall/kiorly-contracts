@@ -42,7 +42,7 @@ type Severity = "ROUTINE" | "IMPORTANT" | "CRITICAL";
 
 interface NotificationIntent {
   type: string;                      // template code, e.g. APPOINTMENT_REMINDER
-  recipient: { id: string; phone?: string; email?: string; deviceIds?: string[]; locale: "ar" | "en" };
+  recipient: { id: string; phone?: string; email?: string; deviceIds?: string[]; locale: "ar" | "en" | "fr" | "es" };  // 1.91.0: four languages; see "Languages" below
   params?: Record<string, string | number>;   // only keys the template declares
   severity: Severity;
   idempotencyKey: string;            // same key = same notification, never sent twice
@@ -104,6 +104,14 @@ registry.register({
 - SMS bodies are measured (`smsSegments`: GSM-7 160/153, UCS-2 70/67 per part). Over `smsMaxSegments` (template, else registry default 4) the attempt is `FAILED` `SMS_TOO_LONG`.
 - `registry.validate()` renders every channel in both locales with `sampleParams` and flags failures or identical ar/en output. Run it in the product's unit tests.
 - What an adapter receives is a `RenderedMessage`: `{ notificationId, channel, to, type, locale, body, severity, attempt, metadata }` where **`body` holds the channel payload** (`{text}`, `{subject,html,text}`, `{template|text}`, `{title,body,data}`, `{title,body,deepLink}`).
+
+## Languages (notify layer 1.8.0, contracts 1.91.0)
+
+- `recipient.locale` is `ar | en | fr | es` (additive: every older `ar` / `en` value is unchanged). Resolve the recipient's language with `resolveRecipientLocale({ account, device, acceptLanguage, market }, support)`. The language of the staff member who triggered the message is not an input; `intent.initiator.locale` is audit-only and never used for rendering.
+- A template is written in `ar` and `en`, and optionally `fr` and `es` (`simpleTemplate({ fr, es, review: { fr: "HUMAN_REVIEWED" } })`, or `localeReview` on a hand-written `TemplateDefinition`). A translation is used only when the environment's `LocaleSupport[lang].messaging` is on (service option `localeSupport`, default off for fr and es) AND its review status is `HUMAN_REVIEWED` or better (`MACHINE_DRAFT` is never sent). Otherwise the recipient gets English, then Arabic (`resolveTemplateLocale`); a message is never dropped for a language reason.
+- `TemplateDefinition.version` (integer, default 1) is stored: `AuditRecord.templateVersion`, `Attempt.templateVersion`, `RenderedMessage.templateVersion`. `AuditRecord.locale` is the language rendered; `requestedLocale` is present only when it differed.
+- Default push / in-app title is `Kiorly` (`كيورلي` in Arabic).
+- Compute `LocaleSupport` from the flags `platform.i18n_fr` / `platform.i18n_es` with `localeSupportFromFlags(isOn, { messaging?, indexable? })` (from `@kiorly/contracts/i18n`).
 
 ## PHI-free guard
 

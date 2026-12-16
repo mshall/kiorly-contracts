@@ -1,5 +1,7 @@
+import { DEFAULT_SUPPORT, type LocaleSupport } from "../i18n/registry.js";
 import { type AuditRecord, type AuditSink, maskAddress } from "./audit.js";
 import { evaluateGate, type PreferenceStore } from "./gate.js";
+import { resolveTemplateLocale } from "./locale.js";
 import { DEFAULT_ROUTING, planRoute, type RoutingPolicy } from "./routing.js";
 import { isDeliveredStatus, mergeStatus } from "./status.js";
 import { type Attempt, type DispatchState, type DispatchStore, MemoryDispatchStore } from "./store.js";
@@ -19,6 +21,11 @@ export interface NotificationServiceOptions {
   newId?: () => string;
   /** Default dedupe window when an intent gives `dedupe` without `windowMs` (24 h). */
   defaultDedupeWindowMs?: number;
+  /**
+   * Per-language rollout switches (1.91.0). Only `messaging` matters here. Default: ar and en on, fr and es off, so adopting 1.91.0 changes nothing
+   * until the environment enables a language AND a template has a reviewed translation in it.
+   */
+  localeSupport?: LocaleSupport;
 }
 
 export interface WebhookResult { verified: boolean; applied: number; ignored: number }
@@ -39,6 +46,7 @@ export class NotificationService {
   private readonly store: DispatchStore;
   private readonly newId: () => string;
   private readonly dedupeMs: number;
+  private readonly support: LocaleSupport;
 
   constructor(o: NotificationServiceOptions) {
     for (const a of o.adapters) this.adapters.set(a.channel, a);
@@ -50,6 +58,7 @@ export class NotificationService {
     this.store = o.store ?? new MemoryDispatchStore();
     this.newId = o.newId ?? (() => globalThis.crypto.randomUUID());
     this.dedupeMs = o.defaultDedupeWindowMs ?? DAY;
+    this.support = o.localeSupport ?? DEFAULT_SUPPORT;
   }
 
   /** Swap an adapter at runtime (tests, go-live wiring). */
@@ -222,7 +231,11 @@ export class NotificationService {
       if (gate.reason === "QUIET_HOURS") { a.deferredUntil = gate.until; return finish("QUEUED", "QUIET_HOURS"); }
       return finish("SKIPPED", gate.reason);
     }
-    const r = this.registry.render(intent.type, channel, intent.recipient.locale, intent.params ?? {});
+    // The recipient's language only (never intent.initiator.locale), reduced to what this template can render and the environment allows.
+    const lr = resolveTemplateLocale(def.localeReview, intent.recipient.locale, this.support);
+    a.locale = lr.locale;
+    a.templateVersion = def.version ?? 1;
+    const r = this.registry.render(intent.type, channel, lr.locale, intent.params ?? {});
     if (!r.ok) return finish("FAILED", r.reason, r.detail);
     if (channel === "WHATSAPP") {
       const b = r.body as { template?: unknown; text?: string };
@@ -233,7 +246,7 @@ export class NotificationService {
     }
     let anyOk = false; let err: string | undefined;
     for (const to of gate.addresses) {
-      const msg: RenderedMessage = { notificationId: state.id, channel, to, type: intent.type, locale: intent.recipient.locale, body: r.body as never, severity: intent.severity, attempt: a.n, ...(intent.metadata ? { metadata: intent.metadata } : {}) };
+      const msg: RenderedMessage = { notificationId: state.id, channel, to, type: intent.type, locale: lr.locale, requestedLocale: lr.requested, templateVersion: a.templateVersion, body: r.body as never, severity: intent.severity, attempt: a.n, ...(intent.metadata ? { metadata: intent.metadata } : {}) };
       try {
         const out = await adapter.send(msg);
         if (out.ok) { anyOk = true; if (out.providerRef) a.providerRefs.push(out.providerRef); } else err = out.error ?? "SEND_FAILED";
@@ -255,7 +268,9 @@ export class NotificationService {
       id: this.newId(), at: new Date(this.clock.now()).toISOString(), notificationId: state.id, idempotencyKey: state.idempotencyKey,
       intentType: i.type, severity: i.severity, recipientId: i.recipient.id,
       channel: intentLevel ? null : a.channel,
-      status: a.status, ...(a.reason ? { reason: a.reason } : {}), ...(a.detail ? { detail: a.detail } : {}), attempt: a.n, locale: i.recipient.locale,
+      status: a.status, ...(a.reason ? { reason: a.reason } : {}), ...(a.detail ? { detail: a.detail } : {}), attempt: a.n, locale: a.locale ?? i.recipient.locale,
+      ...(a.locale && a.locale !== i.recipient.locale ? { requestedLocale: i.recipient.locale } : {}),
+      ...(a.templateVersion !== undefined ? { templateVersion: a.templateVersion } : {}),
       ...(providerRef ? { providerRef } : {}), ...(addressMasked ? { addressMasked } : {}),
       ...(!intentLevel && this.adapters.get(a.channel) ? { mode: this.adapters.get(a.channel)!.mode } : {}),
       ...(a.deferredUntil !== undefined ? { deferredUntil: a.deferredUntil } : {}),

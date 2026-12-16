@@ -1,6 +1,8 @@
+import type { ReviewStatus } from "../i18n/fallback.js";
+import { localeDef } from "../i18n/registry.js";
+import { type TemplateLocaleReview, templateLocales } from "./locale.js";
 import { PhiGuard } from "./phi.js";
 import type { Channel, ChannelBodyMap, Locale, Purpose, Reason } from "./types.js";
-import { LOCALES } from "./types.js";
 
 export interface RenderContext {
   locale: Locale;
@@ -24,7 +26,18 @@ export interface TemplateDefinition {
   quietBypass?: boolean;
   /** Max SMS segments (overrides the service default). */
   smsMaxSegments?: number;
-  /** Per-channel renderers; each receives the locale (ar | en) and returns the channel body. */
+  /**
+   * Version of this template's text (integer >= 1, default 1). Stored with every attempt in the audit record so a sent message can be traced to the
+   * exact wording. Bump it whenever any language's text changes.
+   */
+  version?: number;
+  /**
+   * Review status of each non-source translation (1.91.0). ar and en are always available (SOURCE_APPROVED). A language that is not listed here is NOT
+   * available for this template and recipients fall back to the approved source language. Messaging needs HUMAN_REVIEWED or better, so a MACHINE_DRAFT
+   * entry is validated but never sent.
+   */
+  localeReview?: TemplateLocaleReview;
+  /** Per-channel renderers; each receives the locale (ar, en, fr or es; only languages the template has) and returns the channel body. */
   channels: ChannelRenderers;
   /** Sample params used by registry.validate() to prove every channel renders in both locales. */
   sampleParams?: Record<string, string | number>;
@@ -113,19 +126,29 @@ export class TemplateRegistry {
     return { ok: true, body };
   }
 
-  /** Dev/CI check: every registered channel renders in ar and en with the sample params. Returns problems (empty = ok). */
+  /** Version of a registered template (1 when it declares none), or undefined for an unknown type. */
+  versionOf(type: string): number | undefined {
+    const d = this.defs.get(type);
+    return d ? (d.version ?? 1) : undefined;
+  }
+
+  /** Dev/CI check: every registered channel renders in every language the template has (ar, en and any in localeReview) with the sample params. Returns problems (empty = ok). */
   validate(): string[] {
     const problems: string[] = [];
     for (const def of this.defs.values()) {
+      const v = def.version ?? 1;
+      if (!Number.isInteger(v) || v < 1) problems.push(`${def.type}: version must be an integer >= 1`);
+      const locales = templateLocales(def.localeReview);
       const params = def.sampleParams ?? Object.fromEntries(def.allowedParams.map((k) => [k, "x"]));
       for (const channel of Object.keys(def.channels) as Channel[]) {
-        const rendered: string[] = [];
-        for (const locale of LOCALES) {
+        const rendered = new Map<string, string>();
+        for (const locale of locales) {
           const r = this.render(def.type, channel, locale, params);
           if (!r.ok) problems.push(`${def.type}/${channel}/${locale}: ${r.reason}${r.detail ? ` (${r.detail})` : ""}`);
-          else rendered.push(JSON.stringify(r.body));
+          else rendered.set(locale, JSON.stringify(r.body));
         }
-        if (rendered.length === 2 && rendered[0] === rendered[1]) problems.push(`${def.type}/${channel}: ar and en render identically`);
+        const en = rendered.get("en");
+        for (const [locale, body] of rendered) if (locale !== "en" && body === en) problems.push(`${def.type}/${channel}: ${locale} and en render identically`);
       }
     }
     return problems;
@@ -137,7 +160,15 @@ export interface SimpleTemplateInput {
   purpose: Purpose;
   en: string;
   ar: string;
-  /** Default: the `{placeholders}` found in en and ar. */
+  /** French text (formal register). Optional; when given it is available only after `review.fr` reaches HUMAN_REVIEWED (default MACHINE_DRAFT). */
+  fr?: string;
+  /** Spanish text (usted). Same rules as `fr`. */
+  es?: string;
+  /** Review status of the optional translations. Default MACHINE_DRAFT for a language that has text. */
+  review?: { fr?: ReviewStatus; es?: ReviewStatus };
+  /** Template text version, default 1. */
+  version?: number;
+  /** Default: the `{placeholders}` found in every language given. */
   allowedParams?: readonly string[];
   requiredParams?: readonly string[];
   quietBypass?: boolean;
@@ -145,29 +176,33 @@ export interface SimpleTemplateInput {
   /** Channels to enable. Default SMS, PUSH, INAPP. */
   channels?: readonly Channel[];
   /** Email subject (ar/en). Default: the first 60 characters of the text. */
-  subject?: { en: string; ar: string };
+  subject?: { en: string; ar: string; fr?: string; es?: string };
   /** WhatsApp template name (enables the template form; otherwise free text only). */
   whatsappTemplate?: string;
   /** Push / in-app title. */
-  title?: { en: string; ar: string };
+  title?: { en: string; ar: string; fr?: string; es?: string };
   /** Deep link for push / in-app (placeholders allowed). */
   deepLink?: string;
   sampleParams?: Record<string, string | number>;
 }
 
 const placeholders = (s: string): string[] => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
+/** Brand name shown as the default push / in-app title. The Arabic form is the transliteration used across the platform. */
+export const DEFAULT_TITLE: Readonly<Record<Locale, string>> = Object.freeze({ ar: "كيورلي", en: "Kiorly", fr: "Kiorly", es: "Kiorly" });
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Build a TemplateDefinition from one ar/en text pair; the shape most reminders and receipts need. */
 export function simpleTemplate(i: SimpleTemplateInput): TemplateDefinition {
-  const allowed = i.allowedParams ?? [...new Set([...placeholders(i.en), ...placeholders(i.ar)])];
+  const texts: Partial<Record<Locale, string>> = { en: i.en, ar: i.ar, ...(i.fr !== undefined ? { fr: i.fr } : {}), ...(i.es !== undefined ? { es: i.es } : {}) };
+  const allowed = i.allowedParams ?? [...new Set(Object.values(texts).flatMap((t) => placeholders(t!)))];
   const channels = i.channels ?? ["SMS", "PUSH", "INAPP"];
-  const text = (c: RenderContext) => c.t(c.locale === "ar" ? i.ar : i.en);
-  const title = (c: RenderContext) => (i.title ? c.t(i.title[c.locale]) : c.locale === "ar" ? "كيوريكس" : "Kiorex");
+  const text = (c: RenderContext) => c.t(texts[c.locale] ?? i.en);
+  const title = (c: RenderContext) => (i.title ? c.t(i.title[c.locale] ?? i.title.en) : DEFAULT_TITLE[c.locale]);
+  const pick = (m: { en: string; ar: string; fr?: string; es?: string }, c: RenderContext) => c.t(m[c.locale] ?? m.en);
   const link = (c: RenderContext) => (i.deepLink ? c.t(i.deepLink) : undefined);
   const r: ChannelRenderers = {};
   if (channels.includes("SMS")) r.SMS = (c) => ({ text: text(c) });
-  if (channels.includes("EMAIL")) r.EMAIL = (c) => ({ subject: i.subject ? c.t(i.subject[c.locale]) : text(c).slice(0, 60), text: text(c), html: `<p dir="${c.locale === "ar" ? "rtl" : "ltr"}">${esc(text(c))}</p>` });
+  if (channels.includes("EMAIL")) r.EMAIL = (c) => ({ subject: i.subject ? pick(i.subject, c) : text(c).slice(0, 60), text: text(c), html: `<p dir="${localeDef(c.locale).dir}">${esc(text(c))}</p>` });
   if (channels.includes("WHATSAPP")) {
     r.WHATSAPP = (c) => i.whatsappTemplate
       ? { template: { name: i.whatsappTemplate, language: c.locale, vars: Object.fromEntries(allowed.map((k) => [k, String(c.params[k] ?? "")])) } }
@@ -178,5 +213,7 @@ export function simpleTemplate(i: SimpleTemplateInput): TemplateDefinition {
   return {
     type: i.type, purpose: i.purpose, allowedParams: allowed, requiredParams: i.requiredParams, quietBypass: i.quietBypass,
     smsMaxSegments: i.smsMaxSegments, channels: r, sampleParams: i.sampleParams,
+    ...(i.version !== undefined ? { version: i.version } : {}),
+    ...(i.fr !== undefined || i.es !== undefined ? { localeReview: { ...(i.fr !== undefined ? { fr: i.review?.fr ?? "MACHINE_DRAFT" } : {}), ...(i.es !== undefined ? { es: i.review?.es ?? "MACHINE_DRAFT" } : {}) } } : {}),
   };
 }

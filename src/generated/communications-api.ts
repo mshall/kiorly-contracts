@@ -207,7 +207,7 @@ export interface components {
              * @description Default: the recipient preference held by the hub, else the market default (ar for EG).
              * @enum {unknown}
              */
-            locale?: "ar" | "en";
+            locale?: "ar" | "en" | "fr" | "es";
             recipient: components["schemas"]["Recipient"];
             /** @description Typed template values (dates, times, organisation and professional names, amounts, opaque link tokens, the OTP code). Never clinical content: no results, findings, diagnoses or drug names. */
             variables?: {
@@ -386,7 +386,7 @@ export interface components {
             webPush?: components["schemas"]["Recipient"]["webPush"];
             firstName?: string;
             /** @enum {unknown} */
-            locale?: "ar" | "en";
+            locale?: "ar" | "en" | "fr" | "es";
             preferredChannels?: ("WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH")[];
         };
         /** @description A reply to a hub-sent message, forwarded ONLY to the product that sent it, by signed REST (contains contact data and free text; never an event). */

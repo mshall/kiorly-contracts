@@ -11,6 +11,7 @@ export * from "./bundles.js";
 export * from "./format.js";
 export * from "./pseudo.js";
 export * from "./coverage.js";
+export * from "./support.js";
 
 /** Version of the language contract itself (distinct from the package version). Bump the major only for a breaking change to ids or resolution order. */
 export const I18N_CONTRACT_VERSION = 1;

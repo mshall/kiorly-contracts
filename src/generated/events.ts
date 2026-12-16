@@ -3400,7 +3400,9 @@ export const EVENT_SCHEMAS = {
               "preferredLocale": {
                 "enum": [
                   "ar",
-                  "en"
+                  "en",
+                  "fr",
+                  "es"
                 ]
               }
             },
@@ -11027,7 +11029,9 @@ export const EVENT_SCHEMAS = {
           "locale": {
             "enum": [
               "ar",
-              "en"
+              "en",
+              "fr",
+              "es"
             ]
           },
           "templateKind": {
@@ -14742,7 +14746,9 @@ export const EVENT_SCHEMAS = {
           "locale": {
             "enum": [
               "ar",
-              "en"
+              "en",
+              "fr",
+              "es"
             ]
           },
           "recipientRef": {
@@ -27378,7 +27384,7 @@ export type PrescriptionPharmacyChosenData = { "prescriptionId": string; "encoun
 export type PrescriptionPharmacyChosenEvent = EventEnvelope<"PrescriptionPharmacyChosen", PrescriptionPharmacyChosenData>;
 export type PrescriptionSupersededData = { "prescriptionId": string; "supersededBy": string; "encounterId"?: string; "clinicId": string; "patientRef": string; "version": number; "supersededByVersion": number; "digestSha256"?: string; "supersededByDigestSha256"?: string; "reasonCode"?: "AMENDED" | "CORRECTED" | "OTHER"; "supersededAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type PrescriptionSupersededEvent = EventEnvelope<"PrescriptionSuperseded", PrescriptionSupersededData>;
-export type LabOrderPlacedData = { "orderId": string; "encounterId"?: string; "clinicId": string; "patientRef": string; "orderingClinicianId"?: string; "consentToken": string; "orderedAt": string; "appointmentId"?: string; "items": Array<{ "code"?: string; "nameEn": string; "nameAr"?: string; [k: string]: unknown }>; "notes"?: string; "preferredLabId"?: string; "aggregateType"?: string; "aggregateId"?: string; "originEdition"?: "CLINIC" | "NURSE"; "prescriberName"?: string; "identifiersChecked"?: Array<"fullName" | "dateOfBirth" | "phone" | "nationalId" | "externalId">; "patient"?: { "fullName": string; "dateOfBirth"?: string; "sex"?: "M" | "F" | "OTHER" | "UNKNOWN"; "phone"?: string; "preferredLocale"?: "ar" | "en"; [k: string]: unknown }; "nurseCollection"?: { "visitRef": string; "collectorRef": string; "collectorName"?: string; "collectedAt": string; "handedOverAt"?: string; "temperatureC"?: number; "samples": Array<{ "label": string; "specimenType": string; "container"?: string; [k: string]: unknown }>; [k: string]: unknown }; [k: string]: unknown };
+export type LabOrderPlacedData = { "orderId": string; "encounterId"?: string; "clinicId": string; "patientRef": string; "orderingClinicianId"?: string; "consentToken": string; "orderedAt": string; "appointmentId"?: string; "items": Array<{ "code"?: string; "nameEn": string; "nameAr"?: string; [k: string]: unknown }>; "notes"?: string; "preferredLabId"?: string; "aggregateType"?: string; "aggregateId"?: string; "originEdition"?: "CLINIC" | "NURSE"; "prescriberName"?: string; "identifiersChecked"?: Array<"fullName" | "dateOfBirth" | "phone" | "nationalId" | "externalId">; "patient"?: { "fullName": string; "dateOfBirth"?: string; "sex"?: "M" | "F" | "OTHER" | "UNKNOWN"; "phone"?: string; "preferredLocale"?: "ar" | "en" | "fr" | "es"; [k: string]: unknown }; "nurseCollection"?: { "visitRef": string; "collectorRef": string; "collectorName"?: string; "collectedAt": string; "handedOverAt"?: string; "temperatureC"?: number; "samples": Array<{ "label": string; "specimenType": string; "container"?: string; [k: string]: unknown }>; [k: string]: unknown }; [k: string]: unknown };
 export type LabOrderPlacedEvent = EventEnvelope<"LabOrderPlaced", LabOrderPlacedData>;
 export type OrderReadyData = { "orderId": string; "pharmacyId": string; "branchId"?: string; "readyAt": string; "pharmacistSignoff": { "userId": string; "signedAt": string; [k: string]: unknown }; [k: string]: unknown };
 export type OrderReadyEvent = EventEnvelope<"OrderReady", OrderReadyData>;
@@ -27558,7 +27564,7 @@ export type GrowthJourneyKilledData = { "journeyId": string; "version"?: number;
 export type GrowthJourneyKilledEvent = EventEnvelope<"GrowthJourneyKilled", GrowthJourneyKilledData>;
 export type MarketOnboardingStateChangedData = { "market": string; "from"?: string; "to": string; "at": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type MarketOnboardingStateChangedEvent = EventEnvelope<"MarketOnboardingStateChanged", MarketOnboardingStateChangedData>;
-export type SeoQualityGateFailedData = { "market": string; "pageKey": string; "locale": "ar" | "en"; "templateKind"?: string; "score"?: number; "failedChecks": Array<string>; "wouldNoindex"?: boolean; "at": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type SeoQualityGateFailedData = { "market": string; "pageKey": string; "locale": "ar" | "en" | "fr" | "es"; "templateKind"?: string; "score"?: number; "failedChecks": Array<string>; "wouldNoindex"?: boolean; "at": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type SeoQualityGateFailedEvent = EventEnvelope<"SeoQualityGateFailed", SeoQualityGateFailedData>;
 export type SeoVitalBudgetBreachedData = { "market": string; "templateKind": string; "metric": "lcpMs" | "inpMs" | "cls" | "tbtMs" | "perfScore"; "source": "LAB" | "FIELD"; "p75": number; "budget"?: number; "day": string; "targets"?: Array<string>; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type SeoVitalBudgetBreachedEvent = EventEnvelope<"SeoVitalBudgetBreached", SeoVitalBudgetBreachedData>;
@@ -27656,7 +27662,7 @@ export type PatientMigrationCompletedData = { "migrationId": string; "created": 
 export type PatientMigrationCompletedEvent = EventEnvelope<"PatientMigrationCompleted", PatientMigrationCompletedData>;
 export type HealthPassportRedeemedData = { "subjectRef": string; "jti": string; "purpose": string; "providerTenantId": string; "eventVersion": 1; "tenantId": string; "correlationId": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type HealthPassportRedeemedEvent = EventEnvelope<"HealthPassportRedeemed", HealthPassportRedeemedData>;
-export type CommunicationRequestedData = { "idempotencyKey": string; "orgId": string; "branchId"?: string; "market"?: string; "purpose": "OTP" | "ACCOUNT_SECURITY" | "APPOINTMENT_CONFIRMATION" | "APPOINTMENT_REMINDER" | "APPOINTMENT_CHANGE" | "WAITLIST_OFFER" | "RESULT_READY" | "ORDER_UPDATE" | "PRESCRIPTION_UPDATE" | "SAFETY_ALERT" | "STAFF_ALERT" | "RECEIPT" | "PAYMENT_REMINDER" | "REPORT_DELIVERY" | "FI_BRIEFING_DAILY" | "FI_BRIEFING_WEEKLY" | "RECALL_REMINDER" | "FAMILY_UPDATE" | "CONVERSATIONAL_REPLY" | "SUPPLIER_ORDER" | "REVIEW_INVITATION" | "MARKETING"; "templateKey": string; "templateVersion"?: number; "locale"?: "ar" | "en"; "recipientRef": string; "recipientKind": "PATIENT" | "GUARDIAN" | "FAMILY_MEMBER" | "STAFF" | "EXTERNAL_CLINICIAN" | "PROSPECT" | "SUPPLIER"; "subjectRef"?: string; "contactRef"?: string; "variables"?: Record<string, unknown>; "consentBasis": "TRANSACTIONAL" | "OPTED_IN" | "SECURITY" | "SAFETY" | "LEGAL_OBLIGATION"; "consentRef"?: string; "channels"?: Array<"WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH">; "notBefore"?: string; "expiresAt"?: string; "dedupeKey"?: string; "dedupeWindowSeconds"?: number; "deepLinkKind"?: "NONE" | "APPOINTMENT" | "RESULT" | "REPORT" | "ORDER" | "PRESCRIPTION" | "INVOICE" | "ALERT" | "CONVERSATION" | "ACCOUNT" | "SURVEY"; "deepLinkRef"?: string; "dryRun"?: boolean; "eventVersion": 1; "correlationId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type CommunicationRequestedData = { "idempotencyKey": string; "orgId": string; "branchId"?: string; "market"?: string; "purpose": "OTP" | "ACCOUNT_SECURITY" | "APPOINTMENT_CONFIRMATION" | "APPOINTMENT_REMINDER" | "APPOINTMENT_CHANGE" | "WAITLIST_OFFER" | "RESULT_READY" | "ORDER_UPDATE" | "PRESCRIPTION_UPDATE" | "SAFETY_ALERT" | "STAFF_ALERT" | "RECEIPT" | "PAYMENT_REMINDER" | "REPORT_DELIVERY" | "FI_BRIEFING_DAILY" | "FI_BRIEFING_WEEKLY" | "RECALL_REMINDER" | "FAMILY_UPDATE" | "CONVERSATIONAL_REPLY" | "SUPPLIER_ORDER" | "REVIEW_INVITATION" | "MARKETING"; "templateKey": string; "templateVersion"?: number; "locale"?: "ar" | "en" | "fr" | "es"; "recipientRef": string; "recipientKind": "PATIENT" | "GUARDIAN" | "FAMILY_MEMBER" | "STAFF" | "EXTERNAL_CLINICIAN" | "PROSPECT" | "SUPPLIER"; "subjectRef"?: string; "contactRef"?: string; "variables"?: Record<string, unknown>; "consentBasis": "TRANSACTIONAL" | "OPTED_IN" | "SECURITY" | "SAFETY" | "LEGAL_OBLIGATION"; "consentRef"?: string; "channels"?: Array<"WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH">; "notBefore"?: string; "expiresAt"?: string; "dedupeKey"?: string; "dedupeWindowSeconds"?: number; "deepLinkKind"?: "NONE" | "APPOINTMENT" | "RESULT" | "REPORT" | "ORDER" | "PRESCRIPTION" | "INVOICE" | "ALERT" | "CONVERSATION" | "ACCOUNT" | "SURVEY"; "deepLinkRef"?: string; "dryRun"?: boolean; "eventVersion": 1; "correlationId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type CommunicationRequestedEvent = EventEnvelope<"CommunicationRequested", CommunicationRequestedData>;
 export type CommunicationDeliveredData = { "communicationId": string; "idempotencyKey": string; "orgId": string; "recipientRef"?: string; "purpose": "OTP" | "ACCOUNT_SECURITY" | "APPOINTMENT_CONFIRMATION" | "APPOINTMENT_REMINDER" | "APPOINTMENT_CHANGE" | "WAITLIST_OFFER" | "RESULT_READY" | "ORDER_UPDATE" | "PRESCRIPTION_UPDATE" | "SAFETY_ALERT" | "STAFF_ALERT" | "RECEIPT" | "PAYMENT_REMINDER" | "REPORT_DELIVERY" | "FI_BRIEFING_DAILY" | "FI_BRIEFING_WEEKLY" | "RECALL_REMINDER" | "FAMILY_UPDATE" | "CONVERSATIONAL_REPLY" | "SUPPLIER_ORDER" | "REVIEW_INVITATION" | "MARKETING"; "channel": "WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH"; "attemptNo"?: number; "fallbackUsed"?: boolean; "deliveredAt": string; "eventVersion": 1; "correlationId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type CommunicationDeliveredEvent = EventEnvelope<"CommunicationDelivered", CommunicationDeliveredData>;

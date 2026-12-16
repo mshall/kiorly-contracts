@@ -20,7 +20,12 @@ export interface AuditRecord {
   detail?: string;
   /** 1-based attempt counter within the notification. */
   attempt: number;
+  /** Language the message was rendered in (the recipient's language unless it fell back). */
   locale: Locale;
+  /** Present only when the recipient's language differed from the rendered one (1.91.0). */
+  requestedLocale?: Locale;
+  /** Version of the template that was rendered (1.91.0). Absent on records written before rendering. */
+  templateVersion?: number;
   providerRef?: string;
   /** Masked address, for example `+201****567`, `a***@x.com`, `push:****`. */
   addressMasked?: string;
