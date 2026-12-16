@@ -19,7 +19,7 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "1.89.1";
+export const CONTRACTS_VERSION = "1.90.0";
 export * from "./reference-catalogue.js";
 export * from "./provider-onboarding.js";
 export type * as ProviderOnboardingApi from "./generated/provider-onboarding-api.js";
@@ -30,3 +30,5 @@ export type * as CommunicationsApi from "./generated/communications-api.js";
 export type * as ReferenceCatalogueApi from "./generated/reference-catalogue.js";
 export type * as KiorlyPayApi from "./generated/kiorly-pay-api.js";
 export * from "./identity-mapping.js";
+// 1.90.0: the shared four-language contract (also importable as @kiorly/contracts/i18n).
+export * as i18n from "./i18n/index.js";
