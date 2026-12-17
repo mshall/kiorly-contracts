@@ -6,6 +6,11 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 1.91.1 (patch, additive)
+
+### Added
+- Flags `clinic.enterprise_org`, `clinic.passport_portal_v1` and `clinic.passport_identity_v1` (kiorly-clinic, Launch-locked, global/market/org, default OFF). The Clinic already enforced them but they were missing from the catalogue, so super-admin Feature flags could not list or gate them. Enabling stays per organisation through the MFA step-up gate.
+
 ## 1.91.0 (minor, additive; registry publish deferred, consumers use the vendored tarball)
 
 Wave 1 package W1-CON-2 of programme KIORLY_I18N_FR_ES: rollout flags, additive wire widening to `ar | en | fr | es`, and a four-language notify layer (1.8.0). Arabic and English behave exactly as before; nothing in this release turns French or Spanish on.

@@ -5034,6 +5034,51 @@ export const FLAG_CATALOGUE = [
     "gateIds": [],
     "keyPattern": false,
     "note": "Programme KIORLY_I18N_FR_ES, contracts 1.91.0. Default OFF. Derive LocaleSupport with localeSupportFromFlags; the flag never enables messaging or indexing by itself. Catalogued as Launch-locked (the PLAN says Module) because the catalogue invariant derives a default-OFF code default only from launchLocked."
+  },
+  {
+    "key": "clinic.enterprise_org",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "Structure and policy writes answer 403; legacy Tenant→Clinic tree unchanged",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Enterprise organisation hierarchy, versioned policies, and deterministic approval hooks; OFF until enabled per organisation (Enterprise plan entitlement required)",
+    "keyPattern": false
+  },
+  {
+    "key": "clinic.passport_portal_v1",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "Passport front door actions answer 403 FEATURE_DISABLED; the public portal route answers 404",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Founder: PASSPORT_SCALE_01 front door (branded portal draft, check-in codes, patient inbox, activation invitations); OFF until enabled per organisation through the super-admin gate with MFA step-up",
+    "keyPattern": false
+  },
+  {
+    "key": "clinic.passport_identity_v1",
+    "product": "kiorly-clinic",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Launch-locked",
+    "whenOff": "Passport identity actions answer 403 FEATURE_DISABLED",
+    "dependsOn": [],
+    "launchLocked": true,
+    "gate": "Founder: PASSPORT_SCALE_01 identity (claim of an existing profile, two-person review, dispute/freeze/unlink, account recovery); OFF until enabled per organisation through the super-admin gate with MFA step-up",
+    "keyPattern": false
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5325,7 +5370,10 @@ export const FLAG_KEYS = [
   "clinic.migration_hub_v1",
   "clinic.free_forever_v1",
   "platform.i18n_fr",
-  "platform.i18n_es"
+  "platform.i18n_es",
+  "clinic.enterprise_org",
+  "clinic.passport_portal_v1",
+  "clinic.passport_identity_v1"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5618,6 +5666,9 @@ export const FLAGS = {
   CLINIC_FREE_FOREVER_V1: "clinic.free_forever_v1",
   PLATFORM_I18N_FR: "platform.i18n_fr",
   PLATFORM_I18N_ES: "platform.i18n_es",
+  CLINIC_ENTERPRISE_ORG: "clinic.enterprise_org",
+  CLINIC_PASSPORT_PORTAL_V1: "clinic.passport_portal_v1",
+  CLINIC_PASSPORT_IDENTITY_V1: "clinic.passport_identity_v1",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

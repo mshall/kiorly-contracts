@@ -5011,6 +5011,51 @@
       "gateIds": [],
       "keyPattern": false,
       "note": "Programme KIORLY_I18N_FR_ES, contracts 1.91.0. Default OFF. Derive LocaleSupport with localeSupportFromFlags; the flag never enables messaging or indexing by itself. Catalogued as Launch-locked (the PLAN says Module) because the catalogue invariant derives a default-OFF code default only from launchLocked."
+    },
+    {
+      "key": "clinic.enterprise_org",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Structure and policy writes answer 403; legacy Tenant\u2192Clinic tree unchanged",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Enterprise organisation hierarchy, versioned policies, and deterministic approval hooks; OFF until enabled per organisation (Enterprise plan entitlement required)",
+      "keyPattern": false
+    },
+    {
+      "key": "clinic.passport_portal_v1",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Passport front door actions answer 403 FEATURE_DISABLED; the public portal route answers 404",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Founder: PASSPORT_SCALE_01 front door (branded portal draft, check-in codes, patient inbox, activation invitations); OFF until enabled per organisation through the super-admin gate with MFA step-up",
+      "keyPattern": false
+    },
+    {
+      "key": "clinic.passport_identity_v1",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Passport identity actions answer 403 FEATURE_DISABLED",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Founder: PASSPORT_SCALE_01 identity (claim of an existing profile, two-person review, dispute/freeze/unlink, account recovery); OFF until enabled per organisation through the super-admin gate with MFA step-up",
+      "keyPattern": false
     }
   ]
 }
