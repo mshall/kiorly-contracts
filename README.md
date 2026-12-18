@@ -15,7 +15,7 @@ OpenAPI, event JSON Schemas, feature-flag catalogue, HMAC helpers and a typed Ty
 ![Status](https://img.shields.io/badge/status-active-3730A3)
 ![License](https://img.shields.io/badge/license-private-lightgrey)
 
-[Quick start](#quick-start) · [Diagrams](#how-it-fits) · [Contents](#whats-inside) · [Docs](#where-to-read-next) · [Ecosystem map](https://github.com/mshall/kiorex-workspace)
+[Quick start](#quick-start) · [Diagrams](#how-it-fits) · [Contents](#whats-inside) · [Docs](#where-to-read-next) · [Ecosystem map](https://github.com/mshall/kiorly-workspace)
 
 </div>
 
@@ -198,7 +198,7 @@ kiorly-contracts/
 | [docs/FLAGS.md](docs/FLAGS.md) | Flag catalogue |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [TEST_DATA.md](TEST_DATA.md) | Synthetic fixtures |
-| [Workspace README](https://github.com/mshall/kiorex-workspace) | Ecosystem map, ports, one-command start |
+| [Workspace README](https://github.com/mshall/kiorly-workspace) | Ecosystem map, ports, one-command start |
 
 ## Contributing
 
