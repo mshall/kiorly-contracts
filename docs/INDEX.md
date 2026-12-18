@@ -15,7 +15,7 @@
 | [../openapi/](../openapi) | Six OpenAPI 3 files (marketplace, control plane, webhooks, pharmacy, lab, partner intake) |
 | [../events/](../events) | JSON Schema 2020-12 per event + `examples/` |
 | [../flags/](../flags) | `catalogue.json`, `safety-never-flags.json` (ADR-025) |
-| [../consumer/](../consumer) | Kiorex consumer-driven contract of the Kiorly API |
+| [../consumer/](../consumer) | Kiorly marketplace consumer-driven contract of the Clinic API |
 
 Back to the [README](../README.md)
 - 1.14.0 `openapi/kiorex-reference-catalogue.v1.openapi.json` and `src/reference-catalogue.ts`: the signed reference catalogue feed (ADR-063).

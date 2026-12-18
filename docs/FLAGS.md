@@ -4,7 +4,7 @@ Snapshot of `flags/catalogue.json` (KX-08 section 09; default state **ON**). Rul
 
 | Key | Product | Class | Scopes | Depends on | Launch-locked | When OFF |
 |---|---|---|---|---|---|---|
-| `clinic.kiorex_listing` | kiorly-clinic | Module | global, market, org | `kiorex.marketplace` | no | Listings PAUSED on Kiorex; confirmed bookings honoured; booking link still works |
+| `clinic.kiorex_listing` | kiorly-clinic | Module | global, market, org | `kiorex.marketplace` | no | Listings PAUSED on Kiorly; confirmed bookings honoured; booking link still works |
 | `clinic.commission_settlement` | kiorly-clinic | Commercial | global, market | `clinic.kiorex_listing` | no | New commission charges stop; invoices = subscription only; confirmed charges still settle |
 | `clinic.kiorly_pay_deposits` | kiorly-clinic | Commercial | global, market, org |  | no | No new deposit requirements or links; existing deposits refund/convert per policy |
 | `clinic.kiorly_pay_gateway` | kiorly-clinic | Launch-locked | global, market, org |  | yes | New hosted-checkout invoice payments use the Clinic's existing gateway path; payments already made through Kiorly Pay stay serviceable |
@@ -45,7 +45,7 @@ Snapshot of `flags/catalogue.json` (KX-08 section 09; default state **ON**). Rul
 | `lab.module` | kiorly-lab | Module | global, market, org |  | no | No new sign-ups; existing tenants read-only with export |
 | `lab.analyzer_interfaces` | kiorly-lab | Integration | global, market, org | `lab.module` | no | Manual entry with dual control |
 | `lab.home_collection` | kiorly-lab | Module | global, market, org | `lab.module` | no | Walk-in collection only |
-| `lab.kiorex_bookings` | kiorly-lab | Module | global, market, org | `lab.module` | no | Not bookable from Kiorex |
+| `lab.kiorex_bookings` | kiorly-lab | Module | global, market, org | `lab.module` | no | Not bookable from Kiorly |
 | `market.<country>.live` | all | Launch-locked | global |  | yes (Market pack certification + local counsel) | Country hidden from sign-up and search; existing tenants unaffected |
 | `clinic.profession.physiotherapy` | kiorly-clinic | Module | global, market |  | no | No new physio sign-ups; existing physios keep working |
 | `clinic.home_visits` | kiorly-clinic | Launch-locked | global, market, org |  | yes (GHV1 + GHV2) | Home visit types hidden for new bookings; booked visits honoured |
@@ -57,12 +57,12 @@ Snapshot of `flags/catalogue.json` (KX-08 section 09; default state **ON**). Rul
 | `nurse.mar` | kiorly-nurse | Launch-locked | global, market, org |  | yes (GKN1) | Medication recorded as free text in the visit record |
 | `nurse.private_duty_shifts` | kiorly-nurse | Module | global, market, org | `nurse.edition` | no | Shift booking hidden |
 | `nurse.family_updates` | kiorly-nurse | Integration | global, market, org | `whatsapp_reminders` | no | No family messages |
-| `nurse.individual_kiorex_listing` | kiorly-nurse | Launch-locked | global, market | `kiorex.home_visits` | yes (GKN2) | Solo nurses not listed on Kiorex |
+| `nurse.individual_kiorex_listing` | kiorly-nurse | Launch-locked | global, market | `kiorex.home_visits` | yes (GKN2) | Solo nurses not listed on Kiorly |
 | `kiorex.home_visits` | kiorex | Launch-locked | global, market | `clinic.home_visits` | yes (GHV1 + GHV2) | Home filter hidden; booked home visits honoured |
 | `kiorex.category.physiotherapy` | kiorex | Launch-locked | global, market |  | yes (GPR1) | Physio providers not shown |
 | `kiorex.category.nursing` | kiorex | Module | global, market | `kiorex.home_visits`, `nurse.edition` | no | Home nursing not shown |
 | `kiorex.visit_tracking` | kiorex | Module | global, market | `kiorex.home_visits` | no | Status timeline without on-the-way updates |
-| `growth.provider_links` | kiorly-clinic | Module | global, market, org |  | no | No new links, QR codes or posters can be created; existing links keep resolving and counting; bookings through them stay provider-led and never carry a Kiorex fee |
+| `growth.provider_links` | kiorly-clinic | Module | global, market, org |  | no | No new links, QR codes or posters can be created; existing links keep resolving and counting; bookings through them stay provider-led and never carry a Kiorly fee |
 | `growth.attribution` | kiorex | Commercial | global, market |  | no | Every new booking is recorded UNATTRIBUTED and no acquisition block is sent; the CLINIC_LINK rule keeps working; stored decisions stay readable |
 | `growth.ssr_public_pages` | kiorex | Module | global, market |  | no | Public routes serve the single-page shell with noindex; sitemaps are empty; existing URLs keep redirecting |
 | `growth.seo_landing_pages` | kiorex | Module | global, market | `growth.ssr_public_pages` | no | Specialty, city and district pages answer 404 with noindex; doctor and clinic pages are unaffected |
@@ -77,7 +77,7 @@ Snapshot of `flags/catalogue.json` (KX-08 section 09; default state **ON**). Rul
 | `growth.experiments` | kiorex | Module | global, market | `growth.analytics_visitor` | no | All visitors get the control experience; assignments are not written |
 | `growth.integrations.<kind>` | kiorex | Integration | global, market |  | no | That growth integration (ads spend pull, search console, store listing metrics) stops syncing; stored aggregates stay |
 | `dental.enabled` | kiorly-dental | Launch-locked | global, market, org |  | yes (GDN1) | Dental engine hidden for new use; existing dental records, charts, plans and invoices stay readable and exportable |
-| `dental.marketplace` | kiorly-dental | Launch-locked | global, market | `kiorex.marketplace`, `dental.enabled` | yes (GDN2) | Dental services not shown on the Kiorex listing; booked dental appointments honoured; the clinic keeps its single listing |
+| `dental.marketplace` | kiorly-dental | Launch-locked | global, market | `kiorex.marketplace`, `dental.enabled` | yes (GDN2) | Dental services not shown on the Kiorly listing; booked dental appointments honoured; the clinic keeps its single listing |
 | `dental.imaging` | kiorly-dental | Launch-locked | global, market, org | `dental.enabled` | yes (GDN1) | New dental imaging requests hidden; existing requests and reports stay readable |
 | `dental.lab_work_orders` | kiorly-dental | Launch-locked | global, market, org | `dental.enabled` | yes (GDN1) | New dental lab work orders cannot be created; existing work orders stay readable and finish their lifecycle |
 | `dental.staff_app` | kiorly-dental | Launch-locked | global, market, org | `dental.enabled` | yes (GDN1) | Dental screens hidden in the Kiorly staff app; records stay readable on the web |
