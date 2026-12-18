@@ -1,13 +1,13 @@
-# Kiorex contracts: fixtures and dev defaults (DEV ONLY)
+# Kiorly contracts: fixtures and dev defaults (DEV ONLY)
 
 > **DEV ONLY / synthetic.** This repo **seeds nothing and runs no service**: it is the versioned contract package (`@kiorly/contracts` 1.6.0: OpenAPI, event JSON Schemas, flag catalogue, HMAC helpers, TS SDK). Its "demo data" is a set of example payloads and shared fixtures that the real seeds of the other repos must agree on. Workspace index: [../DEMO_DATA.md](../DEMO_DATA.md) · shared tables: [../TEST_DATA.md](../TEST_DATA.md) · repo note: [TEST_DATA.md](TEST_DATA.md).
 > Checked on 21 Nov 2026: `npm test` passes (5 files, 116 tests).
 
 ## 1. What this demo is for
 
-* A single source of truth for the demo cast and the demo marketplace bookings, so Kiorly Clinic and Kiorex mirror each other.
+* A single source of truth for the demo cast and the demo marketplace bookings, so Kiorly Clinic and the Kiorly marketplace mirror each other.
 * Example event payloads and request bodies you can paste into a contract test, a mock server or `curl` to see what a producer emits and what a consumer must accept.
-* The dev-only HMAC registrations the local stack uses between Kiorex and its partners.
+* The dev-only HMAC registrations the local stack uses between the Kiorly marketplace and its partners.
 
 ## 2. Run
 
@@ -25,7 +25,7 @@ Nothing to seed and no reset. To see the fixtures live, run the workspace seeds 
 | File | What it holds | Consumed by (byte-identical copies: edit all together) |
 |---|---|---|
 | `fixtures/demo-personas.json` | 35 shared personas = every account of the Passport seed (`+201000000001/2/99`, patients `+201000001001..1013`, org members `+201000002001..2005`, Nurse cast `+201000003001..3011`, ops `+201000009001..9003`), each with `phone`, `sub` (`01HZKXD...`), `nameEn`, `nameAr`, `gender`, `role`, `otp: "000000"` | seeds' persona lists; Passport `config/seed-users.json` is the source (same 35 users, same phones and subs) |
-| `fixtures/demo-marketplace-bookings.json` | the **28** marketplace bookings `mk01..mk28` with doctor, patient phone, day offset, Kiorex and Kiorly status and deposit state: COMPLETED 11, CONFIRMED 10, CANCELLED 3, NO_SHOW 1, CHECKED_IN 1, PENDING_CLINIC 1, HELD 1; deposits PAID 8, NONE 8, RELEASED 7, REFUNDED 3, FORFEITED 1, REQUIRED 1 | clinics-management `apps/api/prisma/demo/` (as appointments `demo_mk_<key>`), kiorex-platform `apps/api/prisma/demo/` (as `demo_bk_<key>`) |
+| `fixtures/demo-marketplace-bookings.json` | the **28** marketplace bookings `mk01..mk28` with doctor, patient phone, day offset, marketplace and Clinic status and deposit state: COMPLETED 11, CONFIRMED 10, CANCELLED 3, NO_SHOW 1, CHECKED_IN 1, PENDING_CLINIC 1, HELD 1; deposits PAID 8, NONE 8, RELEASED 7, REFUNDED 3, FORFEITED 1, REQUIRED 1 | clinics-management `apps/api/prisma/demo/` (as appointments `demo_mk_<key>`), kiorex-platform `apps/api/prisma/demo/` (as `demo_bk_<key>`) |
 | `fixtures/demo-nurse-lab.json` | the KNLAB01 spec: 4 nurse-collected orders `demo_lo_nl1..4` (released / awaiting validation / in transit / refused by the lab) | clinics-management, kiorex-platform, kiorly-lab (`src/seed/`): four copies |
 | `fixtures/marketplace-v1.2-home-visit.json` | request/response examples for providers, slots, hold with address, OUT_OF_COVERAGE 422, care-plan request | contract tests (`openapi-drift.test.ts`) |
 | `fixtures/nurse-lab-handoff-v1.6.json` | a nurse -> lab hand-off envelope (eventId, type, aggregate, data, target) | contract tests |
@@ -42,7 +42,7 @@ Nothing to seed and no reset. To see the fixtures live, run the workspace seeds 
 
 **CT3. Sign a request and send it to the running Kiorly API.** In Node: `signKiorlyRequest({clientKey:'kx_dev_client', clientSecret:'kx_dev_secret_change_me', method:'GET', path:'/marketplace/v1/providers', body:''})`, then `fetch('http://localhost:3010/marketplace/v1/providers', {headers})`. *Expected:* **200** with the provider list (verified 21 Nov 2026; note the marketplace API is at `/marketplace/v1`, not under `/api/v1`). A tampered path, body or timestamp is refused (401).
 
-**CT4. Fixture parity with the seeds.** Compare the bookings file with the seeded data: Kiorex `demo_bk_mk01..mk28` vs Kiorly `demo_mk_mk01..mk28` (same doctor, day offset, status). *Expected:* identical keys; the only known difference is `mk28` (HELD in the fixture, EXPIRED after the hold time in the live DB).
+**CT4. Fixture parity with the seeds.** Compare the bookings file with the seeded data: marketplace `demo_bk_mk01..mk28` vs Clinic `demo_mk_mk01..mk28` (same doctor, day offset, status). *Expected:* identical keys; the only known difference is `mk28` (HELD in the fixture, EXPIRED after the hold time in the live DB).
 
 **CT5. Flag evaluation.** `evaluateFlag(snapshot, FLAGS.KIOREX_MARKETPLACE, {market:'EG', orgId})` with a snapshot where the flag is OFF -> `featureDisabledBody` gives `403 FEATURE_DISABLED {key, scope}`; with `null` snapshot the code default applies (fail-static). Safety controls are never flags (`flags/safety-never-flags.json`).
 

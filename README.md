@@ -4,7 +4,7 @@
 
 # @kiorly/contracts
 
-**The single source of truth for everything that crosses a product boundary in Kiorex v2.**
+**The single source of truth for everything that crosses a product boundary in Kiorly v2.**
 OpenAPI, event JSON Schemas, feature-flag catalogue, HMAC helpers and a typed TypeScript SDK.
 
 ![Node](https://img.shields.io/badge/node-%3E%3D26.13-3730A3?logo=node.js&logoColor=white)
@@ -15,7 +15,7 @@ OpenAPI, event JSON Schemas, feature-flag catalogue, HMAC helpers and a typed Ty
 ![Status](https://img.shields.io/badge/status-active-3730A3)
 ![License](https://img.shields.io/badge/license-private-lightgrey)
 
-[Quick start](#quick-start) · [Diagrams](#how-it-fits) · [Contents](#whats-inside) · [Docs](#where-to-read-next) · [Ecosystem map](https://github.com/mshall/kiorex-workspace)
+[Quick start](#quick-start) · [Diagrams](#how-it-fits) · [Contents](#whats-inside) · [Docs](#where-to-read-next) · [Ecosystem map](https://github.com/mshall/kiorly-workspace)
 
 </div>
 
@@ -26,7 +26,7 @@ OpenAPI, event JSON Schemas, feature-flag catalogue, HMAC helpers and a typed Ty
 
 ## What and why
 
-Kiorex v2 is several products (Kiorex marketplace, Kiorex Passport, Kiorly Clinic, Pharmacy, Lab) built in separate repositories. They never share a database and never import each other's source. Instead they speak **signed HTTP and webhooks** whose shapes are defined here, once, and versioned. This repo is that shared language: producers validate what they send, consumers validate what they receive, and CI on both sides fails when a contract drifts (KX-09, ADR-023..025).
+Kiorly v2 is several products (Kiorly marketplace, Kiorly Passport, Kiorly Clinic, Pharmacy, Lab) built in separate repositories. They never share a database and never import each other's source. Instead they speak **signed HTTP and webhooks** whose shapes are defined here, once, and versioned. This repo is that shared language: producers validate what they send, consumers validate what they receive, and CI on both sides fails when a contract drifts (KX-09, ADR-023..025).
 
 <img src="docs/assets/contracts-overview.svg" alt="Producers feed kiorly-contracts, consumers import it" width="100%">
 
@@ -99,13 +99,13 @@ flowchart TD
 | Path | What | Status |
 |---|---|---|
 | `openapi/kiorly-marketplace.v1.openapi.json` | Kiorly Clinic marketplace API (Kiorly stays the producer) | :white_check_mark: 1.6.0 (contracts 1.12.0: `KIOREX_WHATSAPP`, pay-link entry, `modalities`; 1.5.0 `lt`, link registry lookup) |
-| `consumer/kiorex-consumer-contract.json` | Kiorex's consumer-driven expectations of that API | :white_check_mark: |
+| `consumer/kiorex-consumer-contract.json` | The Kiorly marketplace's consumer-driven expectations of that API | :white_check_mark: |
 | `openapi/kiorex-control-plane.v1.openapi.json` | Flag snapshot (HMAC, ETag/304), `flag.changed` push, universal `403 FEATURE_DISABLED` | :white_check_mark: 1.0.0 |
-| `openapi/kiorex-webhooks.v1.openapi.json` | Kiorly to Kiorex receiver, PSP webhook shape, OIDC back-channel logout | :white_check_mark: 1.1.0 |
-| `openapi/kiorly-pharmacy.v1.openapi.json` | Kiorex to Pharmacy machine API | :construction: draft, reconciled with the running service |
+| `openapi/kiorex-webhooks.v1.openapi.json` | Kiorly marketplace to Clinic receiver, PSP webhook shape, OIDC back-channel logout | :white_check_mark: 1.1.0 |
+| `openapi/kiorly-pharmacy.v1.openapi.json` | Kiorly marketplace to Pharmacy machine API | :construction: draft, reconciled with the running service |
 | `openapi/kiorex-partner-intake.v1.openapi.json` | Partner connection intake + status poll (enrolment code, issued intake key, rate limits) | :white_check_mark: 1.0.0 (contracts 1.9.0) |
 | `openapi/kiorex-growth.v1.openapi.json` | Growth engine public surface: touch, canonical events, evidence read, market bootstrap (consent-gated, PHI-free) | draft 1.0.0 (contracts 1.10.0) |
-| `openapi/kiorly-lab.v1.openapi.json` | Kiorex to Lab machine API (incl. nurse sample custody) | :construction: draft 0.3.0 |
+| `openapi/kiorly-lab.v1.openapi.json` | Kiorly marketplace to Lab machine API (incl. nurse sample custody) | :construction: draft 0.3.0 |
 | `events/*.schema.json` + `examples/` | Envelope plus one schema per event | :white_check_mark: |
 | `flags/catalogue.json`, `flags/safety-never-flags.json` | KX-08 flag catalogue; ADR-025 never-a-flag list | :white_check_mark: |
 | `fixtures/` | Example JSON for Rev 2.3 events and personas (tested, not shipped) | :test_tube: |
@@ -198,7 +198,7 @@ kiorly-contracts/
 | [docs/FLAGS.md](docs/FLAGS.md) | Flag catalogue |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [TEST_DATA.md](TEST_DATA.md) | Synthetic fixtures |
-| [Workspace README](https://github.com/mshall/kiorex-workspace) | Ecosystem map, ports, one-command start |
+| [Workspace README](https://github.com/mshall/kiorly-workspace) | Ecosystem map, ports, one-command start |
 
 ## Contributing
 
@@ -211,10 +211,10 @@ kiorly-contracts/
 | **HMAC** | Keyed hash signature on a request or webhook |
 | **Outbox** | Transactional table that guarantees an event is delivered at least once |
 | **Envelope** | Common wrapper for all events (`eventId`, `type`, `occurredAt`, `data`) |
-| **Control plane** | Kiorex super admin that owns feature flags |
+| **Control plane** | Kiorly super admin that owns feature flags |
 | **Launch-locked** | Flag that is effective only after a human records gate evidence |
 
-<div align="center"><sub>Private repository. Part of <a href="../README.md">Kiorex v2</a>.</sub></div>
+<div align="center"><sub>Private repository. Part of <a href="../README.md">Kiorly v2</a>.</sub></div>
 
 
 ---

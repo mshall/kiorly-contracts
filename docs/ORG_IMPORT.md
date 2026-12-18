@@ -1,8 +1,8 @@
-# Org onboarding import (DRAFT, additive, Kiorex → Kiorly Clinic)
+# Org onboarding import (DRAFT, additive, Kiorly marketplace → Clinic)
 
-Status: **draft**, not in the OpenAPI document and not published. The Clinic receiver is built (clinics-management, branch `kiorex`: `apps/api/src/marketplace/kiorex-import.*`). Source of truth for the Kiorex side: `kiorex-platform/Docs/ORG_ONBOARDING_IMPORT.md`.
+Status: **draft**, not in the OpenAPI document and not published. The Clinic receiver is built (clinics-management, branch `kiorex`: `apps/api/src/marketplace/kiorex-import.*`). Source of truth for the marketplace side: `kiorex-platform/Docs/ORG_ONBOARDING_IMPORT.md`.
 
-HMAC-signed like every Kiorex → Kiorly call (KX-09 §02). The integration client additionally needs the **`ONBOARDING_IMPORT`** scope (403 `IMPORT_SCOPE_REQUIRED` otherwise); `MARKETPLACE` alone is not enough.
+HMAC-signed like every marketplace → Clinic call (KX-09 §02). The integration client additionally needs the **`ONBOARDING_IMPORT`** scope (403 `IMPORT_SCOPE_REQUIRED` otherwise); `MARKETPLACE` alone is not enough.
 
 ## POST /marketplace/v1/imports/{batchId}/records
 ```json
