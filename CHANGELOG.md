@@ -6,6 +6,10 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.0.1
+
+- `clinic.migration_hub_v1` is ENABLED by default (founder decision, 21 Dec 2026): class Commercial, no launch lock, no gate. Scopes unchanged (global, market, org).
+
 ## 2.0.0 (MAJOR, BREAKING: legacy brand spelling removed from every wire name)
 
 Founder rule (12 Dec 2026): Kiorly names only; nothing old is accepted and there is no alias window. Every wire enum value, header, flag key, product value, OpenAPI file name, schema `$id` host and exported identifier that carried the retired brand word now carries `Kiorly`. Spelling only: every flag keeps its class, scopes, launch lock, default, dependencies and gate (verified entry by entry against 1.91.1), and no field, path shape or enum membership changed. Producers and consumers MUST upgrade together; a 1.x peer and a 2.0.0 peer will reject each other's wire values (that is intended).
