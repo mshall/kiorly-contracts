@@ -1,15 +1,15 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorly Radiology partner API (Kiorex marketplace)",
+    "title": "Kiorly Radiology partner API (Kiorly marketplace)",
     "version": "1.0.0",
     "x-status": "draft",
-    "description": "G-XP-01 decision 2a-A (contracts 1.35.0). Kiorly Radiology publishes this API for Kiorex only: facilities and modalities, services, available slots, book, cancel and booking status. It mirrors the Kiorex ImagingPort. Authentication (decision 2b-A): a Kiorex Passport client-credentials access token (RS256 JWT) checked against the Passport JWKS for issuer, audience `kiorly-radiology`, grant, allow-listed client and scope; no other credential is accepted and an unconfigured centre answers 503 (fail closed). Behind the launch-locked flag `radiology.partner_api` (default off) per organisation. Ids and closed codes only: no patient names, contacts or clinical text in either direction; the patient is the per-centre Kiorex reference (Passport link), never the Passport subject. Booking needs a referral the centre received through its inbox (RadiologyReferralIssued relayed by Kiorex) and the patient's consent token. 1.36.0 (additive): referral relay into the centre's inbox (scope radiology.partner.inbox) and read-through of released reports for a linked patient (scope radiology.partner.reports). 1.39.0 (additive): optional facility licence evidence on Facility (facility licence and radiation licence numbers and their validity dates), exactly as the centre recorded it; Kiorly does not verify it with a regulator. Absent when not recorded."
+    "description": "G-XP-01 decision 2a-A (contracts 1.35.0). Kiorly Radiology publishes this API for Kiorly only: facilities and modalities, services, available slots, book, cancel and booking status. It mirrors the Kiorly ImagingPort. Authentication (decision 2b-A): a Kiorly Passport client-credentials access token (RS256 JWT) checked against the Passport JWKS for issuer, audience `kiorly-radiology`, grant, allow-listed client and scope; no other credential is accepted and an unconfigured centre answers 503 (fail closed). Behind the launch-locked flag `radiology.partner_api` (default off) per organisation. Ids and closed codes only: no patient names, contacts or clinical text in either direction; the patient is the per-centre Kiorly reference (Passport link), never the Passport subject. Booking needs a referral the centre received through its inbox (RadiologyReferralIssued relayed by Kiorly) and the patient's consent token. 1.36.0 (additive): referral relay into the centre's inbox (scope radiology.partner.inbox) and read-through of released reports for a linked patient (scope radiology.partner.reports). 1.39.0 (additive): optional facility licence evidence on Facility (facility licence and radiation licence numbers and their validity dates), exactly as the centre recorded it; Kiorly does not verify it with a regulator. Absent when not recorded."
   },
   "servers": [
     {
       "url": "https://radiology.example/partner/v1",
-      "description": "per-centre host; registered in Kiorex partner registration, never typed in code"
+      "description": "per-centre host; registered in Kiorly partner registration, never typed in code"
     }
   ],
   "paths": {
@@ -373,7 +373,7 @@
     "/partner/v1/bookings/{sourceRef}": {
       "get": {
         "operationId": "partnerBookingStatus",
-        "summary": "Booking status by the Kiorex reference",
+        "summary": "Booking status by the Kiorly reference",
         "security": [
           {
             "passportClientCredentials": [
@@ -614,7 +614,7 @@
         }
       }
     },
-    "/partner/v1/patients/{kiorexPatientRef}/reports": {
+    "/partner/v1/patients/{kiorlyPatientRef}/reports": {
       "get": {
         "operationId": "partnerPatientReports",
         "summary": "Released reports of a patient linked by this reference in the facility's organisation. An unknown reference answers [] (never reveals which references exist).",
@@ -627,7 +627,7 @@
         ],
         "parameters": [
           {
-            "name": "kiorexPatientRef",
+            "name": "kiorlyPatientRef",
             "in": "path",
             "required": true,
             "schema": {
@@ -704,7 +704,7 @@
         }
       }
     },
-    "/partner/v1/patients/{kiorexPatientRef}/reports/{reportId}": {
+    "/partner/v1/patients/{kiorlyPatientRef}/reports/{reportId}": {
       "get": {
         "operationId": "partnerPatientReport",
         "summary": "The sealed document of one released report of that patient",
@@ -717,7 +717,7 @@
         ],
         "parameters": [
           {
-            "name": "kiorexPatientRef",
+            "name": "kiorlyPatientRef",
             "in": "path",
             "required": true,
             "schema": {
@@ -806,7 +806,7 @@
     "securitySchemes": {
       "passportClientCredentials": {
         "type": "oauth2",
-        "description": "Kiorex Passport client-credentials grant. Access token: RS256 JWT, iss = the configured Passport issuer, aud contains `kiorly-radiology`, client_id on the centre's allow-list, `scope` a space-separated string. Verified against `<issuer>/jwks`.",
+        "description": "Kiorly Passport client-credentials grant. Access token: RS256 JWT, iss = the configured Passport issuer, aud contains `kiorly-radiology`, client_id on the centre's allow-list, `scope` a space-separated string. Verified against `<issuer>/jwks`.",
         "flows": {
           "clientCredentials": {
             "tokenUrl": "https://passport.example/token",
@@ -1034,7 +1034,7 @@
       "BookingRequest": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Booking request from Kiorex",
+        "description": "Booking request from Kiorly",
         "required": [
           "sourceRef",
           "facilityId",
@@ -1047,7 +1047,7 @@
           "sourceRef": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_.:-]{1,80}$",
-            "description": "Kiorex booking id; idempotency key"
+            "description": "Kiorly booking id; idempotency key"
           },
           "facilityId": {
             "type": "string",
@@ -1068,14 +1068,14 @@
             "additionalProperties": false,
             "description": "The patient as the centre knows them",
             "required": [
-              "kiorexPatientRef"
+              "kiorlyPatientRef"
             ],
             "properties": {
-              "kiorexPatientRef": {
+              "kiorlyPatientRef": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 128,
-                "description": "Per-centre Kiorex patient reference (Passport link). Never the Passport subject."
+                "description": "Per-centre Kiorly patient reference (Passport link). Never the Passport subject."
               }
             }
           },
@@ -1256,7 +1256,7 @@
       "RelayRequest": {
         "type": "object",
         "additionalProperties": false,
-        "description": "A contract event relayed by Kiorex",
+        "description": "A contract event relayed by Kiorly",
         "required": [
           "organizationId",
           "source",
@@ -1269,7 +1269,7 @@
             "maxLength": 128
           },
           "source": {
-            "const": "kiorex"
+            "const": "kiorly"
           },
           "event": {
             "type": "object",
@@ -1375,7 +1375,7 @@
       "ReportRead": {
         "type": "object",
         "additionalProperties": false,
-        "description": "The sealed report document for the patient's own read-through; no name, date of birth or contact (Kiorex shows its own profile)",
+        "description": "The sealed report document for the patient's own read-through; no name, date of birth or contact (Kiorly shows its own profile)",
         "required": [
           "document",
           "imagesAvailable"

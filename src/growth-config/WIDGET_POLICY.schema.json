@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/WIDGET_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/WIDGET_POLICY.schema.json",
   "title": "Growth config: WIDGET_POLICY",
   "description": "Embed and SDK policy (ARCH section 11, ADR-044). Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
   "type": "object",
@@ -37,7 +37,7 @@
     "embedHost": {
       "type": "string",
       "pattern": "^https://[a-z0-9.-]+$",
-      "description": "Widget origin, e.g. https://book.kiorex.com (NEEDS_HUMAN)."
+      "description": "Widget origin, e.g. https://book.kiorly.com (NEEDS_HUMAN)."
     },
     "sdkCacheSeconds": {
       "type": "integer",

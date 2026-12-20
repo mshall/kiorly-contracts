@@ -23,7 +23,7 @@
   ],
   "supportedOperatingModes": [
     "KIORLY_STANDALONE",
-    "KIOREX_MARKETPLACE",
+    "KIORLY_MARKETPLACE",
     "COMBINED"
   ],
   "documents": [
@@ -105,7 +105,7 @@
       "kind": "BANK_OWNERSHIP",
       "required": true,
       "operatingModes": [
-        "KIOREX_MARKETPLACE",
+        "KIORLY_MARKETPLACE",
         "COMBINED"
       ]
     }

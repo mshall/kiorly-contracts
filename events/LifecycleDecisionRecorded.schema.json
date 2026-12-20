@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/LifecycleDecisionRecorded.schema.json",
+  "$id": "https://contracts.kiorly.com/events/LifecycleDecisionRecorded.schema.json",
   "title": "LifecycleDecisionRecorded",
   "description": "INTERNAL. Aggregate counters of lifecycle send decisions for one journey step and day: counts only, never a person, a phone number, a message body or any health data (1.12.0).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

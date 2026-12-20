@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/LabOrderCreated.schema.json",
+  "$id": "https://contracts.kiorly.com/events/LabOrderCreated.schema.json",
   "title": "LabOrderCreated",
-  "description": "Kiorly Lab created an order that came from Kiorex (KIOREX_BOOKING) or Kiorly Clinic (KIORLY_CLINIC). Not emitted for walk-in or referring-doctor orders. Draft (NH-LB-025).",
+  "description": "Kiorly Lab created an order that came from Kiorly (KIORLY_BOOKING) or Kiorly Clinic (KIORLY_CLINIC). Not emitted for walk-in or referring-doctor orders. Draft (NH-LB-025).",
   "x-producer": "kiorly-lab",
   "x-status": "v2-draft",
   "allOf": [
@@ -31,7 +31,7 @@
         },
         "source": {
           "enum": [
-            "KIOREX_BOOKING",
+            "KIORLY_BOOKING",
             "KIORLY_CLINIC"
           ]
         },

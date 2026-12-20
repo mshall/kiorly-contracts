@@ -10,7 +10,7 @@ const json = (p: string) => JSON.parse(readFileSync(new URL(`../${p}`, import.me
 const spec = json("openapi/kiorly-pay.v1.openapi.json");
 
 describe("1.46.0 (additive) and 1.47.0 (aligned with the served API): Kiorly Pay product payment API and payment events", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(4[6-9]|[5-9]\d|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(4[6-9]|[5-9]\d|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
 
   it("the committed OpenAPI equals the generator output (no drift)", () => {
     expect(spec).toEqual(JSON.parse(JSON.stringify(buildKiorlyPayOpenApi(spec.info["x-contracts-version"]))));
@@ -18,7 +18,7 @@ describe("1.46.0 (additive) and 1.47.0 (aligned with the served API): Kiorly Pay
 
   it("base path, product-key HMAC security, unique operation ids, Idempotency-Key required on every mutating call", () => {
     expect(spec.servers[0].url).toBe("/api/v1/kiorly-pay/v1");
-    expect(spec.components.securitySchemes.productKeyHmac.name).toBe("X-Kiorex-Product-Key");
+    expect(spec.components.securitySchemes.productKeyHmac.name).toBe("X-Kiorly-Product-Key");
     const ids: string[] = [];
     for (const [path, item] of Object.entries<any>(spec.paths)) for (const [method, op] of Object.entries<any>(item)) {
       ids.push(op.operationId);
@@ -55,9 +55,9 @@ describe("1.46.0 (additive) and 1.47.0 (aligned with the served API): Kiorly Pay
     expect(v("Refund")({ id: "rf_1", paymentId: "pi_1", amountMinor: 500, status: "SUCCEEDED" })).toBe(true);
     expect(v("PaymentLink")({ id: "pl_1", url: "https://pay.test/l/1", qr: { kind: "LINK", content: "https://pay.test/l/1" }, expiresAt: "2026-12-05T10:00:00Z", status: "CANCELLED", amount: { amountMinor: 500, currency: "EGP" }, subject: { type: "invoice", id: "inv_1" }, paymentId: "pi_1" })).toBe(true);
     expect(v("CreatePaymentLinkRequest")({ merchantRef: { orgId: "o" }, subject: { type: "invoice", id: "i" }, amount: { amountMinor: 1, currency: "EGP" }, expiresInSec: 299 })).toBe(false);
-    const charge = { orgId: "o", customer: { kiorexPatientRef: "kxpr_01" }, amount: { amountMinor: 1, currency: "EGP" }, initiator: "MIT", subject: { type: "renewal", id: "r1" } };
+    const charge = { orgId: "o", customer: { kiorlyPatientRef: "kxpr_01" }, amount: { amountMinor: 1, currency: "EGP" }, initiator: "MIT", subject: { type: "renewal", id: "r1" } };
     expect(v("ChargeSavedMethodRequest")(charge)).toBe(true);
-    expect(v("ChargeSavedMethodRequest")({ ...charge, customer: { kiorexPatientRef: "kxpr_01", orgRef: "org_2" } })).toBe(false);
+    expect(v("ChargeSavedMethodRequest")({ ...charge, customer: { kiorlyPatientRef: "kxpr_01", orgRef: "org_2" } })).toBe(false);
     expect(v("ChargeSavedMethodRequest")({ ...charge, customer: { ownerRef: "x" } })).toBe(false);
     expect(v("SavedMethodList")({ savedMethods: [{ id: "sm_1", methodFamily: "card", brand: "visa", last4: "4242", expMonth: 12, expYear: 2029, mitAllowed: true, status: "ACTIVE", createdAt: "2026-12-04T00:00:00Z" }] })).toBe(true);
     expect(ERROR_CODES_BY_STATUS[503]).toEqual(["PAY_ENVIRONMENT_REFUSED"]); expect(ERROR_CODES_BY_STATUS[422]).toContain("MERCHANT_AMBIGUOUS");

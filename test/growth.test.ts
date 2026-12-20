@@ -15,13 +15,13 @@ const vectors = readJson("fixtures/growth-v1.10/vectors.json");
 const examples = readJson("fixtures/growth-v1.10/acquisition-examples.json");
 const baseline = readJson("test/growth-baseline-1.9.0.json");
 const market = readJson("openapi/kiorly-marketplace.v1.openapi.json");
-const growth = readJson("openapi/kiorex-growth.v1.openapi.json");
+const growth = readJson("openapi/kiorly-growth.v1.openapi.json");
 const cat = readJson("flags/catalogue.json");
 
 describe("1.10.0 growth contract is an additive minor", () => {
   it("version (the 1.11.0 minor only adds to it, see test/link-registry-1.11.test.ts)", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(readJson("package.json").version).toMatch(/^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(readJson("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
     expect(market.info.version).toMatch(/^1\.[567]\.\d+$/);
   });
 
@@ -75,7 +75,7 @@ describe("acquisition block (ARCH section 6.7)", () => {
     const props = post.requestBody.content["application/json"].schema.properties;
     expect(props.acquisition).toEqual({ $ref: "#/components/schemas/AcquisitionBlock" });
     expect(post.requestBody.content["application/json"].schema.required ?? []).not.toContain("acquisition");
-    expect(props.channel.enum.slice(0, 2)).toEqual(["MARKETPLACE", "CLINIC_LINK"]); // 1.12.0 only appends KIOREX_WHATSAPP
+    expect(props.channel.enum.slice(0, 2)).toEqual(["MARKETPLACE", "CLINIC_LINK"]); // 1.12.0 only appends KIORLY_WHATSAPP
     expect(market.components.schemas.AcquisitionError.properties.code.enum).toEqual(["ACQUISITION_BLOCK_INVALID", "ACQUISITION_EVIDENCE_HASH_INVALID"]);
     expect(market.components.schemas.AcquisitionBlock.required).toEqual(["origin", "decisionId", "policyVersion", "reason", "evidenceHash"]);
   });
@@ -143,10 +143,10 @@ describe("growth events", () => {
     expect(validateEvent(t as EventType, ex).valid).toBe(true);
     expect(readJson(`fixtures/events-v2.4/${t}.json`)).toEqual(ex);
   });
-  it("producers: Clinic emits CommissionAdjusted and ReferralLinkCreated, Kiorex the rest", () => {
+  it("producers: Clinic emits CommissionAdjusted and ReferralLinkCreated, Kiorly the rest", () => {
     expect(EVENT_META.CommissionAdjusted.producer).toBe("kiorly-clinic");
     expect(EVENT_META.ReferralLinkCreated.producer).toBe("kiorly-clinic");
-    for (const t of ["PatientConsentUpdated", "AttributionAssigned", "PatientAcquisitionRecorded"]) expect(EVENT_META[t as EventType].producer).toBe("kiorex");
+    for (const t of ["PatientConsentUpdated", "AttributionAssigned", "PatientAcquisitionRecorded"]) expect(EVENT_META[t as EventType].producer).toBe("kiorly");
   });
   it("CommissionAdjusted rejects a malformed amount; PatientConsentUpdated needs a text version", () => {
     const ca = readJson("events/examples/CommissionAdjusted.example.json");
@@ -191,7 +191,7 @@ describe("growth names and codes", () => {
     expect(Object.keys(GROWTH_ERROR_STATUS).sort()).toEqual([...GROWTH_ERROR_CODES].sort());
     expect(new Set(GROWTH_ERROR_CODES).size).toBe(GROWTH_ERROR_CODES.length);
   });
-  it("kiorex-growth OpenAPI: public touch, events and bootstrap, unique operationIds, OFF contract documented", () => {
+  it("kiorly-growth OpenAPI: public touch, events and bootstrap, unique operationIds, OFF contract documented", () => {
     expect(Object.keys(growth.paths)).toEqual(expect.arrayContaining(["/bootstrap", "/growth/v1/events", "/growth/v1/evidence/{bookingId}", "/growth/v1/touch"])); // 1.12.0 (growth 1.1.0) only adds paths: see test/growth-1.12.test.ts
     const ids = Object.values<any>(growth.paths).flatMap((p) => Object.values<any>(p).map((o) => o.operationId));
     expect(new Set(ids).size).toBe(ids.length);
@@ -222,8 +222,8 @@ describe("growth names and codes", () => {
 describe("growth config schemas (ARCH section 16)", () => {
   const GOOD: Record<string, any> = {
     ATTRIBUTION_POLICY: { providerTouchWindowDays: 30, patientReferralWindowDays: 30, campaignClickWindowDays: 7, campaignViewWindowHours: 0, visitorKeyMaxDays: 180, newPatientLookbackMonths: 24, touchEvidenceRetentionMonths: 25, unlinkedTouchRetentionMonths: 13, minDwellMsForProviderTouch: 1000, ltTokenTtlMinutes: 30, precedence: "PROVIDER_FIRST", allowOfflineEvidence: false },
-    SEO: { canonicalHost: "https://kiorex.com", locales: ["ar", "en"], defaultLocale: "ar", minLiveProviders: 3, minUniqueBlocks: 3, maxSiblingSimilarityPercent: 70, sitemapShardSize: 10000, edgeCacheSeconds: 300, staleWhileRevalidateSeconds: 3600, delistedGoneAfterDays: 30, reviewMarkupEnabled: true, districtPagesEnabled: true },
-    WIDGET_POLICY: { maxOriginsPerOrg: 10, allowLocalhostOrigins: false, sessionTokenTtlSeconds: 900, maxActiveHoldsPerPhone: 3, maxActiveHoldsPerIpHash: 5, embedHost: "https://book.kiorex.com", sdkCacheSeconds: 31536000 },
+    SEO: { canonicalHost: "https://kiorly.com", locales: ["ar", "en"], defaultLocale: "ar", minLiveProviders: 3, minUniqueBlocks: 3, maxSiblingSimilarityPercent: 70, sitemapShardSize: 10000, edgeCacheSeconds: 300, staleWhileRevalidateSeconds: 3600, delistedGoneAfterDays: 30, reviewMarkupEnabled: true, districtPagesEnabled: true },
+    WIDGET_POLICY: { maxOriginsPerOrg: 10, allowLocalhostOrigins: false, sessionTokenTtlSeconds: 900, maxActiveHoldsPerPhone: 3, maxActiveHoldsPerIpHash: 5, embedHost: "https://book.kiorly.com", sdkCacheSeconds: 31536000 },
     CONSENT_DEFAULTS: { regimeId: "pdpl-eg-v0", quietHoursStart: "21:00", quietHoursEnd: "09:00", quietHoursTimezone: "Africa/Cairo", maxMarketingPerDay: 1, maxMarketingPerWeek: 3, withdrawalPropagationSeconds: 60, bannerEqualWeight: true, textVersionIds: { analytics: "TODO_NEEDS_HUMAN_v0", marketing: "TODO_NEEDS_HUMAN_v0" } },
     MARKET_GROWTH: { market: "EG", currency: "EGP", phoneCode: "+20", locales: ["ar", "en"], canonicalSegment: "eg", bookingLinkBaseUrl: "https://kiorly.link", qrEnabled: true, marketingLicenceConfirmed: false, integrations: { search_console: false }, whatsappPhoneNumberIdRef: null, dataCell: "frankfurt" },
   };
@@ -262,8 +262,8 @@ describe("growth config schemas (ARCH section 16)", () => {
 });
 
 describe("growth flags (ADR-023/024/025)", () => {
-  const GROWTH = ["growth.provider_links", "growth.attribution", "growth.ssr_public_pages", "growth.seo_landing_pages", "growth.widgets", "growth.deep_links", "growth.analytics_visitor", "growth.marketing_messaging", "growth.campaigns", "growth.patient_referral", "growth.rewards", "kiorex.whatsapp_ai_assistant", "growth.experiments", "growth.integrations.<kind>"];
-  const LOCKED = ["growth.analytics_visitor", "growth.marketing_messaging", "growth.patient_referral", "growth.rewards", "kiorex.whatsapp_ai_assistant"];
+  const GROWTH = ["growth.provider_links", "growth.attribution", "growth.ssr_public_pages", "growth.seo_landing_pages", "growth.widgets", "growth.deep_links", "growth.analytics_visitor", "growth.marketing_messaging", "growth.campaigns", "growth.patient_referral", "growth.rewards", "kiorly.whatsapp_ai_assistant", "growth.experiments", "growth.integrations.<kind>"];
+  const LOCKED = ["growth.analytics_visitor", "growth.marketing_messaging", "growth.patient_referral", "growth.rewards", "kiorly.whatsapp_ai_assistant"];
   const by = (k: string) => cat.flags.find((f: any) => f.key === k);
   it.each(GROWTH)("%s is in the catalogue with scopes, whenOff text and a PROPOSED_DEFAULT note", (k) => {
     const f = by(k);

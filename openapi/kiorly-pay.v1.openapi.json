@@ -4,12 +4,12 @@
     "title": "Kiorly Pay product payment API",
     "version": "1.0.0",
     "x-contracts-version": "1.52.0",
-    "description": "The only way products (Kiorex marketplace, Clinic, Nurse, Pharmacy, Lab, Radiology, Dental, staff app) take payments. Owned by the Kiorly Pay orchestration core in kiorex-platform. Products send a merchant reference, a subject, an amount in integer minor units and a method family; they never name a provider or hold provider credentials. Fulfil only on SUCCEEDED (or AUTHORIZED with MANUAL capture) as returned by this API or the PaymentIntentStatusChanged event; never on a redirect return. Typed client: @kiorex/pay-contract/client."
+    "description": "The only way products (Kiorly marketplace, Clinic, Nurse, Pharmacy, Lab, Radiology, Dental, staff app) take payments. Owned by the Kiorly Pay orchestration core in kiorly-platform. Products send a merchant reference, a subject, an amount in integer minor units and a method family; they never name a provider or hold provider credentials. Fulfil only on SUCCEEDED (or AUTHORIZED with MANUAL capture) as returned by this API or the PaymentIntentStatusChanged event; never on a redirect return. Typed client: @kiorly/pay-contract/client."
   },
   "servers": [
     {
       "url": "/api/v1/kiorly-pay/v1",
-      "description": "Relative to the Kiorex API origin (global prefix api/v1)"
+      "description": "Relative to the Kiorly API origin (global prefix api/v1)"
     }
   ],
   "security": [
@@ -1022,14 +1022,14 @@
             "description": "Organisation the caller acts for (checked against the product key scope: 403 MERCHANT_SCOPE)."
           },
           {
-            "name": "kiorexPatientRef",
+            "name": "kiorlyPatientRef",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
               "pattern": "^kxpr_[A-Za-z0-9_.:-]{1,115}$"
             },
-            "description": "Exactly one of kiorexPatientRef or payerOrgRef."
+            "description": "Exactly one of kiorlyPatientRef or payerOrgRef."
           },
           {
             "name": "payerOrgRef",
@@ -1737,7 +1737,7 @@
       "productKeyHmac": {
         "type": "apiKey",
         "in": "header",
-        "name": "X-Kiorex-Product-Key",
+        "name": "X-Kiorly-Product-Key",
         "description": "Product key plus X-Kiorly-Timestamp (unix ms, +/-5 min), X-Kiorly-Nonce (single use) and X-Kiorly-Signature = base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))). Sign with signControlPlaneRequest; PATH includes /api/v1/kiorly-pay/v1."
       }
     },
@@ -2330,7 +2330,7 @@
                 "type": "null"
               }
             ],
-            "description": "Any standard checkout action; the server validates it with validateCheckoutAction (@kiorex/pay-contract) before storing it."
+            "description": "Any standard checkout action; the server validates it with validateCheckoutAction (@kiorly/pay-contract) before storing it."
           },
           "attempts": {
             "type": "array",
@@ -2549,7 +2549,7 @@
         "additionalProperties": false,
         "description": "Who the saved method belongs to: a patient (Passport subject, active grant required) or the organisation billed (SaaS model C). Exactly one.",
         "properties": {
-          "kiorexPatientRef": {
+          "kiorlyPatientRef": {
             "type": "string",
             "pattern": "^kxpr_[A-Za-z0-9_.:-]{1,115}$"
           },
@@ -2561,7 +2561,7 @@
         "oneOf": [
           {
             "required": [
-              "kiorexPatientRef"
+              "kiorlyPatientRef"
             ]
           },
           {

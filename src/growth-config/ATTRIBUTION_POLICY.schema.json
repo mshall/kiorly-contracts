@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/ATTRIBUTION_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/ATTRIBUTION_POLICY.schema.json",
   "title": "Growth config: ATTRIBUTION_POLICY",
   "description": "Windows and precedence of the deterministic attribution function (ARCH section 6.3). Changes need effectiveFrom >= now + 7 days and a provider announcement. Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
   "type": "object",

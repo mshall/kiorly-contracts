@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/AssistantConversationEscalated.schema.json",
+  "$id": "https://contracts.kiorly.com/events/AssistantConversationEscalated.schema.json",
   "title": "AssistantConversationEscalated",
   "description": "INTERNAL. The WhatsApp assistant handed a conversation to a human (emergency wording, repeated misunderstanding, patient request or budget breaker). Reason code only: no message text, no phone number (1.12.0).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

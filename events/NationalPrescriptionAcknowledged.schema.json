@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/NationalPrescriptionAcknowledged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/NationalPrescriptionAcknowledged.schema.json",
   "title": "NationalPrescriptionAcknowledged",
   "description": "The national gateway acknowledged a submission. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
   "x-producer": "kiorly-platform",

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://contracts.kiorex.com/identity/identity-mapping.v1.schema.json",
+  "$id": "https://contracts.kiorly.com/identity/identity-mapping.v1.schema.json",
   "title": "LocalIdentityRecord",
   "type": "object",
   "additionalProperties": false,

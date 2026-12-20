@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/RECOMMENDATION_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/RECOMMENDATION_POLICY.schema.json",
   "title": "Growth config: RECOMMENDATION_POLICY",
   "description": "Thresholds of the rule-based growth recommendations (GRW-P3-E). Aggregates only; k never below 10. Reporting and proposals only: a recommendation changes nothing by itself. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

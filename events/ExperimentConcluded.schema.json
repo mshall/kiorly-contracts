@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/ExperimentConcluded.schema.json",
+  "$id": "https://contracts.kiorly.com/events/ExperimentConcluded.schema.json",
   "title": "ExperimentConcluded",
-  "description": "INTERNAL (Kiorex outbox only). An experiment reached a verdict. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). An experiment reached a verdict. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

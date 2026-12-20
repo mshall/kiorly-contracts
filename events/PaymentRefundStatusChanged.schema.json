@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/PaymentRefundStatusChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/PaymentRefundStatusChanged.schema.json",
   "title": "PaymentRefundStatusChanged",
   "description": "A Kiorly Pay refund changed status. The refund always runs on the original provider and provider account. UNKNOWN means it is being resolved with the provider. Additive in 1.46.0 (Kiorly Pay WS1).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -71,7 +71,7 @@
                 "RADIOLOGY",
                 "DENTAL",
                 "NURSE",
-                "KIOREX"
+                "KIORLY"
               ]
             },
             "orgId": {

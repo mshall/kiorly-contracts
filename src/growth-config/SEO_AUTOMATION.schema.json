@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/SEO_AUTOMATION.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/SEO_AUTOMATION.schema.json",
   "title": "Growth config: SEO_AUTOMATION",
   "description": "SEO quality gate, internal-link planner and Core Web Vitals budgets (GRW-P3-F). autoNoindex is false by default: a failed gate raises an ops item and SeoQualityGateFailed but never changes a page until a human switched it on (maker-checker). Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

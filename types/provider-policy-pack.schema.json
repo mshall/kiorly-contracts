@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/schemas/provider-policy-pack.schema.json",
+  "$id": "https://contracts.kiorly.com/schemas/provider-policy-pack.schema.json",
   "title": "ProviderPolicyPack",
   "description": "Provider onboarding policy for one market (contracts 1.72.0, OB-02). Data, not code: a pack change is a new version. A market without a pack fails closed (no onboarding).",
   "type": "object",
@@ -72,7 +72,7 @@
       "items": {
         "enum": [
           "KIORLY_STANDALONE",
-          "KIOREX_MARKETPLACE",
+          "KIORLY_MARKETPLACE",
           "COMBINED"
         ]
       }
@@ -133,7 +133,7 @@
             "items": {
               "enum": [
                 "KIORLY_STANDALONE",
-                "KIOREX_MARKETPLACE",
+                "KIORLY_MARKETPLACE",
                 "COMBINED"
               ]
             }

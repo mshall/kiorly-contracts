@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/session.revoked.schema.json",
+  "$id": "https://contracts.kiorly.com/events/session.revoked.schema.json",
   "title": "session.revoked",
   "description": "Back-channel logout (KA05): revoke the product sessions bound to this sub and/or sid.",
-  "x-producer": "kiorex-account",
+  "x-producer": "kiorly-account",
   "x-status": "v2-draft",
   "allOf": [
     {

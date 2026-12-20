@@ -11,9 +11,9 @@ describe("corporate programme contracts", () => {
     expect(validateEvent(t, ex).valid).toBe(true);
     expect(Object.keys(ex.data).join(" ")).not.toMatch(/\bname\b|phone|email|\bsub\b|patient|national|booking|provider|specialty|diagnos/i);
   });
-  it("the lead event comes from the Clinic and the two account events stay Kiorex-internal", () => {
+  it("the lead event comes from the Clinic and the two account events stay Kiorly-internal", () => {
     expect(readJson("events/CorporateLeadReferred.schema.json")["x-producer"]).toBe("kiorly-clinic");
-    for (const t of ["CorporateAccountCreated", "CorporateCodeRedeemed"]) expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorex");
+    for (const t of ["CorporateAccountCreated", "CorporateCodeRedeemed"]) expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorly");
   });
   it("the lead event refuses a contact name, phone or e-mail field shape beyond the opaque reference", () => {
     const ex = readJson("events/examples/CorporateLeadReferred.example.json");
@@ -22,7 +22,7 @@ describe("corporate programme contracts", () => {
   });
   it("growth.corporate is launch-locked, market scoped, OFF-safe and documents whenOff", () => {
     const f = FLAG_CATALOGUE.find((x) => x.key === "growth.corporate")!;
-    expect(f).toMatchObject({ launchLocked: true, class: "Launch-locked", product: "kiorex" });
+    expect(f).toMatchObject({ launchLocked: true, class: "Launch-locked", product: "kiorly" });
     expect(f.whenOff.length).toBeGreaterThan(20);
     expect(f.scopes).toContain("market");
   });

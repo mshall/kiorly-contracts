@@ -19,7 +19,7 @@ Generated from `events/index.json` and `flags/catalogue.json` (documentation sna
 | `COMMISSION_CHARGE_REVERSED` | kiorly-clinic | Appointment | emitted |  | [COMMISSION_CHARGE_REVERSED.schema.json](../events/COMMISSION_CHARGE_REVERSED.schema.json) |
 | `COMMISSION_CHARGE_STATUS_CHANGED` | kiorly-clinic | Appointment | emitted |  | [COMMISSION_CHARGE_STATUS_CHANGED.schema.json](../events/COMMISSION_CHARGE_STATUS_CHANGED.schema.json) |
 | `REVIEW_INVITATION_ELIGIBLE` | kiorly-clinic | Appointment | emitted |  | [REVIEW_INVITATION_ELIGIBLE.schema.json](../events/REVIEW_INVITATION_ELIGIBLE.schema.json) |
-| `REVIEW_REPLY_POSTED` | kiorly-clinic | KiorexReview | emitted |  | [REVIEW_REPLY_POSTED.schema.json](../events/REVIEW_REPLY_POSTED.schema.json) |
+| `REVIEW_REPLY_POSTED` | kiorly-clinic | KiorlyReview | emitted |  | [REVIEW_REPLY_POSTED.schema.json](../events/REVIEW_REPLY_POSTED.schema.json) |
 | `MARKETPLACE_BOOKING_CONFIRM_TIMEOUT` | kiorly-clinic | Appointment | kiorly-extra |  | [MARKETPLACE_BOOKING_CONFIRM_TIMEOUT.schema.json](../events/MARKETPLACE_BOOKING_CONFIRM_TIMEOUT.schema.json) |
 | `VISIT_SUMMARY_SHARED` | kiorly-clinic | Encounter | kiorly-extra |  | [VISIT_SUMMARY_SHARED.schema.json](../events/VISIT_SUMMARY_SHARED.schema.json) |
 | `PRESCRIPTION_SHARED` | kiorly-clinic | Encounter | kiorly-extra |  | [PRESCRIPTION_SHARED.schema.json](../events/PRESCRIPTION_SHARED.schema.json) |
@@ -38,12 +38,12 @@ Generated from `events/index.json` and `flags/catalogue.json` (documentation sna
 | `LabReportCorrected` | kiorly-lab | LabReport | v2-draft |  | [LabReportCorrected.schema.json](../events/LabReportCorrected.schema.json) |
 | `LabInvoiceIssued` | kiorly-lab | Invoice | v2-draft |  | [LabInvoiceIssued.schema.json](../events/LabInvoiceIssued.schema.json) |
 | `LabPaymentRecorded` | kiorly-lab | Payment | v2-draft |  | [LabPaymentRecorded.schema.json](../events/LabPaymentRecorded.schema.json) |
-| `subject.deleted` | kiorex-account | Subject | v2-draft |  | [subject.deleted.schema.json](../events/subject.deleted.schema.json) |
-| `session.revoked` | kiorex-account | Session | v2-draft |  | [session.revoked.schema.json](../events/session.revoked.schema.json) |
-| `guardian.link.changed` | kiorex-account | GuardianLink | v2-draft |  | [guardian.link.changed.schema.json](../events/guardian.link.changed.schema.json) |
-| `membership.changed` | kiorex-account | Membership | v2-draft |  | [membership.changed.schema.json](../events/membership.changed.schema.json) |
-| `account.merged` | kiorex-account | Account | v2-draft |  | [account.merged.schema.json](../events/account.merged.schema.json) |
-| `flag.changed` | kiorex-control-plane | Flag | v2-draft |  | [flag.changed.schema.json](../events/flag.changed.schema.json) |
+| `subject.deleted` | kiorly-account | Subject | v2-draft |  | [subject.deleted.schema.json](../events/subject.deleted.schema.json) |
+| `session.revoked` | kiorly-account | Session | v2-draft |  | [session.revoked.schema.json](../events/session.revoked.schema.json) |
+| `guardian.link.changed` | kiorly-account | GuardianLink | v2-draft |  | [guardian.link.changed.schema.json](../events/guardian.link.changed.schema.json) |
+| `membership.changed` | kiorly-account | Membership | v2-draft |  | [membership.changed.schema.json](../events/membership.changed.schema.json) |
+| `account.merged` | kiorly-account | Account | v2-draft |  | [account.merged.schema.json](../events/account.merged.schema.json) |
+| `flag.changed` | kiorly-control-plane | Flag | v2-draft |  | [flag.changed.schema.json](../events/flag.changed.schema.json) |
 | `HOME_VISIT_ASSIGNED` | kiorly-clinic | Appointment | v2-draft |  | [HOME_VISIT_ASSIGNED.schema.json](../events/HOME_VISIT_ASSIGNED.schema.json) |
 | `HOME_VISIT_EN_ROUTE` | kiorly-clinic | Appointment | v2-draft |  | [HOME_VISIT_EN_ROUTE.schema.json](../events/HOME_VISIT_EN_ROUTE.schema.json) |
 | `HOME_VISIT_ABORTED_UNSAFE` | kiorly-clinic | Appointment | v2-draft |  | [HOME_VISIT_ABORTED_UNSAFE.schema.json](../events/HOME_VISIT_ABORTED_UNSAFE.schema.json) |
@@ -53,14 +53,14 @@ Generated from `events/index.json` and `flags/catalogue.json` (documentation sna
 | `ReferralIssued` | kiorly-clinic | Referral | v2-draft |  | [ReferralIssued.schema.json](../events/ReferralIssued.schema.json) |
 | `MedicationOrderShared` | kiorly-clinic | DoctorOrder | v2-draft |  | [MedicationOrderShared.schema.json](../events/MedicationOrderShared.schema.json) |
 | `CommissionAdjusted` | kiorly-clinic | Appointment | v2-draft |  | [CommissionAdjusted.schema.json](../events/CommissionAdjusted.schema.json) |
-| `PatientConsentUpdated` | kiorex | PatientConsent | v2-draft |  | [PatientConsentUpdated.schema.json](../events/PatientConsentUpdated.schema.json) |
-| `AttributionAssigned` | kiorex | BookingIntent | v2-draft |  | [AttributionAssigned.schema.json](../events/AttributionAssigned.schema.json) |
-| `PatientAcquisitionRecorded` | kiorex | PatientProfile | v2-draft |  | [PatientAcquisitionRecorded.schema.json](../events/PatientAcquisitionRecorded.schema.json) |
+| `PatientConsentUpdated` | kiorly | PatientConsent | v2-draft |  | [PatientConsentUpdated.schema.json](../events/PatientConsentUpdated.schema.json) |
+| `AttributionAssigned` | kiorly | BookingIntent | v2-draft |  | [AttributionAssigned.schema.json](../events/AttributionAssigned.schema.json) |
+| `PatientAcquisitionRecorded` | kiorly | PatientProfile | v2-draft |  | [PatientAcquisitionRecorded.schema.json](../events/PatientAcquisitionRecorded.schema.json) |
 | `ReferralLinkCreated` | kiorly-clinic | ProviderReferralLink | v2-draft |  | [ReferralLinkCreated.schema.json](../events/ReferralLinkCreated.schema.json) |
 | `CommunicationRequested` | kiorly-products | CommunicationRequest | v2-draft |  | [CommunicationRequested.schema.json](../events/CommunicationRequested.schema.json) |
-| `CommunicationDelivered` | kiorex | Communication | v2-draft |  | [CommunicationDelivered.schema.json](../events/CommunicationDelivered.schema.json) |
-| `CommunicationRead` | kiorex | Communication | v2-draft |  | [CommunicationRead.schema.json](../events/CommunicationRead.schema.json) |
-| `CommunicationFailed` | kiorex | Communication | v2-draft |  | [CommunicationFailed.schema.json](../events/CommunicationFailed.schema.json) |
-| `CommunicationOptOutRecorded` | kiorex | CommunicationPreference | v2-draft |  | [CommunicationOptOutRecorded.schema.json](../events/CommunicationOptOutRecorded.schema.json) |
+| `CommunicationDelivered` | kiorly | Communication | v2-draft |  | [CommunicationDelivered.schema.json](../events/CommunicationDelivered.schema.json) |
+| `CommunicationRead` | kiorly | Communication | v2-draft |  | [CommunicationRead.schema.json](../events/CommunicationRead.schema.json) |
+| `CommunicationFailed` | kiorly | Communication | v2-draft |  | [CommunicationFailed.schema.json](../events/CommunicationFailed.schema.json) |
+| `CommunicationOptOutRecorded` | kiorly | CommunicationPreference | v2-draft |  | [CommunicationOptOutRecorded.schema.json](../events/CommunicationOptOutRecorded.schema.json) |
 
 Back to the [README](../README.md) · [Docs index](INDEX.md)

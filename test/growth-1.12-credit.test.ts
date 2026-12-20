@@ -6,7 +6,7 @@ import { readJson } from "./helpers.js";
 
 const vec = readJson("fixtures/credit-ledger-vectors.json");
 const market = readJson("openapi/kiorly-marketplace.v1.openapi.json");
-const growth = readJson("openapi/kiorex-growth.v1.openapi.json");
+const growth = readJson("openapi/kiorly-growth.v1.openapi.json");
 
 describe("1.12.0 Rev 2.6 amendment: patient credit, provider credit and sponsored promotions", () => {
   const NEW = ["RefundDestinationChosen", "RewardRestored", "GoodwillGranted", "ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "PROVIDER_PROMOTION_UPDATED", "PromotionReviewDecided", "SponsoredDiscountReserved", "SponsoredDiscountDebited", "SponsoredDiscountReleased", "SponsoredDiscountReversed"];
@@ -16,8 +16,8 @@ describe("1.12.0 Rev 2.6 amendment: patient credit, provider credit and sponsore
     expect(validateEvent(t, ex).valid).toBe(true);
     expect(Object.keys(ex.data).join(" ")).not.toMatch(/name|phone|email|\bsub\b|patientId|nationalId/i);
   });
-  it("patient credit events are Kiorex-produced and provider credit events Clinic-produced: the two systems never share an event", () => {
-    for (const t of ["RefundDestinationChosen", "RewardRestored", "GoodwillGranted"]) expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorex");
+  it("patient credit events are Kiorly-produced and provider credit events Clinic-produced: the two systems never share an event", () => {
+    for (const t of ["RefundDestinationChosen", "RewardRestored", "GoodwillGranted"]) expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorly");
     for (const t of ["ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "SponsoredDiscountDebited"]) expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorly-clinic");
     expect(JSON.stringify(readJson("events/examples/ProviderCreditGranted.example.json"))).not.toMatch(/RewardLot|patient/i);
   });

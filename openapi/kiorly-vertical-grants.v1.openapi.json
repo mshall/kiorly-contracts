@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex vertical grants API (product to Kiorex)",
+    "title": "Kiorly vertical grants API (product to Kiorly)",
     "version": "0.1.0",
-    "description": "Contracts 1.58.0, additive, vertical world-class programme wave 2 (N04). A Kiorly vertical product (Kiorly Clinic for NURSE-edition organisations, Kiorly Dental, Kiorly Radiology) asks Kiorex whether a family grant (kx_cf_...) the patient app sent with GET /patients/{patientRef}/family-view is active for that patient at that organisation. Signed like the Health Passport partner routes (X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature over method, path and body hash; a nonce is single-use). The organisation is the authenticated one: Clinic sends X-Kiorly-Org-Ref with its per-organisation key, Dental and Radiology are their partner registration. No PHI: the answer carries the grant status, allowed scopes and expiry only, never who the family member is. Behind kiorex.vertical_grant_verify (403 FEATURE_DISABLED when off); products stay fail-closed (409 GRANT_NOT_ACTIVE) unless the answer is ACTIVE."
+    "description": "Contracts 1.58.0, additive, vertical world-class programme wave 2 (N04). A Kiorly vertical product (Kiorly Clinic for NURSE-edition organisations, Kiorly Dental, Kiorly Radiology) asks Kiorly whether a family grant (kx_cf_...) the patient app sent with GET /patients/{patientRef}/family-view is active for that patient at that organisation. Signed like the Health Passport partner routes (X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature over method, path and body hash; a nonce is single-use). The organisation is the authenticated one: Clinic sends X-Kiorly-Org-Ref with its per-organisation key, Dental and Radiology are their partner registration. No PHI: the answer carries the grant status, allowed scopes and expiry only, never who the family member is. Behind kiorly.vertical_grant_verify (403 FEATURE_DISABLED when off); products stay fail-closed (409 GRANT_NOT_ACTIVE) unless the answer is ACTIVE."
   },
   "servers": [
     {
@@ -13,12 +13,12 @@
   "paths": {
     "/grants/verify": {
       "post": {
-        "operationId": "kiorexVerifyFamilyGrant",
+        "operationId": "kiorlyVerifyFamilyGrant",
         "summary": "Is this family grant active for this patient at the calling organisation?",
         "x-status": "draft",
         "x-phase": "wave-2",
         "x-contracts": "1.58.0",
-        "x-flag": "kiorex.vertical_grant_verify",
+        "x-flag": "kiorly.vertical_grant_verify",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -118,7 +118,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key: kiorex.vertical_grant_verify}; PARTNER_ORG_MISMATCH"
+            "description": "FEATURE_DISABLED {key: kiorly.vertical_grant_verify}; PARTNER_ORG_MISMATCH"
           },
           "429": {
             "description": "Error {code, message}",

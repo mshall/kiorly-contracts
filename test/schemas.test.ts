@@ -30,7 +30,7 @@ describe("event schemas", () => {
     for (const f of schemaFiles) {
       const s = readJson(`events/${f}`);
       expect(s.$schema).toBe("https://json-schema.org/draft/2020-12/schema");
-      expect(s.$id).toBe(`https://contracts.kiorex.com/events/${f}`);
+      expect(s.$id).toBe(`https://contracts.kiorly.com/events/${f}`);
     }
   });
 

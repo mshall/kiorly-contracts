@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex Partner Connection Intake API",
+    "title": "Kiorly Partner Connection Intake API",
     "version": "1.0.0",
-    "description": "Additive in contracts 1.9.0. A partner product (Kiorly Clinic, Nurse, Pharmacy, Lab) asks to join the Kiorex marketplace and polls its own status. PHI-free. Authentication: a one-time ENROLMENT CODE created by Kiorex ops signs the FIRST request; the INTAKE KEY issued in the response signs every later request. Kiorex stores only the derived signing key (hex sha256 of the secret). Signature `X-Kiorly-Signature: sha256=HMAC-SHA256(hex(sha256(secret)), \"<X-Kiorly-Timestamp>.<rawBody>\")`, timestamp in unix seconds within 5 minutes, single-use `nonce` in the signed body. All authentication failures (unknown, expired, used or revoked code, bad signature, stale timestamp, replayed nonce, wrong kind or organisation) answer the same 401 INTAKE_UNAUTHORIZED, so nothing can be enumerated. Rate limited per IP and per orgRef (429 RATE_LIMITED with Retry-After). Body limit 64 KiB (413)."
+    "description": "Additive in contracts 1.9.0. A partner product (Kiorly Clinic, Nurse, Pharmacy, Lab) asks to join the Kiorly marketplace and polls its own status. PHI-free. Authentication: a one-time ENROLMENT CODE created by Kiorly ops signs the FIRST request; the INTAKE KEY issued in the response signs every later request. Kiorly stores only the derived signing key (hex sha256 of the secret). Signature `X-Kiorly-Signature: sha256=HMAC-SHA256(hex(sha256(secret)), \"<X-Kiorly-Timestamp>.<rawBody>\")`, timestamp in unix seconds within 5 minutes, single-use `nonce` in the signed body. All authentication failures (unknown, expired, used or revoked code, bad signature, stale timestamp, replayed nonce, wrong kind or organisation) answer the same 401 INTAKE_UNAUTHORIZED, so nothing can be enumerated. Rate limited per IP and per orgRef (429 RATE_LIMITED with Retry-After). Body limit 64 KiB (413)."
   },
   "servers": [
     {
@@ -46,7 +46,7 @@
             }
           },
           {
-            "name": "X-Kiorex-Enrolment",
+            "name": "X-Kiorly-Enrolment",
             "in": "header",
             "required": false,
             "schema": {
@@ -233,7 +233,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Kiorly-Signature",
-        "description": "First request: HMAC key = hex(sha256(enrolment code)); the code is `kxe_<id>.<secret>`, created by Kiorex ops, shown once, single use, expiring, revocable."
+        "description": "First request: HMAC key = hex(sha256(enrolment code)); the code is `kxe_<id>.<secret>`, created by Kiorly ops, shown once, single use, expiring, revocable."
       },
       "intakeKeyHmac": {
         "type": "apiKey",

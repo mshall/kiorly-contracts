@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/ProviderRatingUpdated.schema.json",
+  "$id": "https://contracts.kiorly.com/events/ProviderRatingUpdated.schema.json",
   "title": "ProviderRatingUpdated",
-  "description": "The public rating of a provider changed on Kiorex (1.67.0, additive): a review was published, edited, hidden or restored. Ids and numbers only: never review text, tags, a patient, a visit or anything clinical. Consumers keep the latest per ratingId (compare updatedAt).",
-  "x-producer": "kiorex",
+  "description": "The public rating of a provider changed on Kiorly (1.67.0, additive): a review was published, edited, hidden or restored. Ids and numbers only: never review text, tags, a patient, a visit or anything clinical. Consumers keep the latest per ratingId (compare updatedAt).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -42,7 +42,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "description": "Kiorex listing id (Clinic listing, pharmacy id, lab id, imaging facility id) or the product organisation reference."
+          "description": "Kiorly listing id (Clinic listing, pharmacy id, lab id, imaging facility id) or the product organisation reference."
         },
         "orgRef": {
           "type": "string",

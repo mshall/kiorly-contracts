@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/ProductAcquisitionFact.schema.json",
+  "$id": "https://contracts.kiorly.com/events/ProductAcquisitionFact.schema.json",
   "title": "ProductAcquisitionFact",
-  "description": "Kiorex tells a partner product (Pharmacy, Lab, Nurse) how an order or booking that Kiorex took on its public page was acquired (1.12.0; used by Phase 4 package P4-B). Mirror of the Clinic acquisition block: origin, reason, decision and policy references, evidence hash. It can only remove a fee, never add one; today pharmacy and lab take rates are 0. Never patient data.",
-  "x-producer": "kiorex",
+  "description": "Kiorly tells a partner product (Pharmacy, Lab, Nurse) how an order or booking that Kiorly took on its public page was acquired (1.12.0; used by Phase 4 package P4-B). Mirror of the Clinic acquisition block: origin, reason, decision and policy references, evidence hash. It can only remove a fee, never add one; today pharmacy and lab take rates are 0. Never patient data.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -48,7 +48,7 @@
             "MARKETPLACE",
             "UNATTRIBUTED"
           ],
-          "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+          "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
         },
         "reason": {
           "type": "string",
@@ -57,7 +57,7 @@
         "decisionId": {
           "type": "string",
           "minLength": 1,
-          "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+          "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
         },
         "policyVersion": {
           "type": "string",

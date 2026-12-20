@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COMMS_VARIABLE_TYPES, CONTRACTS_VERSION, readSurveyToken, signSurveyToken, verifySurveyToken } from "../src/index.js";
 
 // 1.68.0 (wc-pharmacy report): real names did not fit. Arabic is ~2.7 token characters per letter, so a 30-letter Arabic pharmacy name or any providerRef
-// with cuid ids overflowed 256. The limit is now 512 and the name is optional (Kiorex shows the listing or registration name when the token carries none).
+// with cuid ids overflowed 256. The limit is now 512 and the name is optional (Kiorly shows the listing or registration name when the token carries none).
 // Tokens signed before 1.68.0 still verify.
 const SECRET = "whs_pharmacy_test_0123456789";
 const cuid = (c: string) => `c${c.repeat(24)}`; // 25 characters, like a cuid
@@ -10,7 +10,7 @@ const base = { product: "PHARMACY" as const, clientKey: "kc_1a2b3c4d", orgRef: c
 const NOW = Date.parse("2030-01-01T00:00:00Z");
 describe("1.68.0 survey token fits real names", () => {
   it("version and limits", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
     expect(COMMS_VARIABLE_TYPES.linkToken.pattern).toBe("^[A-Za-z0-9_-]{8,512}$");
   });
   it("a 60-letter Arabic name plus providerRef with cuid ids fits and verifies", () => {

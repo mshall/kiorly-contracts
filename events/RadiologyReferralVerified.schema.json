@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/RadiologyReferralVerified.schema.json",
+  "$id": "https://contracts.kiorly.com/events/RadiologyReferralVerified.schema.json",
   "title": "RadiologyReferralVerified",
   "description": "The centre verified a referral and recorded its trust level (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-radiology",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/gs1-serial.schema.json",
+  "$id": "https://contracts.kiorly.com/types/gs1-serial.schema.json",
   "title": "Gs1SerialisedPack",
   "description": "A serialised medicine pack identified by GS1 GTIN, serial, lot and expiry (P01), as scanned from the GS1 DataMatrix. National track-and-trace verification is a separate adapter (KX_WIRE_TRACK_TRACE) and is MOCK or NOT_CHECKED until verified (contracts 1.56.0, additive; vertical world-class programme wave 0).",
   "type": "object",

@@ -3,7 +3,7 @@
   "type": "SAFETY_ALERT_RAISED",
   "aggregateType": "SafetyAlert",
   "aggregateId": "alert_01JF3ZS001",
-  "target": "KIOREX",
+  "target": "KIORLY",
   "occurredAt": "2027-03-04T09:12:44.000Z",
   "data": {
     "alertId": "alert_01JF3ZS001",
@@ -14,7 +14,7 @@
     "raisedAt": "2027-03-05T09:58:00.000Z",
     "deliverTo": [
       "ORG_SAFETY_CONTACT",
-      "KIOREX_OPS"
+      "KIORLY_OPS"
     ],
     "deliverWithinSeconds": 60,
     "district": "nasr-city",

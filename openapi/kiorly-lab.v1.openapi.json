@@ -4,7 +4,7 @@
   "info": {
     "title": "Kiorly Lab Integration API (draft)",
     "version": "0.6.0",
-    "description": "DRAFT (x-status: draft). Inbound order API of Kiorly Lab (kiorly-lab apps/api src/integration), mirrored from the code and Docs/NEEDS_HUMAN.md NH-LB-025; not frozen until the lab owner approves (NH-LB-023). Callers are Kiorex (KIOREX_BOOKING) and Kiorly Clinic lab-order handoff (KIORLY_CLINIC); the client's source is bound to its key. Outbound events are the Lab* schemas in events/. Requests are signed with the Kiorly HMAC scheme; no tax-authority reporting exists. 1.4.0: catalogue, quote and slots endpoints for the Kiorex marketplace (additive); the client key binds the tenant (no org header); outbox events go to Kiorex /api/v1/webhooks/lab signed with the webhook scheme + X-Kiorly-Client-Key. 0.3.0 (contracts 1.6.0): ratified Nurse-edition additions (KNLAB01/KLORD05): third client source KIORLY_NURSE (Kiorly Nurse is an edition of Kiorly Clinic, ADR-031; Kiorex holds the registration and relays), optional `nurseCollection`, `identifiersChecked` and `collection.districtId` on the inbound order, and the custody read `GET /integration/v1/orders/{sourceRef}/custody`. 0.4.0 / 1.8.0 (additive): optional Arabic test names and preparation text (nameAr, preparationAr, sampleTypeAr) on GET /tests and POST /tests/quote. 1.13.0 (additive): signed `POST /integration/v1/commission-rates` (COM-2: the lab's commission rate view; the lab only displays it). 0.6.0 / 1.18.0 (additive): optional `electronicOrder {labOrderId, version, digestSha256}` on the inbound order so the Lab can verify an electronic order (digest, validity, cancel, supersede) before accepting; optional `turnaroundHours` and `coordinatedWith` per test on GET /tests. 0.6.0 also: signed `POST /integration/v1/critical-acknowledgements` (a LabCriticalAcknowledged envelope relayed by Kiorex; KIOREX_BOOKING and KIORLY_CLINIC clients). 0.6.0 also: optional `vaultConsentToken` on the inbound order (KIOREX_BOOKING)."
+    "description": "DRAFT (x-status: draft). Inbound order API of Kiorly Lab (kiorly-lab apps/api src/integration), mirrored from the code and Docs/NEEDS_HUMAN.md NH-LB-025; not frozen until the lab owner approves (NH-LB-023). Callers are Kiorly (KIORLY_BOOKING) and Kiorly Clinic lab-order handoff (KIORLY_CLINIC); the client's source is bound to its key. Outbound events are the Lab* schemas in events/. Requests are signed with the Kiorly HMAC scheme; no tax-authority reporting exists. 1.4.0: catalogue, quote and slots endpoints for the Kiorly marketplace (additive); the client key binds the tenant (no org header); outbox events go to Kiorly /api/v1/webhooks/lab signed with the webhook scheme + X-Kiorly-Client-Key. 0.3.0 (contracts 1.6.0): ratified Nurse-edition additions (KNLAB01/KLORD05): third client source KIORLY_NURSE (Kiorly Nurse is an edition of Kiorly Clinic, ADR-031; Kiorly holds the registration and relays), optional `nurseCollection`, `identifiersChecked` and `collection.districtId` on the inbound order, and the custody read `GET /integration/v1/orders/{sourceRef}/custody`. 0.4.0 / 1.8.0 (additive): optional Arabic test names and preparation text (nameAr, preparationAr, sampleTypeAr) on GET /tests and POST /tests/quote. 1.13.0 (additive): signed `POST /integration/v1/commission-rates` (COM-2: the lab's commission rate view; the lab only displays it). 0.6.0 / 1.18.0 (additive): optional `electronicOrder {labOrderId, version, digestSha256}` on the inbound order so the Lab can verify an electronic order (digest, validity, cancel, supersede) before accepting; optional `turnaroundHours` and `coordinatedWith` per test on GET /tests. 0.6.0 also: signed `POST /integration/v1/critical-acknowledgements` (a LabCriticalAcknowledged envelope relayed by Kiorly; KIORLY_BOOKING and KIORLY_CLINIC clients). 0.6.0 also: optional `vaultConsentToken` on the inbound order (KIORLY_BOOKING)."
   },
   "servers": [
     {
@@ -24,8 +24,8 @@
         "tags": [
           "integration"
         ],
-        "summary": "Create (idempotent on sourceRef) a lab order from Kiorex, Kiorly Clinic or Kiorly Nurse",
-        "description": "Replaying the same `sourceRef` for the same client returns the existing order with `created: false`. Unknown fields are rejected (strict). Flag lab.kiorex_bookings gates KIOREX_BOOKING orders. KIORLY_NURSE clients submit only nurse-collected orders (400 NURSE_COLLECTION_REQUIRED without `nurseCollection`; 400 NURSE_ORDER_CANNOT_BE_HOME_COLLECTION). Refusals for nurse orders: 400/422 CONSENT_REQUIRED, 422 TWO_IDENTIFIERS_REQUIRED, COLLECTED_IN_FUTURE, HANDOVER_TIME_INVALID, SAMPLE_MISSING_FOR_TEST, SAMPLE_UNMATCHED, SAMPLE_DUPLICATE_GROUP, 409 ACCESSION_DUPLICATE (the whole ingest rolls back).",
+        "summary": "Create (idempotent on sourceRef) a lab order from Kiorly, Kiorly Clinic or Kiorly Nurse",
+        "description": "Replaying the same `sourceRef` for the same client returns the existing order with `created: false`. Unknown fields are rejected (strict). Flag lab.kiorly_bookings gates KIORLY_BOOKING orders. KIORLY_NURSE clients submit only nurse-collected orders (400 NURSE_COLLECTION_REQUIRED without `nurseCollection`; 400 NURSE_ORDER_CANNOT_BE_HOME_COLLECTION). Refusals for nurse orders: 400/422 CONSENT_REQUIRED, 422 TWO_IDENTIFIERS_REQUIRED, COLLECTED_IN_FUTURE, HANDOVER_TIME_INVALID, SAMPLE_MISSING_FOR_TEST, SAMPLE_UNMATCHED, SAMPLE_DUPLICATE_GROUP, 409 ACCESSION_DUPLICATE (the whole ingest rolls back).",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -92,7 +92,7 @@
                   "contactPhone": "+201000000001"
                 },
                 "consentChannels": [
-                  "KIOREX_VAULT"
+                  "KIORLY_VAULT"
                 ]
               }
             }
@@ -344,7 +344,7 @@
         "tags": [
           "integration"
         ],
-        "summary": "Released report PDF (only on that client's consented channel: KIOREX_VAULT or KIORLY_CLINIC_IMPORT)",
+        "summary": "Released report PDF (only on that client's consented channel: KIORLY_VAULT or KIORLY_CLINIC_IMPORT)",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -422,7 +422,7 @@
         "tags": [
           "integration"
         ],
-        "summary": "Labs (branches) of the tenant that accept Kiorex bookings",
+        "summary": "Labs (branches) of the tenant that accept Kiorly bookings",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -483,7 +483,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (lab.kiorex_bookings)",
+            "description": "FEATURE_DISABLED {key,scope} (lab.kiorly_bookings)",
             "content": {
               "application/json": {
                 "schema": {
@@ -576,7 +576,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (lab.kiorex_bookings)",
+            "description": "FEATURE_DISABLED {key,scope} (lab.kiorly_bookings)",
             "content": {
               "application/json": {
                 "schema": {
@@ -665,7 +665,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (lab.kiorex_bookings)",
+            "description": "FEATURE_DISABLED {key,scope} (lab.kiorly_bookings)",
             "content": {
               "application/json": {
                 "schema": {
@@ -782,7 +782,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (lab.kiorex_bookings)",
+            "description": "FEATURE_DISABLED {key,scope} (lab.kiorly_bookings)",
             "content": {
               "application/json": {
                 "schema": {
@@ -801,7 +801,7 @@
           "integration"
         ],
         "summary": "Chain of custody for an order the caller placed (KIORLY_NURSE / KIORLY_CLINIC clients only)",
-        "description": "Event type, time, temperature and who (NURSE | LAB) per specimen. Never staff names, never PHI. 404 NOT_AVAILABLE_FOR_CLIENT for a Kiorex booking client; 404 ORDER_NOT_FOUND for another client's order.",
+        "description": "Event type, time, temperature and who (NURSE | LAB) per specimen. Never staff names, never PHI. 404 NOT_AVAILABLE_FOR_CLIENT for a Kiorly booking client; 404 ORDER_NOT_FOUND for another client's order.",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -885,7 +885,7 @@
     "/integration/v1/commission-rates": {
       "post": {
         "operationId": "labRecordCommissionRate",
-        "summary": "Kiorex reports the lab's commission rate view (COM-2, contracts 1.13.0); read-only on the lab",
+        "summary": "Kiorly reports the lab's commission rate view (COM-2, contracts 1.13.0); read-only on the lab",
         "requestBody": {
           "required": true,
           "content": {
@@ -1252,7 +1252,7 @@
                 "PATIENT_LINK_OTP",
                 "KIORLY_CLINIC_IMPORT",
                 "KIORLY_NURSE_IMPORT",
-                "KIOREX_VAULT"
+                "KIORLY_VAULT"
               ]
             },
             "description": "Result-release consent; with none recorded nothing is released on any channel."
@@ -1309,7 +1309,7 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 512,
-            "description": "1.18.0 (additive, KIOREX_BOOKING only). The opaque consent reference the Kiorex vault issues for this booking when the patient asks for the result in the Kiorex vault (consentChannels includes KIOREX_VAULT). The Lab sends LabStructuredResultsShared (values) ONLY for an order that carries it, together with the consent evidence; without it only the PHI-free LabResultReleased link travels."
+            "description": "1.18.0 (additive, KIORLY_BOOKING only). The opaque consent reference the Kiorly vault issues for this booking when the patient asks for the result in the Kiorly vault (consentChannels includes KIORLY_VAULT). The Lab sends LabStructuredResultsShared (values) ONLY for an order that carries it, together with the consent evidence; without it only the PHI-free LabResultReleased link travels."
           }
         },
         "description": "Strict inbound order (unknown fields are rejected). `nurseCollection` is accepted only from a KIORLY_NURSE client (and is required from it); `identifiersChecked` (>= 2 kinds, never values) is required with it."
@@ -1733,7 +1733,7 @@
       },
       "ProductAcquisitionBlock": {
         "type": "object",
-        "description": "Optional acquisition block Kiorex adds to an order or booking it took on its public page (1.12.0; used from package P4-B2). Mirror of the Clinic block: origin, reason, decision and policy references, evidence hash. Can only remove a fee, never add one. A partner that does not know it ignores it. Never patient data.",
+        "description": "Optional acquisition block Kiorly adds to an order or booking it took on its public page (1.12.0; used from package P4-B2). Mirror of the Clinic block: origin, reason, decision and policy references, evidence hash. Can only remove a fee, never add one. A partner that does not know it ignores it. Never patient data.",
         "required": [
           "origin",
           "decisionId",
@@ -1795,12 +1795,12 @@
           "version",
           "history"
         ],
-        "description": "COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorex sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels.",
+        "description": "COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorly sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels.",
         "properties": {
           "orgRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Kiorex's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorex partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation."
+            "description": "Kiorly's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorly partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation."
           },
           "product": {
             "enum": [
@@ -1992,7 +1992,7 @@
           },
           "disclosure": {
             "type": "object",
-            "description": "COM-3 (additive). Provider-facing disclosure texts exactly as the Kiorex super admin entered them (no wording is shipped: empty strings and wordingSet=false mean the text block is hidden). Read only.",
+            "description": "COM-3 (additive). Provider-facing disclosure texts exactly as the Kiorly super admin entered them (no wording is shipped: empty strings and wordingSet=false mean the text block is hidden). Read only.",
             "properties": {
               "rateDisclosure": {
                 "type": "object",
@@ -2049,7 +2049,7 @@
     }
   },
   "x-client-sources": [
-    "KIOREX_BOOKING",
+    "KIORLY_BOOKING",
     "KIORLY_CLINIC",
     "KIORLY_NURSE"
   ]

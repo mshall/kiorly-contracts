@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DispenseCompleted.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DispenseCompleted.schema.json",
   "title": "DispenseCompleted",
   "description": "Order dispensed to the patient. Pharmacist sign-off must be present (KPRX06).",
   "x-producer": "kiorly-pharmacy",
@@ -85,7 +85,7 @@
         },
         "deliveryMade": {
           "type": "boolean",
-          "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorex refunds the delivery fee per the market policy). Absent = delivered / not applicable."
+          "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorly refunds the delivery fee per the market policy). Absent = delivered / not applicable."
         }
       },
       "required": [

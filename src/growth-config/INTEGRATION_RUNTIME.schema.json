@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/INTEGRATION_RUNTIME.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/INTEGRATION_RUNTIME.schema.json",
   "title": "Growth config: INTEGRATION_RUNTIME",
   "description": "Circuit breaker and retry parameters shared by the growth integration jobs (GRW-P2-F). Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

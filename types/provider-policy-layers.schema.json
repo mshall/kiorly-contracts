@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/provider-policy-layers.schema.json",
+  "$id": "https://contracts.kiorly.com/types/provider-policy-layers.schema.json",
   "title": "ProviderPolicyLayers",
   "description": "Provider onboarding policy as layers (contracts 1.73.0, OB-02): { layers: PolicyLayer[] }. A market with no country layer fails closed. An APPROVED layer names two approvers (maker-checker). Every regulator mapping stays NEEDS_COUNSEL_REVIEW until counsel signs it off. Tax registration is document evidence only (ADR-011).",
   "type": "object",
@@ -64,7 +64,7 @@
             "operatingMode": {
               "enum": [
                 "KIORLY_STANDALONE",
-                "KIOREX_MARKETPLACE",
+                "KIORLY_MARKETPLACE",
                 "COMBINED"
               ]
             },
@@ -226,7 +226,7 @@
                         "items": {
                           "enum": [
                             "KIORLY_STANDALONE",
-                            "KIOREX_MARKETPLACE",
+                            "KIORLY_MARKETPLACE",
                             "COMBINED"
                           ]
                         }
@@ -335,7 +335,7 @@
                         "items": {
                           "enum": [
                             "KIORLY_STANDALONE",
-                            "KIOREX_MARKETPLACE",
+                            "KIORLY_MARKETPLACE",
                             "COMBINED"
                           ]
                         }
@@ -437,7 +437,7 @@
                   "items": {
                     "enum": [
                       "KIORLY_STANDALONE",
-                      "KIOREX_MARKETPLACE",
+                      "KIORLY_MARKETPLACE",
                       "COMBINED"
                     ]
                   }

@@ -13,7 +13,7 @@ const ALL_ON: LocaleSupport = { ar: { selectable: true, indexable: true, messagi
 
 describe("1.90.0 language registry", () => {
   it("version and namespace export", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(9\d|\d{3})\.\d+$/);
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(9\d|\d{3})\.\d+$/);
     expect(nsI18n.LOCALE_IDS).toEqual(["ar", "en", "fr", "es"]);
   });
   it("four languages with autonyms, no flags, directions and Arabic first", () => {

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/ProviderActivationChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/ProviderActivationChanged.schema.json",
   "title": "ProviderActivationChanged",
   "description": "An activation gate opened or closed for one scope (organisation, facility, service or professional): partial activation and restriction. A gate opens only when the engine says so with production or human verification; FIXTURE and SIMULATED never open MARKETPLACE_PARTICIPATION or REGULATED_CLINICAL. Additive in 1.72.0 (provider onboarding, OB-05).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

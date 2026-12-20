@@ -1,5 +1,5 @@
 // Source of truth for the single communication layer (ADR-101, contracts 1.28.0, additive):
-//   openapi/kiorex-communications.v1.openapi.json  (ingress, status, cancel, opt-out, usage, purpose catalogue; product-side webhooks)
+//   openapi/kiorly-communications.v1.openapi.json  (ingress, status, cancel, opt-out, usage, purpose catalogue; product-side webhooks)
 //   src/generated/communications.ts                 (purpose catalogue, codes, headers, request JSON Schema as typed constants)
 // Run `npm run generate` after editing. The Communication* EVENTS live in scripts/event-defs.mjs like every other event.
 // Rules: products send a template key plus variables, never a rendered body; events carry opaque ids only; nothing here renames an existing wire name.
@@ -8,15 +8,15 @@ export const COMMS_API_VERSION = "1.1.0"; // 1.1.0: WEB_PUSH channel and recipie
 export const COMMS_BASE_PATH = "/api/v1/comms/v1";
 
 /** Delivery channels the hub can route to. INAPP is not a hub channel: the in-app inbox and staff dashboard stay in each product (local fallback). */
-/** WEB_PUSH (1.40.0, additive): browser Web Push to a subscription the product registered (staff dashboard, patient web app). Behind kiorex.comms_web_push (launch-locked). */
+/** WEB_PUSH (1.40.0, additive): browser Web Push to a subscription the product registered (staff dashboard, patient web app). Behind kiorly.comms_web_push (launch-locked). */
 export const COMMS_CHANNELS = ["WHATSAPP", "SMS", "EMAIL", "PUSH", "WEB_PUSH"];
 /** Message classes. SAFETY is new (additive) next to the four failover classes the platform hub already knows. */
 export const COMMS_CLASSES = ["TRANSACTIONAL", "REMINDER", "SECURITY", "SAFETY", "MARKETING"];
-/** kiorex-account (Kiorex Passport, 1.44.0): sign-in codes and account security only. */
-export const COMMS_PRODUCTS = ["kiorex", "kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorex-account"];
-const ALL = COMMS_PRODUCTS.filter((p) => p !== "kiorex-account");
+/** kiorly-account (Kiorly Passport, 1.44.0): sign-in codes and account security only. */
+export const COMMS_PRODUCTS = ["kiorly", "kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorly-account"];
+const ALL = COMMS_PRODUCTS.filter((p) => p !== "kiorly-account");
 const WITH_PASSPORT = COMMS_PRODUCTS;
-const KIORLY = COMMS_PRODUCTS.filter((p) => p !== "kiorex" && p !== "kiorex-account");
+const KIORLY = COMMS_PRODUCTS.filter((p) => p !== "kiorly" && p !== "kiorly-account");
 
 /**
  * Purpose catalogue. A purpose decides the class (consent basis, failover), the default fallback chain, quiet-hours behaviour, the default expiry and whether
@@ -26,13 +26,13 @@ const KIORLY = COMMS_PRODUCTS.filter((p) => p !== "kiorex" && p !== "kiorex-acco
 export const COMMS_PURPOSES = [
   { code: "OTP", class: "SECURITY", chain: ["WHATSAPP", "SMS"], quietHours: "BYPASS", ttlSeconds: 300, audience: "ANY", consent: "SECURITY_BASIS", products: WITH_PASSPORT, safetyCritical: false, localFallbackRequired: false, note: "One-time code. Products should use Passport sign-in instead of their own OTP; the code is a template variable of type `code`, purged when the provider accepts the message, never logged. Send it ONLY by signed request through the durable outbox (commsClient), never as CommunicationRequested: an event would carry the code (1.44.0; the hub refuses OTP on the event path)." },
   { code: "ACCOUNT_SECURITY", class: "SECURITY", chain: ["EMAIL", "SMS"], quietHours: "BYPASS", ttlSeconds: 3600, audience: "ANY", consent: "SECURITY_BASIS", products: WITH_PASSPORT, safetyCritical: false, localFallbackRequired: false, note: "Password reset, new device, e-mail verification." },
-  { code: "APPOINTMENT_CONFIRMATION", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS", "EMAIL"], quietHours: "BYPASS", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Sent right after the patient or front desk booked, so quiet hours do not defer it." },
-  { code: "APPOINTMENT_REMINDER", class: "REMINDER", chain: ["WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Set expiresAt to the appointment start; a reminder after the start is never sent." },
-  { code: "APPOINTMENT_CHANGE", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Cancelled or rescheduled by either side; reschedule links are opaque tokens." },
-  { code: "WAITLIST_OFFER", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 3600, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic", "kiorly-dental", "kiorly-radiology"], safetyCritical: false, localFallbackRequired: false, note: "Expires with the offer." },
-  { code: "RESULT_READY", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "WHATSAPP", "SMS", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 172800, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Says a result or report is ready and links to the app; never carries values, findings or the test name." },
-  { code: "ORDER_UPDATE", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-pharmacy", "kiorly-lab"], safetyCritical: false, localFallbackRequired: false, note: "Pharmacy order ready or out for delivery, home collection on the way. No drug or test names." },
-  { code: "PRESCRIPTION_UPDATE", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic", "kiorly-pharmacy", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "eRx issued, sent to the chosen pharmacy, cancelled. No drug names." },
+  { code: "APPOINTMENT_CONFIRMATION", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS", "EMAIL"], quietHours: "BYPASS", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Sent right after the patient or front desk booked, so quiet hours do not defer it." },
+  { code: "APPOINTMENT_REMINDER", class: "REMINDER", chain: ["WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Set expiresAt to the appointment start; a reminder after the start is never sent." },
+  { code: "APPOINTMENT_CHANGE", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Cancelled or rescheduled by either side; reschedule links are opaque tokens." },
+  { code: "WAITLIST_OFFER", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 3600, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic", "kiorly-dental", "kiorly-radiology"], safetyCritical: false, localFallbackRequired: false, note: "Expires with the offer." },
+  { code: "RESULT_READY", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "WHATSAPP", "SMS", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 172800, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic", "kiorly-lab", "kiorly-radiology", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Says a result or report is ready and links to the app; never carries values, findings or the test name." },
+  { code: "ORDER_UPDATE", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-pharmacy", "kiorly-lab"], safetyCritical: false, localFallbackRequired: false, note: "Pharmacy order ready or out for delivery, home collection on the way. No drug or test names." },
+  { code: "PRESCRIPTION_UPDATE", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic", "kiorly-pharmacy", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "eRx issued, sent to the chosen pharmacy, cancelled. No drug names." },
   { code: "SAFETY_ALERT", class: "SAFETY", chain: ["PUSH", "WEB_PUSH", "SMS", "WHATSAPP"], quietHours: "BYPASS", ttlSeconds: 900, audience: "STAFF", consent: "SAFETY_BASIS", products: KIORLY, safetyCritical: true, localFallbackRequired: true, note: "Critical lab value, critical radiology finding, unsafe home visit. The product writes its in-app/staff-dashboard alert FIRST and runs its own escalation ladder; the hub is an additional delivery path and never the only one." },
   { code: "STAFF_ALERT", class: "TRANSACTIONAL", chain: ["PUSH", "WEB_PUSH", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "STAFF", consent: "TRANSACTIONAL_BASIS", products: ALL, safetyCritical: false, localFallbackRequired: false, note: "Operational staff notices: stock expiry, new order, shift summary, subscription notice." },
   { code: "RECEIPT", class: "TRANSACTIONAL", chain: ["EMAIL", "WHATSAPP"], quietHours: "BYPASS", ttlSeconds: 604800, audience: "ANY", consent: "TRANSACTIONAL_BASIS", products: ALL, safetyCritical: false, localFallbackRequired: false, note: "Payment receipt or invoice link (signed, expiring link; never an attachment with clinical content)." },
@@ -41,18 +41,18 @@ export const COMMS_PURPOSES = [
   { code: "FI_BRIEFING_DAILY", class: "TRANSACTIONAL", chain: ["EMAIL", "WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "STAFF", consent: "TRANSACTIONAL_BASIS", products: KIORLY, safetyCritical: false, localFallbackRequired: false, note: "Daily business briefing to the owner or a manager (a notice and a signed link; no figures or patient data in the message). 1.83.0, additive." },
   { code: "FI_BRIEFING_WEEKLY", class: "TRANSACTIONAL", chain: ["EMAIL", "WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 259200, audience: "STAFF", consent: "TRANSACTIONAL_BASIS", products: KIORLY, safetyCritical: false, localFallbackRequired: false, note: "Weekly business briefing to the owner or a manager (a notice and a signed link; no figures or patient data in the message). 1.83.0, additive." },
   { code: "RECALL_REMINDER", class: "REMINDER", chain: ["WHATSAPP", "SMS"], quietHours: "RESPECT", ttlSeconds: 604800, audience: "PATIENT", consent: "OPT_IN_REQUIRED", products: ["kiorly-clinic", "kiorly-pharmacy", "kiorly-dental", "kiorly-radiology"], safetyCritical: false, localFallbackRequired: false, note: "Dental recall, refill reminder, care-plan follow-up. Opt-in only." },
-  { code: "FAMILY_UPDATE", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "ANY", consent: "OPT_IN_REQUIRED", products: ["kiorex", "kiorly-clinic"], safetyCritical: false, localFallbackRequired: false, note: "Home-care and nurse visit updates to a family member the patient authorised." },
-  { code: "CONVERSATIONAL_REPLY", class: "TRANSACTIONAL", chain: ["WHATSAPP"], quietHours: "BYPASS", ttlSeconds: 600, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorex", "kiorly-clinic"], safetyCritical: false, localFallbackRequired: false, note: "Reply inside an open WhatsApp session (assistant, booking flow). Free-form only while the 24 h window is open, else the template." },
+  { code: "FAMILY_UPDATE", class: "TRANSACTIONAL", chain: ["WHATSAPP", "SMS", "EMAIL"], quietHours: "RESPECT", ttlSeconds: 86400, audience: "ANY", consent: "OPT_IN_REQUIRED", products: ["kiorly", "kiorly-clinic"], safetyCritical: false, localFallbackRequired: false, note: "Home-care and nurse visit updates to a family member the patient authorised." },
+  { code: "CONVERSATIONAL_REPLY", class: "TRANSACTIONAL", chain: ["WHATSAPP"], quietHours: "BYPASS", ttlSeconds: 600, audience: "PATIENT", consent: "TRANSACTIONAL_BASIS", products: ["kiorly", "kiorly-clinic"], safetyCritical: false, localFallbackRequired: false, note: "Reply inside an open WhatsApp session (assistant, booking flow). Free-form only while the 24 h window is open, else the template." },
   { code: "SUPPLIER_ORDER", class: "TRANSACTIONAL", chain: ["EMAIL", "WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 604800, audience: "SUPPLIER", consent: "TRANSACTIONAL_BASIS", products: ["kiorly-pharmacy", "kiorly-lab", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Business messages to a supplier or dental lab: purchase order, request for quotation, work order. Business contact only; never patient data (1.32.0, additive)." },
-  { code: "REVIEW_INVITATION", class: "MARKETING", chain: ["WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 604800, audience: "PATIENT", consent: "OPT_IN_REQUIRED", products: ["kiorex", "kiorly-clinic", "kiorly-dental", "kiorly-radiology", "kiorly-pharmacy"], safetyCritical: false, localFallbackRequired: false, note: "Marketing class: one channel, no failover, opt-in per channel." },
-  { code: "MARKETING", class: "MARKETING", chain: ["WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 604800, audience: "PATIENT", consent: "OPT_IN_REQUIRED", products: ["kiorex", "kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Campaigns. One channel (the request's `channels[0]` or the chain head), never fails over, opt-in per channel, List-Unsubscribe on e-mail." },
+  { code: "REVIEW_INVITATION", class: "MARKETING", chain: ["WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 604800, audience: "PATIENT", consent: "OPT_IN_REQUIRED", products: ["kiorly", "kiorly-clinic", "kiorly-dental", "kiorly-radiology", "kiorly-pharmacy"], safetyCritical: false, localFallbackRequired: false, note: "Marketing class: one channel, no failover, opt-in per channel." },
+  { code: "MARKETING", class: "MARKETING", chain: ["WHATSAPP"], quietHours: "RESPECT", ttlSeconds: 604800, audience: "PATIENT", consent: "OPT_IN_REQUIRED", products: ["kiorly", "kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-dental"], safetyCritical: false, localFallbackRequired: false, note: "Campaigns. One channel (the request's `channels[0]` or the chain head), never fails over, opt-in per channel, List-Unsubscribe on e-mail." },
 ];
 
 /** HTTP error codes of the ingress (`Error.code`). Closed list: a new code is a minor version. */
 export const COMMS_ERROR_CODES = {
   VALIDATION_FAILED: { http: 400, retryable: false, text: "Body does not match the schema; `details` lists paths only, never values." },
   IDEMPOTENCY_KEY_MISMATCH: { http: 400, retryable: false, text: "The Idempotency-Key header differs from body.idempotencyKey." },
-  PRODUCT_KEY_REQUIRED: { http: 401, retryable: false, text: "X-Kiorex-Product-Key missing." },
+  PRODUCT_KEY_REQUIRED: { http: 401, retryable: false, text: "X-Kiorly-Product-Key missing." },
   UNKNOWN_PRODUCT_KEY: { http: 401, retryable: false, text: "Product key not registered." },
   HMAC_MISSING_HEADERS: { http: 401, retryable: false, text: "Timestamp, nonce or signature header missing." },
   HMAC_STALE_TIMESTAMP: { http: 401, retryable: true, text: "Timestamp outside the 5 minute window; resign with a fresh timestamp." },
@@ -62,7 +62,7 @@ export const COMMS_ERROR_CODES = {
   ORG_NOT_ALLOWED: { http: 403, retryable: false, text: "The product key may not send for this organisation." },
   PURPOSE_NOT_ALLOWED: { http: 403, retryable: false, text: "The purpose is not allowed for this product (catalogue `products`)." },
   CHANNEL_NOT_ALLOWED: { http: 403, retryable: false, text: "A requested channel is outside the purpose chain." },
-  COMMS_DISABLED: { http: 403, retryable: false, text: "kiorex.comms_ingress is off for this market or organisation; keep the row in the outbox." },
+  COMMS_DISABLED: { http: 403, retryable: false, text: "kiorly.comms_ingress is off for this market or organisation; keep the row in the outbox." },
   COMMUNICATION_NOT_FOUND: { http: 404, retryable: false, text: "Unknown communicationId (or another product's)." },
   TEMPLATE_UNKNOWN: { http: 404, retryable: false, text: "No such template key (or version) in the hub registry." },
   IDEMPOTENCY_KEY_REUSED: { http: 409, retryable: false, text: "Same idempotency key with a different body." },
@@ -93,21 +93,21 @@ export const COMMS_DEEP_LINK_KINDS = ["NONE", "APPOINTMENT", "RESULT", "REPORT",
 export const COMMS_OPT_OUT_SOURCES = ["STOP_KEYWORD", "UNSUBSCRIBE_LINK", "BOUNCE", "COMPLAINT", "PRODUCT", "OPS"];
 export const COMMS_OPT_OUT_SCOPES = ["MARKETING", "ALL_NON_ESSENTIAL"];
 export const COMMS_HEADERS = {
-  productKey: "X-Kiorex-Product-Key",
+  productKey: "X-Kiorly-Product-Key",
   timestamp: "X-Kiorly-Timestamp",
   nonce: "X-Kiorly-Nonce",
   signature: "X-Kiorly-Signature",
   idempotencyKey: "Idempotency-Key",
-  contractVersion: "X-Kiorex-Contract-Version",
+  contractVersion: "X-Kiorly-Contract-Version",
   correlationId: "X-Correlation-Id",
 };
 /**
  * Template catalogue (1.33.0, additive). ONE template per purpose per product; the hub picks the channel rendition (WhatsApp template, SMS, e-mail, push), so a key never
- * carries a channel suffix. Key = `<prefix>.<template>` (templateKeyFor). Mirrors the hub's built-in registry (kiorex-platform comms-templates.ts) exactly; the hub's
+ * carries a channel suffix. Key = `<prefix>.<template>` (templateKeyFor). Mirrors the hub's built-in registry (kiorly-platform comms-templates.ts) exactly; the hub's
  * maker-checker table may add versions and wording, never other variable names. Internal ids (appointment, order, report) go in `deepLink.ref`, never in variables.
  * MARKETING and CONVERSATIONAL_REPLY templates are registered per campaign or flow by ops (COMMS_OPS_REGISTERED_PURPOSES), so they are not listed here.
  */
-export const COMMS_TEMPLATE_PREFIX = { kiorex: "kiorex", "kiorly-clinic": "clinic", "kiorly-pharmacy": "pharmacy", "kiorly-lab": "lab", "kiorly-radiology": "radiology", "kiorly-dental": "dental", "kiorex-account": "account" };
+export const COMMS_TEMPLATE_PREFIX = { kiorly: "kiorly", "kiorly-clinic": "clinic", "kiorly-pharmacy": "pharmacy", "kiorly-lab": "lab", "kiorly-radiology": "radiology", "kiorly-dental": "dental", "kiorly-account": "account" };
 export const COMMS_VARIABLE_TYPES = {
   date: { pattern: "^.{1,40}$", note: "Display date as the product formats it for the recipient's locale (e.g. 4 March 2027)." },
   time: { pattern: "^.{1,20}$", note: "Display time (e.g. 10:30)." },
@@ -187,7 +187,7 @@ export const SCHEMAS = {
     properties: {
       ref: { ...ID, description: "Opaque product-side id of the person (patient, staff user). Echoed in status events." },
       kind: { enum: COMMS_RECIPIENT_KINDS },
-      subjectRef: { ...ID, description: "Kiorex Passport subject when linked; lets the hub use Passport-held contact points and preferences." },
+      subjectRef: { ...ID, description: "Kiorly Passport subject when linked; lets the hub use Passport-held contact points and preferences." },
       phone: { type: "string", pattern: "^\\+[1-9][0-9]{6,14}$", description: "E.164." },
       email: { type: "string", format: "email", maxLength: 254 },
       push: { type: "array", maxItems: COMMS_LIMITS.maxPushDevices, items: { type: "object", additionalProperties: false, required: ["deviceRef", "token", "platform"], properties: { deviceRef: ID, token: { type: "string", minLength: 8, maxLength: 4096 }, platform: { enum: ["ios", "android", "expo", "web"] }, app: { type: "string", maxLength: 64, description: "Bundle id, e.g. com.kiorly.app." } } } },
@@ -272,11 +272,11 @@ export function buildOpenApi(contractsVersion) {
     openapi: "3.1.0",
     "x-status": "draft",
     info: {
-      title: "Kiorex Communications API (single communication layer)",
+      title: "Kiorly Communications API (single communication layer)",
       version: COMMS_API_VERSION,
-      description: `ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorex MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorex is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorly/contracts; @kiorex/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store.`,
+      description: `ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorly MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorly is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorly/contracts; @kiorly/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store.`,
     },
-    servers: [{ url: "http://localhost:4000/api/v1", description: "Local Kiorex API" }],
+    servers: [{ url: "http://localhost:4000/api/v1", description: "Local Kiorly API" }],
     tags: [{ name: "communications" }, { name: "product-receiver", description: "Implemented by each product, called by the hub (see webhooks)." }],
     security: [{ productKeyHmac: [] }],
     paths: {
@@ -317,25 +317,25 @@ export function buildOpenApi(contractsVersion) {
       communicationStatus: {
         post: {
           tags: ["product-receiver"], operationId: "productReceiveCommunicationStatus", summary: "Hub -> product: CommunicationDelivered / CommunicationRead / CommunicationFailed / CommunicationOptOutRecorded envelope",
-          description: "Body is a standard event envelope (events/Communication*.schema.json). Default product path: `/api/v1/webhooks/kiorex/communications` (configurable per product key). Return 2xx after storing; 4xx other than 409 is not retried; 5xx and timeouts are retried by the hub outbox with jitter.",
+          description: "Body is a standard event envelope (events/Communication*.schema.json). Default product path: `/api/v1/webhooks/kiorly/communications` (configurable per product key). Return 2xx after storing; 4xx other than 409 is not retried; 5xx and timeouts are retried by the hub outbox with jitter.",
           parameters: WEBHOOK_HEADERS, requestBody: { required: true, content: json(ref("StatusEventEnvelope")) }, responses: { 200: { description: "Stored (or duplicate)" }, 401: { description: "Signature rejected" } },
         },
       },
       communicationReply: {
-        post: { tags: ["product-receiver"], operationId: "productReceiveCommunicationReply", summary: "Hub -> product: an inbound reply to a message this product sent (signed REST, contains contact data and text)", description: "Default path `/api/v1/webhooks/kiorex/communications/replies`. STOP words are handled by the hub first (opt-out + CommunicationOptOutRecorded) and still forwarded with the text.", parameters: WEBHOOK_HEADERS, requestBody: { required: true, content: json(ref("InboundReply")) }, responses: { 200: { description: "Handled" }, 401: { description: "Signature rejected" } } },
+        post: { tags: ["product-receiver"], operationId: "productReceiveCommunicationReply", summary: "Hub -> product: an inbound reply to a message this product sent (signed REST, contains contact data and text)", description: "Default path `/api/v1/webhooks/kiorly/communications/replies`. STOP words are handled by the hub first (opt-out + CommunicationOptOutRecorded) and still forwarded with the text.", parameters: WEBHOOK_HEADERS, requestBody: { required: true, content: json(ref("InboundReply")) }, responses: { 200: { description: "Handled" }, 401: { description: "Signature rejected" } } },
       },
       recipientLookup: {
-        get: { tags: ["product-receiver"], operationId: "productLookupRecipient", summary: "Hub -> product: contact points for a contactRef (async CommunicationRequested path)", description: "Signed by the HUB with the product-key scheme (X-Kiorex-Product-Key = the hub's key at the product). Default path `/api/v1/comms/recipients/{contactRef}`. 404 = gone or consent withdrawn: the hub fails the communication with NO_ROUTE.", parameters: [{ name: "contactRef", in: "path", required: true, schema: ID }, { name: "purpose", in: "query", required: true, schema: { type: "string" } }, ...SIGNED], responses: { 200: { description: "Contact points", content: json(ref("RecipientLookup")) }, 404: { description: "Unknown, gone or no consent" } } },
+        get: { tags: ["product-receiver"], operationId: "productLookupRecipient", summary: "Hub -> product: contact points for a contactRef (async CommunicationRequested path)", description: "Signed by the HUB with the product-key scheme (X-Kiorly-Product-Key = the hub's key at the product). Default path `/api/v1/comms/recipients/{contactRef}`. 404 = gone or consent withdrawn: the hub fails the communication with NO_ROUTE.", parameters: [{ name: "contactRef", in: "path", required: true, schema: ID }, { name: "purpose", in: "query", required: true, schema: { type: "string" } }, ...SIGNED], responses: { 200: { description: "Contact points", content: json(ref("RecipientLookup")) }, 404: { description: "Unknown, gone or no consent" } } },
       },
     },
     components: {
-      securitySchemes: { productKeyHmac: { type: "apiKey", in: "header", name: "X-Kiorly-Signature", description: "Product-key HMAC (see info.description). X-Kiorex-Product-Key identifies the product; the secret is resolved server-side and never sent." } },
+      securitySchemes: { productKeyHmac: { type: "apiKey", in: "header", name: "X-Kiorly-Signature", description: "Product-key HMAC (see info.description). X-Kiorly-Product-Key identifies the product; the secret is resolved server-side and never sent." } },
       parameters: {
-        ProductKey: { name: "X-Kiorex-Product-Key", in: "header", required: true, schema: { type: "string" } },
+        ProductKey: { name: "X-Kiorly-Product-Key", in: "header", required: true, schema: { type: "string" } },
         Timestamp: { name: "X-Kiorly-Timestamp", in: "header", required: true, schema: { type: "string" }, description: "Unix epoch MILLISECONDS." },
         Nonce: { name: "X-Kiorly-Nonce", in: "header", required: true, schema: { type: "string", minLength: 16, maxLength: 64 } },
         Signature: { name: "X-Kiorly-Signature", in: "header", required: true, schema: { type: "string" } },
-        ContractVersion: { name: "X-Kiorex-Contract-Version", in: "header", required: false, schema: { type: "string" }, description: "The @kiorly/contracts version the caller was built against (diagnostics)." },
+        ContractVersion: { name: "X-Kiorly-Contract-Version", in: "header", required: false, schema: { type: "string" }, description: "The @kiorly/contracts version the caller was built against (diagnostics)." },
       },
       schemas: SCHEMAS,
     },

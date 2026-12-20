@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/insurance-eligibility.schema.json",
+  "$id": "https://contracts.kiorly.com/types/insurance-eligibility.schema.json",
   "title": "InsuranceEligibility",
   "description": "An eligibility check of a patient's coverage with a payer, recorded by the provider. MANUAL and MOCK payers only until a real adapter exists (contracts 1.56.0, additive; vertical world-class programme wave 0).",
   "type": "object",

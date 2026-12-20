@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex provider onboarding API",
+    "title": "Kiorly provider onboarding API",
     "version": "1.0.0",
     "description": "Provider applications (contracts 1.72.0). Creation is idempotent per Idempotency-Key (a replay answers the first result, a different body with the same key is 409). Status moves only through the engine's transitions; activation gates are computed server-side and fixture or simulated verification never opens a regulated or marketplace gate."
   },
@@ -297,7 +297,7 @@
           "form",
           "status"
         ],
-        "description": "The company or person that contracts with Kiorex and owns facilities. Not a facility, not a tenant.",
+        "description": "The company or person that contracts with Kiorly and owns facilities. Not a facility, not a tenant.",
         "properties": {
           "legalEntityId": {
             "type": "string",
@@ -348,7 +348,7 @@
               "null"
             ],
             "maxLength": 128,
-            "description": "Document evidence only (ADR-011): Kiorex files nothing on the provider's behalf."
+            "description": "Document evidence only (ADR-011): Kiorly files nothing on the provider's behalf."
           },
           "beneficialOwners": {
             "type": "array",
@@ -742,7 +742,7 @@
           "scope",
           "listingStatus"
         ],
-        "description": "A Kiorex marketplace listing scope. An expired or revoked credential restricts only the listing it backs (OB-18), never the whole provider, and never re-activates by itself.",
+        "description": "A Kiorly marketplace listing scope. An expired or revoked credential restricts only the listing it backs (OB-18), never the whole provider, and never re-activates by itself.",
         "properties": {
           "marketplaceProviderId": {
             "type": "string",
@@ -812,7 +812,7 @@
           "legalEntityId",
           "status"
         ],
-        "description": "Who Kiorex or a Kiorly product bills (subscriptions, commission). Not the settlement beneficiary.",
+        "description": "Who Kiorly or a Kiorly product bills (subscriptions, commission). Not the settlement beneficiary.",
         "properties": {
           "billingAccountId": {
             "type": "string",
@@ -1311,7 +1311,7 @@
               "type": "string",
               "pattern": "^[A-Z][A-Z0-9_]{2,60}$"
             },
-            "description": "1.78.0: Kiorex-held risk signals (never partner input)."
+            "description": "1.78.0: Kiorly-held risk signals (never partner input)."
           },
           "restrictedCapabilities": {
             "type": "array",
@@ -1353,7 +1353,7 @@
           "operatingMode": {
             "enum": [
               "KIORLY_STANDALONE",
-              "KIOREX_MARKETPLACE",
+              "KIORLY_MARKETPLACE",
               "COMBINED"
             ]
           },
@@ -1502,7 +1502,7 @@
           "operatingMode": {
             "enum": [
               "KIORLY_STANDALONE",
-              "KIOREX_MARKETPLACE",
+              "KIORLY_MARKETPLACE",
               "COMBINED"
             ]
           },

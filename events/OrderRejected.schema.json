@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/OrderRejected.schema.json",
+  "$id": "https://contracts.kiorly.com/events/OrderRejected.schema.json",
   "title": "OrderRejected",
-  "description": "Pharmacy rejected the order (KPMKT02). Kiorex refunds per policy.",
+  "description": "Pharmacy rejected the order (KPMKT02). Kiorly refunds per policy.",
   "x-producer": "kiorly-pharmacy",
   "x-status": "v2-draft",
   "allOf": [

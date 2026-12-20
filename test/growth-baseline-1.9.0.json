@@ -43,8 +43,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -54,7 +54,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -194,8 +194,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -205,7 +205,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -248,14 +248,14 @@
        "string",
        "null"
       ],
-      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings."
+      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings."
      },
      "depositRefundable": {
       "type": [
        "boolean",
        "null"
       ],
-      "description": "Kiorex Pay refunds automatically when true (KXMPAY02)."
+      "description": "Kiorly Pay refunds automatically when true (KXMPAY02)."
      }
     },
     "required": [
@@ -309,8 +309,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -320,7 +320,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -362,14 +362,14 @@
        "string",
        "null"
       ],
-      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings."
+      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings."
      },
      "depositRefundable": {
       "type": [
        "boolean",
        "null"
       ],
-      "description": "Kiorex Pay refunds automatically when true (KXMPAY02)."
+      "description": "Kiorly Pay refunds automatically when true (KXMPAY02)."
      }
     },
     "required": [
@@ -409,7 +409,7 @@
        "string",
        "null"
       ],
-      "description": "requestRef of the Kiorex care-plan request, when it originated there."
+      "description": "requestRef of the Kiorly care-plan request, when it originated there."
      },
      "edition": {
       "const": "NURSE"
@@ -503,7 +503,7 @@
        "string",
        "null"
       ],
-      "description": "requestRef of the Kiorex care-plan request, when it originated there."
+      "description": "requestRef of the Kiorly care-plan request, when it originated there."
      },
      "endedAt": {
       "type": "string",
@@ -597,8 +597,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -608,7 +608,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -690,8 +690,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -701,7 +701,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -921,8 +921,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -932,7 +932,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -1053,7 +1053,7 @@
      },
      "deliveryMade": {
       "type": "boolean",
-      "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorex refunds the delivery fee per the market policy). Absent = delivered / not applicable."
+      "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorly refunds the delivery fee per the market policy). Absent = delivered / not applicable."
      }
     },
     "required": [
@@ -1092,7 +1092,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "serviceLocation": {
       "const": "HOME"
@@ -1178,7 +1178,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "serviceLocation": {
       "const": "HOME"
@@ -1285,7 +1285,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "serviceLocation": {
       "const": "HOME"
@@ -1498,7 +1498,7 @@
      },
      "source": {
       "enum": [
-       "KIOREX_BOOKING",
+       "KIORLY_BOOKING",
        "KIORLY_CLINIC"
       ]
      },
@@ -1636,7 +1636,7 @@
      },
      "patient": {
       "type": "object",
-      "description": "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorex relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
+      "description": "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorly relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
       "properties": {
        "fullName": {
         "type": "string",
@@ -1765,7 +1765,7 @@
      },
      "source": {
       "enum": [
-       "KIOREX_BOOKING",
+       "KIORLY_BOOKING",
        "KIORLY_CLINIC"
       ]
      },
@@ -1956,7 +1956,7 @@
       "items": {
        "enum": [
         "PATIENT_LINK",
-        "KIOREX_VAULT",
+        "KIORLY_VAULT",
         "KIORLY_CLINIC",
         "PRINTED"
        ]
@@ -2057,7 +2057,7 @@
      "patientRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+      "description": "Kiorly subject or Kiorly patient reference; never a national ID."
      },
      "prescriberId": {
       "type": "string",
@@ -2150,8 +2150,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -2161,7 +2161,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -2536,7 +2536,7 @@
      },
      "patientRef": {
       "type": "string",
-      "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+      "description": "Kiorly subject or Kiorly patient reference; never a national ID."
      },
      "prescriberId": {
       "type": "string",
@@ -2681,8 +2681,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -2708,7 +2708,7 @@
     "const": "REVIEW_REPLY_POSTED"
    },
    "aggregateType": {
-    "const": "KiorexReview"
+    "const": "KiorlyReview"
    },
    "required": [
     "type",
@@ -2718,7 +2718,7 @@
    "data": {
     "type": "object",
     "properties": {
-     "kiorexReviewId": {
+     "kiorlyReviewId": {
       "type": "string",
       "minLength": 1
      },
@@ -2743,7 +2743,7 @@
      }
     },
     "required": [
-     "kiorexReviewId",
+     "kiorlyReviewId",
      "clinicId",
      "replyText",
      "repliedAt"
@@ -2776,7 +2776,7 @@
      "toClinicId": {
       "type": "string",
       "minLength": 1,
-      "description": "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorex."
+      "description": "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorly."
      },
      "toProfession": {
       "enum": [
@@ -2790,7 +2790,7 @@
      "patientRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+      "description": "Kiorly subject or Kiorly patient reference; never a national ID."
      },
      "referrerId": {
       "type": "string",
@@ -2867,7 +2867,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) when the visit came from Kiorex."
+      "description": "Kiorly booking reference (kx_bk_...) when the visit came from Kiorly."
      },
      "kind": {
       "enum": [
@@ -2887,7 +2887,7 @@
       "items": {
        "enum": [
         "ORG_SAFETY_CONTACT",
-        "KIOREX_OPS"
+        "KIORLY_OPS"
        ]
       }
      },
@@ -3059,7 +3059,7 @@
      },
      "signature": {
       "type": "string",
-      "description": "hex HMAC-SHA256 over JSON.stringify(summary) with KIOREX_RECORD_SHARE_HMAC_SECRET."
+      "description": "hex HMAC-SHA256 over JSON.stringify(summary) with KIORLY_RECORD_SHARE_HMAC_SECRET."
      },
      "aggregateType": {
       "type": "string",
@@ -3217,8 +3217,8 @@
      "product": {
       "enum": [
        "kiorly-clinic",
-       "kiorex",
-       "kiorex-account",
+       "kiorly",
+       "kiorly-account",
        "kiorly-pharmacy",
        "kiorly-lab"
       ]
@@ -3492,8 +3492,8 @@
   }
  },
  "flags": {
-  "clinic.kiorex_listing": {
-   "key": "clinic.kiorex_listing",
+  "clinic.kiorly_listing": {
+   "key": "clinic.kiorly_listing",
    "product": "kiorly-clinic",
    "scopes": [
     "global",
@@ -3501,9 +3501,9 @@
     "org"
    ],
    "class": "Module",
-   "whenOff": "Listings PAUSED on Kiorex; confirmed bookings honoured; booking link still works",
+   "whenOff": "Listings PAUSED on Kiorly; confirmed bookings honoured; booking link still works",
    "dependsOn": [
-    "kiorex.marketplace"
+    "kiorly.marketplace"
    ],
    "launchLocked": false,
    "gate": null,
@@ -3519,7 +3519,7 @@
    "class": "Commercial",
    "whenOff": "New commission charges stop; invoices = subscription only; confirmed charges still settle",
    "dependsOn": [
-    "clinic.kiorex_listing"
+    "clinic.kiorly_listing"
    ],
    "launchLocked": false,
    "gate": null,
@@ -3712,7 +3712,7 @@
    "class": "Module",
    "whenOff": "No new shares; existing shares stay visible to the patient",
    "dependsOn": [
-    "kiorex.record_vault"
+    "kiorly.record_vault"
    ],
    "launchLocked": false,
    "gate": null,
@@ -3814,9 +3814,9 @@
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.marketplace": {
-   "key": "kiorex.marketplace",
-   "product": "kiorex",
+  "kiorly.marketplace": {
+   "key": "kiorly.marketplace",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3828,9 +3828,9 @@
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.pay_deposits": {
-   "key": "kiorex.pay_deposits",
-   "product": "kiorex",
+  "kiorly.pay_deposits": {
+   "key": "kiorly.pay_deposits",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3838,15 +3838,15 @@
    "class": "Commercial",
    "whenOff": "Deposit-required visit types bookable without deposit or hidden (per market setting)",
    "dependsOn": [
-    "kiorex.marketplace"
+    "kiorly.marketplace"
    ],
    "launchLocked": false,
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.reviews": {
-   "key": "kiorex.reviews",
-   "product": "kiorex",
+  "kiorly.reviews": {
+   "key": "kiorly.reviews",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3854,15 +3854,15 @@
    "class": "Module",
    "whenOff": "No new reviews; aggregates still displayed",
    "dependsOn": [
-    "kiorex.marketplace"
+    "kiorly.marketplace"
    ],
    "launchLocked": false,
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.family_accounts": {
-   "key": "kiorex.family_accounts",
-   "product": "kiorex",
+  "kiorly.family_accounts": {
+   "key": "kiorly.family_accounts",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3874,9 +3874,9 @@
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.record_vault": {
-   "key": "kiorex.record_vault",
-   "product": "kiorex",
+  "kiorly.record_vault": {
+   "key": "kiorly.record_vault",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3888,9 +3888,9 @@
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.whatsapp_booking": {
-   "key": "kiorex.whatsapp_booking",
-   "product": "kiorex",
+  "kiorly.whatsapp_booking": {
+   "key": "kiorly.whatsapp_booking",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3898,15 +3898,15 @@
    "class": "Integration",
    "whenOff": "WhatsApp replies with app link",
    "dependsOn": [
-    "kiorex.marketplace"
+    "kiorly.marketplace"
    ],
    "launchLocked": false,
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.sponsored_listings": {
-   "key": "kiorex.sponsored_listings",
-   "product": "kiorex",
+  "kiorly.sponsored_listings": {
+   "key": "kiorly.sponsored_listings",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3914,15 +3914,15 @@
    "class": "Commercial",
    "whenOff": "Sponsored slots removed; organic ranking only",
    "dependsOn": [
-    "kiorex.marketplace"
+    "kiorly.marketplace"
    ],
    "launchLocked": false,
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.pharmacy_orders": {
-   "key": "kiorex.pharmacy_orders",
-   "product": "kiorex",
+  "kiorly.pharmacy_orders": {
+   "key": "kiorly.pharmacy_orders",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3930,15 +3930,15 @@
    "class": "Launch-locked",
    "whenOff": "Pharmacy tab hidden; open orders completed or refunded",
    "dependsOn": [
-    "pharmacy.kiorex_orders"
+    "pharmacy.kiorly_orders"
    ],
    "launchLocked": true,
    "gate": "Merchant-of-record + counsel memo (Q5)",
    "keyPattern": false
   },
-  "kiorex.lab_bookings": {
-   "key": "kiorex.lab_bookings",
-   "product": "kiorex",
+  "kiorly.lab_bookings": {
+   "key": "kiorly.lab_bookings",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3946,15 +3946,15 @@
    "class": "Launch-locked",
    "whenOff": "Lab tab hidden; booked collections honoured",
    "dependsOn": [
-    "lab.kiorex_bookings"
+    "lab.kiorly_bookings"
    ],
    "launchLocked": true,
    "gate": "Counsel memo",
    "keyPattern": false
   },
-  "kiorex.telemedicine": {
-   "key": "kiorex.telemedicine",
-   "product": "kiorex",
+  "kiorly.telemedicine": {
+   "key": "kiorly.telemedicine",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3966,9 +3966,9 @@
    "gate": "Clinical governance sign-off",
    "keyPattern": false
   },
-  "kiorex.ai_navigation": {
-   "key": "kiorex.ai_navigation",
-   "product": "kiorex",
+  "kiorly.ai_navigation": {
+   "key": "kiorly.ai_navigation",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -3982,7 +3982,7 @@
   },
   "account.passkeys": {
    "key": "account.passkeys",
-   "product": "kiorex-account",
+   "product": "kiorly-account",
    "scopes": [
     "global",
     "market"
@@ -3996,7 +3996,7 @@
   },
   "account.provider_sso": {
    "key": "account.provider_sso",
-   "product": "kiorex-account",
+   "product": "kiorly-account",
    "scopes": [
     "global",
     "market",
@@ -4024,8 +4024,8 @@
    "gate": null,
    "keyPattern": false
   },
-  "pharmacy.kiorex_orders": {
-   "key": "pharmacy.kiorex_orders",
+  "pharmacy.kiorly_orders": {
+   "key": "pharmacy.kiorly_orders",
    "product": "kiorly-pharmacy",
    "scopes": [
     "global",
@@ -4124,8 +4124,8 @@
    "gate": null,
    "keyPattern": false
   },
-  "lab.kiorex_bookings": {
-   "key": "lab.kiorex_bookings",
+  "lab.kiorly_bookings": {
+   "key": "lab.kiorly_bookings",
    "product": "kiorly-lab",
    "scopes": [
     "global",
@@ -4133,7 +4133,7 @@
     "org"
    ],
    "class": "Module",
-   "whenOff": "Not bookable from Kiorex",
+   "whenOff": "Not bookable from Kiorly",
    "dependsOn": [
     "lab.module"
    ],
@@ -4331,17 +4331,17 @@
    "edition": "NURSE",
    "keyPattern": false
   },
-  "nurse.individual_kiorex_listing": {
-   "key": "nurse.individual_kiorex_listing",
+  "nurse.individual_kiorly_listing": {
+   "key": "nurse.individual_kiorly_listing",
    "product": "kiorly-nurse",
    "scopes": [
     "global",
     "market"
    ],
    "class": "Launch-locked",
-   "whenOff": "Solo nurses not listed on Kiorex",
+   "whenOff": "Solo nurses not listed on Kiorly",
    "dependsOn": [
-    "kiorex.home_visits"
+    "kiorly.home_visits"
    ],
    "launchLocked": true,
    "gate": "GKN2",
@@ -4351,9 +4351,9 @@
    "edition": "NURSE",
    "keyPattern": false
   },
-  "kiorex.home_visits": {
-   "key": "kiorex.home_visits",
-   "product": "kiorex",
+  "kiorly.home_visits": {
+   "key": "kiorly.home_visits",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -4371,9 +4371,9 @@
    ],
    "keyPattern": false
   },
-  "kiorex.category.physiotherapy": {
-   "key": "kiorex.category.physiotherapy",
-   "product": "kiorex",
+  "kiorly.category.physiotherapy": {
+   "key": "kiorly.category.physiotherapy",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -4388,9 +4388,9 @@
    ],
    "keyPattern": false
   },
-  "kiorex.category.nursing": {
-   "key": "kiorex.category.nursing",
-   "product": "kiorex",
+  "kiorly.category.nursing": {
+   "key": "kiorly.category.nursing",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -4398,16 +4398,16 @@
    "class": "Module",
    "whenOff": "Home nursing not shown",
    "dependsOn": [
-    "kiorex.home_visits",
+    "kiorly.home_visits",
     "nurse.edition"
    ],
    "launchLocked": false,
    "gate": null,
    "keyPattern": false
   },
-  "kiorex.visit_tracking": {
-   "key": "kiorex.visit_tracking",
-   "product": "kiorex",
+  "kiorly.visit_tracking": {
+   "key": "kiorly.visit_tracking",
+   "product": "kiorly",
    "scopes": [
     "global",
     "market"
@@ -4415,7 +4415,7 @@
    "class": "Module",
    "whenOff": "Status timeline without on-the-way updates",
    "dependsOn": [
-    "kiorex.home_visits"
+    "kiorly.home_visits"
    ],
    "launchLocked": false,
    "gate": null,
@@ -4527,12 +4527,12 @@
     "VisitAddress"
    ]
   },
-  "kiorex-control-plane": {
+  "kiorly-control-plane": {
    "paths": {
     "/control/v1/flags/snapshot": {
      "get": "controlGetFlagsSnapshot"
     },
-    "/feature-flags/kiorex/changed": {
+    "/feature-flags/kiorly/changed": {
      "post": "productFlagChanged"
     }
    },
@@ -4548,7 +4548,7 @@
     "FlagValues"
    ]
   },
-  "kiorex-webhooks": {
+  "kiorly-webhooks": {
    "paths": {
     "/webhooks/kiorly": {
      "post": "receiveKiorlyWebhook"
@@ -4573,7 +4573,7 @@
     "WebhookAck"
    ]
   },
-  "kiorex-partner-intake": {
+  "kiorly-partner-intake": {
    "paths": {
     "/partners/v1/connection-requests": {
      "post": "submitConnectionRequest"

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/CommunicationRequested.schema.json",
+  "$id": "https://contracts.kiorly.com/events/CommunicationRequested.schema.json",
   "title": "CommunicationRequested",
-  "description": "A product asks the Kiorex hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
+  "description": "A product asks the Kiorly hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
   "x-producer": "kiorly-products",
   "x-status": "v2-draft",
   "allOf": [

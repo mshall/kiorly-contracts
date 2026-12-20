@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/insurance-preauthorisation.schema.json",
+  "$id": "https://contracts.kiorly.com/types/insurance-preauthorisation.schema.json",
   "title": "InsurancePreauthorisation",
   "description": "A pre-authorisation request for planned services. MANUAL and MOCK payers only until a real adapter exists (contracts 1.56.0, additive; vertical world-class programme wave 0).",
   "type": "object",

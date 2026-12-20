@@ -13,7 +13,7 @@ const state = { entitlementRef: "rx-1", status: "ACTIVE", version: 2, validFrom:
   lines: [{ lineNo: 1, authorisedQty: 20, dispensedQty: 0, reservedQty: 10, remainingQty: 10, fillSize: 10, lastFillCompletedAt: null }] };
 
 describe("entitlement ledger contract 1.86.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(8[6-9]|9\d)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(8[6-9]|9\d)\.\d+$/); });
   it("every operation is HMAC-signed and returns a closed schema", () => {
     expect(Object.keys(doc.paths).sort()).toEqual(["/entitlements/v1/commit", "/entitlements/v1/correct", "/entitlements/v1/register", "/entitlements/v1/release", "/entitlements/v1/reserve", "/entitlements/v1/{entitlementRef}"]);
     expect(doc.security).toEqual([{ kiorlyHmac: [] }]);

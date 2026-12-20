@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/LIFECYCLE_STAGES.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/LIFECYCLE_STAGES.schema.json",
   "title": "Growth config: LIFECYCLE_STAGES",
   "description": "Day thresholds that derive a patient lifecycle stage from booking and attendance timestamps (GRW-P2-E). Non-clinical. churnedDays must exceed dormantDays (checked by the platform). Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

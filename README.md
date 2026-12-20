@@ -50,12 +50,12 @@ flowchart LR
   subgraph Producers
     KC[Kiorly Clinic]
     KP[Kiorly Pharmacy / Lab]
-    PP[Kiorex Passport]
+    PP[Kiorly Passport]
   end
   C[(kiorly-contracts<br/>openapi + events + flags + sdk)]
   subgraph Consumers
-    KX[Kiorex API]
-    UI[Kiorex web / ops / mobile]
+    KX[Kiorly API]
+    UI[Kiorly web / ops / mobile]
     CI[Every repo CI]
   end
   KC --> C
@@ -72,7 +72,7 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-  participant X as Kiorex API
+  participant X as Kiorly API
   participant K as Kiorly Clinic
   X->>K: POST /marketplace/v1/holds (HMAC headers, Idempotency-Key)
   K-->>X: 201 hold
@@ -98,13 +98,13 @@ flowchart TD
 
 | Path | What | Status |
 |---|---|---|
-| `openapi/kiorly-marketplace.v1.openapi.json` | Kiorly Clinic marketplace API (Kiorly stays the producer) | :white_check_mark: 1.6.0 (contracts 1.12.0: `KIOREX_WHATSAPP`, pay-link entry, `modalities`; 1.5.0 `lt`, link registry lookup) |
-| `consumer/kiorex-consumer-contract.json` | The Kiorly marketplace's consumer-driven expectations of that API | :white_check_mark: |
-| `openapi/kiorex-control-plane.v1.openapi.json` | Flag snapshot (HMAC, ETag/304), `flag.changed` push, universal `403 FEATURE_DISABLED` | :white_check_mark: 1.0.0 |
-| `openapi/kiorex-webhooks.v1.openapi.json` | Kiorly marketplace to Clinic receiver, PSP webhook shape, OIDC back-channel logout | :white_check_mark: 1.1.0 |
+| `openapi/kiorly-marketplace.v1.openapi.json` | Kiorly Clinic marketplace API (Kiorly stays the producer) | :white_check_mark: 1.6.0 (contracts 1.12.0: `KIORLY_WHATSAPP`, pay-link entry, `modalities`; 1.5.0 `lt`, link registry lookup) |
+| `consumer/kiorly-consumer-contract.json` | The Kiorly marketplace's consumer-driven expectations of that API | :white_check_mark: |
+| `openapi/kiorly-control-plane.v1.openapi.json` | Flag snapshot (HMAC, ETag/304), `flag.changed` push, universal `403 FEATURE_DISABLED` | :white_check_mark: 1.0.0 |
+| `openapi/kiorly-webhooks.v1.openapi.json` | Kiorly marketplace to Clinic receiver, PSP webhook shape, OIDC back-channel logout | :white_check_mark: 1.1.0 |
 | `openapi/kiorly-pharmacy.v1.openapi.json` | Kiorly marketplace to Pharmacy machine API | :construction: draft, reconciled with the running service |
-| `openapi/kiorex-partner-intake.v1.openapi.json` | Partner connection intake + status poll (enrolment code, issued intake key, rate limits) | :white_check_mark: 1.0.0 (contracts 1.9.0) |
-| `openapi/kiorex-growth.v1.openapi.json` | Growth engine public surface: touch, canonical events, evidence read, market bootstrap (consent-gated, PHI-free) | draft 1.0.0 (contracts 1.10.0) |
+| `openapi/kiorly-partner-intake.v1.openapi.json` | Partner connection intake + status poll (enrolment code, issued intake key, rate limits) | :white_check_mark: 1.0.0 (contracts 1.9.0) |
+| `openapi/kiorly-growth.v1.openapi.json` | Growth engine public surface: touch, canonical events, evidence read, market bootstrap (consent-gated, PHI-free) | draft 1.0.0 (contracts 1.10.0) |
 | `openapi/kiorly-lab.v1.openapi.json` | Kiorly marketplace to Lab machine API (incl. nurse sample custody) | :construction: draft 0.3.0 |
 | `events/*.schema.json` + `examples/` | Envelope plus one schema per event | :white_check_mark: |
 | `flags/catalogue.json`, `flags/safety-never-flags.json` | KX-08 flag catalogue; ADR-025 never-a-flag list | :white_check_mark: |
@@ -127,7 +127,7 @@ import { verifyWebhook, validateEvent, evaluateFlag, featureDisabledBody, FLAGS 
 
 const ok = verifyWebhook({ secret, body: rawBody, timestamp, signature });   // verify the RAW body
 const parsed = validateEvent(envelope.type, envelope);                       // unknown type => { valid:false }, log + 2xx
-const d = evaluateFlag(snapshot, FLAGS.KIOREX_MARKETPLACE, { market: "EG", orgId });
+const d = evaluateFlag(snapshot, FLAGS.KIORLY_MARKETPLACE, { market: "EG", orgId });
 if (!d.enabled) throw new ForbiddenException(featureDisabledBody(d));        // 403 FEATURE_DISABLED
 ```
 
@@ -152,7 +152,7 @@ kiorly-contracts/
 ├── openapi/      6 OpenAPI 3 files
 ├── events/       envelope + 46 event schemas, examples/
 ├── flags/        catalogue.json, safety-never-flags.json
-├── consumer/     Kiorex consumer-driven contract
+├── consumer/     Kiorly consumer-driven contract
 ├── fixtures/     example payloads (tests only)
 ├── src/          SDK: hmac, validateEvent, evaluateFlag, FLAGS, generated types
 ├── scripts/      event-defs.mjs (source of events), generators
@@ -230,4 +230,4 @@ Shared contracts: events, flags catalogue, OpenAPI, vendored by every consumer a
 
 Run and test: see the sections above.
 
-Labels: **BUILT** (code and tests pushed), **FIXTURE_TESTED** (local mocks or fixtures only), **SIMULATED** (built-in simulator), **OFF** (flag or mode keeps it disabled), **UNVERIFIED** (needs a human, vendor, regulator or counsel). Nothing is deployed from this programme. Diagram atlas (system, eRx, Lab, Radiology, provider config, identity, environments): `kiorex-v2/_docs/handbook/02_Architecture_and_Diagrams.md`. Handoff and remaining work: `kiorex-v2/_docs/LLM_HANDOFF.md` (section 12 and later). Go-live checklist: `kiorex-v2/_docs/LAUNCH_PREPARATION_GUIDE.md`.
+Labels: **BUILT** (code and tests pushed), **FIXTURE_TESTED** (local mocks or fixtures only), **SIMULATED** (built-in simulator), **OFF** (flag or mode keeps it disabled), **UNVERIFIED** (needs a human, vendor, regulator or counsel). Nothing is deployed from this programme. Diagram atlas (system, eRx, Lab, Radiology, provider config, identity, environments): `kiorly-v2/_docs/handbook/02_Architecture_and_Diagrams.md`. Handoff and remaining work: `kiorly-v2/_docs/LLM_HANDOFF.md` (section 12 and later). Go-live checklist: `kiorly-v2/_docs/LAUNCH_PREPARATION_GUIDE.md`.

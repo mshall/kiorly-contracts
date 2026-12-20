@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/insurance-claim.schema.json",
+  "$id": "https://contracts.kiorly.com/types/insurance-claim.schema.json",
   "title": "InsuranceClaim",
   "description": "A claim to a payer for delivered services, with its state history. MANUAL and MOCK payers only until a real adapter exists; no tax-authority content (ADR-011) (contracts 1.56.0, additive; vertical world-class programme wave 0).",
   "type": "object",

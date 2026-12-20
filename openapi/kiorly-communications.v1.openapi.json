@@ -2,14 +2,14 @@
   "openapi": "3.1.0",
   "x-status": "draft",
   "info": {
-    "title": "Kiorex Communications API (single communication layer)",
+    "title": "Kiorly Communications API (single communication layer)",
     "version": "1.1.0",
-    "description": "ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorex MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorex is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorly/contracts; @kiorex/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store."
+    "description": "ADR-101 (first published in contracts 1.28.0; template catalogue 1.33.0; WEB_PUSH channel 1.40.0). This label is fixed on purpose so a contracts release does not rewrite it. The Kiorly MessagingHub is the ONLY sender of SMS, WhatsApp, e-mail and push for every product. Products call it with a signed request (or emit CommunicationRequested through their outbox), keep a durable outbox so they work while Kiorly is unreachable, and keep a LOCAL in-app/staff-dashboard fallback for SAFETY_ALERT. Signing is the existing product-key scheme (signControlPlaneRequest in @kiorly/contracts; @kiorly/engines commsClient): base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))), PATH without the query string, the secret never sent; 5 minute window; nonces are single-use. Status callbacks to the product use the webhook scheme (signWebhook). Products send a template key and typed variables, never rendered text or clinical content; events carry opaque ids only. Provider accounts and secrets exist in exactly one place: the hub's per-environment channel document and secret store."
   },
   "servers": [
     {
       "url": "http://localhost:4000/api/v1",
-      "description": "Local Kiorex API"
+      "description": "Local Kiorly API"
     }
   ],
   "tags": [
@@ -855,7 +855,7 @@
         ],
         "operationId": "productReceiveCommunicationStatus",
         "summary": "Hub -> product: CommunicationDelivered / CommunicationRead / CommunicationFailed / CommunicationOptOutRecorded envelope",
-        "description": "Body is a standard event envelope (events/Communication*.schema.json). Default product path: `/api/v1/webhooks/kiorex/communications` (configurable per product key). Return 2xx after storing; 4xx other than 409 is not retried; 5xx and timeouts are retried by the hub outbox with jitter.",
+        "description": "Body is a standard event envelope (events/Communication*.schema.json). Default product path: `/api/v1/webhooks/kiorly/communications` (configurable per product key). Return 2xx after storing; 4xx other than 409 is not retried; 5xx and timeouts are retried by the hub outbox with jitter.",
         "parameters": [
           {
             "name": "X-Kiorly-Timestamp",
@@ -921,7 +921,7 @@
         ],
         "operationId": "productReceiveCommunicationReply",
         "summary": "Hub -> product: an inbound reply to a message this product sent (signed REST, contains contact data and text)",
-        "description": "Default path `/api/v1/webhooks/kiorex/communications/replies`. STOP words are handled by the hub first (opt-out + CommunicationOptOutRecorded) and still forwarded with the text.",
+        "description": "Default path `/api/v1/webhooks/kiorly/communications/replies`. STOP words are handled by the hub first (opt-out + CommunicationOptOutRecorded) and still forwarded with the text.",
         "parameters": [
           {
             "name": "X-Kiorly-Timestamp",
@@ -987,7 +987,7 @@
         ],
         "operationId": "productLookupRecipient",
         "summary": "Hub -> product: contact points for a contactRef (async CommunicationRequested path)",
-        "description": "Signed by the HUB with the product-key scheme (X-Kiorex-Product-Key = the hub's key at the product). Default path `/api/v1/comms/recipients/{contactRef}`. 404 = gone or consent withdrawn: the hub fails the communication with NO_ROUTE.",
+        "description": "Signed by the HUB with the product-key scheme (X-Kiorly-Product-Key = the hub's key at the product). Default path `/api/v1/comms/recipients/{contactRef}`. 404 = gone or consent withdrawn: the hub fails the communication with NO_ROUTE.",
         "parameters": [
           {
             "name": "contactRef",
@@ -1047,12 +1047,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Kiorly-Signature",
-        "description": "Product-key HMAC (see info.description). X-Kiorex-Product-Key identifies the product; the secret is resolved server-side and never sent."
+        "description": "Product-key HMAC (see info.description). X-Kiorly-Product-Key identifies the product; the secret is resolved server-side and never sent."
       }
     },
     "parameters": {
       "ProductKey": {
-        "name": "X-Kiorex-Product-Key",
+        "name": "X-Kiorly-Product-Key",
         "in": "header",
         "required": true,
         "schema": {
@@ -1087,7 +1087,7 @@
         }
       },
       "ContractVersion": {
-        "name": "X-Kiorex-Contract-Version",
+        "name": "X-Kiorly-Contract-Version",
         "in": "header",
         "required": false,
         "schema": {
@@ -1326,7 +1326,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "Kiorex Passport subject when linked; lets the hub use Passport-held contact points and preferences."
+            "description": "Kiorly Passport subject when linked; lets the hub use Passport-held contact points and preferences."
           },
           "phone": {
             "type": "string",

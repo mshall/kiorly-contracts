@@ -53,7 +53,7 @@
   "webhook": {
     "secret": "kx_dev_webhook_secret",
     "timestamp": 1767225600,
-    "body": "{\"eventId\":\"clx9abc\",\"type\":\"APPOINTMENT_CONFIRMED\",\"aggregateType\":\"Appointment\",\"aggregateId\":\"apt_01JF3Z8Q0K\",\"target\":\"KIOREX\",\"occurredAt\":\"2027-03-04T09:12:44.000Z\",\"data\":{\"appointmentId\":\"apt_01JF3Z8Q0K\",\"clinicId\":\"clinic_01\",\"previousStatus\":\"SCHEDULED\",\"nextStatus\":\"CONFIRMED\",\"bookingSource\":\"KIOREX_MARKETPLACE\"}}",
-    "signature": "sha256=2d6e9559730c9788e35e0b64cb00cd66adcefa0a32b5da218b848da72368f979"
+    "body": "{\"eventId\":\"clx9abc\",\"type\":\"APPOINTMENT_CONFIRMED\",\"aggregateType\":\"Appointment\",\"aggregateId\":\"apt_01JF3Z8Q0K\",\"target\":\"KIORLY\",\"occurredAt\":\"2027-03-04T09:12:44.000Z\",\"data\":{\"appointmentId\":\"apt_01JF3Z8Q0K\",\"clinicId\":\"clinic_01\",\"previousStatus\":\"SCHEDULED\",\"nextStatus\":\"CONFIRMED\",\"bookingSource\":\"KIORLY_MARKETPLACE\"}}",
+    "signature": "sha256=08a4a8766a8e55db9abfff16dbf0a156f30ded29bc1e3c476714b74502b48816"
   }
 }

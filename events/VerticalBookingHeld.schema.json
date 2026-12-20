@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/VerticalBookingHeld.schema.json",
+  "$id": "https://contracts.kiorly.com/events/VerticalBookingHeld.schema.json",
   "title": "VerticalBookingHeld",
   "description": "A slot was held for an online self-booking in a vertical product (S01); a deposit, when the provider requires one, is recorded and never charged here (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
   "x-producer": "kiorly-dental",
@@ -60,7 +60,7 @@
         },
         "channel": {
           "enum": [
-            "KIOREX_APP",
+            "KIORLY_APP",
             "WEB_WIDGET",
             "STAFF"
           ]

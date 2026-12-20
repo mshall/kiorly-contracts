@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/PrescriptionShared.v1.schema.json",
+  "$id": "https://contracts.kiorly.com/events/PrescriptionShared.v1.schema.json",
   "title": "PrescriptionShared.v1",
   "description": "The prescription was shared with the patient or a chosen pharmacy. Kiorly name for PRESCRIPTION_SHARED, which is co-emitted until retired. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
   "x-producer": "kiorly-clinic",

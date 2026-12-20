@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/LabResultDeliveryHeld.schema.json",
+  "$id": "https://contracts.kiorly.com/events/LabResultDeliveryHeld.schema.json",
   "title": "LabResultDeliveryHeld",
-  "description": "Kiorex held a lab result instead of placing it in a patient's account (1.42.0, additive; G-P1-07 Lab merges). Sent to the laboratory that released it, so its own merge review can act. Reason ACCOUNT_MISMATCH: the order belongs to one Kiorex account but the result names another (for example after the laboratory merged two patients). Nothing was stored for either account. Ids and closed codes only: never a patient reference, a value or a person.",
-  "x-producer": "kiorex",
+  "description": "Kiorly held a lab result instead of placing it in a patient's account (1.42.0, additive; G-P1-07 Lab merges). Sent to the laboratory that released it, so its own merge review can act. Reason ACCOUNT_MISMATCH: the order belongs to one Kiorly account but the result names another (for example after the laboratory merged two patients). Nothing was stored for either account. Ids and closed codes only: never a patient reference, a value or a person.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

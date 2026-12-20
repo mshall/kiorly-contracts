@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex patient reliability API (product to Kiorex)",
+    "title": "Kiorly patient reliability API (product to Kiorly)",
     "version": "0.1.0",
-    "description": "Contracts 1.66.0, additive. Founder decision 4 Dec 2026: providers NEVER rate patients publicly; Kiorex keeps a PRIVATE, fact-based reliability record instead. A Kiorly product (Clinic incl. Nurse and Physio, Dental, Radiology) reads a simple indicator for the patient of ONE booking at the calling organisation, while the patient is booking or booked with it; may mark a no-show or late cancellation at its own organisation as excused; may recognise a patient who attended there as a valued patient; and may privately report harassment or abuse to Kiorex Trust & Safety. Signed like the Health Passport partner routes (X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature over method, path and body hash; nonce single-use). The organisation is always the authenticated one. Every read is audited. Facts only: no rating, no opinion, no free text from providers on the record, nothing clinical, no diagnosis, service or other provider named. Never public, never in search, never shown to other patients. The indicator may suggest a deposit for ROUTINE visits; it never blocks a booking and never applies to urgent or emergency visits."
+    "description": "Contracts 1.66.0, additive. Founder decision 4 Dec 2026: providers NEVER rate patients publicly; Kiorly keeps a PRIVATE, fact-based reliability record instead. A Kiorly product (Clinic incl. Nurse and Physio, Dental, Radiology) reads a simple indicator for the patient of ONE booking at the calling organisation, while the patient is booking or booked with it; may mark a no-show or late cancellation at its own organisation as excused; may recognise a patient who attended there as a valued patient; and may privately report harassment or abuse to Kiorly Trust & Safety. Signed like the Health Passport partner routes (X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature over method, path and body hash; nonce single-use). The organisation is always the authenticated one. Every read is audited. Facts only: no rating, no opinion, no free text from providers on the record, nothing clinical, no diagnosis, service or other provider named. Never public, never in search, never shown to other patients. The indicator may suggest a deposit for ROUTINE visits; it never blocks a booking and never applies to urgent or emergency visits."
   },
   "servers": [
     {
@@ -13,12 +13,12 @@
   "paths": {
     "/reliability/indicator": {
       "post": {
-        "operationId": "kiorexReliabilityIndicator",
+        "operationId": "kiorlyReliabilityIndicator",
         "summary": "The reliability indicator for the patient of one active booking at the calling organisation",
-        "description": "RELIABLE, NEW, or NOTE with factual text (\"2 no-shows in the last 6 bookings\"), in Arabic and English as configured by Kiorex ops. Counts only; whether other providers' facts are included is a Kiorex setting (default yes, never which provider). Audited (actor = product:organisation, purpose BOOKING_PROTECTION).",
+        "description": "RELIABLE, NEW, or NOTE with factual text (\"2 no-shows in the last 6 bookings\"), in Arabic and English as configured by Kiorly ops. Counts only; whether other providers' facts are included is a Kiorly setting (default yes, never which provider). Audited (actor = product:organisation, purpose BOOKING_PROTECTION).",
         "x-status": "draft",
         "x-contracts": "1.66.0",
-        "x-flag": "kiorex.patient_reliability",
+        "x-flag": "kiorly.patient_reliability",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -137,12 +137,12 @@
     },
     "/reliability/excuse": {
       "post": {
-        "operationId": "kiorexReliabilityExcuse",
+        "operationId": "kiorlyReliabilityExcuse",
         "summary": "Mark a no-show or late cancellation at your organisation as excused",
         "description": "Only facts that happened at the calling organisation. An open patient dispute on them is closed as upheld.",
         "x-status": "draft",
         "x-contracts": "1.66.0",
-        "x-flag": "kiorex.patient_reliability",
+        "x-flag": "kiorly.patient_reliability",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -285,12 +285,12 @@
     },
     "/reliability/badge": {
       "post": {
-        "operationId": "kiorexReliabilityGrantBadge",
+        "operationId": "kiorlyReliabilityGrantBadge",
         "summary": "Recognise a patient who attended at your organisation as a valued patient",
         "description": "Positive only. Shown to providers only when the patient has chosen to show it (default hidden). Expires with the rolling window.",
         "x-status": "draft",
         "x-contracts": "1.66.0",
-        "x-flag": "kiorex.valued_patient_badge",
+        "x-flag": "kiorly.valued_patient_badge",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -437,12 +437,12 @@
     },
     "/reliability/conduct-reports": {
       "post": {
-        "operationId": "kiorexReliabilityConductReport",
-        "summary": "Privately report harassment or abuse to Kiorex Trust & Safety",
+        "operationId": "kiorlyReliabilityConductReport",
+        "summary": "Privately report harassment or abuse to Kiorly Trust & Safety",
         "description": "A Trust & Safety case of type CONDUCT. Never on any profile, never in the indicator. Ops may warn or suspend the patient account (routine bookings only) with an audited reason the patient can appeal. The note must describe behaviour only (health, identity or contact details are refused, 400 NOTE_LOOKS_SENSITIVE).",
         "x-status": "draft",
         "x-contracts": "1.66.0",
-        "x-flag": "kiorex.patient_reliability",
+        "x-flag": "kiorly.patient_reliability",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -597,7 +597,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "Any reference of the booking at the calling organisation: Kiorex booking id, the product's appointment/booking reference, or the hold id."
+            "description": "Any reference of the booking at the calling organisation: Kiorly booking id, the product's appointment/booking reference, or the hold id."
           }
         },
         "required": [
@@ -757,7 +757,7 @@
           },
           "depositAdvised": {
             "type": "boolean",
-            "description": "Kiorex may ask a deposit on ROUTINE bookings (kiorex.reliability_deposit_rule). Never a reason to refuse care."
+            "description": "Kiorly may ask a deposit on ROUTINE bookings (kiorly.reliability_deposit_rule). Never a reason to refuse care."
           },
           "window": {
             "type": "object",

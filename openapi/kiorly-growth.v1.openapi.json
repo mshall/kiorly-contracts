@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex Growth API",
+    "title": "Kiorly Growth API",
     "version": "1.1.0",
-    "description": "Additive in contracts 1.10.0 (PROPOSED, ARCH sections 6 and 8). Public, first-party, consent-aware endpoints of the Kiorex growth module. Rules: no IP address, full user agent, full referrer URL, unknown query parameter, health data, search text, specialty-by-visitor join or provider id in the visitor stream is ever stored; rate limited per rotating ipHash (429 with Retry-After); OFF flag answers 403 FEATURE_DISABLED {key, scope}. The visitor key cookie `kxv` (host-only, Secure, SameSite=Lax, 180 days max) is set only when the request carries `X-KX-Consent: analytics`. v1.1.0 (contracts 1.12.0, additive): public campaign UTM resolve (GET /growth/v1/campaign/resolve: landing target and a campaign token only, never a budget), patient referral endpoints (me, invites, rewards, claim), assistant secure booking link verification, and message-class preference additions. Referral and reward endpoints are launch-locked behind growth.patient_referral and growth.rewards; the assistant link behind kiorex.whatsapp_ai_assistant. Nothing here carries health data. Rev 2.6 additions (still 1.1.0, additive): patient credit endpoints (`/growth/v1/credit`, `/credit/household`, `/rewards/quote`), the refund preview `POST /pay/v1/refunds/preview` and the shared `RefundDestination` enum (the cancel and refund requests of the Kiorex patient API carry an optional `refundDestination`, default ORIGINAL). All credit endpoints are launch-locked behind growth.patient_credit, growth.refund_as_credit and growth.family_credit; rewards never reach a clinic."
+    "description": "Additive in contracts 1.10.0 (PROPOSED, ARCH sections 6 and 8). Public, first-party, consent-aware endpoints of the Kiorly growth module. Rules: no IP address, full user agent, full referrer URL, unknown query parameter, health data, search text, specialty-by-visitor join or provider id in the visitor stream is ever stored; rate limited per rotating ipHash (429 with Retry-After); OFF flag answers 403 FEATURE_DISABLED {key, scope}. The visitor key cookie `kxv` (host-only, Secure, SameSite=Lax, 180 days max) is set only when the request carries `X-KX-Consent: analytics`. v1.1.0 (contracts 1.12.0, additive): public campaign UTM resolve (GET /growth/v1/campaign/resolve: landing target and a campaign token only, never a budget), patient referral endpoints (me, invites, rewards, claim), assistant secure booking link verification, and message-class preference additions. Referral and reward endpoints are launch-locked behind growth.patient_referral and growth.rewards; the assistant link behind kiorly.whatsapp_ai_assistant. Nothing here carries health data. Rev 2.6 additions (still 1.1.0, additive): patient credit endpoints (`/growth/v1/credit`, `/credit/household`, `/rewards/quote`), the refund preview `POST /pay/v1/refunds/preview` and the shared `RefundDestination` enum (the cancel and refund requests of the Kiorly patient API carry an optional `refundDestination`, default ORIGINAL). All credit endpoints are launch-locked behind growth.patient_credit, growth.refund_as_credit and growth.family_credit; rewards never reach a clinic."
   },
   "servers": [
     {
@@ -255,7 +255,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Kiorex booking reference (kx_bk_...)."
+            "description": "Kiorly booking reference (kx_bk_...)."
           }
         ],
         "responses": {
@@ -696,7 +696,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key: kiorex.whatsapp_ai_assistant, scope}",
+            "description": "FEATURE_DISABLED {key: kiorly.whatsapp_ai_assistant, scope}",
             "content": {
               "application/json": {
                 "schema": {
@@ -1104,7 +1104,7 @@
       "opsSession": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Kiorex ops console session"
+        "description": "Kiorly ops console session"
       },
       "partnerHmac": {
         "type": "apiKey",
@@ -1115,7 +1115,7 @@
       "patientSession": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Kiorex Passport patient session (the `sub` is taken from the session, never from the body)."
+        "description": "Kiorly Passport patient session (the `sub` is taken from the session, never from the body)."
       }
     },
     "schemas": {

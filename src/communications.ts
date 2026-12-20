@@ -1,9 +1,9 @@
 /**
- * Single communication layer (ADR-101, contracts 1.28.0, additive). Products send one CommunicationRequest per logical message to the Kiorex hub
+ * Single communication layer (ADR-101, contracts 1.28.0, additive). Products send one CommunicationRequest per logical message to the Kiorly hub
  * (POST /api/v1/comms/v1/requests, product-key HMAC) or emit CommunicationRequested through their outbox; the hub alone talks to SMS, WhatsApp,
  * e-mail and push providers. This module holds the purpose catalogue and closed code lists (generated from scripts/comms-defs.mjs), a request
  * validator and the helpers both sides need. The runtime client (signing, outbox, retries, breaker, callback verification) is `commsClient`
- * in @kiorex/engines.
+ * in @kiorly/engines.
  */
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";

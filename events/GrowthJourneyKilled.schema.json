@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/GrowthJourneyKilled.schema.json",
+  "$id": "https://contracts.kiorly.com/events/GrowthJourneyKilled.schema.json",
   "title": "GrowthJourneyKilled",
-  "description": "INTERNAL (Kiorex outbox only). A custom journey was killed or auto-stopped. Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A custom journey was killed or auto-stopped. Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

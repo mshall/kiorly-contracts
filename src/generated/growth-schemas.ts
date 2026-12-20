@@ -2,7 +2,7 @@
 export const GROWTH_CONFIG_SCHEMAS = {
   "ASSISTANT_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/ASSISTANT_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/ASSISTANT_POLICY.schema.json",
     "title": "Growth config: ASSISTANT_POLICY",
     "description": "WhatsApp booking assistant policy (GRW-P2-D): languages, tools per state, token and cost budgets, rate limits, retention, escalation SLA and model mode. A model never produces a fact that reaches the patient (AD-5). Messaging and cost relevant: two-person rule. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -188,7 +188,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "ATTRIBUTION_MODELS": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/ATTRIBUTION_MODELS.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/ATTRIBUTION_MODELS.schema.json",
     "title": "Growth config: ATTRIBUTION_MODELS",
     "description": "Reporting models only (GRW-P3-B): windows, half-life, position shares and the data-driven gate. NEVER read by the money decision (ATTRIBUTION_POLICY owns that); no model changes a commission. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -258,7 +258,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "ATTRIBUTION_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/ATTRIBUTION_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/ATTRIBUTION_POLICY.schema.json",
     "title": "Growth config: ATTRIBUTION_POLICY",
     "description": "Windows and precedence of the deterministic attribution function (ARCH section 6.3). Changes need effectiveFrom >= now + 7 days and a provider announcement. Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -458,7 +458,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "AUTOMATION_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/AUTOMATION_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/AUTOMATION_POLICY.schema.json",
     "title": "Growth config: AUTOMATION_POLICY",
     "description": "Journey builder limits (GRW-P3-E extension). Frequency caps for custom journeys; they sit on top of COMMS_CAPS and LIFECYCLE_POLICY and can only tighten them. Holdout 0 until set. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -522,9 +522,9 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "CAMPAIGN_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/CAMPAIGN_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/CAMPAIGN_POLICY.schema.json",
     "title": "Growth config: CAMPAIGN_POLICY",
-    "description": "Campaign management rules (GRW-P2-A): approval threshold, ceilings, alert thresholds, allowed and sensitive channels, UTM naming and creative asset rules. Campaigns are plans: nothing here lets Kiorex create or spend on an external ad platform. Money relevant: two-person rule. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
+    "description": "Campaign management rules (GRW-P2-A): approval threshold, ceilings, alert thresholds, allowed and sensitive channels, UTM naming and creative asset rules. Campaigns are plans: nothing here lets Kiorly create or spend on an external ad platform. Money relevant: two-person rule. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
     "additionalProperties": false,
     "properties": {
@@ -688,7 +688,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "CONSENT_DEFAULTS": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/CONSENT_DEFAULTS.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/CONSENT_DEFAULTS.schema.json",
     "title": "Growth config: CONSENT_DEFAULTS",
     "description": "Consent, preference and communication defaults (ARCH section 9). Wording lives in the approved text versions, not here. Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -770,7 +770,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "CORPORATE_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/CORPORATE_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/CORPORATE_POLICY.schema.json",
     "title": "Growth config: CORPORATE_POLICY",
     "description": "Corporate programme rules (GRW-P4-C): which eligibility checks are on, the funding mode, the code format and the aggregate floor of employer reports. No price, discount value or ceiling lives here: those are per-account terms set by ops after the contract (NEEDS_HUMAN). Money relevant: two-person rule. Added in the unreleased 1.14.0 set. PROPOSED_DEFAULT until ratified. Unknown keys rejected; the aggregate floor can be raised, never below 10.",
     "type": "object",
@@ -803,7 +803,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
           "SPONSOR_CREDIT",
           "PLATFORM_PROMO"
         ],
-        "description": "SPONSOR_CREDIT: the corporate funds a ceiling in its own separate benefit ledger. PLATFORM_PROMO: Kiorex funds it as a marketing expense (counsel and CFO decide)."
+        "description": "SPONSOR_CREDIT: the corporate funds a ceiling in its own separate benefit ledger. PLATFORM_PROMO: Kiorly funds it as a marketing expense (counsel and CFO decide)."
       },
       "minAggregateK": {
         "type": "integer",
@@ -851,7 +851,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "CROSS_PRODUCT_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/CROSS_PRODUCT_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/CROSS_PRODUCT_POLICY.schema.json",
     "title": "Growth config: CROSS_PRODUCT_POLICY",
     "description": "Continuity prompts between Clinic visits and Pharmacy, Lab and Nurse (GRW-P4-A): how long a prompt lives and how far back the parent visit may be. No clinical data. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -933,7 +933,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "EXPERIMENT_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/EXPERIMENT_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/EXPERIMENT_POLICY.schema.json",
     "title": "Growth config: EXPERIMENT_POLICY",
     "description": "Experiment guardrails (GRW-P3-A): run length, SRM alpha, concurrency, k-anonymity. First-party funnel facts only; no health surface, no money surface. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -1012,7 +1012,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "FRAUD_RULES": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/FRAUD_RULES.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/FRAUD_RULES.schema.json",
     "title": "Growth config: FRAUD_RULES",
     "description": "Fraud scoring rules (GRW-P3-D): weights, bands, per-surface actions. Shadow by default (enforce=false). Money relevant: two-person rule; twoPersonOnMoney can never be switched off. A surface can never be given an action that reaches attribution, commission, booking or a provider. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -1324,7 +1324,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "INTEGRATION": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/INTEGRATION.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/INTEGRATION.schema.json",
     "title": "Growth config: INTEGRATION",
     "description": "Non-secret settings of the read-only marketing integrations (GRW-P2-F), keyed by integration kind: mode, secretRef names, account label, pull schedule, rate budget and retention. secrets are never stored, only their names. Integrations never create or edit anything on an external platform (AD-1). Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -1392,7 +1392,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "INTEGRATION_MODES": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/INTEGRATION_MODES.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/INTEGRATION_MODES.schema.json",
     "title": "Growth config: INTEGRATION_MODES",
     "description": "The mode the founder approved for each external integration (mock or real). A switch to real is a maker-checker change: it is the approval record and audit trail, and the Integrations Control Center shows any drift against the deployed environment. It never carries a credential. Added in 1.13.0; CARD_GATEWAY and BANK_IPN added in 1.13.1. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -1597,7 +1597,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "INTEGRATION_RUNTIME": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/INTEGRATION_RUNTIME.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/INTEGRATION_RUNTIME.schema.json",
     "title": "Growth config: INTEGRATION_RUNTIME",
     "description": "Circuit breaker and retry parameters shared by the growth integration jobs (GRW-P2-F). Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -1628,7 +1628,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "LIFECYCLE_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/LIFECYCLE_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/LIFECYCLE_POLICY.schema.json",
     "title": "Growth config: LIFECYCLE_POLICY",
     "description": "Patient lifecycle messaging policy (GRW-P2-E): message classes, frequency caps, quiet hours, journeys and allowlisted segments. Messaging relevant: two-person rule. Only MARKETING is subject to caps and the marketing gate. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -1781,7 +1781,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "LIFECYCLE_STAGES": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/LIFECYCLE_STAGES.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/LIFECYCLE_STAGES.schema.json",
     "title": "Growth config: LIFECYCLE_STAGES",
     "description": "Day thresholds that derive a patient lifecycle stage from booking and attendance timestamps (GRW-P2-E). Non-clinical. churnedDays must exceed dormantDays (checked by the platform). Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -1819,7 +1819,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "LOYALTY_RULES": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/LOYALTY_RULES.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/LOYALTY_RULES.schema.json",
     "title": "Growth config: LOYALTY_RULES",
     "description": "Loyalty points rules (GRW-P4-D): points per COMPLETED booking, tiers from completed-booking counts in a rolling window, FIFO expiry, an annual cap and the conversion into a reward lot of kind LOYALTY. Money relevant: two-person rule and an announcement. EVERY amount and tier threshold defaults to 0 and 0 means switched off (a tier with minCompletedBookings 0 is never reached; conversion with pointsRequired 0 or valueMinor 0 is closed; an annual cap of 0 refuses accrual). Points are not money: there is no cash, top-up or transfer setting. Unknown keys rejected. Added in the unreleased set. PROPOSED_DEFAULT until ratified (counsel, NH 11 and 18, and finance).",
     "type": "object",
@@ -1916,7 +1916,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "LTV_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/LTV_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/LTV_POLICY.schema.json",
     "title": "Growth config: LTV_POLICY",
     "description": "Cohort retention and LTV model settings (GRW-P3-C). Reporting only (AD-10). Nothing here can lower the k-anonymity floor: both minimums are at least 10. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -1988,7 +1988,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "MARKET_GROWTH": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/MARKET_GROWTH.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/MARKET_GROWTH.schema.json",
     "title": "Growth config: MARKET_GROWTH",
     "description": "Per-market growth configuration (ARCH section 15). A new market is configuration plus data, never a code fork. Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -2082,7 +2082,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "MARKET_PROFILE": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/MARKET_PROFILE.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/MARKET_PROFILE.schema.json",
     "title": "Growth config: MARKET_PROFILE",
     "description": "Market facts (GRW-P3-G): replaces the hard-coded market map as the source (the code map stays the fallback). The market is not live until the human gate market.<cc>.live is set; this config never turns a market on. Two-person rule. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -2282,7 +2282,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "RECOMMENDATION_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/RECOMMENDATION_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/RECOMMENDATION_POLICY.schema.json",
     "title": "Growth config: RECOMMENDATION_POLICY",
     "description": "Thresholds of the rule-based growth recommendations (GRW-P3-E). Aggregates only; k never below 10. Reporting and proposals only: a recommendation changes nothing by itself. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -2341,7 +2341,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "REFERRAL_FRAUD_THRESHOLDS": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/REFERRAL_FRAUD_THRESHOLDS.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/REFERRAL_FRAUD_THRESHOLDS.schema.json",
     "title": "Growth config: REFERRAL_FRAUD_THRESHOLDS",
     "description": "Detection thresholds of the eight referral fraud rules (GRW-P2-B). Every number is bounded on both sides so a tuning change cannot switch a rule off (a count cannot exceed its ceiling, a share cannot exceed 0.95). Rule weights, bands and actions stay in FRAUD_RULES; the two-person rule and the never-reward-fraud actions are code. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -2449,7 +2449,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "REFERRAL_RULES": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/REFERRAL_RULES.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/REFERRAL_RULES.schema.json",
     "title": "Growth config: REFERRAL_RULES",
     "description": "Patient referral qualification, caps and eligible care types (GRW-P2-B1). Only non-clinical care-type buckets are eligible. Money relevant: two-person rule. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -2578,7 +2578,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "REWARD_GUARDS": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/REWARD_GUARDS.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/REWARD_GUARDS.schema.json",
     "title": "Growth config: REWARD_GUARDS",
     "description": "Issuance guards of the reward ledger (GRW-P2-D). The block after a recoverable loss cannot go below 30 days. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -2602,7 +2602,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "REWARD_RULES": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/REWARD_RULES.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/REWARD_RULES.schema.json",
     "title": "Growth config: REWARD_RULES",
     "description": "Reward issuance rules (GRW-P2-B2): COUPON or CREDIT mode, amounts per role, expiry, caps and redemption limits. Rewards are funded by the platform marketing budget, never charged to providers and never change an attribution decision (AD-3). Money relevant: two-person rule and an announcement. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -2881,7 +2881,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "SEO": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/SEO.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/SEO.schema.json",
     "title": "Growth config: SEO",
     "description": "Public site and landing page rules (ARCH sections 4 and 5). Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -2890,7 +2890,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
       "canonicalHost": {
         "type": "string",
         "pattern": "^https://[a-z0-9.-]+$",
-        "description": "Absolute canonical origin, e.g. https://kiorex.com (NEEDS_HUMAN per environment)."
+        "description": "Absolute canonical origin, e.g. https://kiorly.com (NEEDS_HUMAN per environment)."
       },
       "locales": {
         "type": "array",
@@ -2964,7 +2964,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
       "templates": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Title and description templates per locale and page type (PROPOSED_DEFAULT: the built-in copy; Arabic needs CMO review). Placeholders: {name} {specialty} {city} {district} {country} {clinic} {count} {fees} {rating} {where} {care} {brand}; unknown placeholders, markup and unbalanced braces are rejected by the Kiorex write path. Additive in 1.11.0.",
+        "description": "Title and description templates per locale and page type (PROPOSED_DEFAULT: the built-in copy; Arabic needs CMO review). Placeholders: {name} {specialty} {city} {district} {country} {clinic} {count} {fees} {rating} {where} {care} {brand}; unknown placeholders, markup and unbalanced braces are rejected by the Kiorly write path. Additive in 1.11.0.",
         "properties": {
           "ar": {
             "type": "object",
@@ -3538,7 +3538,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "SEO_AUTOMATION": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/SEO_AUTOMATION.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/SEO_AUTOMATION.schema.json",
     "title": "Growth config: SEO_AUTOMATION",
     "description": "SEO quality gate, internal-link planner and Core Web Vitals budgets (GRW-P3-F). autoNoindex is false by default: a failed gate raises an ops item and SeoQualityGateFailed but never changes a page until a human switched it on (maker-checker). Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
@@ -3831,9 +3831,9 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "SPONSORED_PROMOTION_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/SPONSORED_PROMOTION_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/SPONSORED_PROMOTION_POLICY.schema.json",
     "title": "Growth config: SPONSORED_PROMOTION_POLICY",
-    "description": "Rules of provider-sponsored promotions (GRW-P2-S, ADR-048 Proposed): the commission basis, the high-value review thresholds and the funding defaults. The clinic funds its own promotion; it is never a Kiorex discount and never a conversion of credit. Money relevant: effective at least 7 days after approval, two approvers. Added in contracts 1.12.0 (Rev 2.6). PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
+    "description": "Rules of provider-sponsored promotions (GRW-P2-S, ADR-048 Proposed): the commission basis, the high-value review thresholds and the funding defaults. The clinic funds its own promotion; it is never a Kiorly discount and never a conversion of credit. Money relevant: effective at least 7 days after approval, two approvers. Added in contracts 1.12.0 (Rev 2.6). PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
     "type": "object",
     "additionalProperties": false,
     "properties": {
@@ -3842,7 +3842,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
           "GROSS_BEFORE_SPONSORED",
           "NET_AFTER_SPONSORED"
         ],
-        "description": "GROSS_BEFORE_SPONSORED (default): the Kiorex fee is computed on the fee before any sponsored discount. NET_AFTER_SPONSORED exists for a future percentage model only."
+        "description": "GROSS_BEFORE_SPONSORED (default): the Kiorly fee is computed on the fee before any sponsored discount. NET_AFTER_SPONSORED exists for a future percentage model only."
       },
       "highValueBudgetMinor": {
         "type": "integer",
@@ -3919,7 +3919,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
   },
   "WIDGET_POLICY": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/growth-config/WIDGET_POLICY.schema.json",
+    "$id": "https://contracts.kiorly.com/growth-config/WIDGET_POLICY.schema.json",
     "title": "Growth config: WIDGET_POLICY",
     "description": "Embed and SDK policy (ARCH section 11, ADR-044). Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
     "type": "object",
@@ -3956,7 +3956,7 @@ export const GROWTH_CONFIG_SCHEMAS = {
       "embedHost": {
         "type": "string",
         "pattern": "^https://[a-z0-9.-]+$",
-        "description": "Widget origin, e.g. https://book.kiorex.com (NEEDS_HUMAN)."
+        "description": "Widget origin, e.g. https://book.kiorly.com (NEEDS_HUMAN)."
       },
       "sdkCacheSeconds": {
         "type": "integer",
@@ -3978,9 +3978,9 @@ export const GROWTH_CONFIG_SCHEMAS = {
 } as const;
 export type GrowthConfigKindWithSchema = keyof typeof GROWTH_CONFIG_SCHEMAS;
 export const ACQUISITION_BLOCK_SCHEMA = {
-  "$id": "https://contracts.kiorex.com/growth/AcquisitionBlock.schema.json",
+  "$id": "https://contracts.kiorly.com/growth/AcquisitionBlock.schema.json",
   "type": "object",
-  "description": "Attribution evidence produced by the Kiorex deterministic decision function. Covered by the request HMAC like the rest of the body; evidenceHash is the sha256 inputsHash of the stored decision so the Clinic can later fetch and compare the evidence. The Clinic stores it, never recomputes it, and may only use it to REMOVE a commission (PROVIDER_LED), never to add one. Absent = UNATTRIBUTED and today's rules apply unchanged.",
+  "description": "Attribution evidence produced by the Kiorly deterministic decision function. Covered by the request HMAC like the rest of the body; evidenceHash is the sha256 inputsHash of the stored decision so the Clinic can later fetch and compare the evidence. The Clinic stores it, never recomputes it, and may only use it to REMOVE a commission (PROVIDER_LED), never to add one. Absent = UNATTRIBUTED and today's rules apply unchanged.",
   "required": [
     "origin",
     "decisionId",

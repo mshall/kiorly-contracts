@@ -6,7 +6,7 @@ const json = (p: string) => JSON.parse(readFileSync(new URL(`../${p}`, import.me
 const EVENTS = ["ResultReviewed", "RecallInstructionIssued", "PrescriptionClarificationRequested", "PrescriptionClarificationAnswered"];
 
 describe("Depth Master section 06 events 1.87.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(87|88|89|9\d)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(87|88|89|9\d)\.\d+$/); });
   it("each example validates and loses validity when a required field is removed", () => {
     for (const t of EVENTS) {
       const ex = json(`events/examples/${t}.example.json`);

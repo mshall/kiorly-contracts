@@ -1,5 +1,5 @@
 {
-  "note": "staffPhoneMatchHash vectors (contracts 1.13.0). Clinic and Kiorex keep their own copy and prove it against these.",
+  "note": "staffPhoneMatchHash vectors (contracts 1.13.0). Clinic and Kiorly keep their own copy and prove it against these.",
   "secret": "test-client-secret",
   "cases": [
     {

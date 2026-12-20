@@ -1,7 +1,7 @@
 /**
  * Provider onboarding and credentialing (contracts 1.72.0, additive): the canonical domain enums and schema (OB-04), the country policy packs as versioned data
  * with a lookup that FAILS CLOSED for an unknown market (OB-02), and pack validation. Events are in events/ (OB-05); the API in
- * openapi/kiorex-provider-onboarding.v1.openapi.json. Shapes only: no product logic, no PHI.
+ * openapi/kiorly-provider-onboarding.v1.openapi.json. Shapes only: no product logic, no PHI.
  */
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";

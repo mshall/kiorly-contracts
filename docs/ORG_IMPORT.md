@@ -1,12 +1,12 @@
 # Org onboarding import (DRAFT, additive, Kiorly marketplace → Clinic)
 
-Status: **draft**, not in the OpenAPI document and not published. The Clinic receiver is built (clinics-management, branch `kiorex`: `apps/api/src/marketplace/kiorex-import.*`). Source of truth for the marketplace side: `kiorex-platform/Docs/ORG_ONBOARDING_IMPORT.md`.
+Status: **draft**, not in the OpenAPI document and not published. The Clinic receiver is built (clinics-management, branch `kiorly`: `apps/api/src/marketplace/kiorly-import.*`). Source of truth for the marketplace side: `kiorly-platform/Docs/ORG_ONBOARDING_IMPORT.md`.
 
 HMAC-signed like every marketplace → Clinic call (KX-09 §02). The integration client additionally needs the **`ONBOARDING_IMPORT`** scope (403 `IMPORT_SCOPE_REQUIRED` otherwise); `MARKETPLACE` alone is not enough.
 
 ## POST /marketplace/v1/imports/{batchId}/records
 ```json
-{ "orgId": "string (Kiorex-side organization reference)", "orgName": "string (required on the first call for an org)", "orgNameAr": "string?", "entity": "patients|appointments|visits|billing|documents",
+{ "orgId": "string (Kiorly-side organization reference)", "orgName": "string (required on the first call for an org)", "orgNameAr": "string?", "entity": "patients|appointments|visits|billing|documents",
   "items": [{ "idempotencyKey": "imp:<batchId>:<entity>:<sourceKey>", "sourceKey": "string",
               "data": { "...entity fields; child entities carry patientTargetId": "..." },
               "file": { "name": "string", "contentBase64": "string" } }] }
@@ -25,4 +25,4 @@ Clinic behaviour (as built):
 - **Documents**: PDF/JPEG/PNG/GIF/WebP up to 15 MB, written through the Clinic upload storage adapter (`patients/` namespace, local or S3), listed on the patient's documents. Send at most 2 documents per chunk (request body limit 48 MB on this path).
 - **Appointments / visits / billing**: appointments (status default COMPLETED if past), finalized encounters (`visitType: IMPORTED`) and invoices with one line; all point to patients of the same org (422 `PATIENT_NOT_IN_ORG` otherwise).
 - **Rollback** deletes what the batch created (children first, then patients) and its stored files; the organization itself is kept. Replay returns `{ "removed": 0 }`.
-- **Audit/logs**: `KIOREX_IMPORT_ORG_PROVISIONED`, `KIOREX_IMPORT_CHUNK`, `KIOREX_IMPORT_ROLLBACK` with counts only; no PHI in logs.
+- **Audit/logs**: `KIORLY_IMPORT_ORG_PROVISIONED`, `KIORLY_IMPORT_CHUNK`, `KIORLY_IMPORT_ROLLBACK` with counts only; no PHI in logs.

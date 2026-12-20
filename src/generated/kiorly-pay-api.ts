@@ -419,7 +419,7 @@ export interface components {
             /** Format: date-time */
             updatedAt?: string;
             method?: components["schemas"]["MethodFamily"] | null;
-            /** @description Any standard checkout action; the server validates it with validateCheckoutAction (@kiorex/pay-contract) before storing it. */
+            /** @description Any standard checkout action; the server validates it with validateCheckoutAction (@kiorly/pay-contract) before storing it. */
             nextAction?: components["schemas"]["CheckoutAction"] | null;
             /** @description Attempt summary (no provider or account names). */
             attempts?: {
@@ -475,7 +475,7 @@ export interface components {
         };
         /** @description Who the saved method belongs to: a patient (Passport subject, active grant required) or the organisation billed (SaaS model C). Exactly one. */
         Customer: {
-            kiorexPatientRef?: string;
+            kiorlyPatientRef?: string;
             orgRef?: string;
         } & (unknown | unknown);
         SavedMethod: {
@@ -1246,8 +1246,8 @@ export interface operations {
             query: {
                 /** @description Organisation the caller acts for (checked against the product key scope: 403 MERCHANT_SCOPE). */
                 orgId: string;
-                /** @description Exactly one of kiorexPatientRef or payerOrgRef. */
-                kiorexPatientRef?: string;
+                /** @description Exactly one of kiorlyPatientRef or payerOrgRef. */
+                kiorlyPatientRef?: string;
                 payerOrgRef?: string;
             };
             header?: {

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/GrowthRecommendationDecided.schema.json",
+  "$id": "https://contracts.kiorly.com/events/GrowthRecommendationDecided.schema.json",
   "title": "GrowthRecommendationDecided",
-  "description": "INTERNAL (Kiorex outbox only). A person accepted, dismissed or let a recommendation expire. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A person accepted, dismissed or let a recommendation expire. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

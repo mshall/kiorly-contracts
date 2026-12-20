@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DentalTreatmentPlanAccepted.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DentalTreatmentPlanAccepted.schema.json",
   "title": "DentalTreatmentPlanAccepted",
   "description": "The patient (or guardian) accepted a treatment plan version (digest of the accepted plan only) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-dental",

@@ -1,6 +1,6 @@
 # Notification layer (`@kiorly/contracts/notify`, since 1.7.0)
 
-> **1.28.0 (ADR-101, 2 Dec 2026):** the Kiorly MessagingHub is now the single communication layer. This package keeps running INSIDE the hub (routing, templates, consent gate, status model); products stop wiring their own SMS/WhatsApp/e-mail/push adapters and call the hub through `openapi/kiorex-communications.v1.openapi.json` with the `commsClient` of `@kiorex/engines`. Products may keep the INAPP adapter locally (in-app inbox, staff dashboard, safety fallback).
+> **1.28.0 (ADR-101, 2 Dec 2026):** the Kiorly MessagingHub is now the single communication layer. This package keeps running INSIDE the hub (routing, templates, consent gate, status model); products stop wiring their own SMS/WhatsApp/e-mail/push adapters and call the hub through `openapi/kiorly-communications.v1.openapi.json` with the `commsClient` of `@kiorly/engines`. Products may keep the INAPP adapter locally (in-app inbox, staff dashboard, safety fallback).
 
 One shared, pure-TypeScript layer that sits **above** the per-channel adapters (SMS, Email, WhatsApp, Push, in-app inbox) of every Kiorly product. A product says *what happened and to whom* (an intent); the layer decides **which channels, in which order, with which words, and whether it is allowed**, then hands a rendered message to the product's own adapter and records one audit shape.
 
@@ -23,7 +23,7 @@ Subpath export (ESM + CJS + types; `typesVersions` covers `moduleResolution: nod
 - [ChannelAdapter](#channeladapter)
 - [Testing with mocks](#testing-with-mocks)
 - [Sequence](#sequence)
-- [Adoption: kiorex-platform (done)](#adoption-kiorex-platform-done)
+- [Adoption: kiorly-platform (done)](#adoption-kiorly-platform-done)
 - [Migration order](#migration-order)
 
 ## What it is
@@ -93,7 +93,7 @@ registry.register({
     SMS:      (c) => ({ text: c.t(c.locale === "ar" ? "تذكير: زيارتك مع {doctor} في {time}." : "Reminder: visit with {doctor} at {time}.") }),
     EMAIL:    (c) => ({ subject, html, text }),
     WHATSAPP: (c) => ({ template: { name: "appt_reminder", language: c.locale, vars: { doctor, time } } }), // or { text } (24 h window only)
-    PUSH:     (c) => ({ title, body, data: { deepLink: "kiorex://bookings/b1" } }),
+    PUSH:     (c) => ({ title, body, data: { deepLink: "kiorly://bookings/b1" } }),
     INAPP:    (c) => ({ title, body, deepLink }),
   },
 });
@@ -224,9 +224,9 @@ sequenceDiagram
   S->>A: send on the next channel
 ```
 
-## Adoption: kiorex-platform (done)
+## Adoption: kiorly-platform (done)
 
-`kiorex-platform` consumes the vendored tarball `vendor/kiorly-contracts-1.7.0.tgz` (same mechanism as the rest of `@kiorly/contracts`).
+`kiorly-platform` consumes the vendored tarball `vendor/kiorly-contracts-1.7.0.tgz` (same mechanism as the rest of `@kiorly/contracts`).
 
 - `apps/api/src/messaging/notification.bridge.ts`: `HubChannelAdapter` (implements `ChannelAdapter` over `MessagingHub`, which still owns the `MessageLog` row, the mock/real choice and the vendor mapping) and `InboxChannelAdapter`.
 - `apps/api/src/engagement/notification.layer.ts`: the 25 `NotifyKind` templates as a `TemplateRegistry` (same copy), the Prisma-backed `PreferenceStore` (consent, `NotificationPreference`, quiet hours), and `outcomeOf` which maps a `DispatchState` back to the engagement statuses (`SENT`, `SKIPPED_CONSENT`, `SKIPPED_OPTOUT`, `DEFERRED`, `FAILED`).
@@ -241,8 +241,8 @@ Do not migrate several products at once; each step is one repo, behind unchanged
 
 | # | Repo | Why this order | Work |
 |---|---|---|---|
-| 1 | **kiorex-platform** | has the hub, mappings, consent, quiet hours and an inbox already | **Done** (above) |
-| 2 | **Passport** (`kiorex-account`) | smallest surface: OTP over WhatsApp then SMS fallback is exactly the layer's IMPORTANT/CRITICAL route; today `notify.ts` and `provider.ts` | one `SECURITY` template (code never in audit, `quietBypass`), adapters wrapping `provider.ts`, `DeliveryStatus.handleWebhook` becomes `svc.handleWebhook`. OTP bodies are sent but never audited |
+| 1 | **kiorly-platform** | has the hub, mappings, consent, quiet hours and an inbox already | **Done** (above) |
+| 2 | **Passport** (`kiorly-account`) | smallest surface: OTP over WhatsApp then SMS fallback is exactly the layer's IMPORTANT/CRITICAL route; today `notify.ts` and `provider.ts` | one `SECURITY` template (code never in audit, `quietBypass`), adapters wrapping `provider.ts`, `DeliveryStatus.handleWebhook` becomes `svc.handleWebhook`. OTP bodies are sent but never audited |
 | 3 | **kiorly-lab** | has `messaging-provider.ts`, `push-provider.ts` and critical-result alerts (the CRITICAL fan-out case) | critical lab alert = CRITICAL intent; result-ready = IMPORTANT with an app-only push (PHI guard enforces "open the app") |
 | 4 | **kiorly-pharmacy** | same provider layout as lab; order-ready, refill reminder, consent-gated dispensing | REMINDER / TRANSACTIONAL templates; wire the existing consent registry into `PreferenceStore` |
 | 5 | **clinics-management** | largest and most entangled (`apps/api/src/messaging`: appointment outbox, reminder scheduler, email outbox, digests, WhatsApp replies, MS-03 consent) | migrate one flow at a time behind the outbox: appointment reminders first, then transactional email, then installment reminders and digests; keep its `OutboundMessage` worker as the `DispatchStore`-backed scheduler that calls `tick()` |

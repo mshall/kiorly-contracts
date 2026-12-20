@@ -47,7 +47,7 @@ describe("1.29.0 Clinic telehealth session events (G-P1-03)", () => {
 
   it("validate exactly what the Clinic builders produce (payload shape copied from apps/api/src/telehealth/telehealth-events.ts)", () => {
     const base = { sessionId: "s1", appointmentId: "a1", clinicId: "c1", externalReference: null, serviceLocation: "VIDEO", visitType: "TELEHEALTH", aggregateType: "TelehealthSession", aggregateId: "s1" };
-    const env = (type: string, data: Record<string, unknown>) => ({ eventId: "e1", type, aggregateType: "TelehealthSession", aggregateId: "s1", target: "KIOREX", occurredAt: "2027-03-04T10:00:00.000Z", data: { ...base, ...data } });
+    const env = (type: string, data: Record<string, unknown>) => ({ eventId: "e1", type, aggregateType: "TelehealthSession", aggregateId: "s1", target: "KIORLY", occurredAt: "2027-03-04T10:00:00.000Z", data: { ...base, ...data } });
     const cases: [string, Record<string, unknown>][] = [
       ["telehealth.session.created", { status: "SCHEDULED", mode: "VIDEO", linkVersion: 1, joinUrl: "https://app.example/v/t", opensAt: "2027-03-04T09:50:00.000Z", closesAt: "2027-03-04T11:30:00.000Z" }],
       ["telehealth.session.started", { status: "ACTIVE", startedAt: "2027-03-04T10:00:00.000Z" }],

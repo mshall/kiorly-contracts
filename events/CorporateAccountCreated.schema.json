@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/CorporateAccountCreated.schema.json",
+  "$id": "https://contracts.kiorly.com/events/CorporateAccountCreated.schema.json",
   "title": "CorporateAccountCreated",
-  "description": "INTERNAL. A corporate account was opened by Kiorex ops (status LEAD). Opaque account reference, market and funding mode only: no company contact, no contract text, no member data (work package P4-C).",
-  "x-producer": "kiorex",
+  "description": "INTERNAL. A corporate account was opened by Kiorly ops (status LEAD). Opaque account reference, market and funding mode only: no company contact, no contract text, no member data (work package P4-C).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

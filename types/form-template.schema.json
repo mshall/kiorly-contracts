@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/form-template.schema.json",
+  "$id": "https://contracts.kiorly.com/types/form-template.schema.json",
   "title": "FormTemplate",
-  "description": "A digital intake, consent or questionnaire form authored by the provider (S03). Every word, consent wording included, is the provider's; Kiorex and Kiorly ship no legal or clinical wording. Arabic and English required (contracts 1.56.0, additive; vertical world-class programme wave 0).",
+  "description": "A digital intake, consent or questionnaire form authored by the provider (S03). Every word, consent wording included, is the provider's; Kiorly and Kiorly ship no legal or clinical wording. Arabic and English required (contracts 1.56.0, additive; vertical world-class programme wave 0).",
   "type": "object",
   "required": [
     "templateRef",

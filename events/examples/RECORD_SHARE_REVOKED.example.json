@@ -3,7 +3,7 @@
   "type": "RECORD_SHARE_REVOKED",
   "aggregateType": "Patient",
   "aggregateId": "pat_01JF3Z0000",
-  "target": "KIOREX",
+  "target": "KIORLY",
   "occurredAt": "2027-03-04T09:12:44.000Z",
   "data": {
     "patientId": "pat_01JF3Z0000",

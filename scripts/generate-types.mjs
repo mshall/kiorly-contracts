@@ -8,15 +8,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 mkdirSync(join(root, "src/generated"), { recursive: true });
 const specs = [
   ["openapi/kiorly-marketplace.v1.openapi.json", "kiorly-marketplace"],
-  ["openapi/kiorex-control-plane.v1.openapi.json", "control-plane"],
-  ["openapi/kiorex-webhooks.v1.openapi.json", "webhooks"],
-  ["openapi/kiorex-partner-intake.v1.openapi.json", "partner-intake"],
-  ["openapi/kiorex-growth.v1.openapi.json", "growth"],
-  ["openapi/kiorex-reference-catalogue.v1.openapi.json", "reference-catalogue"],
-  ["openapi/kiorex-communications.v1.openapi.json", "communications-api"],
+  ["openapi/kiorly-control-plane.v1.openapi.json", "control-plane"],
+  ["openapi/kiorly-webhooks.v1.openapi.json", "webhooks"],
+  ["openapi/kiorly-partner-intake.v1.openapi.json", "partner-intake"],
+  ["openapi/kiorly-growth.v1.openapi.json", "growth"],
+  ["openapi/kiorly-reference-catalogue.v1.openapi.json", "reference-catalogue"],
+  ["openapi/kiorly-communications.v1.openapi.json", "communications-api"],
   ["openapi/kiorly-supplier-order-link.v1.openapi.json", "supplier-order-link-api"],
   ["openapi/kiorly-pay.v1.openapi.json", "kiorly-pay-api"],
-  ["openapi/kiorex-provider-onboarding.v1.openapi.json", "provider-onboarding-api"],
+  ["openapi/kiorly-provider-onboarding.v1.openapi.json", "provider-onboarding-api"],
 ];
 for (const [file, name] of specs) {
   const ast = await openapiTS(pathToFileURL(join(root, file)));

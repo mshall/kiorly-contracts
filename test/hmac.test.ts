@@ -53,9 +53,9 @@ describe("Kiorly request HMAC (marketplace-hmac.ts byte-for-byte)", () => {
     }
   });
 
-  it("control-plane requests use X-Kiorex-Product-Key and never send the secret", () => {
+  it("control-plane requests use X-Kiorly-Product-Key and never send the secret", () => {
     const s = signControlPlaneRequest({ productKey: "ff_kiorly-clinic_dev", productSecret: "ff_dev_secret_change_me", method: "GET", path: "/api/v1/control/v1/flags/snapshot?product=kiorly-clinic", timestamp: "1767225601234", nonce: "a3d5c2e1-1111-4222-8333-944455566677" });
-    expect(s.headers["X-Kiorex-Product-Key"]).toBe("ff_kiorly-clinic_dev");
+    expect(s.headers["X-Kiorly-Product-Key"]).toBe("ff_kiorly-clinic_dev");
     expect(Object.keys(s.headers)).not.toContain("X-Kiorly-Client-Secret");
     expect(JSON.stringify(s.headers)).not.toContain("ff_dev_secret_change_me");
     expect(verifyControlPlaneRequest({ headers: s.headers, method: "GET", path: "/api/v1/control/v1/flags/snapshot", secret: "ff_dev_secret_change_me", now: 1767225601234 }).ok).toBe(true);
@@ -86,10 +86,10 @@ describe("webhook HMAC (OutboxDeliveryService.signBody)", () => {
 
 describe("flag snapshot signature", () => {
   it("is order-independent and detects tampering", () => {
-    const snap = { product: "kiorex", version: 3, generatedAt: "2027-01-01T00:00:00.000Z", flags: [{ key: "a", values: { global: "OFF" } }] };
+    const snap = { product: "kiorly", version: 3, generatedAt: "2027-01-01T00:00:00.000Z", flags: [{ key: "a", values: { global: "OFF" } }] };
     const sig = signSnapshot("s", snap);
     expect(verifySnapshot("s", { ...snap, signature: sig })).toBe(true);
-    expect(verifySnapshot("s", { flags: snap.flags, generatedAt: snap.generatedAt, version: 3, product: "kiorex", signature: sig })).toBe(true);
+    expect(verifySnapshot("s", { flags: snap.flags, generatedAt: snap.generatedAt, version: 3, product: "kiorly", signature: sig })).toBe(true);
     expect(verifySnapshot("s", { ...snap, version: 4, signature: sig })).toBe(false);
     expect(verifySnapshot("x", { ...snap, signature: sig })).toBe(false);
   });

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DentalPrescriptionIssued.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DentalPrescriptionIssued.schema.json",
   "title": "DentalPrescriptionIssued",
   "description": "A dental prescription RECORD was issued for print. Not an electronic prescription and not legally valid by itself; controlled medicines are never issued (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-dental",

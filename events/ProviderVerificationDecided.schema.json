@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/ProviderVerificationDecided.schema.json",
+  "$id": "https://contracts.kiorly.com/events/ProviderVerificationDecided.schema.json",
   "title": "ProviderVerificationDecided",
-  "description": "Kiorex ops decided a provider verification update request (approved, rejected or needs more information). Delivered to the Clinic so the provider sees the outcome; the decision note is short and never contains a person's data (1.12.0).",
-  "x-producer": "kiorex",
+  "description": "Kiorly ops decided a provider verification update request (approved, rejected or needs more information). Delivered to the Clinic so the provider sees the outcome; the decision note is short and never contains a person's data (1.12.0).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -25,7 +25,7 @@
           "type": "string",
           "minLength": 1
         },
-        "kiorexRef": {
+        "kiorlyRef": {
           "type": "string",
           "minLength": 1
         },
