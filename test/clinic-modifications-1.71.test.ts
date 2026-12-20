@@ -7,7 +7,7 @@ const KEYS = { "clinic.branch_hours_v2": "CM03", "clinic.patient_profile_v2": "C
 const cat = JSON.parse(readFileSync("flags/catalogue.json", "utf8")) as { flags: Array<Record<string, any>> };
 
 describe("Clinic modification flags 1.71.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(7[1-9]|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(7[1-9]|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
   it("five Clinic flags, org-scopable, no dependencies, launch-locked with a gate", () => {
     for (const [k, cm] of Object.entries(KEYS)) {
       const f = cat.flags.find((x) => x.key === k)!;

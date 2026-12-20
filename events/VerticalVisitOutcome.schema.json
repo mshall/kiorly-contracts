@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/VerticalVisitOutcome.schema.json",
+  "$id": "https://contracts.kiorly.com/events/VerticalVisitOutcome.schema.json",
   "title": "VerticalVisitOutcome",
-  "description": "What happened at a Kiorex vertical booking: attended, no-show or late cancellation, and optionally whether its payment is settled or overdue (1.66.0, additive). Kiorex applies it only to a booking made in the Kiorex app at the sending organisation. No patient reference. Never names, contacts, services, diagnoses, findings, notes, opinions or free text.",
+  "description": "What happened at a Kiorly vertical booking: attended, no-show or late cancellation, and optionally whether its payment is settled or overdue (1.66.0, additive). Kiorly applies it only to a booking made in the Kiorly app at the sending organisation. No patient reference. Never names, contacts, services, diagnoses, findings, notes, opinions or free text.",
   "x-producer": "kiorly-dental",
   "x-status": "v2-draft",
   "allOf": [

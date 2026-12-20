@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/REFERRAL_FRAUD_THRESHOLDS.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/REFERRAL_FRAUD_THRESHOLDS.schema.json",
   "title": "Growth config: REFERRAL_FRAUD_THRESHOLDS",
   "description": "Detection thresholds of the eight referral fraud rules (GRW-P2-B). Every number is bounded on both sides so a tuning change cannot switch a rule off (a count cannot exceed its ceiling, a share cannot exceed 0.95). Rule weights, bands and actions stay in FRAUD_RULES; the two-person rule and the never-reward-fraud actions are code. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

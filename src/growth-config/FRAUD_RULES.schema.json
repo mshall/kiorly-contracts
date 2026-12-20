@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/FRAUD_RULES.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/FRAUD_RULES.schema.json",
   "title": "Growth config: FRAUD_RULES",
   "description": "Fraud scoring rules (GRW-P3-D): weights, bands, per-surface actions. Shadow by default (enforce=false). Money relevant: two-person rule; twoPersonOnMoney can never be switched off. A surface can never be given an action that reaches attribution, commission, booking or a provider. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

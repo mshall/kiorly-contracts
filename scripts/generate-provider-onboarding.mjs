@@ -9,7 +9,7 @@ const w = (p, o) => { mkdirSync(dirname(join(root, p)), { recursive: true }); wr
 w("types/provider-domain.schema.json", DOMAIN_SCHEMA);
 w("types/provider-policy-pack.schema.json", POLICY_PACK_SCHEMA);
 w("types/provider-policy-layers.schema.json", POLICY_LAYERS_SCHEMA);
-w("openapi/kiorex-provider-onboarding.v1.openapi.json", OPENAPI);
+w("openapi/kiorly-provider-onboarding.v1.openapi.json", OPENAPI);
 // embedded copies for the runtime module (src/provider-onboarding.ts): the packs as data and the schemas, so consumers need no file access
 const packs = Object.fromEntries(readdirSync(join(root, "policy-packs/provider-onboarding")).filter((f) => f.endsWith(".json") && !f.endsWith(".layers.json")).sort().map((f) => [f.replace(/\.json$/, ""), JSON.parse(readFileSync(join(root, "policy-packs/provider-onboarding", f), "utf8"))]));
 const layers = Object.fromEntries(readdirSync(join(root, "policy-packs/provider-onboarding")).filter((f) => f.endsWith(".layers.json")).sort().map((f) => [f.replace(/\.layers\.json$/, ""), JSON.parse(readFileSync(join(root, "policy-packs/provider-onboarding", f), "utf8")).layers]));

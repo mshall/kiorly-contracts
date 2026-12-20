@@ -5,20 +5,20 @@ import {
 } from "../src/index.js";
 import { readJson } from "./helpers.js";
 
-const spec = readJson("openapi/kiorex-reference-catalogue.v1.openapi.json");
+const spec = readJson("openapi/kiorly-reference-catalogue.v1.openapi.json");
 const page = (kind: ReferenceFeedPage["kind"], payload: ReferenceFeedPage["items"][number]["payload"], code: string): Omit<ReferenceFeedPage, "signature"> => ({
-  contract: "kiorex.reference-feed.v1", kind, since: 0, snapshotSeq: 1, nextAfter: null, generatedAt: "2026-12-04T10:00:00.000Z",
+  contract: "kiorly.reference-feed.v1", kind, since: 0, snapshotSeq: 1, nextAfter: null, generatedAt: "2026-12-04T10:00:00.000Z",
   catalogue: { kind, name: "TEST catalogue", nameAr: null, licenceCode: "TEST_FIXTURE", attributionText: "TEST", exportAllowed: false, snapshotSeq: 1, asOf: "2026-12-04", sourceName: "TEST", sourceVersion: null, itemCount: 1 },
   items: [{ itemKey: code, version: 1, status: "ACTIVE", code, nameEn: "TEST item", nameAr: null, snapshotSeq: 1, effectiveFrom: "2026-12-04T10:00:00.000Z", source: { name: "TEST", asOf: "2026-12-04", licenceCode: "TEST_FIXTURE", sourceVersion: null }, payload }],
 });
 
 describe("reference catalogue kinds 1.70.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
   it("the two new kinds are appended; the existing kinds keep their place", () => {
     expect(REFERENCE_CATALOGUE_KINDS).toEqual(["DRUG_EG", "LAB_LOINC", "RAD_LOINC_PLAYBOOK", "DENTAL_PROCEDURE_CURATED"]);
     expect(spec.components.schemas.ReferenceCatalogueKind.enum).toEqual([...REFERENCE_CATALOGUE_KINDS]);
     expect(spec.components.schemas.ReferenceLicenceCode.enum).toEqual([...REFERENCE_LICENCE_CODES]);
-    expect(REFERENCE_LICENCE_CODES).toEqual(expect.arrayContaining(["LOINC_RADLEX_LICENCE", "KIOREX_CURATED", "LOINC_LICENCE", "TEST_FIXTURE"]));
+    expect(REFERENCE_LICENCE_CODES).toEqual(expect.arrayContaining(["LOINC_RADLEX_LICENCE", "KIORLY_CURATED", "LOINC_LICENCE", "TEST_FIXTURE"]));
     expect(RADLEX_LICENCE_URL).toMatch(/^https:\/\/www\.rsna\.org\//);
   });
   it("a Radiology Playbook page validates and is signed like every feed page", () => {

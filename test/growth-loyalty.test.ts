@@ -5,16 +5,16 @@ import { readJson } from "./helpers.js";
 /** GRW-P4-D loyalty and partnership contract additions (additive, unreleased). */
 describe("loyalty and partnership contracts", () => {
   const EVENTS = ["LoyaltyPointsAccrued", "LoyaltyPointsConverted", "PartnershipCodeRedeemed"];
-  it.each(EVENTS)("%s is registered, validates, is Kiorex internal and carries no person", (t) => {
+  it.each(EVENTS)("%s is registered, validates, is Kiorly internal and carries no person", (t) => {
     expect(isEventType(t)).toBe(true);
     const ex = readJson(`events/examples/${t}.example.json`);
     expect(validateEvent(t, ex).valid).toBe(true);
-    expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorex");
+    expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorly");
     expect(Object.keys(ex.data).join(" ")).not.toMatch(/\bname\b|phone|email|\bsub\b|patient|national|booking|provider|specialty|diagnos|code\b/i);
   });
   it("growth.loyalty is launch-locked, market scoped, documents whenOff and depends on rewards", () => {
     const f = FLAG_CATALOGUE.find((x) => x.key === "growth.loyalty")!;
-    expect(f).toMatchObject({ launchLocked: true, class: "Launch-locked", product: "kiorex" });
+    expect(f).toMatchObject({ launchLocked: true, class: "Launch-locked", product: "kiorly" });
     expect(f.whenOff.length).toBeGreaterThan(20); expect(f.scopes).toContain("market"); expect(f.dependsOn).toContain("growth.rewards"); expect(f.gate).toContain("NEEDS_HUMAN");
   });
   it("LOYALTY_RULES validates, rejects unknown keys and wallet-like keys, and bounds every number", () => {

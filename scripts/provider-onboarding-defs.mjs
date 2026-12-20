@@ -1,12 +1,12 @@
 // Provider onboarding and credentialing (contracts 1.72.0, additive). ONE source for the canonical domain model (OB-04: types/provider-domain.schema.json)
-// and the onboarding API (openapi/kiorex-provider-onboarding.v1.openapi.json). Enums follow the shared engine (@kiorex/engines providerOnboarding).
+// and the onboarding API (openapi/kiorly-provider-onboarding.v1.openapi.json). Enums follow the shared engine (@kiorly/engines providerOnboarding).
 //
 // Rules carried by the shapes:
 //  - The nine business entities stay DISTINCT and refer to each other by id only: a legal entity is not a facility, a facility is not a tenant, a professional
 //    (a person's professional identity) is not an employee (a role in one tenant), an affiliation links a professional to a facility, a marketplace provider is
-//    a listing scope, a billing account is who Kiorex bills and a settlement beneficiary is who receives payouts.
+//    a listing scope, a billing account is who Kiorly bills and a settlement beneficiary is who receives payouts.
 //  - Persons are references (Passport subject refs), never names or national ids. Credentials are evidence records, never token claims (ADR-029).
-//  - A tax card is document evidence only; Kiorex submits nothing to any government revenue body (ADR-011). Bank details are a pointer to the payout store, never a number.
+//  - A tax card is document evidence only; Kiorly submits nothing to any government revenue body (ADR-011). Bank details are a pointer to the payout store, never a number.
 //  - verificationSource FIXTURE or SIMULATED can never open a regulated or marketplace gate (mock verification never approves a real provider).
 
 const ID = (prefix, description) => ({ type: "string", minLength: 1, maxLength: 128, ...(prefix ? { pattern: `^${prefix}_[A-Za-z0-9_-]{4,120}$` } : {}), ...(description ? { description } : {}) });
@@ -18,7 +18,7 @@ const PERSON_REF = { type: "string", minLength: 1, maxLength: 128, description: 
 
 export const VERTICALS = ["CLINIC", "NURSE", "PHYSIO", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL"];
 export const ORGANIZATION_TYPES = ["INDEPENDENT_PROFESSIONAL", "SINGLE_BRANCH", "MULTI_BRANCH", "MULTI_VERTICAL", "ENTERPRISE_GROUP", "HOSPITAL", "DEPARTMENT", "FRANCHISE"];
-export const OPERATING_MODES = ["KIORLY_STANDALONE", "KIOREX_MARKETPLACE", "COMBINED"];
+export const OPERATING_MODES = ["KIORLY_STANDALONE", "KIORLY_MARKETPLACE", "COMBINED"];
 export const APPLICATION_STATUSES = ["DRAFT", "AWAITING_SUBMISSION", "SUBMITTED", "AWAITING_DOCUMENTS", "DOCUMENTS_PROCESSING", "AWAITING_VERIFICATION", "VERIFICATION_IN_PROGRESS", "AWAITING_PROVIDER_ACTION", "AWAITING_MANUAL_REVIEW", "AWAITING_AGREEMENT", "AWAITING_PAYMENT", "PROVISIONING", "CONFIGURATION_IN_PROGRESS", "AWAITING_READINESS", "READY_FOR_ACTIVATION", "ACTIVATED", "RESTRICTED", "REJECTED", "SUSPENDED", "WITHDRAWN", "EXPIRED"];
 export const TASK_STATUSES = ["NOT_REQUESTED", "REQUIRED", "SUBMITTED", "PROCESSING", "VERIFIED", "UNVERIFIED", "INCONCLUSIVE", "REJECTED", "EXPIRED", "REVOKED", "SUPERSEDED"];
 export const VERIFICATION_MODES = ["FIXTURE", "SIMULATED", "PRODUCTION"];
@@ -36,12 +36,12 @@ const SCOPE = { type: "object", required: ["level", "ref"], additionalProperties
 /** OB-04: canonical provider domain model. */
 export const DOMAIN = {
   LegalEntity: { type: "object", additionalProperties: false, required: ["legalEntityId", "market", "legalName", "form", "status"],
-    description: "The company or person that contracts with Kiorex and owns facilities. Not a facility, not a tenant.",
+    description: "The company or person that contracts with Kiorly and owns facilities. Not a facility, not a tenant.",
     properties: {
       legalEntityId: ID("le"), market: MARKET, legalName: NAME, legalNameAr: NAME_AR,
       form: { enum: ["INDIVIDUAL_PRACTITIONER", "SOLE_PROPRIETOR", "PARTNERSHIP", "LLC", "JOINT_STOCK", "NON_PROFIT", "GOVERNMENT", "OTHER"] },
       commercialRegistrationEvidenceRef: { type: ["string", "null"], maxLength: 128, description: "Evidence record of the commercial registration (KYB); the registry number itself lives in the evidence, not here." },
-      taxCardEvidenceRef: { type: ["string", "null"], maxLength: 128, description: "Document evidence only (ADR-011): Kiorex files nothing on the provider's behalf." },
+      taxCardEvidenceRef: { type: ["string", "null"], maxLength: 128, description: "Document evidence only (ADR-011): Kiorly files nothing on the provider's behalf." },
       beneficialOwners: { type: "array", maxItems: 50, items: { type: "object", additionalProperties: false, required: ["personRef", "verificationStatus"],
         properties: { personRef: PERSON_REF, sharePercent: { type: ["number", "null"], minimum: 0, maximum: 100 }, verificationStatus: { enum: TASK_STATUSES } } } },
       status: { enum: ["PENDING", "VERIFIED", "RESTRICTED", "CLOSED"] },
@@ -86,14 +86,14 @@ export const DOMAIN = {
       status: { enum: ["PENDING", "ACTIVE", "RESTRICTED", "ENDED"] },
     } },
   MarketplaceProvider: { type: "object", additionalProperties: false, required: ["marketplaceProviderId", "legalEntityId", "scope", "listingStatus"],
-    description: "A Kiorex marketplace listing scope. An expired or revoked credential restricts only the listing it backs (OB-18), never the whole provider, and never re-activates by itself.",
+    description: "A Kiorly marketplace listing scope. An expired or revoked credential restricts only the listing it backs (OB-18), never the whole provider, and never re-activates by itself.",
     properties: {
       marketplaceProviderId: ID("mpp"), legalEntityId: ID("le"), scope: SCOPE,
       listingStatus: { enum: ["DRAFT", "ACTIVE", "RESTRICTED", "SUSPENDED", "DELISTED"] },
       restrictedReasons: { type: "array", maxItems: 20, items: { enum: ["CREDENTIAL_EXPIRED", "CREDENTIAL_REVOKED", "GATE_CLOSED", "OPS_HOLD", "PAYOUT_BLOCKED"] } },
     } },
   BillingAccount: { type: "object", additionalProperties: false, required: ["billingAccountId", "legalEntityId", "status"],
-    description: "Who Kiorex or a Kiorly product bills (subscriptions, commission). Not the settlement beneficiary.",
+    description: "Who Kiorly or a Kiorly product bills (subscriptions, commission). Not the settlement beneficiary.",
     properties: {
       billingAccountId: ID("bac"), legalEntityId: ID("le"), tenantId: { type: ["string", "null"], maxLength: 128 },
       planRef: { type: ["string", "null"], maxLength: 128 }, status: { enum: ["PENDING", "ACTIVE", "PAST_DUE", "CLOSED"] },
@@ -144,7 +144,7 @@ export const DOMAIN = {
       orgRef: { type: "string", minLength: 1, maxLength: 128, description: "1.78.0: the organisation the application belongs to (on the signed product API, always the authenticated organisation)." },
       revision: { type: "integer", minimum: 0, description: "1.78.0: optimistic-concurrency revision of the application." },
       expiresAt: { anyOf: [TS, { type: "null" }], description: "1.78.0: when a stalled application expires." },
-      riskSignals: { type: "array", maxItems: 20, items: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,60}$" }, description: "1.78.0: Kiorex-held risk signals (never partner input)." },
+      riskSignals: { type: "array", maxItems: 20, items: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,60}$" }, description: "1.78.0: Kiorly-held risk signals (never partner input)." },
       restrictedCapabilities: { type: "array", maxItems: 50, items: { type: "string", maxLength: 80 }, description: "1.78.0: capabilities restricted because a credential lapsed (OB-18)." },
       verticals: { type: "array", minItems: 1, uniqueItems: true, items: { enum: VERTICALS } },
       organizationType: { enum: ORGANIZATION_TYPES }, operatingMode: { enum: OPERATING_MODES },
@@ -159,7 +159,7 @@ export const DOMAIN = {
 /** Domain JSON Schema document ($defs). */
 export const DOMAIN_SCHEMA = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
-  $id: "https://contracts.kiorex.com/types/provider-domain.schema.json",
+  $id: "https://contracts.kiorly.com/types/provider-domain.schema.json",
   title: "ProviderDomain",
   description: "Canonical provider onboarding and credentialing model (contracts 1.72.0, OB-04). Nine distinct business entities plus the application, its tasks, credential evidence and activation gates. Ids only between entities; no PHI, no national ids, no bank numbers, no government revenue filing fields (ADR-011).",
   $defs: DOMAIN,
@@ -174,7 +174,7 @@ const toOpenapi = (s) => JSON.parse(JSON.stringify(s).replace(/#\/\$defs\//g, "#
 /** Onboarding API (OB-09 contract). */
 export const OPENAPI = {
   openapi: "3.1.0",
-  info: { title: "Kiorex provider onboarding API", version: "1.0.0", description: "Provider applications (contracts 1.72.0). Creation is idempotent per Idempotency-Key (a replay answers the first result, a different body with the same key is 409). Status moves only through the engine's transitions; activation gates are computed server-side and fixture or simulated verification never opens a regulated or marketplace gate." },
+  info: { title: "Kiorly provider onboarding API", version: "1.0.0", description: "Provider applications (contracts 1.72.0). Creation is idempotent per Idempotency-Key (a replay answers the first result, a different body with the same key is 409). Status moves only through the engine's transitions; activation gates are computed server-side and fixture or simulated verification never opens a regulated or marketplace gate." },
   servers: [{ url: "/api/v1/partners/v1", description: "1.78.0: product-facing, signed. Every request carries the Kiorly request signature (X-Kiorly-Client-Key, -Timestamp, -Nonce, -Signature) and X-Kiorly-Org-Ref; the organisation is ALWAYS the authenticated one, never a body field." }],
   security: [{ KiorlySignedRequest: [] }],
   paths: {
@@ -214,7 +214,7 @@ export const OPENAPI = {
 /** OB-02: the country policy pack schema (data, versioned; unknown markets fail closed). */
 export const POLICY_PACK_SCHEMA = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
-  $id: "https://contracts.kiorex.com/schemas/provider-policy-pack.schema.json",
+  $id: "https://contracts.kiorly.com/schemas/provider-policy-pack.schema.json",
   title: "ProviderPolicyPack",
   description: "Provider onboarding policy for one market (contracts 1.72.0, OB-02). Data, not code: a pack change is a new version. A market without a pack fails closed (no onboarding).",
   type: "object", additionalProperties: false,
@@ -236,7 +236,7 @@ export const POLICY_PACK_SCHEMA = {
 const REQ_FILTERS = { verticals: { type: "array", items: { enum: VERTICALS } }, organizationTypes: { type: "array", items: { enum: ORGANIZATION_TYPES } }, operatingModes: { type: "array", items: { enum: OPERATING_MODES } } };
 export const POLICY_LAYERS_SCHEMA = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
-  $id: "https://contracts.kiorex.com/types/provider-policy-layers.schema.json",
+  $id: "https://contracts.kiorly.com/types/provider-policy-layers.schema.json",
   title: "ProviderPolicyLayers",
   description: "Provider onboarding policy as layers (contracts 1.73.0, OB-02): { layers: PolicyLayer[] }. A market with no country layer fails closed. An APPROVED layer names two approvers (maker-checker). Every regulator mapping stays NEEDS_COUNSEL_REVIEW until counsel signs it off. Tax registration is document evidence only (ADR-011).",
   type: "object", additionalProperties: false, required: ["layers"],

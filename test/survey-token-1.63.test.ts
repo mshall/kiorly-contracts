@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COMMS_VARIABLE_TYPES, CONTRACTS_VERSION, FLAG_CATALOGUE, readSurveyToken, signSurveyToken, verifySurveyToken } from "../src/index.js";
 
-// 1.63.0: the shared Kiorex survey page. Products sign a self-contained survey token with their webhook secret; Kiorex verifies it, shows the page and calls
+// 1.63.0: the shared Kiorly survey page. Products sign a self-contained survey token with their webhook secret; Kiorly verifies it, shows the page and calls
 // the product back (POST /vertical/v1/surveys/{surveyRef}/responses). No patient data in the token or the callback beyond the score and the patient's comment.
 const SECRET = "whs_pharmacy_test_0123456789";
 const claims = { product: "PHARMACY" as const, clientKey: "kp_pharm_1", orgRef: "org_01JG0D0001", orgName: "Demo Pharmacy, Maadi", surveyRef: "fb_01JG0D0000ABCDEFGH", expiresAt: "2030-01-15T00:00:00Z", locale: "ar" as const };
@@ -10,8 +10,8 @@ const verticals = JSON.parse(readFileSync(new URL("../openapi/kiorly-verticals.v
 
 describe("1.63.0 survey token and callback", () => {
   it("version, flag and the widened link type", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(FLAG_CATALOGUE.find((f) => f.key === "kiorex.survey_page")).toMatchObject({ product: "kiorex", class: "Module", launchLocked: false });
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(FLAG_CATALOGUE.find((f) => f.key === "kiorly.survey_page")).toMatchObject({ product: "kiorly", class: "Module", launchLocked: false });
     expect(COMMS_VARIABLE_TYPES.linkToken.pattern).toMatch(/^\^\[A-Za-z0-9_-\]\{8,(256|512)\}\$$/); // widened to 512 in 1.68.0
   });
   it("signs a token that fits linkToken and verifies with the current or previous secret; tampering, a wrong secret and expiry fail", () => {

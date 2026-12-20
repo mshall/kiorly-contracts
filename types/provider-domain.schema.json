@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/types/provider-domain.schema.json",
+  "$id": "https://contracts.kiorly.com/types/provider-domain.schema.json",
   "title": "ProviderDomain",
   "description": "Canonical provider onboarding and credentialing model (contracts 1.72.0, OB-04). Nine distinct business entities plus the application, its tasks, credential evidence and activation gates. Ids only between entities; no PHI, no national ids, no bank numbers, no government revenue filing fields (ADR-011).",
   "$defs": {
@@ -14,7 +14,7 @@
         "form",
         "status"
       ],
-      "description": "The company or person that contracts with Kiorex and owns facilities. Not a facility, not a tenant.",
+      "description": "The company or person that contracts with Kiorly and owns facilities. Not a facility, not a tenant.",
       "properties": {
         "legalEntityId": {
           "type": "string",
@@ -65,7 +65,7 @@
             "null"
           ],
           "maxLength": 128,
-          "description": "Document evidence only (ADR-011): Kiorex files nothing on the provider's behalf."
+          "description": "Document evidence only (ADR-011): Kiorly files nothing on the provider's behalf."
         },
         "beneficialOwners": {
           "type": "array",
@@ -459,7 +459,7 @@
         "scope",
         "listingStatus"
       ],
-      "description": "A Kiorex marketplace listing scope. An expired or revoked credential restricts only the listing it backs (OB-18), never the whole provider, and never re-activates by itself.",
+      "description": "A Kiorly marketplace listing scope. An expired or revoked credential restricts only the listing it backs (OB-18), never the whole provider, and never re-activates by itself.",
       "properties": {
         "marketplaceProviderId": {
           "type": "string",
@@ -529,7 +529,7 @@
         "legalEntityId",
         "status"
       ],
-      "description": "Who Kiorex or a Kiorly product bills (subscriptions, commission). Not the settlement beneficiary.",
+      "description": "Who Kiorly or a Kiorly product bills (subscriptions, commission). Not the settlement beneficiary.",
       "properties": {
         "billingAccountId": {
           "type": "string",
@@ -1028,7 +1028,7 @@
             "type": "string",
             "pattern": "^[A-Z][A-Z0-9_]{2,60}$"
           },
-          "description": "1.78.0: Kiorex-held risk signals (never partner input)."
+          "description": "1.78.0: Kiorly-held risk signals (never partner input)."
         },
         "restrictedCapabilities": {
           "type": "array",
@@ -1070,7 +1070,7 @@
         "operatingMode": {
           "enum": [
             "KIORLY_STANDALONE",
-            "KIOREX_MARKETPLACE",
+            "KIORLY_MARKETPLACE",
             "COMBINED"
           ]
         },

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DentalWorkOrderStateChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DentalWorkOrderStateChanged.schema.json",
   "title": "DentalWorkOrderStateChanged",
   "description": "A dental laboratory (prosthetic) work order changed state; not a pathology or Kiorly Lab order (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-dental",

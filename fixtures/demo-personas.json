@@ -1,5 +1,5 @@
 {
- "$comment": "DEV ONLY synthetic personas shared by all demo seeds (all 35 accounts of the Passport seed, kiorex-account/config/seed-users.json: phones, subs and roles are the real seed values; nameEn/nameAr/gender are the display values of the Kiorly seeds). OTP 000000 only works against the local dev IdP.",
+ "$comment": "DEV ONLY synthetic personas shared by all demo seeds (all 35 accounts of the Passport seed, kiorly-account/config/seed-users.json: phones, subs and roles are the real seed values; nameEn/nameAr/gender are the display values of the Kiorly seeds). OTP 000000 only works against the local dev IdP.",
  "personas": [
   {
    "phone": "+201000001001",

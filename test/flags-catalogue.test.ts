@@ -8,7 +8,7 @@ const safety = readJson("flags/safety-never-flags.json");
 const REV23_KEYS = [
   "clinic.profession.physiotherapy", "clinic.home_visits", "clinic.home_route_view", "clinic.home_dispatch",
   "nurse.edition", "nurse.individual_tenants", "nurse.care_plans", "nurse.mar", "nurse.private_duty_shifts", "nurse.family_updates",
-  "nurse.individual_kiorex_listing", "kiorex.home_visits", "kiorex.category.physiotherapy", "kiorex.category.nursing", "kiorex.visit_tracking",
+  "nurse.individual_kiorly_listing", "kiorly.home_visits", "kiorly.category.physiotherapy", "kiorly.category.nursing", "kiorly.visit_tracking",
 ];
 
 describe("flag catalogue (KX-08 §09)", () => {
@@ -35,19 +35,19 @@ describe("flag catalogue (KX-08 §09)", () => {
 
   it("covers every key in KX-08 §09", () => {
     const expected = [
-      "clinic.kiorex_listing", "clinic.commission_settlement", "clinic.kiorly_pay_deposits", "whatsapp_reminders", "clinic.whatsapp_inbound",
+      "clinic.kiorly_listing", "clinic.commission_settlement", "clinic.kiorly_pay_deposits", "whatsapp_reminders", "clinic.whatsapp_inbound",
       "instapay", "fawry", "card_payments", "ai_assistant", "clinic.ai_scribe", "clinic.whatsapp_ai_receptionist", "clinic.no_show_risk",
       "clinic.waitlist_autofill", "clinic.record_share_patient_app", "clinic.eprescription_handoff", "clinic.lab_order_handoff", "clinic.payers_tpa",
-      "clinic.specialty_templates.<code>", "clinic.referral_rewards", "clinic.field_rep_onboarding", "kiorex.marketplace", "kiorex.pay_deposits",
-      "kiorex.reviews", "kiorex.family_accounts", "kiorex.record_vault", "kiorex.whatsapp_booking", "kiorex.sponsored_listings",
-      "kiorex.pharmacy_orders", "kiorex.lab_bookings", "kiorex.telemedicine", "kiorex.ai_navigation", "account.passkeys", "account.provider_sso",
-      "pharmacy.module", "pharmacy.kiorex_orders", "pharmacy.forecasting", "pharmacy.insurer_claims", "lab.module", "lab.analyzer_interfaces",
-      "lab.home_collection", "lab.kiorex_bookings", "market.<country>.live",
+      "clinic.specialty_templates.<code>", "clinic.referral_rewards", "clinic.field_rep_onboarding", "kiorly.marketplace", "kiorly.pay_deposits",
+      "kiorly.reviews", "kiorly.family_accounts", "kiorly.record_vault", "kiorly.whatsapp_booking", "kiorly.sponsored_listings",
+      "kiorly.pharmacy_orders", "kiorly.lab_bookings", "kiorly.telemedicine", "kiorly.ai_navigation", "account.passkeys", "account.provider_sso",
+      "pharmacy.module", "pharmacy.kiorly_orders", "pharmacy.forecasting", "pharmacy.insurer_claims", "lab.module", "lab.analyzer_interfaces",
+      "lab.home_collection", "lab.kiorly_bookings", "market.<country>.live",
       // Rev 2.3 (KX-08 §10): 15 keys
       ...REV23_KEYS,
       // 1.10.0 growth engine (ARCH section 16)
       "growth.provider_links", "growth.attribution", "growth.ssr_public_pages", "growth.seo_landing_pages", "growth.widgets", "growth.deep_links",
-      "growth.analytics_visitor", "growth.marketing_messaging", "growth.campaigns", "growth.patient_referral", "growth.rewards", "kiorex.whatsapp_ai_assistant",
+      "growth.analytics_visitor", "growth.marketing_messaging", "growth.campaigns", "growth.patient_referral", "growth.rewards", "kiorly.whatsapp_ai_assistant",
       "growth.experiments", "growth.integrations.<kind>",
       // 1.12.0 growth Phase 2 (additive)
       "growth.campaign_approval_required", "growth.provider_marketing_v2", "growth.assistant_real_model", "growth.lifecycle_journeys", "growth.referral_fraud_enforce",
@@ -59,9 +59,9 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 1.20.0 Kiorly Dental
       "dental.enabled", "dental.marketplace", "dental.imaging", "dental.lab_work_orders", "dental.staff_app", "dental.messaging", "dental.erx_handoff", "dental.patient_app", "dental.ai",
       // 1.21.0 patient identity programme
-      "patients.identity_match", "patients.self_registration", "patients.voice_draft", "patients.id_ocr_draft", "patients.kiosk", "patients.whatsapp_onboarding", "patients.offline_drafts", "patients.onboarding_analytics", "kiorex.health_passport",
+      "patients.identity_match", "patients.self_registration", "patients.voice_draft", "patients.id_ocr_draft", "patients.kiosk", "patients.whatsapp_onboarding", "patients.offline_drafts", "patients.onboarding_analytics", "kiorly.health_passport",
       // 1.28.0 single communication layer (ADR-101), launch-locked
-      "kiorex.comms_ingress", "kiorex.comms_web_push", "account.otp_via_hub", "kiorex.lab_identity_events", "clinic.comms_via_hub", "pharmacy.comms_via_hub", "lab.comms_via_hub", "radiology.comms_via_hub", "dental.comms_via_hub", "radiology.partner_api",
+      "kiorly.comms_ingress", "kiorly.comms_web_push", "account.otp_via_hub", "kiorly.lab_identity_events", "clinic.comms_via_hub", "pharmacy.comms_via_hub", "lab.comms_via_hub", "radiology.comms_via_hub", "dental.comms_via_hub", "radiology.partner_api",
       // 1.37.0 (G-P1-07)
       "lab.identity_events",
       // 1.41.0 (real analyzer integration)
@@ -78,25 +78,25 @@ describe("flag catalogue (KX-08 §09)", () => {
       "pharmacy.kiorly_pay",
       "clinic.kiorly_pay_gateway", "clinic.session_plans",
       // 1.56.0 vertical world-class programme (wave 0): one flag per gap row and vertical
-      "dental.online_booking", "radiology.online_booking", "nurse.online_booking", "clinic.physio_online_booking", "dental.waitlist", "radiology.waitlist", "clinic.physio_waitlist", "dental.digital_forms", "radiology.digital_forms", "pharmacy.digital_forms", "nurse.digital_forms", "clinic.physio_digital_forms", "clinic.digital_forms", "dental.instalments", "nurse.instalments", "clinic.physio_instalments", "dental.insurance_claims", "radiology.insurance_claims", "clinic.physio_insurance", "dental.followup_reminders", "pharmacy.followup_reminders", "radiology.followup_reminders", "clinic.physio_followup_reminders", "dental.feedback", "radiology.feedback", "pharmacy.feedback", "nurse.feedback", "clinic.physio_feedback", "clinic.feedback", "dental.analytics", "radiology.analytics", "pharmacy.analytics", "nurse.analytics", "clinic.physio_analytics", "dental.inventory", "radiology.inventory", "nurse.inventory", "clinic.physio_inventory", "dental.equipment", "radiology.equipment", "clinic.physio_equipment", "dental.credential_alerts", "radiology.credential_alerts", "pharmacy.credential_alerts", "nurse.credential_alerts", "clinic.physio_credential_alerts", "clinic.credential_alerts", "clinic.field_offline", "dental.telehealth", "nurse.telehealth", "clinic.physio_telehealth", "kiorex.patient_plan_acceptance", "dental.data_requests", "radiology.data_requests", "pharmacy.data_requests", "nurse.data_requests", "clinic.physio_data_requests", "clinic.data_requests", "dental.referrer_portal", "radiology.referrer_portal", "clinic.physio_referrer_portal", "dental.dictation", "radiology.dictation", "nurse.dictation", "clinic.physio_dictation", "dental.self_checkin", "radiology.self_checkin", "clinic.physio_self_checkin", "nurse.route_planning", "pharmacy.route_planning", "dental.provider_splits", "dental.rx_templates", "radiology.structured_reporting", "radiology.dose_tracking", "radiology.protocolling", "radiology.outside_import", "radiology.prep_instructions", "radiology.screening_programme", "pharmacy.serial_scan", "pharmacy.delivery", "pharmacy.med_sync", "pharmacy.refill_requests", "pharmacy.clinical_services", "radiology.edge_gateway", "radiology.teleradiology", "pharmacy.storefront", "nurse.assessments", "nurse.wound_care", "nurse.visit_verification", "nurse.family_portal", "nurse.shift_offers", "nurse.procedure_checklists", "clinic.physio_outcomes", "clinic.physio_hep_app", "clinic.group_sessions",
-      // 1.58.0 wave 2 (N04): products verify a Kiorex family grant
-      "kiorex.vertical_grant_verify",
-      // 1.59.0 wave 2: Kiorex consumes the six vertical events
-      "kiorex.vertical_events",
+      "dental.online_booking", "radiology.online_booking", "nurse.online_booking", "clinic.physio_online_booking", "dental.waitlist", "radiology.waitlist", "clinic.physio_waitlist", "dental.digital_forms", "radiology.digital_forms", "pharmacy.digital_forms", "nurse.digital_forms", "clinic.physio_digital_forms", "clinic.digital_forms", "dental.instalments", "nurse.instalments", "clinic.physio_instalments", "dental.insurance_claims", "radiology.insurance_claims", "clinic.physio_insurance", "dental.followup_reminders", "pharmacy.followup_reminders", "radiology.followup_reminders", "clinic.physio_followup_reminders", "dental.feedback", "radiology.feedback", "pharmacy.feedback", "nurse.feedback", "clinic.physio_feedback", "clinic.feedback", "dental.analytics", "radiology.analytics", "pharmacy.analytics", "nurse.analytics", "clinic.physio_analytics", "dental.inventory", "radiology.inventory", "nurse.inventory", "clinic.physio_inventory", "dental.equipment", "radiology.equipment", "clinic.physio_equipment", "dental.credential_alerts", "radiology.credential_alerts", "pharmacy.credential_alerts", "nurse.credential_alerts", "clinic.physio_credential_alerts", "clinic.credential_alerts", "clinic.field_offline", "dental.telehealth", "nurse.telehealth", "clinic.physio_telehealth", "kiorly.patient_plan_acceptance", "dental.data_requests", "radiology.data_requests", "pharmacy.data_requests", "nurse.data_requests", "clinic.physio_data_requests", "clinic.data_requests", "dental.referrer_portal", "radiology.referrer_portal", "clinic.physio_referrer_portal", "dental.dictation", "radiology.dictation", "nurse.dictation", "clinic.physio_dictation", "dental.self_checkin", "radiology.self_checkin", "clinic.physio_self_checkin", "nurse.route_planning", "pharmacy.route_planning", "dental.provider_splits", "dental.rx_templates", "radiology.structured_reporting", "radiology.dose_tracking", "radiology.protocolling", "radiology.outside_import", "radiology.prep_instructions", "radiology.screening_programme", "pharmacy.serial_scan", "pharmacy.delivery", "pharmacy.med_sync", "pharmacy.refill_requests", "pharmacy.clinical_services", "radiology.edge_gateway", "radiology.teleradiology", "pharmacy.storefront", "nurse.assessments", "nurse.wound_care", "nurse.visit_verification", "nurse.family_portal", "nurse.shift_offers", "nurse.procedure_checklists", "clinic.physio_outcomes", "clinic.physio_hep_app", "clinic.group_sessions",
+      // 1.58.0 wave 2 (N04): products verify a Kiorly family grant
+      "kiorly.vertical_grant_verify",
+      // 1.59.0 wave 2: Kiorly consumes the six vertical events
+      "kiorly.vertical_events",
       // 1.62.0 FC-WC: S06 for general clinics
       "clinic.insurance_claims",
-      // 1.63.0: the shared Kiorex survey page
-      "kiorex.survey_page",
+      // 1.63.0: the shared Kiorly survey page
+      "kiorly.survey_page",
       // 1.64.0: vertical-event emission per product (launch-locked)
       "dental.vertical_events", "radiology.vertical_events", "pharmacy.vertical_events", "clinic.vertical_events",
       // 1.66.0: the private patient reliability record (founder 4 Dec 2026)
-      "kiorex.patient_reliability", "kiorex.valued_patient_badge", "kiorex.reliability_deposit_rule",
+      "kiorly.patient_reliability", "kiorly.valued_patient_badge", "kiorly.reliability_deposit_rule",
       // 1.67.0: the patient feedback engine and its optional AI moderation adapter (OFF)
-      "kiorex.patient_feedback", "kiorex.review_ai_moderation",
+      "kiorly.patient_feedback", "kiorly.review_ai_moderation",
       // 1.71.0: founder-approved Clinic modifications (CM03, CM04, CM06, CM07, CM10), default OFF
       "clinic.branch_hours_v2", "clinic.patient_profile_v2", "clinic.insurance_v2", "clinic.invoice_lifecycle", "clinic.accountant_export",
       // 1.72.0: provider onboarding fences (verification N-1, N-3)
-      "kiorex.onboarding_document_intelligence", "kiorex.onboarding_whatsapp",
+      "kiorly.onboarding_document_intelligence", "kiorly.onboarding_whatsapp",
       // 1.73.0: Clinic CM08, CM09 and the ON-04 provider-policy gate (OB-22)
       "clinic.credential_expiry_v2", "clinic.data_retention_v2", "clinic.onboarding_provider_policy",
       // 1.74.0: Clinic onboarding engine, credential events (OB-24), org import receiver (OB-25)
@@ -104,13 +104,13 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 1.76.0: Pharmacy credential events (OB-26)
       "pharmacy.credential_events",
       // 1.77.0: applicant portal (OB-14) and AI consultant (OB-35)
-      "kiorex.provider_applicant_portal", "kiorex.onboarding_ai_consultant",
+      "kiorly.provider_applicant_portal", "kiorly.onboarding_ai_consultant",
       // 1.79.0: consent-based patient marketplace acquisition (ADR-110)
-      "patients.marketplace_acquisition", "kiorex.patient_acquisition_activation",
+      "patients.marketplace_acquisition", "kiorly.patient_acquisition_activation",
       // 1.81.0: E34 insurance programme scaffolds
-      "kiorex.patient_insurance", "kiorex.insurance_control_center",
+      "kiorly.patient_insurance", "kiorly.insurance_control_center",
       // 1.82.0: Surgical Care & Medical Travel
-      "kiorex.surgical_care", "kiorex.surgical_travel",
+      "kiorly.surgical_care", "kiorly.surgical_travel",
       // 1.85.0: V5.1 workforce (draft/recommend only)
       "nurse.replacement_suggestions", "nurse.payroll_draft",
       "clinic.continuity_events", "lab.continuity_events", "pharmacy.rx_clarification", "clinic.rx_clarification",
@@ -144,11 +144,11 @@ describe("flag catalogue (KX-08 §09)", () => {
   it("launch-locked set matches KX-08 §09", () => {
     const locked = cat.flags.filter((f: any) => f.launchLocked).map((f: any) => f.key).sort();
     expect(locked).toEqual([
-      "clinic.home_visits", "clinic.specialty_templates.<code>", "clinic.whatsapp_ai_receptionist", "kiorex.ai_navigation",
-      "kiorex.category.physiotherapy", "kiorex.home_visits", "kiorex.lab_bookings", "kiorex.pharmacy_orders", "kiorex.telemedicine",
-      "market.<country>.live", "nurse.care_plans", "nurse.individual_kiorex_listing", "nurse.mar",
+      "clinic.home_visits", "clinic.specialty_templates.<code>", "clinic.whatsapp_ai_receptionist", "kiorly.ai_navigation",
+      "kiorly.category.physiotherapy", "kiorly.home_visits", "kiorly.lab_bookings", "kiorly.pharmacy_orders", "kiorly.telemedicine",
+      "market.<country>.live", "nurse.care_plans", "nurse.individual_kiorly_listing", "nurse.mar",
       // 1.10.0 growth engine: counsel-gated
-      "growth.analytics_visitor", "growth.marketing_messaging", "growth.patient_referral", "growth.rewards", "kiorex.whatsapp_ai_assistant",
+      "growth.analytics_visitor", "growth.marketing_messaging", "growth.patient_referral", "growth.rewards", "kiorly.whatsapp_ai_assistant",
       // 1.12.0: the real assistant model needs the safety-review gate (ADR-024)
       "growth.assistant_real_model",
       // 1.12.0 Rev 2.6: counsel-gated credit and promotion flags
@@ -156,7 +156,7 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 1.13.0
       "growth.ai_recommendations",
       // 1.28.0 single communication layer (ADR-101)
-      "kiorex.comms_ingress", "kiorex.comms_web_push", "account.otp_via_hub", "kiorex.lab_identity_events", "clinic.comms_via_hub", "pharmacy.comms_via_hub", "lab.comms_via_hub", "radiology.comms_via_hub", "dental.comms_via_hub", "radiology.partner_api",
+      "kiorly.comms_ingress", "kiorly.comms_web_push", "account.otp_via_hub", "kiorly.lab_identity_events", "clinic.comms_via_hub", "pharmacy.comms_via_hub", "lab.comms_via_hub", "radiology.comms_via_hub", "dental.comms_via_hub", "radiology.partner_api",
       // 1.37.0 (G-P1-07)
       "lab.identity_events",
       // 1.41.0 (real analyzer integration)
@@ -167,7 +167,7 @@ describe("flag catalogue (KX-08 §09)", () => {
       "pharmacy.supplier_order_link",
       // 1.45.0
       "lab.supplier_order_link",
-      "kiorex.patient_reliability", "kiorex.valued_patient_badge", "kiorex.reliability_deposit_rule", // 1.66.0 counsel review GREL1
+      "kiorly.patient_reliability", "kiorly.valued_patient_badge", "kiorly.reliability_deposit_rule", // 1.66.0 counsel review GREL1
       "lab.kiorly_pay",
       "radiology.kiorly_pay",
       "dental.kiorly_pay",
@@ -179,15 +179,15 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 1.76.0: Pharmacy credential events (OB-26)
       "pharmacy.credential_events",
       // 1.77.0
-      "kiorex.provider_applicant_portal", "kiorex.onboarding_ai_consultant",
+      "kiorly.provider_applicant_portal", "kiorly.onboarding_ai_consultant",
       // 1.73.0
       "clinic.credential_expiry_v2", "clinic.data_retention_v2", "clinic.onboarding_provider_policy",
       // 1.72.0: provider onboarding fences
-      "kiorex.onboarding_document_intelligence", "kiorex.onboarding_whatsapp",
+      "kiorly.onboarding_document_intelligence", "kiorly.onboarding_whatsapp",
       // 1.71.0: Clinic modifications CM03/04/06/07/10, OFF until the founder enables them
       "clinic.branch_hours_v2", "clinic.patient_profile_v2", "clinic.insurance_v2", "clinic.invoice_lifecycle", "clinic.accountant_export",
       // 1.70.1: every AI-class flag is launch-locked OFF (founder rule: clinical AI OFF; verification report 4 Dec 2026)
-      "ai_assistant", "clinic.ai_scribe", "clinic.no_show_risk", "pharmacy.forecasting", "patients.voice_draft", "patients.id_ocr_draft", "kiorex.review_ai_moderation",
+      "ai_assistant", "clinic.ai_scribe", "clinic.no_show_risk", "pharmacy.forecasting", "patients.voice_draft", "patients.id_ocr_draft", "kiorly.review_ai_moderation",
       "clinic.pay_collections",
       // 1.20.0 Kiorly Dental
       "dental.enabled", "dental.marketplace", "dental.imaging", "dental.messaging", "dental.erx_handoff", "dental.patient_app", "dental.ai",
@@ -196,11 +196,11 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 1.64.0: vertical-event emission (gate VE-WC)
       "dental.vertical_events", "radiology.vertical_events", "pharmacy.vertical_events", "clinic.vertical_events",
       // 1.79.0: consent-based patient marketplace acquisition (ADR-110)
-      "patients.marketplace_acquisition", "kiorex.patient_acquisition_activation",
+      "patients.marketplace_acquisition", "kiorly.patient_acquisition_activation",
       // 1.81.0: E34 insurance programme scaffolds
-      "kiorex.patient_insurance", "kiorex.insurance_control_center",
+      "kiorly.patient_insurance", "kiorly.insurance_control_center",
       // 1.82.0: Surgical Care & Medical Travel
-      "kiorex.surgical_care", "kiorex.surgical_travel",
+      "kiorly.surgical_care", "kiorly.surgical_travel",
       // 1.85.0: V5.1 workforce (draft/recommend only)
       "nurse.replacement_suggestions", "nurse.payroll_draft",
       "clinic.continuity_events", "lab.continuity_events", "pharmacy.rx_clarification", "clinic.rx_clarification",
@@ -230,11 +230,11 @@ describe("Rev 2.3 flags: classes, scopes, dependencies and launch gates (KX-08 �
     ["nurse.mar", "Launch-locked", ["global", "market", "org"], [], ["GKN1"]],
     ["nurse.private_duty_shifts", "Module", ["global", "market", "org"], ["nurse.edition"], []],
     ["nurse.family_updates", "Integration", ["global", "market", "org"], ["whatsapp_reminders"], []],
-    ["nurse.individual_kiorex_listing", "Launch-locked", ["global", "market"], ["kiorex.home_visits"], ["GKN2"]],
-    ["kiorex.home_visits", "Launch-locked", ["global", "market"], ["clinic.home_visits"], ["GHV1", "GHV2"]],
-    ["kiorex.category.physiotherapy", "Launch-locked", ["global", "market"], [], ["GPR1"]],
-    ["kiorex.category.nursing", "Module", ["global", "market"], ["kiorex.home_visits", "nurse.edition"], []],
-    ["kiorex.visit_tracking", "Module", ["global", "market"], ["kiorex.home_visits"], []],
+    ["nurse.individual_kiorly_listing", "Launch-locked", ["global", "market"], ["kiorly.home_visits"], ["GKN2"]],
+    ["kiorly.home_visits", "Launch-locked", ["global", "market"], ["clinic.home_visits"], ["GHV1", "GHV2"]],
+    ["kiorly.category.physiotherapy", "Launch-locked", ["global", "market"], [], ["GPR1"]],
+    ["kiorly.category.nursing", "Module", ["global", "market"], ["kiorly.home_visits", "nurse.edition"], []],
+    ["kiorly.visit_tracking", "Module", ["global", "market"], ["kiorly.home_visits"], []],
   ];
   it.each(rows)("%s", (key, cls, scopes, deps, gates) => {
     const f = by(key);

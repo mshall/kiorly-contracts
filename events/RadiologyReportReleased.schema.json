@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/RadiologyReportReleased.schema.json",
+  "$id": "https://contracts.kiorly.com/events/RadiologyReportReleased.schema.json",
   "title": "RadiologyReportReleased",
   "description": "A signed radiology report version was released to the patient and the referrer (1.19.0, additive). Ids, version and the sealed content hash only: the report text and findings are fetched by the authorised reader from the Radiology service, never carried in the event.",
   "x-producer": "kiorly-radiology",

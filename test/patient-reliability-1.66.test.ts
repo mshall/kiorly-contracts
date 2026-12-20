@@ -3,22 +3,22 @@ import { describe, expect, it } from "vitest";
 import { CONTRACTS_VERSION, FLAG_CATALOGUE } from "../src/index.js";
 
 // 1.66.0 patient reliability record (founder 4 Dec 2026: providers never rate patients publicly; a private, fact-based record instead).
-const api = JSON.parse(readFileSync(new URL("../openapi/kiorex-vertical-reliability.v1.openapi.json", import.meta.url), "utf8"));
+const api = JSON.parse(readFileSync(new URL("../openapi/kiorly-vertical-reliability.v1.openapi.json", import.meta.url), "utf8"));
 const ev = JSON.parse(readFileSync(new URL("../events/VerticalVisitOutcome.schema.json", import.meta.url), "utf8"));
 const index = JSON.parse(readFileSync(new URL("../events/index.json", import.meta.url), "utf8"));
 
 describe("1.66.0 patient reliability", () => {
-  it("version; three launch-locked kiorex flags gated on counsel review (law 151/2020, medical ethics)", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    for (const key of ["kiorex.patient_reliability", "kiorex.valued_patient_badge", "kiorex.reliability_deposit_rule"]) {
+  it("version; three launch-locked kiorly flags gated on counsel review (law 151/2020, medical ethics)", () => {
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    for (const key of ["kiorly.patient_reliability", "kiorly.valued_patient_badge", "kiorly.reliability_deposit_rule"]) {
       const f = FLAG_CATALOGUE.find((x) => x.key === key);
-      expect(f).toMatchObject({ product: "kiorex", class: "Launch-locked", launchLocked: true });
+      expect(f).toMatchObject({ product: "kiorly", class: "Launch-locked", launchLocked: true });
       expect(String(f!.gate)).toMatch(/GREL1/);
     }
-    expect(String(FLAG_CATALOGUE.find((x) => x.key === "kiorex.patient_reliability")!.gate)).toMatch(/151\/2020.*medical ethics/);
-    expect(FLAG_CATALOGUE.find((x) => x.key === "kiorex.reliability_deposit_rule")).toMatchObject({ gateIds: ["GREL1", "GREL2"], dependsOn: ["kiorex.patient_reliability", "kiorex.pay_deposits"] });
+    expect(String(FLAG_CATALOGUE.find((x) => x.key === "kiorly.patient_reliability")!.gate)).toMatch(/151\/2020.*medical ethics/);
+    expect(FLAG_CATALOGUE.find((x) => x.key === "kiorly.reliability_deposit_rule")).toMatchObject({ gateIds: ["GREL1", "GREL2"], dependsOn: ["kiorly.patient_reliability", "kiorly.pay_deposits"] });
   });
-  it("signed, Kiorex-hosted product routes; the indicator answers facts only", () => {
+  it("signed, Kiorly-hosted product routes; the indicator answers facts only", () => {
     expect(api.servers).toEqual([{ url: "/api/v1/vertical" }]);
     for (const p of ["/reliability/indicator", "/reliability/excuse", "/reliability/badge", "/reliability/conduct-reports"]) {
       const o = api.paths[p].post;

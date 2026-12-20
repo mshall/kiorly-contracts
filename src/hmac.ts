@@ -17,7 +17,7 @@ export const KIORLY_HEADERS = {
   nonce: "X-Kiorly-Nonce",
   signature: "X-Kiorly-Signature",
 } as const;
-export const CONTROL_PLANE_PRODUCT_KEY_HEADER = "X-Kiorex-Product-Key";
+export const CONTROL_PLANE_PRODUCT_KEY_HEADER = "X-Kiorly-Product-Key";
 
 type Body = string | Uint8Array | Buffer | undefined | null;
 
@@ -79,7 +79,7 @@ export interface SignedKiorlyRequest {
   nonce: string;
 }
 
-/** Headers for Kiorex -> Kiorly marketplace calls (scope MARKETPLACE). Matches KX-09 §02. */
+/** Headers for Kiorly -> Kiorly marketplace calls (scope MARKETPLACE). Matches KX-09 §02. */
 export function signKiorlyRequest(input: SignKiorlyRequestInput): SignedKiorlyRequest {
   const timestamp = String(input.timestamp ?? Date.now());
   const nonce = input.nonce ?? randomUUID();
@@ -152,7 +152,7 @@ export function verifyKiorlyRequest(input: VerifyKiorlyRequestInput): VerifyResu
 
 /**
  * Control-plane snapshot request (KX-08 §08, INTEGRATION.md): same canonical scheme, identified by
- * X-Kiorex-Product-Key. The secret is NOT sent as a header.
+ * X-Kiorly-Product-Key. The secret is NOT sent as a header.
  */
 export function signControlPlaneRequest(
   input: Omit<SignKiorlyRequestInput, "clientKey" | "clientSecret"> & { productKey: string; productSecret: string },
@@ -170,7 +170,7 @@ export function verifyControlPlaneRequest(input: VerifyKiorlyRequestInput): Veri
 }
 
 // ---------------------------------------------------------------------------------------------
-// Webhooks (Kiorly outbox -> Kiorex, control plane flag.changed -> products)
+// Webhooks (Kiorly outbox -> Kiorly, control plane flag.changed -> products)
 // ---------------------------------------------------------------------------------------------
 
 export const WEBHOOK_HEADERS = {
@@ -179,24 +179,24 @@ export const WEBHOOK_HEADERS = {
   timestamp: "X-Kiorly-Timestamp",
   signature: "X-Kiorly-Signature",
   /**
-   * Partner webhooks (Kiorly Pharmacy / Kiorly Lab -> Kiorex, 1.4.0): the partner's integration client key. Kiorex resolves the
+   * Partner webhooks (Kiorly Pharmacy / Kiorly Lab -> Kiorly, 1.4.0): the partner's integration client key. Kiorly resolves the
    * partner registration (and its per-partner webhook secret) from it. Optional for Kiorly Clinic (single global secret).
    */
   clientKey: "X-Kiorly-Client-Key",
 } as const;
 
 /**
- * Where partner products live relative to their host (1.4.0, INTEGRATION.md "Vertical partners"). Kiorex stores only the host
+ * Where partner products live relative to their host (1.4.0, INTEGRATION.md "Vertical partners"). Kiorly stores only the host
  * per partner registration and appends these; the path is part of the HMAC canonical string, so both sides must agree on it.
  */
 export const PARTNER_API_PATH = { pharmacy: "/marketplace/v1", lab: "/api/v1/integration/v1" } as const;
-/** Kiorex receiver paths for partner outbox events (host = Kiorex API). */
+/** Kiorly receiver paths for partner outbox events (host = Kiorly API). */
 export const PARTNER_WEBHOOK_PATH = { pharmacy: "/api/v1/webhooks/pharmacy", lab: "/api/v1/webhooks/lab" } as const;
-/** Dev registration shared by Kiorex and the partners (documented in INTEGRATION.md; never used in production). */
+/** Dev registration shared by Kiorly and the partners (documented in INTEGRATION.md; never used in production). */
 export const PARTNER_DEV_DEFAULTS = {
   pharmacy: { baseUrl: "http://localhost:3100", clientKey: "kx_dev_pharmacy_client", clientSecret: "kx_dev_pharmacy_secret_change_me", webhookSecret: "kx_dev_pharmacy_webhook_secret" },
-  lab: { baseUrl: "http://localhost:3200", clientKey: "kl_dev_kiorex", clientSecret: "dev_kiorex_secret_change_me", webhookSecret: "kx_dev_lab_webhook_secret" },
-  /** 1.6.0 (KNLAB01): Kiorex's second registration at the Lab, with the KIORLY_NURSE client source (outbound only: the lab signs every webhook with the KIOREX_BOOKING client). */
+  lab: { baseUrl: "http://localhost:3200", clientKey: "kl_dev_kiorly", clientSecret: "dev_kiorly_secret_change_me", webhookSecret: "kx_dev_lab_webhook_secret" },
+  /** 1.6.0 (KNLAB01): Kiorly's second registration at the Lab, with the KIORLY_NURSE client source (outbound only: the lab signs every webhook with the KIORLY_BOOKING client). */
   labNurse: { baseUrl: "http://localhost:3200", clientKey: "kl_dev_nurse", clientSecret: "dev_nurse_secret_change_me" },
 } as const;
 

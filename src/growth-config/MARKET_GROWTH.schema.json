@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/MARKET_GROWTH.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/MARKET_GROWTH.schema.json",
   "title": "Growth config: MARKET_GROWTH",
   "description": "Per-market growth configuration (ARCH section 15). A new market is configuration plus data, never a code fork. Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
   "type": "object",

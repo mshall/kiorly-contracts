@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/PrescriptionPharmacyChosen.schema.json",
+  "$id": "https://contracts.kiorly.com/events/PrescriptionPharmacyChosen.schema.json",
   "title": "PrescriptionPharmacyChosen",
-  "description": "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorex sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
-  "x-producer": "kiorex",
+  "description": "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorly sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -44,7 +44,7 @@
         "pharmacyRef": {
           "type": "string",
           "minLength": 1,
-          "description": "Opaque Kiorex id of the chosen pharmacy."
+          "description": "Opaque Kiorly id of the chosen pharmacy."
         },
         "pharmacyName": {
           "type": "string",

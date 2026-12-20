@@ -9,7 +9,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Patient paid a clinic deposit link through Kiorex Pay (FS-04); held until check-in, applied via postRevenue */
+        /** Patient paid a clinic deposit link through Kiorly Pay (FS-04); held until check-in, applied via postRevenue */
         post: operations["marketplaceDepositLinkPaid"];
         delete?: never;
         options?: never;
@@ -26,7 +26,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex Pay collected a deposit for this booking; recorded as a held deposit, applied at check-in via postRevenue (KX-07) */
+        /** Kiorly Pay collected a deposit for this booking; recorded as a held deposit, applied at check-in via postRevenue (KX-07) */
         post: operations["marketplaceDepositPaid"];
         delete?: never;
         options?: never;
@@ -43,7 +43,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex paid out collected deposits to the clinic (KX-07 reconciliation) */
+        /** Kiorly paid out collected deposits to the clinic (KX-07 reconciliation) */
         post: operations["marketplaceRecordPayout"];
         delete?: never;
         options?: never;
@@ -92,7 +92,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Paged provider profiles for Kiorex resync */
+        /** Paged provider profiles for Kiorly resync */
         get: operations["marketplaceListProviders"];
         put?: never;
         post?: never;
@@ -196,7 +196,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Idempotent Kiorex booking */
+        /** Idempotent Kiorly booking */
         post: operations["marketplaceCreateBooking"];
         delete?: never;
         options?: never;
@@ -245,7 +245,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Open marketplace slots per clinician per clinic-local day, for Kiorex liquidity (slots/day). Counts only, no PHI (additive, 1.1.0) */
+        /** Open marketplace slots per clinician per clinic-local day, for Kiorly liquidity (slots/day). Counts only, no PHI (additive, 1.1.0) */
         get: operations["marketplaceSlotCapacity"];
         put?: never;
         post?: never;
@@ -264,7 +264,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex patient joins a clinic/doctor waitlist; idempotent on externalRef (additive, 1.1.0). Slots that open are offered via the WAITLIST_OFFER event */
+        /** Kiorly patient joins a clinic/doctor waitlist; idempotent on externalRef (additive, 1.1.0). Slots that open are offered via the WAITLIST_OFFER event */
         post: operations["marketplaceJoinWaitlist"];
         delete?: never;
         options?: never;
@@ -279,11 +279,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get a Kiorex waitlist entry (additive, 1.1.0) */
+        /** Get a Kiorly waitlist entry (additive, 1.1.0) */
         get: operations["marketplaceGetWaitlist"];
         put?: never;
         post?: never;
-        /** Kiorex patient leaves the waitlist; idempotent, withdraws a pending offer (additive, 1.1.0) */
+        /** Kiorly patient leaves the waitlist; idempotent, withdraws a pending offer (additive, 1.1.0) */
         delete: operations["marketplaceLeaveWaitlist"];
         options?: never;
         head?: never;
@@ -299,7 +299,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Patient accepts a WAITLIST_OFFER: Kiorly books the slot as a KIOREX_MARKETPLACE appointment with externalReference = waitlist ref (additive, 1.1.0) */
+        /** Patient accepts a WAITLIST_OFFER: Kiorly books the slot as a KIORLY_MARKETPLACE appointment with externalReference = waitlist ref (additive, 1.1.0) */
         post: operations["marketplaceAcceptWaitlistOffer"];
         delete?: never;
         options?: never;
@@ -333,7 +333,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex pushes daily profile views per doctor; re-sending a day replaces it (KX-10) */
+        /** Kiorly pushes daily profile views per doctor; re-sending a day replaces it (KX-10) */
         post: operations["marketplaceSyncProfileViews"];
         delete?: never;
         options?: never;
@@ -350,7 +350,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex pushes a doctor's rating aggregate and recent verified reviews (KX-08) */
+        /** Kiorly pushes a doctor's rating aggregate and recent verified reviews (KX-08) */
         post: operations["marketplaceSyncReviews"];
         delete?: never;
         options?: never;
@@ -435,7 +435,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** KX-11 — upsert record-share consent scopes from the Kiorex patient app */
+        /** KX-11 — upsert record-share consent scopes from the Kiorly patient app */
         post: operations["marketplaceUpsertPatientRecordShareConsents"];
         delete?: never;
         options?: never;
@@ -487,7 +487,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * KNLAB01 (Nurse edition, contracts 1.6.0): Kiorex relays the lab's status for a hand-off, with the sanitized chain of custody and (on release) the secure link
+         * KNLAB01 (Nurse edition, contracts 1.6.0): Kiorly relays the lab's status for a hand-off, with the sanitized chain of custody and (on release) the secure link
          * @description Idempotent; the headline `status` is monotonic (a stale push answers 200 applied:false). `orderId` is the Kiorly LabOrderPlaced orderId (the ClinicalOrder id). Carries no results and no PHI: a status, custody events (type, time, temperature, NURSE|LAB) and, when RELEASED, reportId + secure link.
          */
         post: operations["marketplaceLabOrderStatus"];
@@ -506,7 +506,7 @@ export interface paths {
         };
         /**
          * Signed lookup of one referral link (link registry)
-         * @description Kiorex asks the Clinic which organisation owns a link code and whether it is still active. Authenticated like every marketplace call (HMAC). Returns the same record the `ReferralLinkCreated` and `ReferralLinkRevoked` events carry, so a code is known to Kiorex before its first token and a revocation can be read back after a missed event. No patient data.
+         * @description Kiorly asks the Clinic which organisation owns a link code and whether it is still active. Authenticated like every marketplace call (HMAC). Returns the same record the `ReferralLinkCreated` and `ReferralLinkRevoked` events carry, so a code is known to Kiorly before its first token and a revocation can be read back after a missed event. No patient data.
          */
         get: operations["marketplaceGetReferralLink"];
         put?: never;
@@ -547,8 +547,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Kiorly registers a deposit pay link with Kiorex Pay (product-key HMAC, kiorly-clinic only)
-         * @description Documented in 1.6.0 (it has been implemented in Kiorex since PAY-03). Idempotent on `token`. Kiorex later calls POST /deposit-links/{token}/paid when the patient pays.
+         * Kiorly registers a deposit pay link with Kiorly Pay (product-key HMAC, kiorly-clinic only)
+         * @description Documented in 1.6.0 (it has been implemented in Kiorly since PAY-03). Idempotent on `token`. Kiorly later calls POST /deposit-links/{token}/paid when the patient pays.
          */
         post: operations["payRegisterLink"];
         delete?: never;
@@ -567,7 +567,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Kiorex asks the Clinic to hold budget of a provider-sponsored promotion for one booking (signed, idempotent)
+         * Kiorly asks the Clinic to hold budget of a provider-sponsored promotion for one booking (signed, idempotent)
          * @description The Clinic re-checks status, window, eligibility, per-patient limit and writes a RESERVE entry against the budget cap; WALLET_ONLY also needs wallet cover. The reservation lives as long as the hold plus a grace and is released by a sweeper. The wallet is not touched until the visit completes.
          */
         post: operations["marketplaceReservePromotion"];
@@ -586,7 +586,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex releases a reservation (hold expired, booking cancelled or not confirmed) */
+        /** Kiorly releases a reservation (hold expired, booking cancelled or not confirmed) */
         post: operations["marketplaceReleasePromotion"];
         delete?: never;
         options?: never;
@@ -604,7 +604,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Kiorex reverses a promotion debit after a refund or dispute (idempotent)
+         * Kiorly reverses a promotion debit after a refund or dispute (idempotent)
          * @description Added in 1.13.0. The clinic gets its credit back once; an unknown reservation answers {reversed:false}.
          */
         post: operations["marketplaceReversePromotion"];
@@ -624,7 +624,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Kiorex review decision (PromotionReviewDecided): author cannot decide; HIGH_VALUE needs a second approver
+         * Kiorly review decision (PromotionReviewDecided): author cannot decide; HIGH_VALUE needs a second approver
          * @description Added in 1.13.0.
          */
         post: operations["marketplacePromotionReviewDecision"];
@@ -643,7 +643,7 @@ export interface paths {
         };
         /**
          * Do any of these keyed phone hashes belong to staff of a clinic? (referral fraud rule RF_PROVIDER_COLLUSION)
-         * @description Added in 1.13.0. Kiorex sends keyed hashes only and receives one boolean; the clinic never returns a name, a phone or a count. The hash is base64url(HMAC-SHA256(key = HMAC-SHA256(clientSecret, 'kx-staff-phone-match-v1'), message = last ten digits of the phone)). At most 20 hashes. Never logged. Vectors in fixtures/growth-v1.13/staff-phone-match-vectors.json.
+         * @description Added in 1.13.0. Kiorly sends keyed hashes only and receives one boolean; the clinic never returns a name, a phone or a count. The hash is base64url(HMAC-SHA256(key = HMAC-SHA256(clientSecret, 'kx-staff-phone-match-v1'), message = last ten digits of the phone)). At most 20 hashes. Never logged. Vectors in fixtures/growth-v1.13/staff-phone-match-vectors.json.
          */
         get: operations["marketplaceStaffPhoneMatch"];
         put?: never;
@@ -663,7 +663,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex reports the organisation's commission rate view (COM-2, contracts 1.13.0); idempotent, newest version wins */
+        /** Kiorly reports the organisation's commission rate view (COM-2, contracts 1.13.0); idempotent, newest version wins */
         post: operations["marketplaceRecordCommissionRate"];
         delete?: never;
         options?: never;
@@ -680,7 +680,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Kiorex reports a commission collection run (COM-1); idempotent on runId, newest version wins, refused whole when it names another organisation's charge. Documented in contracts 1.13.0 (the endpoint has existed since COM-1). */
+        /** Kiorly reports a commission collection run (COM-1); idempotent on runId, newest version wins, refused whole when it names another organisation's charge. Documented in contracts 1.13.0 (the endpoint has existed since COM-1). */
         post: operations["marketplaceRecordCommissionCollection"];
         delete?: never;
         options?: never;
@@ -690,7 +690,7 @@ export interface paths {
     };
 }
 export interface webhooks {
-    kiorexOutboxEvent: {
+    kiorlyOutboxEvent: {
         parameters: {
             query?: never;
             header?: never;
@@ -700,10 +700,10 @@ export interface webhooks {
         get?: never;
         put?: never;
         /**
-         * Kiorex signed status / marketplace outbox receiver (KX-05)
-         * @description Kiorly POSTs JSON envelopes when `KIOREX_OUTBOX_WEBHOOK_URL` is configured. Dedupe on `eventId` (same id = at-most-once processing on Kiorex side).
+         * Kiorly signed status / marketplace outbox receiver (KX-05)
+         * @description Kiorly POSTs JSON envelopes when `KIORLY_OUTBOX_WEBHOOK_URL` is configured. Dedupe on `eventId` (same id = at-most-once processing on Kiorly side).
          */
-        post: operations["kiorexReceiveOutboxEvent"];
+        post: operations["kiorlyReceiveOutboxEvent"];
         delete?: never;
         options?: never;
         head?: never;
@@ -790,7 +790,7 @@ export interface components {
             startsAt: string;
             /** Format: date-time */
             endsAt?: string;
-            /** @description Unique per hold (Kiorex booking reference). */
+            /** @description Unique per hold (Kiorly booking reference). */
             externalRef: string;
             visitAddress?: components["schemas"]["VisitAddress"];
         };
@@ -845,7 +845,7 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
-        /** @description Attribution evidence produced by the Kiorex deterministic decision function. Covered by the request HMAC like the rest of the body; evidenceHash is the sha256 inputsHash of the stored decision so the Clinic can later fetch and compare the evidence. The Clinic stores it, never recomputes it, and may only use it to REMOVE a commission (PROVIDER_LED), never to add one. Absent = UNATTRIBUTED and today's rules apply unchanged. */
+        /** @description Attribution evidence produced by the Kiorly deterministic decision function. Covered by the request HMAC like the rest of the body; evidenceHash is the sha256 inputsHash of the stored decision so the Clinic can later fetch and compare the evidence. The Clinic stores it, never recomputes it, and may only use it to REMOVE a commission (PROVIDER_LED), never to add one. Absent = UNATTRIBUTED and today's rules apply unchanged. */
         AcquisitionBlock: {
             /** @enum {unknown} */
             origin: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED";
@@ -865,7 +865,7 @@ export interface components {
                 at: string;
             };
         };
-        /** @description Malformed acquisition block. A well-formed block from an older or newer Kiorex is never an error; unknown reason codes are accepted. */
+        /** @description Malformed acquisition block. A well-formed block from an older or newer Kiorly is never an error; unknown reason codes are accepted. */
         AcquisitionError: {
             /** @enum {unknown} */
             statusCode?: 400;
@@ -967,9 +967,9 @@ export interface components {
             amountMinor?: number;
             reason?: string;
         };
-        /** @description COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorex sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels. */
+        /** @description COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorly sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels. */
         CommissionRateView: {
-            /** @description Kiorex's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorex partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation. */
+            /** @description Kiorly's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorly partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation. */
             orgRef: string;
             /** @enum {unknown} */
             product: "CLINIC" | "PHARMACY" | "LAB";
@@ -1008,7 +1008,7 @@ export interface components {
                     savedMethodChargeAllowed?: boolean | null;
                 } | null;
             }[];
-            /** @description COM-3 (additive). Provider-facing disclosure texts exactly as the Kiorex super admin entered them (no wording is shipped: empty strings and wordingSet=false mean the text block is hidden). Read only. */
+            /** @description COM-3 (additive). Provider-facing disclosure texts exactly as the Kiorly super admin entered them (no wording is shipped: empty strings and wordingSet=false mean the text block is hidden). Read only. */
             disclosure?: {
                 rateDisclosure?: {
                     en?: string;
@@ -1106,7 +1106,7 @@ export interface operations {
                     /** @description Must equal the requested deposit */
                     amount: number;
                     currency?: string;
-                    /** @description Kiorex payment id — idempotency key */
+                    /** @description Kiorly payment id — idempotency key */
                     paymentRef: string;
                     /** Format: date-time */
                     paidAt?: string;
@@ -1153,7 +1153,7 @@ export interface operations {
                     amount: number;
                     /** @description Must match the clinic market currency */
                     currency?: string;
-                    /** @description Kiorex payment id — idempotency key */
+                    /** @description Kiorly payment id — idempotency key */
                     paymentRef: string;
                     /** Format: date-time */
                     paidAt?: string;
@@ -1446,18 +1446,18 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @description CLINIC_LINK when booked from the clinic's own booking page (KX-09); never commissioned. KIOREX_WHATSAPP (1.6.0): booked in the Kiorex WhatsApp assistant; commissioned like MARKETPLACE unless PROVIDER_LED evidence applies. A Clinic that does not accept it answers 400 and Kiorex falls back to MARKETPLACE with attribution.source=kiorex_whatsapp.
+                     * @description CLINIC_LINK when booked from the clinic's own booking page (KX-09); never commissioned. KIORLY_WHATSAPP (1.6.0): booked in the Kiorly WhatsApp assistant; commissioned like MARKETPLACE unless PROVIDER_LED evidence applies. A Clinic that does not accept it answers 400 and Kiorly falls back to MARKETPLACE with attribution.source=kiorly_whatsapp.
                      * @enum {string}
                      */
-                    channel?: "MARKETPLACE" | "CLINIC_LINK" | "KIOREX_WHATSAPP";
+                    channel?: "MARKETPLACE" | "CLINIC_LINK" | "KIORLY_WHATSAPP";
                     /** @description Slug of the clinic/doctor booking page (KX-09) */
                     bookingPageSlug?: string;
-                    /** @description Existing free-form display attribution ({source: 'kiorex' | 'kiorex_whatsapp', searchId, campaign, landingPage}); kept as is, never used for commission evidence. */
+                    /** @description Existing free-form display attribution ({source: 'kiorly' | 'kiorly_whatsapp', searchId, campaign, landingPage}); kept as is, never used for commission evidence. */
                     attribution?: {
                         [key: string]: unknown;
                     };
                     acquisition?: components["schemas"]["AcquisitionBlock"];
-                    /** @description Signed link-touch token issued by the Clinic for a provider referral link, QR or widget (`<base64url claims>.<base64url hmac>`, claims {o: organisation, c: 8-character link code, t: issued-at ms, v: 1}, 72 h lifetime; domain-separated HMAC over `kx-lt1\n` + payload). Kiorex forwards the token it verified at decision time and only when the signed `acquisition.origin` is PROVIDER_LED. The Clinic re-checks the link at booking time (ACTIVE, same organisation); an invalid, expired, other-organisation or revoked token is ignored (the booking is then not attributed to the link) and is never an error. Optional and additive: absent = today's rules. Never a patient or visitor identifier. */
+                    /** @description Signed link-touch token issued by the Clinic for a provider referral link, QR or widget (`<base64url claims>.<base64url hmac>`, claims {o: organisation, c: 8-character link code, t: issued-at ms, v: 1}, 72 h lifetime; domain-separated HMAC over `kx-lt1\n` + payload). Kiorly forwards the token it verified at decision time and only when the signed `acquisition.origin` is PROVIDER_LED. The Clinic re-checks the link at booking time (ACTIVE, same organisation); an invalid, expired, other-organisation or revoked token is ignored (the booking is then not attributed to the link) and is never an error. Optional and additive: absent = today's rules. Never a patient or visitor identifier. */
                     lt?: string;
                     sponsoredDiscount?: components["schemas"]["SponsoredDiscountBlock"];
                 };
@@ -1620,7 +1620,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    /** @description Kiorex waitlist reference */
+                    /** @description Kiorly waitlist reference */
                     externalRef: string;
                     clinicId: string;
                     clinicianId?: string;
@@ -2507,7 +2507,7 @@ export interface operations {
             };
         };
     };
-    kiorexReceiveOutboxEvent: {
+    kiorlyReceiveOutboxEvent: {
         parameters: {
             query?: never;
             header: {

@@ -9,8 +9,8 @@ const ctx = { market: "EG", orgId: "org_1" };
 
 describe("evaluateFlag - KX-08 §08 rules", () => {
   it("rule 1: default ON at every scope; a missing row inherits ON", () => {
-    expect(evaluateFlag(snap(flag("kiorex.marketplace")), "kiorex.marketplace", ctx)).toMatchObject({ enabled: true, reason: "default" });
-    expect(evaluateFlag(snap(), "kiorex.marketplace", ctx).enabled).toBe(true);
+    expect(evaluateFlag(snap(flag("kiorly.marketplace")), "kiorly.marketplace", ctx)).toMatchObject({ enabled: true, reason: "default" });
+    expect(evaluateFlag(snap(), "kiorly.marketplace", ctx).enabled).toBe(true);
   });
 
   it("rule 1-3: any OFF wins at global, market or organization", () => {
@@ -43,21 +43,21 @@ describe("evaluateFlag - KX-08 §08 rules", () => {
   });
 
   it("rule 5: launch-locked is effective only when gateSatisfied", () => {
-    const locked = (gateSatisfied: boolean) => snap(flag("kiorex.telemedicine", { class: "Launch-locked", launchLocked: true, gateSatisfied }));
-    expect(evaluateFlag(locked(false), "kiorex.telemedicine", ctx)).toMatchObject({ enabled: false, reason: "awaiting_gate" });
-    expect(evaluateFlag(locked(true), "kiorex.telemedicine", ctx)).toMatchObject({ enabled: true, reason: "default" });
-    const off = snap(flag("kiorex.telemedicine", { launchLocked: true, gateSatisfied: true, values: { global: "OFF" } }));
-    expect(evaluateFlag(off, "kiorex.telemedicine", ctx).enabled).toBe(false);
+    const locked = (gateSatisfied: boolean) => snap(flag("kiorly.telemedicine", { class: "Launch-locked", launchLocked: true, gateSatisfied }));
+    expect(evaluateFlag(locked(false), "kiorly.telemedicine", ctx)).toMatchObject({ enabled: false, reason: "awaiting_gate" });
+    expect(evaluateFlag(locked(true), "kiorly.telemedicine", ctx)).toMatchObject({ enabled: true, reason: "default" });
+    const off = snap(flag("kiorly.telemedicine", { launchLocked: true, gateSatisfied: true, values: { global: "OFF" } }));
+    expect(evaluateFlag(off, "kiorly.telemedicine", ctx).enabled).toBe(false);
   });
 
   it("rule 6: a child is effective only if its parents are (transitively)", () => {
     const s = snap(
-      flag("kiorex.marketplace", { values: { markets: { EG: "OFF" } } }),
-      flag("clinic.kiorex_listing", { dependsOn: ["kiorex.marketplace"] }),
-      flag("clinic.commission_settlement", { dependsOn: ["clinic.kiorex_listing"] }),
+      flag("kiorly.marketplace", { values: { markets: { EG: "OFF" } } }),
+      flag("clinic.kiorly_listing", { dependsOn: ["kiorly.marketplace"] }),
+      flag("clinic.commission_settlement", { dependsOn: ["clinic.kiorly_listing"] }),
     );
-    expect(evaluateFlag(s, "clinic.kiorex_listing", ctx)).toMatchObject({ enabled: false, reason: "dependency_off", blockedBy: "kiorex.marketplace", scope: "market" });
-    expect(evaluateFlag(s, "clinic.commission_settlement", ctx)).toMatchObject({ enabled: false, reason: "dependency_off", blockedBy: "kiorex.marketplace" });
+    expect(evaluateFlag(s, "clinic.kiorly_listing", ctx)).toMatchObject({ enabled: false, reason: "dependency_off", blockedBy: "kiorly.marketplace", scope: "market" });
+    expect(evaluateFlag(s, "clinic.commission_settlement", ctx)).toMatchObject({ enabled: false, reason: "dependency_off", blockedBy: "kiorly.marketplace" });
     expect(evaluateFlag(s, "clinic.commission_settlement", { market: "SA" }).enabled).toBe(true);
   });
 
@@ -105,10 +105,10 @@ describe("evaluateFlag - expiry", () => {
 
 describe("evaluateFlag - fail-static / code defaults", () => {
   it("no snapshot: ON, except launch-locked which is OFF until a snapshot confirms the gate", () => {
-    expect(evaluateFlag(null, "kiorex.marketplace", ctx)).toMatchObject({ enabled: true, reason: "default" });
+    expect(evaluateFlag(null, "kiorly.marketplace", ctx)).toMatchObject({ enabled: true, reason: "default" });
     expect(evaluateFlag(undefined, "clinic.no_show_risk", ctx)).toMatchObject({ enabled: false, reason: "no_snapshot_launch_locked" }); // 1.70.1: AI-class, launch-locked
-    expect(evaluateFlag(null, "kiorex.telemedicine", ctx)).toMatchObject({ enabled: false, reason: "no_snapshot_launch_locked" });
-    expect(evaluateFlag(null, "kiorex.ai_navigation", ctx).enabled).toBe(false);
+    expect(evaluateFlag(null, "kiorly.telemedicine", ctx)).toMatchObject({ enabled: false, reason: "no_snapshot_launch_locked" });
+    expect(evaluateFlag(null, "kiorly.ai_navigation", ctx).enabled).toBe(false);
   });
   it("pattern keys: market.<country>.live and clinic.specialty_templates.<code> are launch-locked", () => {
     expect(evaluateFlag(null, "market.eg.live", ctx).enabled).toBe(false);
@@ -117,15 +117,15 @@ describe("evaluateFlag - fail-static / code defaults", () => {
     expect(evaluateFlag(s, "market.eg.live", ctx).enabled).toBe(true);
   });
   it("catalogue dependencies apply with no snapshot (child of a launch-locked parent is OFF)", () => {
-    expect(evaluateFlag(null, "kiorex.pharmacy_orders", ctx).enabled).toBe(false);
+    expect(evaluateFlag(null, "kiorly.pharmacy_orders", ctx).enabled).toBe(false);
     expect(evaluateFlag(null, "clinic.whatsapp_inbound", ctx).enabled).toBe(true);
   });
   it("fail-static: the last-known snapshot keeps being honoured (evaluation is pure on the snapshot given)", () => {
-    const last = snap(flag("kiorex.marketplace", { values: { global: "OFF" } }));
-    expect(evaluateFlag(last, "kiorex.marketplace", ctx).enabled).toBe(false);
+    const last = snap(flag("kiorly.marketplace", { values: { global: "OFF" } }));
+    expect(evaluateFlag(last, "kiorly.marketplace", ctx).enabled).toBe(false);
   });
   it("a key absent from a snapshot uses code defaults (unknown launch-locked key stays OFF)", () => {
-    expect(evaluateFlag(snap(), "kiorex.telemedicine", ctx).enabled).toBe(false);
+    expect(evaluateFlag(snap(), "kiorly.telemedicine", ctx).enabled).toBe(false);
     expect(evaluateFlag(snap(), "brand_new_unknown_flag", ctx).enabled).toBe(true);
     expect(evaluateFlag(snap(), "brand_new_unknown_flag", ctx, { brand_new_unknown_flag: { launchLocked: true } }).enabled).toBe(false);
   });
@@ -133,7 +133,7 @@ describe("evaluateFlag - fail-static / code defaults", () => {
 
 describe("FEATURE_DISABLED body", () => {
   it("builds the universal 403 body {code,key,scope}", () => {
-    const d = evaluateFlag(snap(flag("kiorex.marketplace", { values: { markets: { EG: "OFF" } } })), "kiorex.marketplace", ctx);
-    expect(featureDisabledBody(d)).toEqual({ statusCode: 403, code: "FEATURE_DISABLED", key: "kiorex.marketplace", scope: "market", message: expect.any(String) });
+    const d = evaluateFlag(snap(flag("kiorly.marketplace", { values: { markets: { EG: "OFF" } } })), "kiorly.marketplace", ctx);
+    expect(featureDisabledBody(d)).toEqual({ statusCode: 403, code: "FEATURE_DISABLED", key: "kiorly.marketplace", scope: "market", message: expect.any(String) });
   });
 });

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/LoyaltyPointsConverted.schema.json",
+  "$id": "https://contracts.kiorly.com/events/LoyaltyPointsConverted.schema.json",
   "title": "LoyaltyPointsConverted",
   "description": "INTERNAL. Points were converted into a reward lot of kind LOYALTY in the existing patient reward ledger (one transaction). The lot reference and its value are the only link; there is no cash, top-up or transfer path (work package P4-D).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

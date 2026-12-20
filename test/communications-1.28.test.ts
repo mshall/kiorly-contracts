@@ -13,7 +13,7 @@ const base = () => ({
 });
 
 describe("single communication layer 1.28.0 (ADR-101, additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); expect(json("package.json").version).toMatch(/^1\.(28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); expect(json("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
 
   it("purpose catalogue: unique codes, chains inside the channel list, SAFETY needs a local fallback, MARKETING never fails over", () => {
     const codes = COMMS_PURPOSES.map((p) => p.code);
@@ -78,7 +78,7 @@ describe("single communication layer 1.28.0 (ADR-101, additive)", () => {
   });
 
   it("OpenAPI: operations, product-key HMAC on every path, closed error catalogue, product webhooks", () => {
-    const spec = json("openapi/kiorex-communications.v1.openapi.json");
+    const spec = json("openapi/kiorly-communications.v1.openapi.json");
     const ops = Object.values<any>(spec.paths).flatMap((i) => Object.values<any>(i)).map((o) => o.operationId);
     expect(ops).toEqual(expect.arrayContaining(["commsCreateRequest", "commsGetRequest", "commsGetRequestByKey", "commsCancelRequest", "commsRecordOptOut", "commsListPurposes", "commsGetUsage"]));
     for (const item of Object.values<any>(spec.paths)) for (const op of Object.values<any>(item)) expect(op.parameters.map((p: any) => p.$ref ?? p.name)).toEqual(expect.arrayContaining(["#/components/parameters/ProductKey", "#/components/parameters/Signature"]));
@@ -91,19 +91,19 @@ describe("single communication layer 1.28.0 (ADR-101, additive)", () => {
   it("signing is the existing product-key scheme (no new crypto): sign and verify round trip, tamper fails", () => {
     const body = JSON.stringify(base());
     const s = signControlPlaneRequest({ productKey: "pk_clinic", productSecret: "s3cret", method: "POST", path: "/api/v1/comms/v1/requests", body, timestamp: NOW, nonce: "n_0123456789abcdef" });
-    expect(s.headers["X-Kiorex-Product-Key"]).toBe("pk_clinic");
+    expect(s.headers["X-Kiorly-Product-Key"]).toBe("pk_clinic");
     expect(Object.keys(s.headers)).not.toContain("X-Kiorly-Client-Secret");
     expect(verifyControlPlaneRequest({ headers: s.headers, method: "POST", path: "/api/v1/comms/v1/requests?x=1", body, secret: "s3cret", now: NOW }).ok).toBe(true);
     expect(verifyControlPlaneRequest({ headers: s.headers, method: "POST", path: "/api/v1/comms/v1/requests", body: body + " ", secret: "s3cret", now: NOW }).ok).toBe(false);
   });
 
   it("six flags, all launch-locked (effective OFF), product flags depend on the ingress flag", () => {
-    const keys = ["kiorex.comms_ingress", "clinic.comms_via_hub", "pharmacy.comms_via_hub", "lab.comms_via_hub", "radiology.comms_via_hub", "dental.comms_via_hub"];
+    const keys = ["kiorly.comms_ingress", "clinic.comms_via_hub", "pharmacy.comms_via_hub", "lab.comms_via_hub", "radiology.comms_via_hub", "dental.comms_via_hub"];
     for (const k of keys) {
       const f = FLAG_CATALOGUE.find((x) => x.key === k);
       expect(f, k).toBeTruthy();
       expect(f!.launchLocked, k).toBe(true);
-      if (k !== "kiorex.comms_ingress") expect(f!.dependsOn as readonly string[], k).toContain("kiorex.comms_ingress");
+      if (k !== "kiorly.comms_ingress") expect(f!.dependsOn as readonly string[], k).toContain("kiorly.comms_ingress");
     }
   });
 
@@ -177,23 +177,23 @@ describe("1.40.0 WEB_PUSH channel (additive): subscriptions in the signed reques
     expect(validateEvent("CommunicationFailed", { ...failed, data: { ...failed.data, endpoint: sub.endpoint } }).valid).toBe(false);
     expect(validateEvent("CommunicationFailed", { ...failed, data: { ...failed.data, deadSubscriptionRefs: [{ endpoint: sub.endpoint }] } }).valid).toBe(false);
   });
-  it("flag kiorex.comms_web_push is launch-locked and depends on the ingress flag", () => {
-    const f = FLAG_CATALOGUE.find((x) => x.key === "kiorex.comms_web_push")!;
+  it("flag kiorly.comms_web_push is launch-locked and depends on the ingress flag", () => {
+    const f = FLAG_CATALOGUE.find((x) => x.key === "kiorly.comms_web_push")!;
     expect(f.launchLocked).toBe(true);
-    expect(f.dependsOn as readonly string[]).toContain("kiorex.comms_ingress");
+    expect(f.dependsOn as readonly string[]).toContain("kiorly.comms_ingress");
   });
 });
 
-describe("1.44.0 Passport (kiorex-account) as a comms product: sign-in codes only", () => {
-  it("kiorex-account may send OTP and ACCOUNT_SECURITY with the account. prefix, nothing else", () => {
-    expect(templateKeyFor("kiorex-account", "OTP")).toBe("account.otp");
-    expect(templateKeyFor("kiorex-account", "ACCOUNT_SECURITY")).toBe("account.account_security");
-    for (const p of COMMS_PURPOSES) if (!["OTP", "ACCOUNT_SECURITY"].includes(p.code)) expect(templateKeyFor("kiorex-account", p.code), p.code).toBeUndefined();
+describe("1.44.0 Passport (kiorly-account) as a comms product: sign-in codes only", () => {
+  it("kiorly-account may send OTP and ACCOUNT_SECURITY with the account. prefix, nothing else", () => {
+    expect(templateKeyFor("kiorly-account", "OTP")).toBe("account.otp");
+    expect(templateKeyFor("kiorly-account", "ACCOUNT_SECURITY")).toBe("account.account_security");
+    for (const p of COMMS_PURPOSES) if (!["OTP", "ACCOUNT_SECURITY"].includes(p.code)) expect(templateKeyFor("kiorly-account", p.code), p.code).toBeUndefined();
     const otp = { idempotencyKey: "otp_01JF9B0001:send", orgId: "passport", purpose: "OTP", templateKey: "account.otp", recipient: { ref: "otp_01JF9B0001", kind: "PATIENT", phone: "+201001234567" }, variables: { code: "482913" }, consent: { basis: "SECURITY" } };
-    expect(validateCommunicationRequest(otp, { product: "kiorex-account", now: NOW })).toEqual({ valid: true, errors: [] });
-    expect(validateCommunicationRequest({ ...otp, purpose: "APPOINTMENT_REMINDER", templateKey: "account.appointment_reminder", consent: { basis: "TRANSACTIONAL" } }, { product: "kiorex-account", now: NOW }).code).toBe("PURPOSE_NOT_ALLOWED");
+    expect(validateCommunicationRequest(otp, { product: "kiorly-account", now: NOW })).toEqual({ valid: true, errors: [] });
+    expect(validateCommunicationRequest({ ...otp, purpose: "APPOINTMENT_REMINDER", templateKey: "account.appointment_reminder", consent: { basis: "TRANSACTIONAL" } }, { product: "kiorly-account", now: NOW }).code).toBe("PURPOSE_NOT_ALLOWED");
     expect(checkTemplateVariables("account.otp", "OTP", { code: "482913" })).toBeNull();
     const f = FLAG_CATALOGUE.find((x) => x.key === "account.otp_via_hub")!;
-    expect(f.launchLocked).toBe(true); expect(f.product).toBe("kiorex-account");
+    expect(f.launchLocked).toBe(true); expect(f.product).toBe("kiorly-account");
   });
 });

@@ -72,7 +72,7 @@ describe("PHI guard", () => {
     expect(g.scan("SMS", { text: "روشتة" })).toContain("PRESCRIPTION");
     expect(g.scan("SMS", { text: "Take 500 mg twice daily" })).toContain("PRESCRIPTION");
     expect(g.scan("PUSH", { title: "Hi", body: "HIV result" })).toContain("DIAGNOSIS");
-    expect(g.scan("PUSH", { title: "Hi", body: "ok", data: { deepLink: "kiorex://a", note: "cancer" } })).toContain("DIAGNOSIS");
+    expect(g.scan("PUSH", { title: "Hi", body: "ok", data: { deepLink: "kiorly://a", note: "cancer" } })).toContain("DIAGNOSIS");
     expect(g.scan("PUSH", { title: "Hi", body: "ok", data: { deepLink: "https://x.test/diabetes" } })).toEqual([]); // links are not scanned
     expect(g.scan("PUSH", { title: "Hi", body: "ok", data: { deepLink: "/bookings/cancer" } })).toEqual([]);
     expect(g.scan("WHATSAPP", { text: "cancer" })).toContain("DIAGNOSIS");
@@ -116,9 +116,9 @@ describe("TemplateRegistry", () => {
     expect((email as any).body.html).toContain('dir="rtl"');
     expect((reg.render("APPOINTMENT_REMINDER", "EMAIL", "en", p) as any).body.html).toContain('dir="ltr"');
     expect(reg.render("APPOINTMENT_REMINDER", "WHATSAPP", "en", p)).toMatchObject({ ok: true, body: { template: { name: "appt_reminder", language: "en", vars: { doctor: "Dr Omar", time: "10:00", bookingId: "b1" } } } });
-    expect(reg.render("APPOINTMENT_REMINDER", "PUSH", "en", p)).toMatchObject({ ok: true, body: { title: "Kiorly", body: "Reminder: visit with Dr Omar at 10:00.", data: { deepLink: "kiorex://bookings/b1" } } });
+    expect(reg.render("APPOINTMENT_REMINDER", "PUSH", "en", p)).toMatchObject({ ok: true, body: { title: "Kiorly", body: "Reminder: visit with Dr Omar at 10:00.", data: { deepLink: "kiorly://bookings/b1" } } });
     expect(reg.render("APPOINTMENT_REMINDER", "PUSH", "ar", p)).toMatchObject({ body: { title: "كيورلي" } });
-    expect(reg.render("APPOINTMENT_REMINDER", "INAPP", "en", p)).toMatchObject({ ok: true, body: { deepLink: "kiorex://bookings/b1" } });
+    expect(reg.render("APPOINTMENT_REMINDER", "INAPP", "en", p)).toMatchObject({ ok: true, body: { deepLink: "kiorly://bookings/b1" } });
   });
   it("rejects unknown type, undeclared params, missing required, missing channel", () => {
     expect(reg.render("NOPE", "SMS", "en")).toMatchObject({ ok: false, reason: "UNKNOWN_TYPE" });

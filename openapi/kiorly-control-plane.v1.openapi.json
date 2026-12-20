@@ -1,14 +1,14 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex Control Plane API",
+    "title": "Kiorly Control Plane API",
     "version": "1.0.0",
-    "description": "Feature-flag control plane (ADR-023/024/025, KX-08 \u00a708-09). Owned by kiorex-platform. Products poll the signed snapshot every 30 s (ETag / If-None-Match) and receive a `flag.changed` push for immediate refresh. Evaluation is local in each product (see evaluateFlag in @kiorly/contracts); products never call the control plane per request."
+    "description": "Feature-flag control plane (ADR-023/024/025, KX-08 \u00a708-09). Owned by kiorly-platform. Products poll the signed snapshot every 30 s (ETag / If-None-Match) and receive a `flag.changed` push for immediate refresh. Evaluation is local in each product (see evaluateFlag in @kiorly/contracts); products never call the control plane per request."
   },
   "servers": [
     {
       "url": "http://localhost:4000/api/v1",
-      "description": "Local Kiorex API"
+      "description": "Local Kiorly API"
     }
   ],
   "tags": [
@@ -17,7 +17,7 @@
     },
     {
       "name": "product-receiver",
-      "description": "Endpoints implemented by each product (Kiorly Clinic, Pharmacy, Lab, Kiorex, Account), called by the control plane."
+      "description": "Endpoints implemented by each product (Kiorly Clinic, Pharmacy, Lab, Kiorly, Account), called by the control plane."
     }
   ],
   "paths": {
@@ -42,8 +42,8 @@
             "schema": {
               "enum": [
                 "kiorly-clinic",
-                "kiorex",
-                "kiorex-account",
+                "kiorly",
+                "kiorly-account",
                 "kiorly-pharmacy",
                 "kiorly-lab"
               ]
@@ -142,14 +142,14 @@
         }
       }
     },
-    "/feature-flags/kiorex/changed": {
+    "/feature-flags/kiorly/changed": {
       "post": {
         "tags": [
           "product-receiver"
         ],
         "operationId": "productFlagChanged",
         "summary": "flag.changed push (implemented by each product)",
-        "description": "Control plane POSTs to `<product base>/api/v1/feature-flags/kiorex/changed`. Same signed-webhook scheme as Kiorly outbox events: X-Kiorly-Timestamp (unix seconds) and X-Kiorly-Signature = `sha256=` + hex(HMAC-SHA256(webhookSecret, `${timestamp}.${rawBody}`)) (signWebhook / verifyWebhook). Receivers verify, then re-fetch the snapshot immediately (using If-None-Match). 2xx on success; the control plane retries 5xx/429.",
+        "description": "Control plane POSTs to `<product base>/api/v1/feature-flags/kiorly/changed`. Same signed-webhook scheme as Kiorly outbox events: X-Kiorly-Timestamp (unix seconds) and X-Kiorly-Signature = `sha256=` + hex(HMAC-SHA256(webhookSecret, `${timestamp}.${rawBody}`)) (signWebhook / verifyWebhook). Receivers verify, then re-fetch the snapshot immediately (using If-None-Match). 2xx on success; the control plane retries 5xx/429.",
         "servers": [
           {
             "url": "{productBaseUrl}/api/v1",
@@ -219,7 +219,7 @@
       "productKeyHmac": {
         "type": "apiKey",
         "in": "header",
-        "name": "X-Kiorex-Product-Key",
+        "name": "X-Kiorly-Product-Key",
         "description": "Product key plus X-Kiorly-Timestamp (unix ms, +/-5 min), X-Kiorly-Nonce (uuid, single use) and X-Kiorly-Signature (base64url HMAC, marketplace scheme)."
       },
       "webhookHmac": {
@@ -231,7 +231,7 @@
     },
     "parameters": {
       "ProductKey": {
-        "name": "X-Kiorex-Product-Key",
+        "name": "X-Kiorly-Product-Key",
         "in": "header",
         "required": true,
         "schema": {
@@ -348,7 +348,7 @@
           },
           "key": {
             "type": "string",
-            "description": "Flag key, e.g. kiorex.marketplace"
+            "description": "Flag key, e.g. kiorly.marketplace"
           },
           "scope": {
             "$ref": "#/components/schemas/FlagScope"
@@ -365,7 +365,7 @@
         "example": {
           "statusCode": 403,
           "code": "FEATURE_DISABLED",
-          "key": "kiorex.marketplace",
+          "key": "kiorly.marketplace",
           "scope": "market",
           "message": "This capability is temporarily unavailable."
         }
@@ -447,8 +447,8 @@
           "product": {
             "enum": [
               "kiorly-clinic",
-              "kiorex",
-              "kiorex-account",
+              "kiorly",
+              "kiorly-account",
               "kiorly-pharmacy",
               "kiorly-lab"
             ]
@@ -482,7 +482,7 @@
       },
       "FlagChangedWebhook": {
         "type": "object",
-        "description": "Kiorex event envelope with type flag.changed (see events/flag.changed.schema.json).",
+        "description": "Kiorly event envelope with type flag.changed (see events/flag.changed.schema.json).",
         "properties": {
           "eventId": {
             "type": "string"
@@ -506,8 +506,8 @@
               "product": {
                 "enum": [
                   "kiorly-clinic",
-                  "kiorex",
-                  "kiorex-account",
+                  "kiorly",
+                  "kiorly-account",
                   "kiorly-pharmacy",
                   "kiorly-lab"
                 ]

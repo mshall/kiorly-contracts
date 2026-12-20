@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/FraudCaseResolved.schema.json",
+  "$id": "https://contracts.kiorly.com/events/FraudCaseResolved.schema.json",
   "title": "FraudCaseResolved",
-  "description": "INTERNAL (Kiorex outbox only). A fraud case was resolved by a person or expired. Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A fraud case was resolved by a person or expired. Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

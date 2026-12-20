@@ -26,16 +26,16 @@ import {
   validateEvent, evaluateFlag, featureDisabledBody, FLAGS,
 } from "@kiorly/contracts";
 
-// Kiorex -> Kiorly (path = the path the server receives, query ignored). The marketplace API is NOT under /api/v1: it answers at /marketplace/v1/...
+// Kiorly -> Kiorly (path = the path the server receives, query ignored). The marketplace API is NOT under /api/v1: it answers at /marketplace/v1/...
 // (signing "/marketplace/v1/providers" gets 200 from the Kiorly API; "/api/v1/marketplace/v1/providers" is a 404)
 const { headers } = signKiorlyRequest({ clientKey, clientSecret, method: "POST", path: "/marketplace/v1/holds", body: json });
 
-// Kiorly -> Kiorex receiver: verify the RAW body, then de-duplicate on eventId
+// Kiorly -> Kiorly receiver: verify the RAW body, then de-duplicate on eventId
 const ok = verifyWebhook({ secret, body: rawBody, timestamp: req.headers["x-kiorly-timestamp"], signature: req.headers["x-kiorly-signature"] });
 const parsed = validateEvent(envelope.type, envelope); // unknown type => { valid:false } -> log + 2xx
 
 // Flags: local, pure, no network. snapshot may be null (fail-static code defaults)
-const d = evaluateFlag(snapshot, FLAGS.KIOREX_MARKETPLACE, { market: "EG", orgId });
+const d = evaluateFlag(snapshot, FLAGS.KIORLY_MARKETPLACE, { market: "EG", orgId });
 if (!d.enabled) throw new ForbiddenException(featureDisabledBody(d)); // 403 FEATURE_DISABLED {key,scope}
 ```
 
@@ -58,11 +58,11 @@ Types from the OpenAPI files: `import type { KiorlyMarketplaceApi, ControlPlaneA
 
 #### Consuming from GitHub Packages (not available yet)
 
-> Nothing is published: the local `gh` token has no `write:packages` scope. Until the founder approves publishing from the `publish` workflow, consumer CI installs a **vendored tarball** (see `kiorex-platform/Docs/CONTRACTS_DISTRIBUTION.md`, `scripts/vendor-contracts.sh`).
+> Nothing is published: the local `gh` token has no `write:packages` scope. Until the founder approves publishing from the `publish` workflow, consumer CI installs a **vendored tarball** (see `kiorly-platform/Docs/CONTRACTS_DISTRIBUTION.md`, `scripts/vendor-contracts.sh`).
 
 ```
 # .npmrc in the consuming repo (token: a PAT/GITHUB_TOKEN with read:packages — never commit it)
-@kiorex:registry=https://npm.pkg.github.com
+@kiorly:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
@@ -77,7 +77,7 @@ In another repo (adjust the relative path), either of:
 
 ```jsonc
 "@kiorly/contracts": "file:../kiorly-contracts/dist-pack/kiorly-contracts-1.0.0.tgz"
-// monorepo apps (e.g. kiorex-platform/apps/api): "file:../../../kiorly-contracts/dist-pack/kiorly-contracts-1.0.0.tgz"
+// monorepo apps (e.g. kiorly-platform/apps/api): "file:../../../kiorly-contracts/dist-pack/kiorly-contracts-1.0.0.tgz"
 ```
 
 then `npm install`. Re-run `pack:local` and `npm install` after contract changes. The tarball is gitignored; the version string stays
@@ -113,9 +113,9 @@ repo is present the test also compares live.
 | Path | What |
 |---|---|
 | `openapi/kiorly-marketplace.v1.openapi.json` | Kiorly Clinic marketplace API (copied from clinics-management; Kiorly stays the producer) |
-| `consumer/kiorex-consumer-contract.json` | The Kiorly marketplace's consumer-driven expectations of the Clinic API |
-| `openapi/kiorex-control-plane.v1.openapi.json` | Flag snapshot (`GET /control/v1/flags/snapshot`, HMAC, ETag/304), `flag.changed` push, universal `403 FEATURE_DISABLED {key,scope}` |
-| `openapi/kiorex-webhooks.v1.openapi.json` | Kiorly marketplace -> Clinic receiver `POST /api/v1/webhooks/kiorly`, PSP webhook shape, OIDC back-channel logout |
+| `consumer/kiorly-consumer-contract.json` | The Kiorly marketplace's consumer-driven expectations of the Clinic API |
+| `openapi/kiorly-control-plane.v1.openapi.json` | Flag snapshot (`GET /control/v1/flags/snapshot`, HMAC, ETag/304), `flag.changed` push, universal `403 FEATURE_DISABLED {key,scope}` |
+| `openapi/kiorly-webhooks.v1.openapi.json` | Kiorly marketplace -> Clinic receiver `POST /api/v1/webhooks/kiorly`, PSP webhook shape, OIDC back-channel logout |
 | `openapi/kiorly-pharmacy.v1.openapi.json`, `openapi/kiorly-lab.v1.openapi.json` | Kiorly marketplace -> Pharmacy / Lab machine APIs (draft, reconciled against the running services in 1.4.0) |
 | `events/*.schema.json` (+ `examples/`) | JSON Schema 2020-12: envelope + one schema per event |
 | `fixtures/events-v2.3/*.json`, `fixtures/marketplace-v1.2-home-visit.json` | Example JSON for the Rev 2.3 events and marketplace additions (validated in tests; not shipped in the package) |
@@ -132,7 +132,7 @@ Back to the [README](../README.md) · [Docs index](INDEX.md)
 _Former file: `docs/USAGE.md`_
 
 > **DEV ONLY / synthetic.** All names, phones, e-mails, passwords, OTPs and TOTP seeds below are fake values for the local stack; they are refused when `NODE_ENV=production` and the sign-in quick-pick ("Test users (dev only)") is not in production builds. Providers are mocked (dev inbox / logs, PSP `sandbox-fake`, video `mock`). No tax-authority integration.
-> This guide is the repo's slice of the workspace guide `USAGE.md` (parent folder `kiorex-v2/`, not part of this repository). Facts verified against the seeds and dev databases on 23 Nov 2026.
+> This guide is the repo's slice of the workspace guide `USAGE.md` (parent folder `kiorly-v2/`, not part of this repository). Facts verified against the seeds and dev databases on 23 Nov 2026.
 
 This repo seeds nothing and has no sign-in screen, so there is no quick-pick panel here. It holds the shared synthetic cast the other products seed from.
 
@@ -148,7 +148,7 @@ npm run pack:local        # tarball into dist-pack/ for the file: dependency use
 
 ### Test users and data it carries
 
-* `fixtures/demo-personas.json`: the 35 Passport personas (phones `+201000000001/2/99`, patients `+201000001001..1013`, org members `+201000002001..2005`, Nurse cast `+2010000030xx`, ops `+201000009001..3`); the same phones and subs as `kiorex-account/config/seed-users.json`. Passport OTP for all: `000000`.
+* `fixtures/demo-personas.json`: the 35 Passport personas (phones `+201000000001/2/99`, patients `+201000001001..1013`, org members `+201000002001..2005`, Nurse cast `+2010000030xx`, ops `+201000009001..3`); the same phones and subs as `kiorly-account/config/seed-users.json`. Passport OTP for all: `000000`.
 * `fixtures/demo-marketplace-bookings.json`: the 28 marketplace bookings `mk01..mk28` (which patient, doctor, state, deposit state) behind the booking flows in the workspace guide.
 * `fixtures/demo-nurse-lab.json`: the KNLAB01 nurse-sample orders `demo_lo_nl1..4` (released, awaiting validation, in transit, refused).
 * Dev HMAC registrations for the local stack are in `DEMO_DATA.md`.

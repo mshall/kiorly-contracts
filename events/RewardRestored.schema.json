@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/RewardRestored.schema.json",
+  "$id": "https://contracts.kiorly.com/events/RewardRestored.schema.json",
   "title": "RewardRestored",
   "description": "INTERNAL. Credit used on a booking was given back because the booking was refunded or cancelled: to the same lot when it is still unexpired, otherwise to a new restored lot (1.12.0).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

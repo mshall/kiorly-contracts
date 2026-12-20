@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/MARKET_PROFILE.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/MARKET_PROFILE.schema.json",
   "title": "Growth config: MARKET_PROFILE",
   "description": "Market facts (GRW-P3-G): replaces the hard-coded market map as the source (the code map stays the fallback). The market is not live until the human gate market.<cc>.live is set; this config never turns a market on. Two-person rule. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

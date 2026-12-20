@@ -160,7 +160,7 @@
       "products": [
         "kiorly-clinic",
         "kiorly-nurse",
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "profession_verif",
@@ -174,7 +174,7 @@
       "products": [
         "kiorly-clinic",
         "kiorly-nurse",
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "safety_timer",
@@ -202,7 +202,7 @@
       "id": "assistant_emergency_short_circuit",
       "label": "Assistant emergency short-circuit (emergency wording ends the model turn and hands over to the emergency message and a human)",
       "products": [
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "emergency_short_circuit",
@@ -213,7 +213,7 @@
       "id": "assistant_phi_guard",
       "label": "PHI guard on model input and output",
       "products": [
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "phi_guard",
@@ -224,7 +224,7 @@
       "id": "marketing_consent_check",
       "label": "Consent and opt-out check before every marketing send",
       "products": [
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "marketing_consent_check",
@@ -235,7 +235,7 @@
       "id": "k_anonymity_floor",
       "label": "k-anonymity floor on every patient-derived aggregate",
       "products": [
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "k_anonymity",
@@ -246,7 +246,7 @@
       "id": "ad_safety_assertion",
       "label": "assertAdSafe: no PHI, health targeting or patient identifier in any ad payload",
       "products": [
-        "kiorex"
+        "kiorly"
       ],
       "forbiddenKeyTokens": [
         "assert_ad_safe",

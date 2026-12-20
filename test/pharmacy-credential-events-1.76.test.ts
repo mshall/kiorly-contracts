@@ -3,7 +3,7 @@ import { CONTRACTS_VERSION, evaluateFlag, FLAG_CATALOGUE } from "../src/index.js
 
 /** 1.76.0: pharmacy.credential_events is launch-locked and OFF with no snapshot, like clinic.credential_events. */
 describe("Pharmacy credential events flag 1.76.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(7[6-9]|[89]\d|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(7[6-9]|[89]\d|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
   it("is in the catalogue as launch-locked for kiorly-pharmacy", () => {
     const f = FLAG_CATALOGUE.find((x) => x.key === "pharmacy.credential_events")!;
     expect(f).toBeTruthy(); expect(f.product).toBe("kiorly-pharmacy"); expect(f.class).toBe("Launch-locked"); expect(f.launchLocked).toBe(true);

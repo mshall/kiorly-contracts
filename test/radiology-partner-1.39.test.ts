@@ -10,7 +10,7 @@ const compile = (name: string) => { const ajv = new (Ajv2020 as any)({ strict: f
 const base = { facilityId: "br1", organizationId: "org1", name: "Synthetic Imaging Centre", timezone: "Africa/Cairo", modalities: ["CT"] };
 
 describe("Radiology partner API 1.39.0 facility licence evidence", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(39|4\d|5\d|6\d|7\d|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(39|4\d|5\d|6\d|7\d|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
   it("a 1.38.0 facility without licence fields still validates (additive)", () => { expect(compile("Facility")(base)).toBe(true); });
   it("the four optional fields validate when present", () => {
     expect(compile("Facility")({ ...base, licenceNo: "FL-2026/0042", licenceValidUntil: "2027-06-30", radiationLicenceNo: "RAD 1234", radiationLicenceValidUntil: "2027-01-31" })).toBe(true);

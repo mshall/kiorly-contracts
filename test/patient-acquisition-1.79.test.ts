@@ -14,10 +14,10 @@ describe("patient marketplace acquisition flags (1.79.0)", () => {
     expect(f!.gate).toContain("ADR-110");
   });
 
-  it("kiorex.patient_acquisition_activation depends on the Clinic acquisition flag and stays locked", () => {
-    const f = FLAG_CATALOGUE.find((x) => x.key === "kiorex.patient_acquisition_activation");
+  it("kiorly.patient_acquisition_activation depends on the Clinic acquisition flag and stays locked", () => {
+    const f = FLAG_CATALOGUE.find((x) => x.key === "kiorly.patient_acquisition_activation");
     expect(f).toMatchObject({
-      product: "kiorex",
+      product: "kiorly",
       class: "Launch-locked",
       launchLocked: true,
       dependsOn: ["patients.marketplace_acquisition"],

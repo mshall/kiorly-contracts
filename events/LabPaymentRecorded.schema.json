@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/LabPaymentRecorded.schema.json",
+  "$id": "https://contracts.kiorly.com/events/LabPaymentRecorded.schema.json",
   "title": "LabPaymentRecorded",
-  "description": "A payment was recorded at the lab against a KIOREX_BOOKING order invoice (cash or card). Amount is a decimal in major units. Lab-side ledger only; never commingled with Kiorex Pay.",
+  "description": "A payment was recorded at the lab against a KIORLY_BOOKING order invoice (cash or card). Amount is a decimal in major units. Lab-side ledger only; never commingled with Kiorly Pay.",
   "x-producer": "kiorly-lab",
   "x-status": "v2-draft",
   "allOf": [

@@ -49,8 +49,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -60,7 +60,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -90,7 +90,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -193,7 +193,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "reason": {
       "type": "string",
@@ -272,8 +272,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -283,7 +283,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -313,7 +313,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -334,14 +334,14 @@
        "string",
        "null"
       ],
-      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings."
+      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings."
      },
      "depositRefundable": {
       "type": [
        "boolean",
        "null"
       ],
-      "description": "Kiorex Pay refunds automatically when true (KXMPAY02)."
+      "description": "Kiorly Pay refunds automatically when true (KXMPAY02)."
      }
     }
    }
@@ -394,8 +394,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -405,7 +405,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -435,7 +435,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -455,14 +455,14 @@
        "string",
        "null"
       ],
-      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings."
+      "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings."
      },
      "depositRefundable": {
       "type": [
        "boolean",
        "null"
       ],
-      "description": "Kiorex Pay refunds automatically when true (KXMPAY02)."
+      "description": "Kiorly Pay refunds automatically when true (KXMPAY02)."
      }
     }
    }
@@ -500,7 +500,7 @@
        "string",
        "null"
       ],
-      "description": "requestRef of the Kiorex care-plan request, when it originated there."
+      "description": "requestRef of the Kiorly care-plan request, when it originated there."
      },
      "edition": {
       "const": "NURSE"
@@ -593,7 +593,7 @@
        "string",
        "null"
       ],
-      "description": "requestRef of the Kiorex care-plan request, when it originated there."
+      "description": "requestRef of the Kiorly care-plan request, when it originated there."
      },
      "endedAt": {
       "type": "string",
@@ -687,8 +687,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -698,7 +698,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -728,7 +728,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -787,8 +787,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -798,7 +798,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -828,7 +828,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -898,7 +898,7 @@
      "decisionRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+      "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
      },
      "origin": {
       "enum": [
@@ -906,7 +906,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "policyVersion": {
       "type": "string",
@@ -983,7 +983,7 @@
      "decisionRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+      "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
      },
      "origin": {
       "enum": [
@@ -991,7 +991,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "policyVersion": {
       "type": "string",
@@ -1061,8 +1061,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -1072,7 +1072,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -1102,7 +1102,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -1169,7 +1169,7 @@
      "decisionRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+      "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
      },
      "origin": {
       "enum": [
@@ -1177,7 +1177,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "policyVersion": {
       "type": "string",
@@ -1284,7 +1284,7 @@
      },
      "deliveryMade": {
       "type": "boolean",
-      "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorex refunds the delivery fee per the market policy). Absent = delivered / not applicable."
+      "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorly refunds the delivery fee per the market policy). Absent = delivered / not applicable."
      }
     }
    }
@@ -1325,7 +1325,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "serviceLocation": {
       "const": "HOME"
@@ -1408,7 +1408,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "serviceLocation": {
       "const": "HOME"
@@ -1513,7 +1513,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "serviceLocation": {
       "const": "HOME"
@@ -1722,7 +1722,7 @@
      },
      "source": {
       "enum": [
-       "KIOREX_BOOKING",
+       "KIORLY_BOOKING",
        "KIORLY_CLINIC"
       ]
      },
@@ -1861,7 +1861,7 @@
      },
      "patient": {
       "type": "object",
-      "description": "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorex relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
+      "description": "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorly relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
       "properties": {
        "fullName": {
         "type": "string",
@@ -1988,7 +1988,7 @@
      },
      "source": {
       "enum": [
-       "KIOREX_BOOKING",
+       "KIORLY_BOOKING",
        "KIORLY_CLINIC"
       ]
      },
@@ -2178,7 +2178,7 @@
       "items": {
        "enum": [
         "PATIENT_LINK",
-        "KIOREX_VAULT",
+        "KIORLY_VAULT",
         "KIORLY_CLINIC",
         "PRINTED"
        ]
@@ -2278,7 +2278,7 @@
      "patientRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+      "description": "Kiorly subject or Kiorly patient reference; never a national ID."
      },
      "prescriberId": {
       "type": "string",
@@ -2367,8 +2367,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -2378,7 +2378,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+      "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
      },
      "source": {
       "type": "string",
@@ -2408,7 +2408,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "aggregateType": {
       "type": "string",
@@ -2718,7 +2718,7 @@
        "pattern": "^https://[a-z0-9.-]+(:[0-9]{1,5})?$",
        "maxLength": 255
       },
-      "description": "Exact https origins the organisation allows to embed the Kiorex booking widget (no wildcard, at most 10). Additive in 1.10.0; absent = none."
+      "description": "Exact https origins the organisation allows to embed the Kiorly booking widget (no wildcard, at most 10). Additive in 1.10.0; absent = none."
      },
      "aggregateType": {
       "type": "string",
@@ -2756,7 +2756,7 @@
        "MARKETPLACE",
        "UNATTRIBUTED"
       ],
-      "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+      "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
      },
      "sourceKind": {
       "type": "string",
@@ -2888,7 +2888,7 @@
      },
      "patientRef": {
       "type": "string",
-      "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+      "description": "Kiorly subject or Kiorly patient reference; never a national ID."
      },
      "prescriberId": {
       "type": "string",
@@ -3027,8 +3027,8 @@
        "PHONE",
        "WALK_IN",
        "CLINIC_LINK",
-       "KIOREX_MARKETPLACE",
-       "KIOREX_WHATSAPP",
+       "KIORLY_MARKETPLACE",
+       "KIORLY_WHATSAPP",
        "INTEGRATION",
        "IMPORT"
       ]
@@ -3049,7 +3049,7 @@
     "const": "REVIEW_REPLY_POSTED"
    },
    "aggregateType": {
-    "const": "KiorexReview"
+    "const": "KiorlyReview"
    },
    "required": [
     "type",
@@ -3058,13 +3058,13 @@
    ],
    "data": {
     "required": [
-     "kiorexReviewId",
+     "kiorlyReviewId",
      "clinicId",
      "replyText",
      "repliedAt"
     ],
     "properties": {
-     "kiorexReviewId": {
+     "kiorlyReviewId": {
       "type": "string",
       "minLength": 1
      },
@@ -3123,7 +3123,7 @@
      "toClinicId": {
       "type": "string",
       "minLength": 1,
-      "description": "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorex."
+      "description": "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorly."
      },
      "toProfession": {
       "enum": [
@@ -3137,7 +3137,7 @@
      "patientRef": {
       "type": "string",
       "minLength": 1,
-      "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+      "description": "Kiorly subject or Kiorly patient reference; never a national ID."
      },
      "referrerId": {
       "type": "string",
@@ -3273,7 +3273,7 @@
        "string",
        "null"
       ],
-      "description": "Kiorex booking reference (kx_bk_...) when the visit came from Kiorex."
+      "description": "Kiorly booking reference (kx_bk_...) when the visit came from Kiorly."
      },
      "kind": {
       "enum": [
@@ -3293,7 +3293,7 @@
       "items": {
        "enum": [
         "ORG_SAFETY_CONTACT",
-        "KIOREX_OPS"
+        "KIORLY_OPS"
        ]
       }
      },
@@ -3461,7 +3461,7 @@
      },
      "signature": {
       "type": "string",
-      "description": "hex HMAC-SHA256 over JSON.stringify(summary) with KIOREX_RECORD_SHARE_HMAC_SECRET."
+      "description": "hex HMAC-SHA256 over JSON.stringify(summary) with KIORLY_RECORD_SHARE_HMAC_SECRET."
      },
      "aggregateType": {
       "type": "string",
@@ -3640,8 +3640,8 @@
      "product": {
       "enum": [
        "kiorly-clinic",
-       "kiorex",
-       "kiorex-account",
+       "kiorly",
+       "kiorly-account",
        "kiorly-pharmacy",
        "kiorly-lab"
       ]
@@ -3903,12 +3903,12 @@
   }
  },
  "openapi": {
-  "kiorex-control-plane": {
+  "kiorly-control-plane": {
    "paths": {
     "/control/v1/flags/snapshot": {
      "get": "controlGetFlagsSnapshot"
     },
-    "/feature-flags/kiorex/changed": {
+    "/feature-flags/kiorly/changed": {
      "post": "productFlagChanged"
     }
    },
@@ -3924,7 +3924,7 @@
     "FlagValues"
    ]
   },
-  "kiorex-growth": {
+  "kiorly-growth": {
    "paths": {
     "/growth/v1/touch": {
      "post": "growthRecordTouch"
@@ -3949,7 +3949,7 @@
     "TouchRequest"
    ]
   },
-  "kiorex-partner-intake": {
+  "kiorly-partner-intake": {
    "paths": {
     "/partners/v1/connection-requests": {
      "post": "submitConnectionRequest"
@@ -3965,7 +3965,7 @@
     "Error"
    ]
   },
-  "kiorex-webhooks": {
+  "kiorly-webhooks": {
    "paths": {
     "/webhooks/kiorly": {
      "post": "receiveKiorlyWebhook"
@@ -4198,7 +4198,7 @@
    "canonicalHost": {
     "type": "string",
     "pattern": "^https://[a-z0-9.-]+$",
-    "description": "Absolute canonical origin, e.g. https://kiorex.com (NEEDS_HUMAN per environment)."
+    "description": "Absolute canonical origin, e.g. https://kiorly.com (NEEDS_HUMAN per environment)."
    },
    "locales": {
     "type": "array",

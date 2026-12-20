@@ -4,7 +4,7 @@
   "info": {
     "title": "Kiorly Pharmacy Marketplace API (draft)",
     "version": "0.3.1",
-    "description": "Kiorex -> Kiorly Pharmacy machine API (kiorly-pharmacy apps/api src/modules/marketplace), reconciled in 1.4.0 against the running services (NH-PH-024, NH-023). Auth: Kiorly HMAC request scheme with a per-pharmacy integration client key (the key IS the tenant address, no X-Kiorex-Org-Id). Pharmacy -> Kiorex events (OrderReady, DispenseCompleted, OrderRejected) are signed with the webhook scheme plus X-Kiorly-Client-Key and posted to Kiorex /api/v1/webhooks/pharmacy. Money: Kiorex Pay captures first; OrderRejected triggers a full refund; partial dispense parks in PARTIAL_REVIEW. No tax-authority reporting. 1.8.0 (additive): optional Arabic names (nameAr, formAr) on CatalogueItem and Quote items; OrderResult.status may be OUT_FOR_DELIVERY for DELIVERY orders; new outbound event OrderOutForDelivery; DispenseCompleted gains optional per-line fulfilment (lines, deliveryMade). 1.13.0 (additive): signed `POST /marketplace/v1/commission-rates` (COM-2: the pharmacy's commission rate view; the pharmacy only displays it)."
+    "description": "Kiorly -> Kiorly Pharmacy machine API (kiorly-pharmacy apps/api src/modules/marketplace), reconciled in 1.4.0 against the running services (NH-PH-024, NH-023). Auth: Kiorly HMAC request scheme with a per-pharmacy integration client key (the key IS the tenant address, no X-Kiorly-Org-Id). Pharmacy -> Kiorly events (OrderReady, DispenseCompleted, OrderRejected) are signed with the webhook scheme plus X-Kiorly-Client-Key and posted to Kiorly /api/v1/webhooks/pharmacy. Money: Kiorly Pay captures first; OrderRejected triggers a full refund; partial dispense parks in PARTIAL_REVIEW. No tax-authority reporting. 1.8.0 (additive): optional Arabic names (nameAr, formAr) on CatalogueItem and Quote items; OrderResult.status may be OUT_FOR_DELIVERY for DELIVERY orders; new outbound event OrderOutForDelivery; DispenseCompleted gains optional per-line fulfilment (lines, deliveryMade). 1.13.0 (additive): signed `POST /marketplace/v1/commission-rates` (COM-2: the pharmacy's commission rate view; the pharmacy only displays it)."
   },
   "servers": [
     {
@@ -25,7 +25,7 @@
           "marketplace-v1"
         ],
         "summary": "Opted-in branches (KPMKT01)",
-        "description": "Branches that opted into Kiorex orders with delivery options.",
+        "description": "Branches that opted into Kiorly orders with delivery options.",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -89,7 +89,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -186,7 +186,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -296,7 +296,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -360,7 +360,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Kiorex order id; the order is also idempotent on its orderId."
+            "description": "Kiorly order id; the order is also idempotent on its orderId."
           }
         ],
         "requestBody": {
@@ -415,7 +415,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -434,7 +434,7 @@
           "marketplace-v1"
         ],
         "summary": "Rx validation request (KPMKT04)",
-        "description": "The pharmacy verifies the token with Kiorex, then a pharmacist validates. Answer is VALID | PENDING | INVALID.",
+        "description": "The pharmacy verifies the token with Kiorly, then a pharmacist validates. Answer is VALID | PENDING | INVALID.",
         "parameters": [
           {
             "name": "X-Kiorly-Client-Key",
@@ -525,7 +525,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -629,7 +629,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -712,7 +712,7 @@
             }
           },
           "403": {
-            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorex_orders)",
+            "description": "FEATURE_DISABLED {key,scope} (pharmacy.kiorly_orders)",
             "content": {
               "application/json": {
                 "schema": {
@@ -727,7 +727,7 @@
     "/marketplace/v1/commission-rates": {
       "post": {
         "operationId": "pharmacyRecordCommissionRate",
-        "summary": "Kiorex reports the pharmacy's commission rate view (COM-2, contracts 1.13.0); read-only on the pharmacy",
+        "summary": "Kiorly reports the pharmacy's commission rate view (COM-2, contracts 1.13.0); read-only on the pharmacy",
         "requestBody": {
           "required": true,
           "content": {
@@ -833,7 +833,7 @@
       },
       "Pharmacy": {
         "type": "object",
-        "description": "One opted-in branch. `id` is the branch id (Kiorex `pharmacyId`).",
+        "description": "One opted-in branch. `id` is the branch id (Kiorly `pharmacyId`).",
         "properties": {
           "id": {
             "type": "string"
@@ -975,7 +975,7 @@
       },
       "Quote": {
         "type": "object",
-        "description": "Authoritative price/availability: the pharmacy is the price authority, Kiorex never trusts client prices.",
+        "description": "Authoritative price/availability: the pharmacy is the price authority, Kiorly never trusts client prices.",
         "properties": {
           "items": {
             "type": "array",
@@ -1045,7 +1045,7 @@
       },
       "OrderIntent": {
         "type": "object",
-        "description": "Created by Kiorex AFTER Kiorex Pay captured the payment. Idempotent on orderId (= Kiorex order id = Idempotency-Key): a replay returns the original result with replayed:true. Unit prices must equal the pharmacy's own price book (else 409 PRICE_CHANGED). Rx-only lines need `prescription` (recordRef + verificationToken, or prescriberName for an uploaded scan).",
+        "description": "Created by Kiorly AFTER Kiorly Pay captured the payment. Idempotent on orderId (= Kiorly order id = Idempotency-Key): a replay returns the original result with replayed:true. Unit prices must equal the pharmacy's own price book (else 409 PRICE_CHANGED). Rx-only lines need `prescription` (recordRef + verificationToken, or prescriberName for an uploaded scan).",
         "properties": {
           "orderId": {
             "type": "string"
@@ -1136,7 +1136,7 @@
               },
               "verificationToken": {
                 "type": "string",
-                "description": "Kiorex opaque Rx token; the pharmacy verifies it with Kiorex GET /api/v1/rx/verify?t= . From 1.15.0 the token is `kxrx2.*`: it expires (`exp` inside, enforced by Kiorex), can be revoked by the patient, and may be bound to one pharmacy (then the verifier passes `p=<pharmacyId>`). Legacy `kxrx1.*` tokens keep verifying for a short deprecation window."
+                "description": "Kiorly opaque Rx token; the pharmacy verifies it with Kiorly GET /api/v1/rx/verify?t= . From 1.15.0 the token is `kxrx2.*`: it expires (`exp` inside, enforced by Kiorly), can be revoked by the patient, and may be bound to one pharmacy (then the verifier passes `p=<pharmacyId>`). Legacy `kxrx1.*` tokens keep verifying for a short deprecation window."
               },
               "patientRef": {
                 "type": "string"
@@ -1245,7 +1245,7 @@
               "source": {
                 "type": "string",
                 "enum": [
-                  "KIOREX_VAULT"
+                  "KIORLY_VAULT"
                 ],
                 "description": "Additive (1.15.0): where the prescription content came from."
               }
@@ -1319,7 +1319,7 @@
       },
       "RxValidateResult": {
         "type": "object",
-        "description": "VALID only after a pharmacist validated the prescription (KPMKT04); PENDING while that is outstanding; INVALID when Kiorex rejects the token (the order is then rejected and OrderRejected is emitted).",
+        "description": "VALID only after a pharmacist validated the prescription (KPMKT04); PENDING while that is outstanding; INVALID when Kiorly rejects the token (the order is then rejected and OrderRejected is emitted).",
         "properties": {
           "status": {
             "type": "string",
@@ -1347,7 +1347,7 @@
       },
       "ProductAcquisitionBlock": {
         "type": "object",
-        "description": "Optional acquisition block Kiorex adds to an order or booking it took on its public page (1.12.0; used from package P4-B2). Mirror of the Clinic block: origin, reason, decision and policy references, evidence hash. Can only remove a fee, never add one. A partner that does not know it ignores it. Never patient data.",
+        "description": "Optional acquisition block Kiorly adds to an order or booking it took on its public page (1.12.0; used from package P4-B2). Mirror of the Clinic block: origin, reason, decision and policy references, evidence hash. Can only remove a fee, never add one. A partner that does not know it ignores it. Never patient data.",
         "required": [
           "origin",
           "decisionId",
@@ -1409,12 +1409,12 @@
           "version",
           "history"
         ],
-        "description": "COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorex sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels.",
+        "description": "COM-2 (additive, contracts 1.13.0). The organisation's commission rate as Kiorly sets it (default per organisation type, override per organisation, maker-checker, append-only, effective-dated). Read-only on the product side: it only displays it. The effective rate is computed from `history` at read time (reference: effectiveCommissionRate in @kiorly/contracts). No numeric rate is shipped: an empty history is 'rate not set', no commission is charged. No actor identity travels.",
         "properties": {
           "orgRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Kiorex's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorex partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation."
+            "description": "Kiorly's own reference to the organisation: the Clinic tenant id; for Pharmacy and Lab the Kiorly partner registration id. The signed client key (Pharmacy, Lab) or the tenant (Clinic), not this field, addresses the organisation."
           },
           "product": {
             "enum": [
@@ -1606,7 +1606,7 @@
           },
           "disclosure": {
             "type": "object",
-            "description": "COM-3 (additive). Provider-facing disclosure texts exactly as the Kiorex super admin entered them (no wording is shipped: empty strings and wordingSet=false mean the text block is hidden). Read only.",
+            "description": "COM-3 (additive). Provider-facing disclosure texts exactly as the Kiorly super admin entered them (no wording is shipped: empty strings and wordingSet=false mean the text block is hidden). Read only.",
             "properties": {
               "rateDisclosure": {
                 "type": "object",

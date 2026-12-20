@@ -20,13 +20,13 @@ export const COMMS_CLASSES = [
 ] as const;
 
 export const COMMS_PRODUCTS = [
-  "kiorex",
+  "kiorly",
   "kiorly-clinic",
   "kiorly-pharmacy",
   "kiorly-lab",
   "kiorly-radiology",
   "kiorly-dental",
-  "kiorex-account"
+  "kiorly-account"
 ] as const;
 
 export const COMMS_PURPOSES = [
@@ -42,13 +42,13 @@ export const COMMS_PURPOSES = [
     "audience": "ANY",
     "consent": "SECURITY_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
       "kiorly-radiology",
       "kiorly-dental",
-      "kiorex-account"
+      "kiorly-account"
     ],
     "safetyCritical": false,
     "localFallbackRequired": false,
@@ -66,13 +66,13 @@ export const COMMS_PURPOSES = [
     "audience": "ANY",
     "consent": "SECURITY_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
       "kiorly-radiology",
       "kiorly-dental",
-      "kiorex-account"
+      "kiorly-account"
     ],
     "safetyCritical": false,
     "localFallbackRequired": false,
@@ -91,7 +91,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-lab",
       "kiorly-radiology",
@@ -113,7 +113,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-lab",
       "kiorly-radiology",
@@ -136,7 +136,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-lab",
       "kiorly-radiology",
@@ -158,7 +158,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-dental",
       "kiorly-radiology"
@@ -182,7 +182,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-lab",
       "kiorly-radiology",
@@ -206,7 +206,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-pharmacy",
       "kiorly-lab"
     ],
@@ -228,7 +228,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-dental"
@@ -274,7 +274,7 @@ export const COMMS_PURPOSES = [
     "audience": "STAFF",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
@@ -297,7 +297,7 @@ export const COMMS_PURPOSES = [
     "audience": "ANY",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
@@ -321,7 +321,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
@@ -343,7 +343,7 @@ export const COMMS_PURPOSES = [
     "audience": "STAFF",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
@@ -432,7 +432,7 @@ export const COMMS_PURPOSES = [
     "audience": "ANY",
     "consent": "OPT_IN_REQUIRED",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic"
     ],
     "safetyCritical": false,
@@ -450,7 +450,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "TRANSACTIONAL_BASIS",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic"
     ],
     "safetyCritical": false,
@@ -488,7 +488,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "OPT_IN_REQUIRED",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-dental",
       "kiorly-radiology",
@@ -509,7 +509,7 @@ export const COMMS_PURPOSES = [
     "audience": "PATIENT",
     "consent": "OPT_IN_REQUIRED",
     "products": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
@@ -535,7 +535,7 @@ export const COMMS_ERROR_CODES = {
   "PRODUCT_KEY_REQUIRED": {
     "http": 401,
     "retryable": false,
-    "text": "X-Kiorex-Product-Key missing."
+    "text": "X-Kiorly-Product-Key missing."
   },
   "UNKNOWN_PRODUCT_KEY": {
     "http": 401,
@@ -585,7 +585,7 @@ export const COMMS_ERROR_CODES = {
   "COMMS_DISABLED": {
     "http": 403,
     "retryable": false,
-    "text": "kiorex.comms_ingress is off for this market or organisation; keep the row in the outbox."
+    "text": "kiorly.comms_ingress is off for this market or organisation; keep the row in the outbox."
   },
   "COMMUNICATION_NOT_FOUND": {
     "http": 404,
@@ -739,12 +739,12 @@ export const COMMS_OPT_OUT_SCOPES = [
 ] as const;
 
 export const COMMS_HEADERS = {
-  "productKey": "X-Kiorex-Product-Key",
+  "productKey": "X-Kiorly-Product-Key",
   "timestamp": "X-Kiorly-Timestamp",
   "nonce": "X-Kiorly-Nonce",
   "signature": "X-Kiorly-Signature",
   "idempotencyKey": "Idempotency-Key",
-  "contractVersion": "X-Kiorex-Contract-Version",
+  "contractVersion": "X-Kiorly-Contract-Version",
   "correlationId": "X-Correlation-Id"
 } as const;
 
@@ -761,13 +761,13 @@ export const COMMS_LIMITS = {
 } as const;
 
 export const COMMS_TEMPLATE_PREFIX = {
-  "kiorex": "kiorex",
+  "kiorly": "kiorly",
   "kiorly-clinic": "clinic",
   "kiorly-pharmacy": "pharmacy",
   "kiorly-lab": "lab",
   "kiorly-radiology": "radiology",
   "kiorly-dental": "dental",
-  "kiorex-account": "account"
+  "kiorly-account": "account"
 } as const;
 
 export const COMMS_VARIABLE_TYPES = {
@@ -1167,7 +1167,7 @@ export const COMMUNICATION_REQUEST_SCHEMA = {
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "description": "Kiorex Passport subject when linked; lets the hub use Passport-held contact points and preferences."
+          "description": "Kiorly Passport subject when linked; lets the hub use Passport-held contact points and preferences."
         },
         "phone": {
           "type": "string",

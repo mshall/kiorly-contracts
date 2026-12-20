@@ -6,7 +6,7 @@ import { CONTRACTS_VERSION, FLAG_CATALOGUE, evaluateFlag, type FlagCatalogueEntr
 const f = (k: string) => FLAG_CATALOGUE.find((x) => x.key === k)! as FlagCatalogueEntry;
 const GENERAL = ["clinic.digital_forms", "clinic.feedback", "clinic.credential_alerts", "clinic.data_requests", "clinic.insurance_claims", "clinic.group_sessions"];
 describe("1.62.0 FC-WC: clinic-affecting features ON for general clinics", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
   it("ON by default, not launch-locked, no FC-WC gate, no org scope; the decision is recorded in the note", () => {
     for (const k of GENERAL) {
       expect(f(k), k).toMatchObject({ product: "kiorly-clinic", class: "Module", launchLocked: false, gate: null });

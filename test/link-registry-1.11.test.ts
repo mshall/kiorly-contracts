@@ -8,12 +8,12 @@ const baseline = readJson("test/growth-baseline-1.10.0.json");
 const market = readJson("openapi/kiorly-marketplace.v1.openapi.json");
 const seoSchema = readJson("src/growth-config/SEO.schema.json");
 
-const SEO_BASE = { canonicalHost: "https://kiorex.com", locales: ["ar", "en"], defaultLocale: "ar", minLiveProviders: 3, minUniqueBlocks: 3, maxSiblingSimilarityPercent: 70, sitemapShardSize: 10000, edgeCacheSeconds: 300, staleWhileRevalidateSeconds: 3600, delistedGoneAfterDays: 30, reviewMarkupEnabled: true, districtPagesEnabled: true };
+const SEO_BASE = { canonicalHost: "https://kiorly.com", locales: ["ar", "en"], defaultLocale: "ar", minLiveProviders: 3, minUniqueBlocks: 3, maxSiblingSimilarityPercent: 70, sitemapShardSize: 10000, edgeCacheSeconds: 300, staleWhileRevalidateSeconds: 3600, delistedGoneAfterDays: 30, reviewMarkupEnabled: true, districtPagesEnabled: true };
 
 describe("1.11.0 is an additive minor over 1.10.0", () => {
   it("version", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(readJson("package.json").version).toMatch(/^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(readJson("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
     expect(market.info.version).toMatch(/^1\.[567]\.\d+$/);
   });
 
@@ -37,7 +37,7 @@ describe("1.11.0 is an additive minor over 1.10.0", () => {
   });
 });
 
-describe("SEO config extension keys (GRW-P1-F, validated by Kiorex validateSeoExtensions)", () => {
+describe("SEO config extension keys (GRW-P1-F, validated by Kiorly validateSeoExtensions)", () => {
   it("every 1.10.0 SEO key and the required list are unchanged", () => {
     expect(seoSchema.required).toEqual(baseline.seo.required);
     for (const [k, v] of Object.entries<any>(baseline.seo.properties)) expect(seoSchema.properties[k], k).toEqual(v);

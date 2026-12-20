@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/RadiologyReportSigned.schema.json",
+  "$id": "https://contracts.kiorly.com/events/RadiologyReportSigned.schema.json",
   "title": "RadiologyReportSigned",
   "description": "A radiologist signed a report version (sealed content hash only); release is a separate event (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-radiology",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/LOYALTY_RULES.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/LOYALTY_RULES.schema.json",
   "title": "Growth config: LOYALTY_RULES",
   "description": "Loyalty points rules (GRW-P4-D): points per COMPLETED booking, tiers from completed-booking counts in a rolling window, FIFO expiry, an annual cap and the conversion into a reward lot of kind LOYALTY. Money relevant: two-person rule and an announcement. EVERY amount and tier threshold defaults to 0 and 0 means switched off (a tier with minCompletedBookings 0 is never reached; conversion with pointsRequired 0 or valueMinor 0 is closed; an annual cap of 0 refuses accrual). Points are not money: there is no cash, top-up or transfer setting. Unknown keys rejected. Added in the unreleased set. PROPOSED_DEFAULT until ratified (counsel, NH 11 and 18, and finance).",
   "type": "object",

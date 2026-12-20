@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/VerticalBookingHoldResolved.schema.json",
+  "$id": "https://contracts.kiorly.com/events/VerticalBookingHoldResolved.schema.json",
   "title": "VerticalBookingHoldResolved",
   "description": "A vertical booking hold ended: confirmed into a booking, expired or released (1.56.0, additive). No patient reference. Never names, contacts, answers, scores, findings, notes or free text.",
   "x-producer": "kiorly-dental",

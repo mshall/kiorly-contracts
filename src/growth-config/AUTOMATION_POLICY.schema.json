@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/AUTOMATION_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/AUTOMATION_POLICY.schema.json",
   "title": "Growth config: AUTOMATION_POLICY",
   "description": "Journey builder limits (GRW-P3-E extension). Frequency caps for custom journeys; they sit on top of COMMS_CAPS and LIFECYCLE_POLICY and can only tighten them. Holdout 0 until set. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

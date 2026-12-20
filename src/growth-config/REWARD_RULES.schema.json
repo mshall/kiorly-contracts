@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/REWARD_RULES.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/REWARD_RULES.schema.json",
   "title": "Growth config: REWARD_RULES",
   "description": "Reward issuance rules (GRW-P2-B2): COUPON or CREDIT mode, amounts per role, expiry, caps and redemption limits. Rewards are funded by the platform marketing budget, never charged to providers and never change an attribution decision (AD-3). Money relevant: two-person rule and an announcement. Added in contracts 1.12.0. Every default is PROPOSED_DEFAULT until the founder ratifies it. Unknown keys are rejected; secrets are never stored here, only secretRef names.",
   "type": "object",

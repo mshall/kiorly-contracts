@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/MedicationSubstitutionApproved.schema.json",
+  "$id": "https://contracts.kiorly.com/events/MedicationSubstitutionApproved.schema.json",
   "title": "MedicationSubstitutionApproved",
   "description": "A substitution was approved by the permitted party under policy. Never decided by AI. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
   "x-producer": "kiorly-pharmacy",

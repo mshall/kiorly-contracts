@@ -23,7 +23,7 @@ export function makeRegistry(): TemplateRegistry {
     type: "APPOINTMENT_REMINDER", purpose: "REMINDER",
     en: "Reminder: visit with {doctor} at {time}.", ar: "تذكير: زيارتك مع {doctor} في {time}.",
     channels: ["SMS", "EMAIL", "WHATSAPP", "PUSH", "INAPP"], whatsappTemplate: "appt_reminder",
-    subject: { en: "Visit reminder", ar: "تذكير بالزيارة" }, deepLink: "kiorex://bookings/{bookingId}",
+    subject: { en: "Visit reminder", ar: "تذكير بالزيارة" }, deepLink: "kiorly://bookings/{bookingId}",
     allowedParams: ["doctor", "time", "bookingId"], requiredParams: ["doctor", "time"], sampleParams: { doctor: "Dr Omar", time: "10:00", bookingId: "b1" },
   }));
   r.register(simpleTemplate({

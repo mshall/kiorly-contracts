@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/OrderReady.schema.json",
+  "$id": "https://contracts.kiorly.com/events/OrderReady.schema.json",
   "title": "OrderReady",
   "description": "Pharmacy order is ready for pickup/delivery. Pharmacist sign-off must be present.",
   "x-producer": "kiorly-pharmacy",

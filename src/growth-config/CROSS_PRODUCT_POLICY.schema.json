@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/CROSS_PRODUCT_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/CROSS_PRODUCT_POLICY.schema.json",
   "title": "Growth config: CROSS_PRODUCT_POLICY",
   "description": "Continuity prompts between Clinic visits and Pharmacy, Lab and Nurse (GRW-P4-A): how long a prompt lives and how far back the parent visit may be. No clinical data. Added in 1.13.0; defaults equal the values that shipped in code. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

@@ -1,5 +1,5 @@
-// Builds openapi/kiorly-pay.v1.openapi.json: the Kiorly Pay PRODUCT payment API (1.46.0, WS1). Served by the orchestration core in kiorex-platform (WS2);
-// the typed client is @kiorex/pay-contract/client (same shapes). Run: node scripts/kiorly-pay-openapi.mjs. test/kiorly-pay-1.46.test.ts fails on drift.
+// Builds openapi/kiorly-pay.v1.openapi.json: the Kiorly Pay PRODUCT payment API (1.46.0, WS1). Served by the orchestration core in kiorly-platform (WS2);
+// the typed client is @kiorly/pay-contract/client (same shapes). Run: node scripts/kiorly-pay-openapi.mjs. test/kiorly-pay-1.46.test.ts fails on drift.
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +8,7 @@ export const INTENT_STATUS = ["REQUIRES_METHOD", "REQUIRES_ACTION", "PROCESSING"
 export const REFUND_STATUS = ["REQUESTED", "SUBMITTED", "PENDING", "SUCCEEDED", "FAILED", "UNKNOWN"];
 export const FAILURE_CLASSES = ["DEFINITIVE", "RETRYABLE", "UNKNOWN", "PENDING", "CUSTOMER_CANCEL", "AUTH_REQUIRED", "PROVIDER_UNAVAILABLE", "BUSINESS_REJECTION"];
 export const METHOD_FAMILIES = ["card", "wallet", "cash_reference", "bank_transfer", "qr", "pos", "link", "instalments", "bnpl", "offline_cash", "corporate"];
-// 1.47.0: aligned with the API WS2 serves in kiorex-platform (codes per HTTP status). 401 also carries the product-key guard codes (HMAC_* included).
+// 1.47.0: aligned with the API WS2 serves in kiorly-platform (codes per HTTP status). 401 also carries the product-key guard codes (HMAC_* included).
 export const ERROR_CODES_BY_STATUS = {
   400: ["IDEMPOTENCY_KEY_REQUIRED", "INVALID_AMOUNT", "UNSUPPORTED_CURRENCY", "INVALID_QUERY", "REFUND_EXCEEDS_CAPTURE", "PARTIAL_REFUND_NOT_SUPPORTED"],
   401: ["PRODUCT_KEY_REQUIRED", "UNKNOWN_PRODUCT_KEY", "NONCE_REUSED", "HMAC_*"],
@@ -20,7 +20,7 @@ export const ERROR_CODES_BY_STATUS = {
 };
 export const ERROR_CODES = Object.values(ERROR_CODES_BY_STATUS).flat();
 export const CHANNELS = ["web", "ios", "android", "pos"];
-/** Method families the API accepts today (1.47.0). The catalogue in @kiorex/pay-contract lists more; they are added here when served. */
+/** Method families the API accepts today (1.47.0). The catalogue in @kiorly/pay-contract lists more; they are added here when served. */
 export const SERVED_FAMILIES = ["card", "wallet", "cash_reference", "bank_transfer", "qr", "bnpl", "pos"];
 
 const ref = (n) => ({ $ref: `#/components/schemas/${n}` });
@@ -72,7 +72,7 @@ const schemas = {
   PaymentIntent: { type: "object", required: ["id", "status", "amount", "refundedMinor", "captureMode", "subject", "createdAt"], properties: {
     id, status: { enum: INTENT_STATUS }, amount: ref("Money"), refundedMinor: minor, captureMode: { enum: ["AUTO", "MANUAL"] }, subject: ref("Subject"),
     capturedMinor: minor, merchantRef: ref("MerchantRef"), updatedAt: ts,
-    method: { anyOf: [ref("MethodFamily"), { type: "null" }] }, nextAction: { anyOf: [ref("CheckoutAction"), { type: "null" }], description: "Any standard checkout action; the server validates it with validateCheckoutAction (@kiorex/pay-contract) before storing it." },
+    method: { anyOf: [ref("MethodFamily"), { type: "null" }] }, nextAction: { anyOf: [ref("CheckoutAction"), { type: "null" }], description: "Any standard checkout action; the server validates it with validateCheckoutAction (@kiorly/pay-contract) before storing it." },
     attempts: { type: "array", description: "Attempt summary (no provider or account names).", items: { type: "object", required: ["seq", "operation", "state"], properties: { seq: { type: "integer", minimum: 1 }, operation: str(), state: str(), failureClass: { anyOf: [{ enum: FAILURE_CLASSES }, { type: "null" }] } } } },
     lastFailure: { type: "object", required: ["failureClass"], properties: { failureClass: { enum: FAILURE_CLASSES }, code: str(), message: instructions } }, createdAt: ts } },
   ConfirmPaymentIntentRequest: { type: "object", required: ["orgId", "method"], properties: { orgId: id, method: ref("MethodFamily"), channel: { enum: CHANNELS }, country: { type: "string", pattern: "^[A-Z]{2}$" } } },
@@ -80,7 +80,7 @@ const schemas = {
   CancelRequest: { type: "object", required: ["orgId"], properties: { orgId: id } },
   CreateRefundRequest: { type: "object", required: ["orgId", "reason"], properties: { orgId: id, amountMinor: { type: "integer", minimum: 1, description: "Absent = the full refundable amount. 400 PARTIAL_REFUND_NOT_SUPPORTED when the provider account cannot refund partially." }, reason: str({ minLength: 1, maxLength: 200 }) } },
   Refund: { type: "object", required: ["id", "paymentId", "amountMinor", "status"], properties: { id, paymentId: id, amountMinor: minor, status: { enum: REFUND_STATUS }, currency: ref("Currency"), reason: str(), createdAt: ts } },
-  Customer: { type: "object", additionalProperties: false, description: "Who the saved method belongs to: a patient (Passport subject, active grant required) or the organisation billed (SaaS model C). Exactly one.", properties: { kiorexPatientRef: str({ pattern: "^kxpr_[A-Za-z0-9_.:-]{1,115}$" }), orgRef: id }, oneOf: [{ required: ["kiorexPatientRef"] }, { required: ["orgRef"] }] },
+  Customer: { type: "object", additionalProperties: false, description: "Who the saved method belongs to: a patient (Passport subject, active grant required) or the organisation billed (SaaS model C). Exactly one.", properties: { kiorlyPatientRef: str({ pattern: "^kxpr_[A-Za-z0-9_.:-]{1,115}$" }), orgRef: id }, oneOf: [{ required: ["kiorlyPatientRef"] }, { required: ["orgRef"] }] },
   SavedMethod: { type: "object", required: ["id", "methodFamily", "mitAllowed", "status", "createdAt"], properties: { id, methodFamily: ref("MethodFamily"), brand: { type: ["string", "null"] }, last4: { anyOf: [str({ pattern: "^[0-9]{4}$" }), { type: "null" }] }, expMonth: { type: ["integer", "null"], minimum: 1, maximum: 12 }, expYear: { type: ["integer", "null"] }, mitAllowed: { type: "boolean" }, status: { enum: ["ACTIVE", "REQUIRES_REAUTH", "EXPIRED", "REVOKED"] }, createdAt: ts } },
   SavedMethodList: { type: "object", required: ["savedMethods"], properties: { savedMethods: { type: "array", items: ref("SavedMethod") } } },
   ChargeSavedMethodRequest: { type: "object", required: ["orgId", "amount", "initiator", "subject"], additionalProperties: false, properties: { orgId: id, customer: ref("Customer"), amount: ref("Money"), initiator: { enum: ["CIT", "MIT"], description: "MIT needs the customer's recorded MIT consent (409 MIT_CONSENT_MISSING)." }, subject: ref("Subject") } },
@@ -94,14 +94,14 @@ const schemas = {
 const op = (operationId, summary, extra) => ({ operationId, summary, tags: ["Kiorly Pay"], ...extra });
 const post = (operationId, summary, body, ok, params = []) => op(operationId, summary, { parameters: [...params, idem, corr], requestBody: { required: true, content: json(ref(body)) }, responses: { 200: { description: "OK", content: json(ref(ok)) }, ...errors, 409: err(409), 422: err(422) } });
 const get = (operationId, summary, ok, params = []) => op(operationId, summary, { parameters: [...params, corr], responses: { 200: { description: "OK", content: json(ok) }, ...errors } });
-const planned = (o) => ({ ...o, "x-kiorly-status": "planned", description: "Planned: not served yet by kiorex-platform (404). Shape reserved so clients and the server converge." });
+const planned = (o) => ({ ...o, "x-kiorly-status": "planned", description: "Planned: not served yet by kiorly-platform (404). Shape reserved so clients and the server converge." });
 
 export function buildKiorlyPayOpenApi(version) {
   return {
     openapi: "3.1.0",
     info: { title: "Kiorly Pay product payment API", version: "1.0.0", "x-contracts-version": version,
-      description: "The only way products (Kiorex marketplace, Clinic, Nurse, Pharmacy, Lab, Radiology, Dental, staff app) take payments. Owned by the Kiorly Pay orchestration core in kiorex-platform. Products send a merchant reference, a subject, an amount in integer minor units and a method family; they never name a provider or hold provider credentials. Fulfil only on SUCCEEDED (or AUTHORIZED with MANUAL capture) as returned by this API or the PaymentIntentStatusChanged event; never on a redirect return. Typed client: @kiorex/pay-contract/client." },
-    servers: [{ url: "/api/v1/kiorly-pay/v1", description: "Relative to the Kiorex API origin (global prefix api/v1)" }],
+      description: "The only way products (Kiorly marketplace, Clinic, Nurse, Pharmacy, Lab, Radiology, Dental, staff app) take payments. Owned by the Kiorly Pay orchestration core in kiorly-platform. Products send a merchant reference, a subject, an amount in integer minor units and a method family; they never name a provider or hold provider credentials. Fulfil only on SUCCEEDED (or AUTHORIZED with MANUAL capture) as returned by this API or the PaymentIntentStatusChanged event; never on a redirect return. Typed client: @kiorly/pay-contract/client." },
+    servers: [{ url: "/api/v1/kiorly-pay/v1", description: "Relative to the Kiorly API origin (global prefix api/v1)" }],
     security: [{ productKeyHmac: [] }],
     tags: [{ name: "Kiorly Pay" }],
     paths: {
@@ -115,7 +115,7 @@ export function buildKiorlyPayOpenApi(version) {
       "/payment-intents/{intentId}/cancel": { post: post("cancelPaymentIntent", "Cancel (void an authorisation or abandon an unpaid intent)", "CancelRequest", "PaymentIntent", [pathId("intentId")]) },
       "/payment-intents/{intentId}/refunds": { post: post("createRefund", "Refund all or part of a captured payment (original provider and account)", "CreateRefundRequest", "Refund", [pathId("intentId")]) },
       "/refunds/{refundId}": { get: get("getRefund", "Read a refund", ref("Refund"), [pathId("refundId"), orgQ]) },
-      "/saved-methods": { get: get("listSavedMethods", "Saved methods of one customer (a patient or the billed organisation) in this organisation", ref("SavedMethodList"), [orgQ, { name: "kiorexPatientRef", in: "query", required: false, schema: { type: "string", pattern: "^kxpr_[A-Za-z0-9_.:-]{1,115}$" }, description: "Exactly one of kiorexPatientRef or payerOrgRef." }, { name: "payerOrgRef", in: "query", required: false, schema: id }]) },
+      "/saved-methods": { get: get("listSavedMethods", "Saved methods of one customer (a patient or the billed organisation) in this organisation", ref("SavedMethodList"), [orgQ, { name: "kiorlyPatientRef", in: "query", required: false, schema: { type: "string", pattern: "^kxpr_[A-Za-z0-9_.:-]{1,115}$" }, description: "Exactly one of kiorlyPatientRef or payerOrgRef." }, { name: "payerOrgRef", in: "query", required: false, schema: id }]) },
       "/saved-methods/{savedMethodId}/charges": { post: post("chargeSavedMethod", "Charge a saved method (CIT or MIT); returns the payment intent", "ChargeSavedMethodRequest", "PaymentIntent", [pathId("savedMethodId")]) },
       "/saved-methods/{savedMethodId}/revoke": { post: post("revokeSavedMethod", "Revoke a saved method (detaches the provider token)", "RevokeSavedMethodRequest", "SavedMethod", [pathId("savedMethodId")]) },
       "/payment-links": { post: post("createPaymentLink", "Create a signed, amount-locked, expiring payment link and its QR (an Idempotency-Key replay returns the same url)", "CreatePaymentLinkRequest", "PaymentLink") },
@@ -123,7 +123,7 @@ export function buildKiorlyPayOpenApi(version) {
       "/payment-links/{linkId}/cancel": { post: post("cancelPaymentLink", "Cancel an ACTIVE link (409 LINK_USED or LINK_NOT_CANCELLABLE otherwise)", "CancelPaymentLinkRequest", "PaymentLink", [pathId("linkId")]) },
     },
     components: {
-      securitySchemes: { productKeyHmac: { type: "apiKey", in: "header", name: "X-Kiorex-Product-Key", description: "Product key plus X-Kiorly-Timestamp (unix ms, +/-5 min), X-Kiorly-Nonce (single use) and X-Kiorly-Signature = base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))). Sign with signControlPlaneRequest; PATH includes /api/v1/kiorly-pay/v1." } },
+      securitySchemes: { productKeyHmac: { type: "apiKey", in: "header", name: "X-Kiorly-Product-Key", description: "Product key plus X-Kiorly-Timestamp (unix ms, +/-5 min), X-Kiorly-Nonce (single use) and X-Kiorly-Signature = base64url(HMAC-SHA256(secret, TIMESTAMP\\nNONCE\\nMETHOD\\nPATH\\nsha256hex(BODY))). Sign with signControlPlaneRequest; PATH includes /api/v1/kiorly-pay/v1." } },
       schemas,
     },
   };

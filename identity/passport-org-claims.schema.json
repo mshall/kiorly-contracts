@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/identity/passport-org-claims.schema.json",
-  "title": "Kiorex Passport kx_orgs claim (scope kx_org)",
+  "$id": "https://contracts.kiorly.com/identity/passport-org-claims.schema.json",
+  "title": "Kiorly Passport kx_orgs claim (scope kx_org)",
   "description": "Organisation membership HINTS in Passport tokens (ADR-013: never grants clinical access; each product's own staff links decide). 1.55.0 adds the optional `products` list so every Kiorly product (clinic, pharmacy, lab, radiology, dental) recognises its own organisations. The clinic edition (Nurse) is not in the token: a Nurse organisation is product clinic.",
   "type": "array",
   "items": {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DentalAppointmentStateChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DentalAppointmentStateChanged.schema.json",
   "title": "DentalAppointmentStateChanged",
   "description": "A dental chair appointment changed state (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-dental",

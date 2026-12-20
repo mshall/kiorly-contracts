@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/flag.changed.schema.json",
+  "$id": "https://contracts.kiorly.com/events/flag.changed.schema.json",
   "title": "flag.changed",
-  "description": "A flag changed in the control plane. Products refresh their snapshot immediately (delivered to POST /api/v1/feature-flags/kiorex/changed, HMAC).",
-  "x-producer": "kiorex-control-plane",
+  "description": "A flag changed in the control plane. Products refresh their snapshot immediately (delivered to POST /api/v1/feature-flags/kiorly/changed, HMAC).",
+  "x-producer": "kiorly-control-plane",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -24,8 +24,8 @@
         "product": {
           "enum": [
             "kiorly-clinic",
-            "kiorex",
-            "kiorex-account",
+            "kiorly",
+            "kiorly-account",
             "kiorly-pharmacy",
             "kiorly-lab"
           ]

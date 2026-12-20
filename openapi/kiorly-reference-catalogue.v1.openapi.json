@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex Reference Catalogue Feed",
+    "title": "Kiorly Reference Catalogue Feed",
     "version": "1.0.0",
-    "description": "Additive in contracts 1.14.0 (ADR-063). The Kiorex platform holds the master national reference lists (medicines: Egyptian Drug Authority registered products, loaded only from a file the founder holds written permission for; lab tests: LOINC under its free licence) and publishes them to Kiorly Pharmacy and Kiorly Lab as a signed, versioned, paged snapshot that the products PULL into read-only mirror tables. Tenant-agnostic: the feed carries no tenant, patient or price data of any pharmacy or lab. Authentication: the product key of the control plane (X-Kiorex-Product-Key, the same credential the product already uses for the flag snapshot); the request is signed with the canonical string TIMESTAMP, NONCE, METHOD, PATH (no query), sha256(body) and the secret is never sent. The response page is signed (HMAC-SHA256 over the canonical JSON without `signature`, keyed with the same secret); a consumer discards a page with a bad or missing signature and keeps its previous version. Every item carries its source, as-of date and licence; a catalogue's attributionText (for LOINC the required notice) must be shown next to the data. A withdrawn item is a tombstone (status WITHDRAWN), never a delete."
+    "description": "Additive in contracts 1.14.0 (ADR-063). The Kiorly platform holds the master national reference lists (medicines: Egyptian Drug Authority registered products, loaded only from a file the founder holds written permission for; lab tests: LOINC under its free licence) and publishes them to Kiorly Pharmacy and Kiorly Lab as a signed, versioned, paged snapshot that the products PULL into read-only mirror tables. Tenant-agnostic: the feed carries no tenant, patient or price data of any pharmacy or lab. Authentication: the product key of the control plane (X-Kiorly-Product-Key, the same credential the product already uses for the flag snapshot); the request is signed with the canonical string TIMESTAMP, NONCE, METHOD, PATH (no query), sha256(body) and the secret is never sent. The response page is signed (HMAC-SHA256 over the canonical JSON without `signature`, keyed with the same secret); a consumer discards a page with a bad or missing signature and keeps its previous version. Every item carries its source, as-of date and licence; a catalogue's attributionText (for LOINC the required notice) must be shown next to the data. A withdrawn item is a tombstone (status WITHDRAWN), never a delete."
   },
   "servers": [{ "url": "http://localhost:4000/api/v1" }],
   "paths": {
@@ -42,10 +42,10 @@
     }
   },
   "components": {
-    "securitySchemes": { "productKeyHmac": { "type": "apiKey", "in": "header", "name": "X-Kiorex-Product-Key" } },
+    "securitySchemes": { "productKeyHmac": { "type": "apiKey", "in": "header", "name": "X-Kiorly-Product-Key" } },
     "schemas": {
       "ReferenceCatalogueKind": { "type": "string", "enum": ["DRUG_EG", "LAB_LOINC", "RAD_LOINC_PLAYBOOK", "DENTAL_PROCEDURE_CURATED"] },
-      "ReferenceLicenceCode": { "type": "string", "enum": ["EDA_PERMISSION_PENDING", "EDA_WRITTEN_PERMISSION", "LOINC_LICENCE", "WHO_EDL_PERMISSION", "SUPPLIER_OWN_DATA", "TEST_FIXTURE", "LOINC_RADLEX_LICENCE", "KIOREX_CURATED"] },
+      "ReferenceLicenceCode": { "type": "string", "enum": ["EDA_PERMISSION_PENDING", "EDA_WRITTEN_PERMISSION", "LOINC_LICENCE", "WHO_EDL_PERMISSION", "SUPPLIER_OWN_DATA", "TEST_FIXTURE", "LOINC_RADLEX_LICENCE", "KIORLY_CURATED"] },
       "ReferenceCatalogueInfo": {
         "type": "object",
         "required": ["kind", "name", "attributionText", "exportAllowed", "snapshotSeq", "itemCount"],
@@ -87,7 +87,7 @@
         "type": "object",
         "required": ["contract", "kind", "catalogue", "since", "snapshotSeq", "items", "nextAfter", "generatedAt", "signature"],
         "properties": {
-          "contract": { "type": "string", "const": "kiorex.reference-feed.v1" },
+          "contract": { "type": "string", "const": "kiorly.reference-feed.v1" },
           "kind": { "$ref": "#/components/schemas/ReferenceCatalogueKind" },
           "catalogue": { "$ref": "#/components/schemas/ReferenceCatalogueInfo" },
           "since": { "type": "integer", "minimum": 0 },

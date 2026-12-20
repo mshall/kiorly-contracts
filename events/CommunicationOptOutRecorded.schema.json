@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/CommunicationOptOutRecorded.schema.json",
+  "$id": "https://contracts.kiorly.com/events/CommunicationOptOutRecorded.schema.json",
   "title": "CommunicationOptOutRecorded",
   "description": "The hub recorded an opt-out it captured itself (STOP keyword, one-click unsubscribe, hard bounce, complaint) or lifted one. Sent to every product that has messaged this recipient for the organisation so the consent owner (E19) records it too. The address is never in the event: products match by recipientRef (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

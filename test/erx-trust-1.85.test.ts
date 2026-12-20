@@ -16,7 +16,7 @@ function strings(node: any, path: string, out: Array<[string, any]>) {
 }
 
 describe("e-Prescription and Digital Trust events 1.85.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(8[5-9]|9\d)\./); expect(json("package.json").version).toBe(CONTRACTS_VERSION); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(8[5-9]|9\d)\./); expect(json("package.json").version).toBe(CONTRACTS_VERSION); });
   it("every spec 34 event has a schema; the two existing ones are untouched", () => {
     for (const n of SPEC_34) expect(EVENT_META, n).toHaveProperty(n);
     expect(NEW).toHaveLength(34);

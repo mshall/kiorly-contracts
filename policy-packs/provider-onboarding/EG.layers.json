@@ -9,8 +9,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Egypt launch pack moved to versioned layers; separate syndicates per profession (N-5)",
@@ -40,7 +40,7 @@
           ],
           "operatingModes": [
             "KIORLY_STANDALONE",
-            "KIOREX_MARKETPLACE",
+            "KIORLY_MARKETPLACE",
             "COMBINED"
           ]
         },
@@ -97,7 +97,7 @@
               "kind": "BANK_OWNERSHIP",
               "required": true,
               "operatingModes": [
-                "KIOREX_MARKETPLACE",
+                "KIORLY_MARKETPLACE",
                 "COMBINED"
               ]
             }
@@ -156,8 +156,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Physicians: Egyptian Medical Syndicate",
@@ -206,8 +206,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Dentists: Egyptian Dental Syndicate, not the Medical Syndicate (N-5)",
@@ -256,8 +256,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Nurses: Egyptian Nursing Syndicate (N-5)",
@@ -306,8 +306,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Physiotherapists: their own syndicate (N-5)",
@@ -356,8 +356,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Pharmacy premises (EDA) and the pharmacist's syndicate card now has a matching credential (N-5)",
@@ -421,8 +421,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Laboratory premises plus the lab director's professional licence (N-5)",
@@ -470,8 +470,8 @@
         "effectiveFrom": "2026-12-04",
         "status": "APPROVED",
         "approvedBy": [
-          "kiorex-ops-maker",
-          "kiorex-ops-checker"
+          "kiorly-ops-maker",
+          "kiorly-ops-checker"
         ],
         "approvedAt": "2026-12-04T00:00:00Z",
         "changeReason": "Radiology: radiation safety; an independent radiologist also holds an MOH facility credential (N-5)",

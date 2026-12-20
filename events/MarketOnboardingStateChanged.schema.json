@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/MarketOnboardingStateChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/MarketOnboardingStateChanged.schema.json",
   "title": "MarketOnboardingStateChanged",
-  "description": "INTERNAL (Kiorex outbox only). A market moved between onboarding states (DRAFT, STAGED, READY, LIVE_REQUESTED, PAUSED). `market.<cc>.live` stays the human gate; this event records the step, never turns anything on (1.13.0).",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A market moved between onboarding states (DRAFT, STAGED, READY, LIVE_REQUESTED, PAUSED). `market.<cc>.live` stays the human gate; this event records the step, never turns anything on (1.13.0).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

@@ -4,10 +4,10 @@ import { CONTRACTS_VERSION, FLAG_CATALOGUE } from "../src/index.js";
 
 const json = (p: string) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const NEW = ["PatientRegistrationStarted", "PatientRegistrationCompleted", "PatientRegistrationFailed", "PatientIdentityCreated", "PatientIdentityVerified", "PatientIdentityMatched", "PatientIdentityConflictDetected", "PatientProfileUpdated", "PatientRecordLinked", "PatientIdentityMerged", "PatientConsentGranted", "PatientConsentRevoked", "PatientRelationshipCreated", "PatientMigrationCompleted", "HealthPassportRedeemed"];
-const FLAGS_NEW = ["patients.identity_match", "patients.self_registration", "patients.voice_draft", "patients.id_ocr_draft", "patients.kiosk", "patients.whatsapp_onboarding", "patients.offline_drafts", "patients.onboarding_analytics", "kiorex.health_passport"];
+const FLAGS_NEW = ["patients.identity_match", "patients.self_registration", "patients.voice_draft", "patients.id_ocr_draft", "patients.kiosk", "patients.whatsapp_onboarding", "patients.offline_drafts", "patients.onboarding_analytics", "kiorly.health_passport"];
 
 describe("Patient identity contract additions 1.21.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); expect(json("package.json").version).toMatch(/^1\.(21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); expect(json("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
   it("events are indexed with schema and example", () => {
     const idx = json("events/index.json").events as any[];
     for (const t of NEW) {
@@ -42,7 +42,7 @@ describe("Patient identity contract additions 1.21.0 (additive)", () => {
       const f = FLAG_CATALOGUE.find((x) => x.key === k) as any;
       expect(f, k).toBeTruthy();
       expect(f.launchLocked).toBe(f.class === "AI"); // 1.70.1: the two AI drafting flags (voice, ID OCR) are launch-locked OFF; the rest stay default ON
-      expect(f.product).toBe(k.startsWith("kiorex.") ? "kiorex" : "kiorly-clinic");
+      expect(f.product).toBe(k.startsWith("kiorly.") ? "kiorly" : "kiorly-clinic");
     }
   });
   it("earlier schemas are untouched (additive only)", () => {

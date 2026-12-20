@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/PaymentIntentStatusChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/PaymentIntentStatusChanged.schema.json",
   "title": "PaymentIntentStatusChanged",
   "description": "A Kiorly Pay payment intent changed status. Ordered per intent (`sequence`); a consumer ignores a sequence it has already applied. UNKNOWN means the outcome is being resolved with the provider: never fulfil and never fail the order on it. Additive in 1.46.0 (Kiorly Pay WS1).",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {
@@ -105,7 +105,7 @@
                 "RADIOLOGY",
                 "DENTAL",
                 "NURSE",
-                "KIOREX"
+                "KIORLY"
               ]
             },
             "orgId": {

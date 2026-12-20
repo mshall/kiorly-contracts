@@ -1,4 +1,4 @@
-// scripts/comms-defs.mjs -> openapi/kiorex-communications.v1.openapi.json + src/generated/communications.ts (ADR-101)
+// scripts/comms-defs.mjs -> openapi/kiorly-communications.v1.openapi.json + src/generated/communications.ts (ADR-101)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,7 +6,7 @@ import * as D from "./comms-defs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-writeFileSync(join(root, "openapi/kiorex-communications.v1.openapi.json"), JSON.stringify(D.buildOpenApi(version), null, 2) + "\n");
+writeFileSync(join(root, "openapi/kiorly-communications.v1.openapi.json"), JSON.stringify(D.buildOpenApi(version), null, 2) + "\n");
 
 // Self-contained request schema for Ajv (component $refs inlined).
 const inline = (s) => {

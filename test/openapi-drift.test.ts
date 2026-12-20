@@ -6,9 +6,9 @@ import { join } from "node:path";
 import { ROOT, listDir, readJson } from "./helpers.js";
 
 const spec = readJson("openapi/kiorly-marketplace.v1.openapi.json");
-const consumer = readJson("consumer/kiorex-consumer-contract.json");
-const control = readJson("openapi/kiorex-control-plane.v1.openapi.json");
-const hooks = readJson("openapi/kiorex-webhooks.v1.openapi.json");
+const consumer = readJson("consumer/kiorly-consumer-contract.json");
+const control = readJson("openapi/kiorly-control-plane.v1.openapi.json");
+const hooks = readJson("openapi/kiorly-webhooks.v1.openapi.json");
 
 describe("consumer contract vs Kiorly OpenAPI (drift)", () => {
   it("every required operation exists with the same method and operationId", () => {
@@ -42,11 +42,11 @@ describe("consumer contract vs Kiorly OpenAPI (drift)", () => {
 
   it("the pinned spec is an additive superset of the sibling Kiorly source when present (v1.2.0 adds Rev 2.3 fields Kiorly has not implemented yet)", () => {
     const src = join(ROOT, "..", "clinics-management/apps/api/openapi/marketplace.openapi.json");
-    const csrc = join(ROOT, "..", "clinics-management/apps/api/openapi/kiorex-consumer-contract.json");
+    const csrc = join(ROOT, "..", "clinics-management/apps/api/openapi/kiorly-consumer-contract.json");
     try {
       const kiorly = JSON.parse(readFileSync(src, "utf8"));
       expect(supersetOf(spec, kiorly, "$", spec), "contracts spec must only ADD to the Kiorly spec (no removed/changed path, param, schema or enum value)").toEqual([]);
-      expect(readFileSync(join(ROOT, "consumer/kiorex-consumer-contract.json"), "utf8")).toBe(readFileSync(csrc, "utf8"));
+      expect(readFileSync(join(ROOT, "consumer/kiorly-consumer-contract.json"), "utf8")).toBe(readFileSync(csrc, "utf8"));
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; // standalone checkout / Kiorly moved on: pinning is the point
     }
@@ -58,7 +58,7 @@ describe("consumer contract vs Kiorly OpenAPI (drift)", () => {
  * Info text/version and descriptions may change. Semantically equal spellings are accepted so a restyle is not reported as drift:
  * OpenAPI 3.0 `nullable: true` equals a type array that includes "null", and a local `$ref` in `ext` is resolved against `root`
  * (the Clinic copy inlines what the pinned spec shares through components).
- * Kiorex-to-Kiorly request bodies (sender side) may NARROW a loose string to an enum of strings: the sender promises less than the
+ * Kiorly-to-Kiorly request bodies (sender side) may NARROW a loose string to an enum of strings: the sender promises less than the
  * receiver accepts, which can never break the receiver; widening, removing or retyping stays drift.
  */
 function supersetOf(ext: any, base: any, at = "$", root: any = ext): string[] {
@@ -85,7 +85,7 @@ function supersetOf(ext: any, base: any, at = "$", root: any = ext): string[] {
   return ext === base ? [] : [at];
 }
 
-/** Request bodies Kiorex sends (and the Clinic receives): the sender may be stricter than the receiver's own copy. */
+/** Request bodies Kiorly sends (and the Clinic receives): the sender may be stricter than the receiver's own copy. */
 const SENDER_NARROWING = /^\$\.paths\.\/commission-(collections|rates)\.post\.requestBody\./;
 
 function normaliseNullable(schema: any): any {
@@ -174,8 +174,8 @@ describe("OpenAPI documents", () => {
     expect(op.responses["304"]).toBeTruthy();
     expect(op.parameters.map((p: any) => p.name ?? p.$ref)).toEqual(expect.arrayContaining(["product", "If-None-Match"]));
     const names = op.parameters.filter((p: any) => p.$ref).map((p: any) => control.components.parameters[p.$ref.split("/").pop()].name);
-    expect(names).toEqual(expect.arrayContaining(["X-Kiorex-Product-Key", "X-Kiorly-Timestamp", "X-Kiorly-Nonce", "X-Kiorly-Signature"]));
-    expect(op.parameters.find((p: any) => p.name === "product").schema.enum).toEqual(["kiorly-clinic", "kiorex", "kiorex-account", "kiorly-pharmacy", "kiorly-lab"]);
+    expect(names).toEqual(expect.arrayContaining(["X-Kiorly-Product-Key", "X-Kiorly-Timestamp", "X-Kiorly-Nonce", "X-Kiorly-Signature"]));
+    expect(op.parameters.find((p: any) => p.name === "product").schema.enum).toEqual(["kiorly-clinic", "kiorly", "kiorly-account", "kiorly-pharmacy", "kiorly-lab"]);
   });
 
   it("control plane: snapshot schema carries key, class, scopes, dependsOn, launchLocked, gateSatisfied, values, expiresAt", () => {
@@ -183,7 +183,7 @@ describe("OpenAPI documents", () => {
     expect(Object.keys(def.properties)).toEqual(expect.arrayContaining(["key", "class", "scopes", "dependsOn", "launchLocked", "gateSatisfied", "values", "expiresAt"]));
     expect(Object.keys(control.components.schemas.FlagValues.properties)).toEqual(["global", "markets", "orgs"]);
     expect(control.components.schemas.FlagSnapshot.required).toEqual(expect.arrayContaining(["product", "version", "generatedAt", "flags", "signature"]));
-    expect(control.paths["/feature-flags/kiorex/changed"].post).toBeTruthy();
+    expect(control.paths["/feature-flags/kiorly/changed"].post).toBeTruthy();
   });
 
   it("control plane: universal FEATURE_DISABLED {key,scope} 403 schema", () => {
@@ -234,12 +234,12 @@ describe("Nurse-edition ratified additions (1.6.0, KNLAB01 / KLORD05)", () => {
     expect(order.properties.consentChannels.items.enum).toContain("KIORLY_NURSE_IMPORT");
   });
   it("documents the KIORLY_NURSE client source and the custody read (no PHI: NURSE|LAB, no names)", () => {
-    expect(lab["x-client-sources"]).toEqual(["KIOREX_BOOKING", "KIORLY_CLINIC", "KIORLY_NURSE"]);
+    expect(lab["x-client-sources"]).toEqual(["KIORLY_BOOKING", "KIORLY_CLINIC", "KIORLY_NURSE"]);
     expect(lab.paths["/integration/v1/orders/{sourceRef}/custody"].get.operationId).toBe("labGetOrderCustody");
     const ev = lab.components.schemas.LabOrderCustody.properties.specimens.items.properties.custody.items.properties.by;
     expect(ev.enum).toEqual(["NURSE", "LAB"]);
   });
-  it("marketplace spec carries the Kiorex -> Kiorly lab status push", () => {
+  it("marketplace spec carries the Kiorly -> Kiorly lab status push", () => {
     expect(spec.paths["/lab-orders/{orderId}/status"].post.operationId).toBe("marketplaceLabOrderStatus");
   });
 });
@@ -252,10 +252,10 @@ describe("Kiorly Pharmacy draft OpenAPI + partner addressing (1.4.0)", () => {
     expect(new Set(ids).size).toBe(ids.length);
     const names = ph.paths["/marketplace/v1/orders"].post.parameters.map((p: any) => p.name);
     expect(names).toEqual(expect.arrayContaining(["X-Kiorly-Client-Key", "X-Kiorly-Timestamp", "X-Kiorly-Nonce", "X-Kiorly-Signature"]));
-    expect(JSON.stringify(ph)).not.toContain("X-Kiorex-Org-Id\"");
+    expect(JSON.stringify(ph)).not.toContain("X-Kiorly-Org-Id\"");
     for (const m of JSON.stringify(ph).matchAll(/#\/components\/schemas\/(\w+)/g)) expect(ph.components.schemas[m[1]], m[1]).toBeTruthy();
   });
-  it("lab has catalogue/quote/slots and Kiorex receives pharmacy + lab webhooks", () => {
+  it("lab has catalogue/quote/slots and Kiorly receives pharmacy + lab webhooks", () => {
     const lab = readJson("openapi/kiorly-lab.v1.openapi.json");
     for (const p of ["/integration/v1/tests", "/integration/v1/tests/quote", "/integration/v1/labs/{labId}/slots", "/integration/v1/labs"]) expect(lab.paths[p], p).toBeTruthy();
     expect(hooks.paths["/webhooks/pharmacy"].post.operationId).toBe("receivePharmacyWebhook");

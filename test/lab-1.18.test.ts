@@ -7,7 +7,7 @@ import { CONTRACTS_VERSION, validateEvent } from "../src/index.js";
 const json = (p: string) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 
 describe("Laboratory integration contract additions 1.18.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); expect(json("package.json").version).toMatch(/^1\.(18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); expect(json("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\./); });
 
   it("LabCriticalAcknowledged: ids, who, when, channel; never values", () => {
     const ex = json("events/examples/LabCriticalAcknowledged.example.json");
@@ -21,7 +21,7 @@ describe("Laboratory integration contract additions 1.18.0 (additive)", () => {
 
   it("LabStructuredResultsShared carries consent evidence; 1.17 payloads without it still validate", () => {
     const ex = json("events/examples/LabStructuredResultsShared.example.json");
-    expect(ex.data.consentEvidence.scope).toContain("KIOREX_VAULT");
+    expect(ex.data.consentEvidence.scope).toContain("KIORLY_VAULT");
     expect(validateEvent("LabStructuredResultsShared", ex).valid).toBe(true);
     const { consentEvidence: _c, ...old } = ex.data;
     expect(validateEvent("LabStructuredResultsShared", { ...ex, data: old }).valid).toBe(true);
@@ -49,7 +49,7 @@ describe("Laboratory integration contract additions 1.18.0 (additive)", () => {
   });
 
   it("facility-records route contract: Lab-only, verification enum, no personal data fields", () => {
-    const spec = json("openapi/kiorex-webhooks.v1.openapi.json");
+    const spec = json("openapi/kiorly-webhooks.v1.openapi.json");
     const op = spec.paths["/lab/facility-records"].post;
     expect(op.operationId).toBe("postLabFacilityRecord");
     expect(op.responses["403"]).toBeTruthy();

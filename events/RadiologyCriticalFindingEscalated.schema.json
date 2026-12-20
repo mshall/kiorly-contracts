@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/RadiologyCriticalFindingEscalated.schema.json",
+  "$id": "https://contracts.kiorly.com/events/RadiologyCriticalFindingEscalated.schema.json",
   "title": "RadiologyCriticalFindingEscalated",
   "description": "A critical imaging finding was not acknowledged in time and moved to the next escalation level (1.19.0, additive). Ids and the level only: the finding text is never in the event; the referrer is reached through a non-push channel by the Radiology service.",
   "x-producer": "kiorly-radiology",

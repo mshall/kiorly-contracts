@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/membership.changed.schema.json",
+  "$id": "https://contracts.kiorly.com/events/membership.changed.schema.json",
   "title": "membership.changed",
   "description": "An organisation membership hint was added, changed or removed (KA09). Hint only: the product decides permissions. No clinical data. Additive in 1.2.0.",
-  "x-producer": "kiorex-account",
+  "x-producer": "kiorly-account",
   "x-status": "v2-draft",
   "allOf": [
     {

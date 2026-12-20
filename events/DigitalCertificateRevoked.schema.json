@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DigitalCertificateRevoked.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DigitalCertificateRevoked.schema.json",
   "title": "DigitalCertificateRevoked",
   "description": "A signing certificate was revoked. New signings with it stop at once; earlier signatures follow the provider's revocation semantics. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
   "x-producer": "kiorly-platform",

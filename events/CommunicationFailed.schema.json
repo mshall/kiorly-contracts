@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/CommunicationFailed.schema.json",
+  "$id": "https://contracts.kiorly.com/events/CommunicationFailed.schema.json",
   "title": "CommunicationFailed",
   "description": "The communication ended without delivery: every channel in the chain failed or was skipped, it expired, was cancelled, or was refused by consent or suppression. Final. For SAFETY_ALERT the product's own escalation continues regardless (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
-  "x-producer": "kiorex",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

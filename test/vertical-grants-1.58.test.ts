@@ -2,20 +2,20 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CONTRACTS_VERSION, FLAG_CATALOGUE } from "../src/index.js";
 
-// 1.58.0 (wave 2, N04): products verify a Kiorex family grant before answering the family view. No PHI in either direction.
-const api = JSON.parse(readFileSync(new URL("../openapi/kiorex-vertical-grants.v1.openapi.json", import.meta.url), "utf8"));
+// 1.58.0 (wave 2, N04): products verify a Kiorly family grant before answering the family view. No PHI in either direction.
+const api = JSON.parse(readFileSync(new URL("../openapi/kiorly-vertical-grants.v1.openapi.json", import.meta.url), "utf8"));
 const verticals = JSON.parse(readFileSync(new URL("../openapi/kiorly-verticals.v1.openapi.json", import.meta.url), "utf8"));
 
 describe("1.58.0 vertical family-grant verification", () => {
   it("version and flag", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(FLAG_CATALOGUE.find((f) => f.key === "kiorex.vertical_grant_verify")).toMatchObject({ product: "kiorex", class: "Module", launchLocked: false });
-    expect(FLAG_CATALOGUE.find((f) => f.key === "kiorex.vertical_events")).toMatchObject({ product: "kiorex", class: "Module", launchLocked: false }); // 1.59.0
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(FLAG_CATALOGUE.find((f) => f.key === "kiorly.vertical_grant_verify")).toMatchObject({ product: "kiorly", class: "Module", launchLocked: false });
+    expect(FLAG_CATALOGUE.find((f) => f.key === "kiorly.vertical_events")).toMatchObject({ product: "kiorly", class: "Module", launchLocked: false }); // 1.59.0
   });
-  it("the route is signed, flag-gated, Kiorex-hosted and answers status and scopes only", () => {
+  it("the route is signed, flag-gated, Kiorly-hosted and answers status and scopes only", () => {
     expect(api.servers).toEqual([{ url: "/api/v1/vertical" }]);
     const o = api.paths["/grants/verify"].post;
-    expect(o).toMatchObject({ operationId: "kiorexVerifyFamilyGrant", "x-status": "draft", "x-flag": "kiorex.vertical_grant_verify" });
+    expect(o).toMatchObject({ operationId: "kiorlyVerifyFamilyGrant", "x-status": "draft", "x-flag": "kiorly.vertical_grant_verify" });
     for (const h of ["X-Kiorly-Client-Key", "X-Kiorly-Timestamp", "X-Kiorly-Nonce", "X-Kiorly-Signature"]) expect(o.parameters.find((p: { name: string }) => p.name === h).required).toBe(true);
     expect(o.responses["403"]).toBeTruthy();
     const req = api.components.schemas.GrantVerifyRequest, res = api.components.schemas.GrantVerifyResult;

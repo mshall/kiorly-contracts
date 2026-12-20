@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/CONSENT_DEFAULTS.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/CONSENT_DEFAULTS.schema.json",
   "title": "Growth config: CONSENT_DEFAULTS",
   "description": "Consent, preference and communication defaults (ARCH section 9). Wording lives in the approved text versions, not here. Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
   "type": "object",

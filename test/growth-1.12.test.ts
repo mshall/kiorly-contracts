@@ -13,11 +13,11 @@ const vectors = readJson("fixtures/growth-v1.12/vectors.json");
 
 describe("1.12.0 is an additive minor over 1.11.0", () => {
   it("version and per-spec versions", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(readJson("package.json").version).toMatch(/^1\.(12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(readJson("openapi/kiorex-growth.v1.openapi.json").info.version).toBe("1.1.0");
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(readJson("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(readJson("openapi/kiorly-growth.v1.openapi.json").info.version).toBe("1.1.0");
     expect(readJson("openapi/kiorly-marketplace.v1.openapi.json").info.version).toMatch(/^1\.[67]\.0$/);
-    expect(readJson("openapi/kiorex-webhooks.v1.openapi.json").info.version).toMatch(/^1\.[23]\.0$/);
+    expect(readJson("openapi/kiorly-webhooks.v1.openapi.json").info.version).toMatch(/^1\.[23]\.0$/);
     expect(readJson("package.json").files).toEqual(expect.arrayContaining(["fixtures/growth-v1.12"]));
   });
 
@@ -75,12 +75,12 @@ describe("1.12.0 events", () => {
     expect(validateEvent(t, ex).valid, JSON.stringify(validateEvent(t, ex))).toBe(true);
     expect(listDir("fixtures/events-v2.4")).toContain(`${t}.json`);
   });
-  it("producers: Clinic produces the verification request and the waitlist offers, Kiorex everything else", () => {
+  it("producers: Clinic produces the verification request and the waitlist offers, Kiorly everything else", () => {
     expect(EVENT_META.ProviderVerificationUpdateRequested.producer).toBe("kiorly-clinic");
     expect(EVENT_META.WAITLIST_OFFER_CREATED.producer).toBe("kiorly-clinic");
-    expect(EVENT_META.ProviderVerificationDecided.producer).toBe("kiorex");
-    expect(EVENT_META.CampaignCreated.producer).toBe("kiorex");
-    expect(EVENT_META.ProductAcquisitionFact.producer).toBe("kiorex");
+    expect(EVENT_META.ProviderVerificationDecided.producer).toBe("kiorly");
+    expect(EVENT_META.CampaignCreated.producer).toBe("kiorly");
+    expect(EVENT_META.ProductAcquisitionFact.producer).toBe("kiorly");
   });
   it("product is optional on the link events (1.11.0 payloads stay valid) and constrained when present", () => {
     for (const t of ["ReferralLinkCreated", "ReferralLinkRevoked"]) {
@@ -115,7 +115,7 @@ describe("1.12.0 events", () => {
 });
 
 describe("1.12.0 growth OpenAPI 1.1.0, marketplace 1.6.0, webhooks 1.2.0", () => {
-  const g = readJson("openapi/kiorex-growth.v1.openapi.json");
+  const g = readJson("openapi/kiorly-growth.v1.openapi.json");
   const m = readJson("openapi/kiorly-marketplace.v1.openapi.json");
   it("growth: campaign resolve is public and never returns a budget; referral, assistant and preference endpoints exist with unique operationIds", () => {
     const resolve = g.paths["/growth/v1/campaign/resolve"].get;
@@ -129,9 +129,9 @@ describe("1.12.0 growth OpenAPI 1.1.0, marketplace 1.6.0, webhooks 1.2.0", () =>
     for (const p of ["/growth/v1/referral/me", "/growth/v1/referral/invites", "/growth/v1/referral/rewards", "/growth/v1/referral/claim"]) for (const op of Object.values<any>(g.paths[p])) expect(op.security).toEqual([{ patientSession: [] }]);
     expect(g.components.schemas.ReferralClaimRequest.additionalProperties).toBe(false);
   });
-  it("marketplace: KIOREX_WHATSAPP channel, pay-link registration entry, VIDEO modality; no referral or reward field anywhere", () => {
+  it("marketplace: KIORLY_WHATSAPP channel, pay-link registration entry, VIDEO modality; no referral or reward field anywhere", () => {
     const channel = m.paths["/bookings"].post.requestBody.content["application/json"].schema.properties.channel;
-    expect(channel.enum).toEqual(["MARKETPLACE", "CLINIC_LINK", "KIOREX_WHATSAPP"]);
+    expect(channel.enum).toEqual(["MARKETPLACE", "CLINIC_LINK", "KIORLY_WHATSAPP"]);
     expect(m.paths["/pay/links"].post.operationId).toBe("payRegisterLink");
     expect(m.components.schemas.ProviderV23Fields.properties.modalities.items.enum).toContain("VIDEO");
     expect(JSON.stringify(m).toLowerCase()).not.toMatch(/referralrelationship|rewardlot|relationshipref/);
@@ -148,7 +148,7 @@ describe("1.12.0 growth OpenAPI 1.1.0, marketplace 1.6.0, webhooks 1.2.0", () =>
     }
   });
   it("webhooks: delivery shapes exist", () => {
-    const w = readJson("openapi/kiorex-webhooks.v1.openapi.json");
+    const w = readJson("openapi/kiorly-webhooks.v1.openapi.json");
     for (const n of ["ProductAcquisitionFactDelivery", "ProviderVerificationDecidedDelivery", "ProviderVerificationUpdateRequestedDelivery"]) expect(w.components.schemas[n], n).toBeTruthy();
   });
 });
@@ -189,7 +189,7 @@ describe("1.12.0 growth.ts vocabulary and fixed vectors", () => {
 
 describe("1.12.0 configuration kinds", () => {
   const GOOD: Record<string, Record<string, unknown>> = {
-    CAMPAIGN_POLICY: { approvalAboveMinor: 2000000, budgetIncreaseApprovalPercent: 20, monthlyCeilingMinor: 50000000, dailyDefaultCapMinor: 1000000, budgetAlertThresholdsBp: [5000, 8000, 10000], allowedChannels: ["ORGANIC_SEARCH", "EMAIL", "WHATSAPP", "SMS", "IN_APP", "PUSH", "PARTNER", "REFERRAL", "OFFLINE", "PAID_SEARCH", "PAID_SOCIAL", "PAID_VIDEO"], sensitiveChannels: ["WHATSAPP", "SMS"], utmNaming: { maxTokenLength: 40, campaignPrefixMarket: true }, creativeRules: { maxCreatives: 30, allowedHttpsHosts: ["cdn.kiorex.com"], assetKeyPrefix: "growth/creatives/" }, autoExpiryGraceHours: 0, requireReasonOnPause: true },
+    CAMPAIGN_POLICY: { approvalAboveMinor: 2000000, budgetIncreaseApprovalPercent: 20, monthlyCeilingMinor: 50000000, dailyDefaultCapMinor: 1000000, budgetAlertThresholdsBp: [5000, 8000, 10000], allowedChannels: ["ORGANIC_SEARCH", "EMAIL", "WHATSAPP", "SMS", "IN_APP", "PUSH", "PARTNER", "REFERRAL", "OFFLINE", "PAID_SEARCH", "PAID_SOCIAL", "PAID_VIDEO"], sensitiveChannels: ["WHATSAPP", "SMS"], utmNaming: { maxTokenLength: 40, campaignPrefixMarket: true }, creativeRules: { maxCreatives: 30, allowedHttpsHosts: ["cdn.kiorly.com"], assetKeyPrefix: "growth/creatives/" }, autoExpiryGraceHours: 0, requireReasonOnPause: true },
     REFERRAL_RULES: { enabled: true, qualification: { requireAttended: true, holdDays: 7, requirePhoneVerified: true, lookbackDays: 30 }, caps: { perReferrer30Days: 5, perReferrerYear: 20 }, repeatBonus: { count: 0, windowDays: 90 }, eligibleCareTypes: ["IN_CLINIC", "VIDEO", "HOME_VISIT"], signals: { deviceSignal: false, paymentFingerprint: true } },
     REWARD_RULES: { mode: "COUPON", currency: "EGP", amounts: { referrerMinor: 0, refereeMinor: 0, repeatMinor: 0, promoMinor: 0 }, expiryMonths: 12, perUserAnnualCapMinor: 0, perCampaignCapMinor: 0, ruleBudgetCeilingMinor: 0, redemptionMaxBp: 10000, minPayableMinor: 0, postToPayLedger: false },
     LIFECYCLE_POLICY: { messageClasses: ["TRANSACTIONAL", "SECURITY", "CLINICAL", "MARKETING"], frequencyCaps: { marketingPerDay: 1, marketingPerWeek: 3 }, quietHours: { start: "21:00", end: "09:00", timezone: "Africa/Cairo" }, journeys: { welcome: { enabled: true, messageClass: "TRANSACTIONAL" } }, segments: { new_users: { attributes: ["stage", "platform", "language"] } }, holdoutBps: 0 },
@@ -229,7 +229,7 @@ describe("1.12.0 configuration kinds", () => {
     expect(validateGrowthConfig("ATTRIBUTION_POLICY", attr).valid).toBe(true);
     expect(validateGrowthConfig("ATTRIBUTION_POLICY", { ...attr, ltBinding: "SESSION_HASH" }).valid).toBe(true);
     expect(validateGrowthConfig("ATTRIBUTION_POLICY", { ...attr, ltBinding: "COOKIE" }).valid).toBe(false);
-    const seo = { canonicalHost: "https://kiorex.com", locales: ["ar", "en"], defaultLocale: "ar", minLiveProviders: 3, minUniqueBlocks: 3, maxSiblingSimilarityPercent: 70, sitemapShardSize: 10000, edgeCacheSeconds: 300, staleWhileRevalidateSeconds: 3600, delistedGoneAfterDays: 30, reviewMarkupEnabled: true, districtPagesEnabled: true };
+    const seo = { canonicalHost: "https://kiorly.com", locales: ["ar", "en"], defaultLocale: "ar", minLiveProviders: 3, minUniqueBlocks: 3, maxSiblingSimilarityPercent: 70, sitemapShardSize: 10000, edgeCacheSeconds: 300, staleWhileRevalidateSeconds: 3600, delistedGoneAfterDays: 30, reviewMarkupEnabled: true, districtPagesEnabled: true };
     for (const v of ["404", "410", "301_CLINIC"]) expect(validateGrowthConfig("SEO", { ...seo, delistedStatus: v }).valid, v).toBe(true);
     expect(validateGrowthConfig("SEO", { ...seo, delistedStatus: "200" }).valid).toBe(false);
   });

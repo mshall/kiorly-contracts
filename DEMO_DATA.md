@@ -25,14 +25,14 @@ Nothing to seed and no reset. To see the fixtures live, run the workspace seeds 
 | File | What it holds | Consumed by (byte-identical copies: edit all together) |
 |---|---|---|
 | `fixtures/demo-personas.json` | 35 shared personas = every account of the Passport seed (`+201000000001/2/99`, patients `+201000001001..1013`, org members `+201000002001..2005`, Nurse cast `+201000003001..3011`, ops `+201000009001..9003`), each with `phone`, `sub` (`01HZKXD...`), `nameEn`, `nameAr`, `gender`, `role`, `otp: "000000"` | seeds' persona lists; Passport `config/seed-users.json` is the source (same 35 users, same phones and subs) |
-| `fixtures/demo-marketplace-bookings.json` | the **28** marketplace bookings `mk01..mk28` with doctor, patient phone, day offset, marketplace and Clinic status and deposit state: COMPLETED 11, CONFIRMED 10, CANCELLED 3, NO_SHOW 1, CHECKED_IN 1, PENDING_CLINIC 1, HELD 1; deposits PAID 8, NONE 8, RELEASED 7, REFUNDED 3, FORFEITED 1, REQUIRED 1 | clinics-management `apps/api/prisma/demo/` (as appointments `demo_mk_<key>`), kiorex-platform `apps/api/prisma/demo/` (as `demo_bk_<key>`) |
-| `fixtures/demo-nurse-lab.json` | the KNLAB01 spec: 4 nurse-collected orders `demo_lo_nl1..4` (released / awaiting validation / in transit / refused by the lab) | clinics-management, kiorex-platform, kiorly-lab (`src/seed/`): four copies |
+| `fixtures/demo-marketplace-bookings.json` | the **28** marketplace bookings `mk01..mk28` with doctor, patient phone, day offset, marketplace and Clinic status and deposit state: COMPLETED 11, CONFIRMED 10, CANCELLED 3, NO_SHOW 1, CHECKED_IN 1, PENDING_CLINIC 1, HELD 1; deposits PAID 8, NONE 8, RELEASED 7, REFUNDED 3, FORFEITED 1, REQUIRED 1 | clinics-management `apps/api/prisma/demo/` (as appointments `demo_mk_<key>`), kiorly-platform `apps/api/prisma/demo/` (as `demo_bk_<key>`) |
+| `fixtures/demo-nurse-lab.json` | the KNLAB01 spec: 4 nurse-collected orders `demo_lo_nl1..4` (released / awaiting validation / in transit / refused by the lab) | clinics-management, kiorly-platform, kiorly-lab (`src/seed/`): four copies |
 | `fixtures/marketplace-v1.2-home-visit.json` | request/response examples for providers, slots, hold with address, OUT_OF_COVERAGE 422, care-plan request | contract tests (`openapi-drift.test.ts`) |
 | `fixtures/nurse-lab-handoff-v1.6.json` | a nurse -> lab hand-off envelope (eventId, type, aggregate, data, target) | contract tests |
 | `fixtures/events-v2.3/*.json` | 8 events: CARE_PLAN_CONFIRMED, CARE_PLAN_ENDED, HOME_VISIT_ASSIGNED, HOME_VISIT_EN_ROUTE, HOME_VISIT_ABORTED_UNSAFE, SAFETY_ALERT_RAISED, MedicationOrderShared, ReferralIssued | `schemas.test.ts` |
 | `events/examples/*.example.json` | 46 example payloads, one per event type (APPOINTMENT_CONFIRMED, CANCELLED_BY_*, NO_SHOW, WAITLIST_OFFER, LabResultReleased, OrderReady, flag.changed, guardian.link.changed, ...) | schema tests; handy for manual `curl` |
 
-**Dev-only registrations** (`PARTNER_DEV_DEFAULTS` in `src/hmac.ts`, also in `../INTEGRATION.md`; used by `e2e/src/env.ts`; never valid in production): marketplace client `kx_dev_client` / `kx_dev_secret_change_me`, webhook secret `kx_dev_webhook_secret`, flag product secret `ff_dev_secret_change_me`; pharmacy `kx_dev_pharmacy_client` / `kx_dev_pharmacy_secret_change_me` (webhook `kx_dev_pharmacy_webhook_secret`); lab `kl_dev_kiorex` / `dev_kiorex_secret_change_me` (webhook `kx_dev_lab_webhook_secret`) and the nurse client `kl_dev_nurse` / `dev_nurse_secret_change_me`. Passport OTP for the personas: `000000` (local dev IdP only).
+**Dev-only registrations** (`PARTNER_DEV_DEFAULTS` in `src/hmac.ts`, also in `../INTEGRATION.md`; used by `e2e/src/env.ts`; never valid in production): marketplace client `kx_dev_client` / `kx_dev_secret_change_me`, webhook secret `kx_dev_webhook_secret`, flag product secret `ff_dev_secret_change_me`; pharmacy `kx_dev_pharmacy_client` / `kx_dev_pharmacy_secret_change_me` (webhook `kx_dev_pharmacy_webhook_secret`); lab `kl_dev_kiorly` / `dev_kiorly_secret_change_me` (webhook `kx_dev_lab_webhook_secret`) and the nurse client `kl_dev_nurse` / `dev_nurse_secret_change_me`. Passport OTP for the personas: `000000` (local dev IdP only).
 
 ## 4. Manual test scripts
 
@@ -44,7 +44,7 @@ Nothing to seed and no reset. To see the fixtures live, run the workspace seeds 
 
 **CT4. Fixture parity with the seeds.** Compare the bookings file with the seeded data: marketplace `demo_bk_mk01..mk28` vs Clinic `demo_mk_mk01..mk28` (same doctor, day offset, status). *Expected:* identical keys; the only known difference is `mk28` (HELD in the fixture, EXPIRED after the hold time in the live DB).
 
-**CT5. Flag evaluation.** `evaluateFlag(snapshot, FLAGS.KIOREX_MARKETPLACE, {market:'EG', orgId})` with a snapshot where the flag is OFF -> `featureDisabledBody` gives `403 FEATURE_DISABLED {key, scope}`; with `null` snapshot the code default applies (fail-static). Safety controls are never flags (`flags/safety-never-flags.json`).
+**CT5. Flag evaluation.** `evaluateFlag(snapshot, FLAGS.KIORLY_MARKETPLACE, {market:'EG', orgId})` with a snapshot where the flag is OFF -> `featureDisabledBody` gives `403 FEATURE_DISABLED {key, scope}`; with `null` snapshot the code default applies (fail-static). Safety controls are never flags (`flags/safety-never-flags.json`).
 
 ## 5. Who should see what
 
@@ -58,4 +58,4 @@ This package has no users or roles. Only ever put the dev secrets above in local
 * The `dist/` and `dist-pack/` folders are build output, not demo data.
 
 ---
-Verified: 2026-11-21 (`npm test`: 116 passed; the 35 personas match `kiorex-account/config/seed-users.json` on phone and sub; a signed `GET :3010/marketplace/v1/providers` returned 200 and the same request signed under `/api/v1/marketplace/v1/providers` returned 404).
+Verified: 2026-11-21 (`npm test`: 116 passed; the 35 personas match `kiorly-account/config/seed-users.json` on phone and sub; a signed `GET :3010/marketplace/v1/providers` returned 200 and the same request signed under `/api/v1/marketplace/v1/providers` returned 404).

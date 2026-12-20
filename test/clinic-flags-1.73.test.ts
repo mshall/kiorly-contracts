@@ -3,7 +3,7 @@ import { CONTRACTS_VERSION, evaluateFlag, providerPolicyLayers, validateProvider
 
 /** 1.73.0: Clinic CM08, CM09 and the OB-22 onboarding gate are OFF with no snapshot, for every organisation. */
 describe("Clinic flags 1.73.0 (additive)", () => {
-  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^1\.(7[3-9]|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
+  it("version", () => { expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(7[3-9]|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/); });
   it("default OFF until a snapshot records the gate", () => {
     for (const k of ["clinic.credential_expiry_v2", "clinic.data_retention_v2", "clinic.onboarding_provider_policy"]) {
       expect(evaluateFlag(null, k, { market: "EG", orgId: "org_1" }), k).toMatchObject({ enabled: false, reason: "no_snapshot_launch_locked" });

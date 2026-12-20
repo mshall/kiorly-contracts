@@ -128,7 +128,7 @@
       "aliases": [],
       "file": "REVIEW_REPLY_POSTED",
       "producer": "kiorly-clinic",
-      "aggregateType": "KiorexReview",
+      "aggregateType": "KiorlyReview",
       "status": "emitted"
     },
     {
@@ -227,7 +227,7 @@
       "type": "PrescriptionPharmacyChosen",
       "aliases": [],
       "file": "PrescriptionPharmacyChosen",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "Prescription",
       "status": "v2-draft"
     },
@@ -363,7 +363,7 @@
       "type": "LabResultDeliveryHeld",
       "aliases": [],
       "file": "LabResultDeliveryHeld",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "LabResultDelivery",
       "status": "v2-draft"
     },
@@ -371,7 +371,7 @@
       "type": "LabResultDeliveryResolved",
       "aliases": [],
       "file": "LabResultDeliveryResolved",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "LabResultDelivery",
       "status": "v2-draft"
     },
@@ -403,7 +403,7 @@
       "type": "subject.deleted",
       "aliases": [],
       "file": "subject.deleted",
-      "producer": "kiorex-account",
+      "producer": "kiorly-account",
       "aggregateType": "Subject",
       "status": "v2-draft"
     },
@@ -411,7 +411,7 @@
       "type": "session.revoked",
       "aliases": [],
       "file": "session.revoked",
-      "producer": "kiorex-account",
+      "producer": "kiorly-account",
       "aggregateType": "Session",
       "status": "v2-draft"
     },
@@ -419,7 +419,7 @@
       "type": "guardian.link.changed",
       "aliases": [],
       "file": "guardian.link.changed",
-      "producer": "kiorex-account",
+      "producer": "kiorly-account",
       "aggregateType": "GuardianLink",
       "status": "v2-draft"
     },
@@ -427,7 +427,7 @@
       "type": "membership.changed",
       "aliases": [],
       "file": "membership.changed",
-      "producer": "kiorex-account",
+      "producer": "kiorly-account",
       "aggregateType": "Membership",
       "status": "v2-draft"
     },
@@ -435,7 +435,7 @@
       "type": "account.merged",
       "aliases": [],
       "file": "account.merged",
-      "producer": "kiorex-account",
+      "producer": "kiorly-account",
       "aggregateType": "Account",
       "status": "v2-draft"
     },
@@ -443,7 +443,7 @@
       "type": "flag.changed",
       "aliases": [],
       "file": "flag.changed",
-      "producer": "kiorex-control-plane",
+      "producer": "kiorly-control-plane",
       "aggregateType": "Flag",
       "status": "v2-draft"
     },
@@ -531,7 +531,7 @@
       "type": "PatientConsentUpdated",
       "aliases": [],
       "file": "PatientConsentUpdated",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "PatientConsent",
       "status": "v2-draft"
     },
@@ -539,7 +539,7 @@
       "type": "AttributionAssigned",
       "aliases": [],
       "file": "AttributionAssigned",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "BookingIntent",
       "status": "v2-draft"
     },
@@ -547,7 +547,7 @@
       "type": "PatientAcquisitionRecorded",
       "aliases": [],
       "file": "PatientAcquisitionRecorded",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "PatientProfile",
       "status": "v2-draft"
     },
@@ -581,7 +581,7 @@
       "type": "CampaignCreated",
       "aliases": [],
       "file": "CampaignCreated",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthCampaign",
       "status": "v2-draft"
     },
@@ -589,7 +589,7 @@
       "type": "CampaignStatusChanged",
       "aliases": [],
       "file": "CampaignStatusChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthCampaign",
       "status": "v2-draft"
     },
@@ -597,7 +597,7 @@
       "type": "CampaignBudgetThresholdReached",
       "aliases": [],
       "file": "CampaignBudgetThresholdReached",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthCampaign",
       "status": "v2-draft"
     },
@@ -605,7 +605,7 @@
       "type": "CampaignApprovalDecided",
       "aliases": [],
       "file": "CampaignApprovalDecided",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthCampaign",
       "status": "v2-draft"
     },
@@ -613,7 +613,7 @@
       "type": "ReferralCodeIssued",
       "aliases": [],
       "file": "ReferralCodeIssued",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ReferralCode",
       "status": "v2-draft"
     },
@@ -621,7 +621,7 @@
       "type": "ReferralRelationshipCreated",
       "aliases": [],
       "file": "ReferralRelationshipCreated",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ReferralRelationship",
       "status": "v2-draft"
     },
@@ -629,7 +629,7 @@
       "type": "ReferralQualified",
       "aliases": [],
       "file": "ReferralQualified",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ReferralRelationship",
       "status": "v2-draft"
     },
@@ -637,7 +637,7 @@
       "type": "ReferralRejected",
       "aliases": [],
       "file": "ReferralRejected",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ReferralRelationship",
       "status": "v2-draft"
     },
@@ -645,7 +645,7 @@
       "type": "RewardIssued",
       "aliases": [],
       "file": "RewardIssued",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RewardLot",
       "status": "v2-draft"
     },
@@ -653,7 +653,7 @@
       "type": "RewardRedeemed",
       "aliases": [],
       "file": "RewardRedeemed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RewardLot",
       "status": "v2-draft"
     },
@@ -661,7 +661,7 @@
       "type": "RewardReversed",
       "aliases": [],
       "file": "RewardReversed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RewardLot",
       "status": "v2-draft"
     },
@@ -669,7 +669,7 @@
       "type": "RewardExpired",
       "aliases": [],
       "file": "RewardExpired",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RewardLot",
       "status": "v2-draft"
     },
@@ -677,7 +677,7 @@
       "type": "RewardHeld",
       "aliases": [],
       "file": "RewardHeld",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RewardLot",
       "status": "v2-draft"
     },
@@ -685,7 +685,7 @@
       "type": "AssistantConversationEscalated",
       "aliases": [],
       "file": "AssistantConversationEscalated",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "AssistantSession",
       "status": "v2-draft"
     },
@@ -693,7 +693,7 @@
       "type": "AssistantBudgetBreakerTripped",
       "aliases": [],
       "file": "AssistantBudgetBreakerTripped",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "AssistantUsageDaily",
       "status": "v2-draft"
     },
@@ -701,7 +701,7 @@
       "type": "LifecycleDecisionRecorded",
       "aliases": [],
       "file": "LifecycleDecisionRecorded",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "LifecycleJourney",
       "status": "v2-draft"
     },
@@ -709,7 +709,7 @@
       "type": "IntegrationRunFailed",
       "aliases": [],
       "file": "IntegrationRunFailed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthIntegrationRun",
       "status": "v2-draft"
     },
@@ -717,7 +717,7 @@
       "type": "ProductAcquisitionFact",
       "aliases": [],
       "file": "ProductAcquisitionFact",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ProductAcquisition",
       "status": "v2-draft"
     },
@@ -733,7 +733,7 @@
       "type": "ProviderVerificationDecided",
       "aliases": [],
       "file": "ProviderVerificationDecided",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ProviderVerificationUpdate",
       "status": "v2-draft"
     },
@@ -757,7 +757,7 @@
       "type": "RefundDestinationChosen",
       "aliases": [],
       "file": "RefundDestinationChosen",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RefundDestinationChoice",
       "status": "v2-draft"
     },
@@ -765,7 +765,7 @@
       "type": "RewardRestored",
       "aliases": [],
       "file": "RewardRestored",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "RewardLot",
       "status": "v2-draft"
     },
@@ -773,7 +773,7 @@
       "type": "GoodwillGranted",
       "aliases": [],
       "file": "GoodwillGranted",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GoodwillGrant",
       "status": "v2-draft"
     },
@@ -813,7 +813,7 @@
       "type": "PromotionReviewDecided",
       "aliases": [],
       "file": "PromotionReviewDecided",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "SponsoredPromotion",
       "status": "v2-draft"
     },
@@ -853,7 +853,7 @@
       "type": "CorporateAccountCreated",
       "aliases": [],
       "file": "CorporateAccountCreated",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "CorporateAccount",
       "status": "v2-draft"
     },
@@ -861,7 +861,7 @@
       "type": "CorporateCodeRedeemed",
       "aliases": [],
       "file": "CorporateCodeRedeemed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "CorporateAccount",
       "status": "v2-draft"
     },
@@ -877,7 +877,7 @@
       "type": "ExperimentStarted",
       "aliases": [],
       "file": "ExperimentStarted",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthExperiment",
       "status": "v2-draft"
     },
@@ -885,7 +885,7 @@
       "type": "ExperimentStopped",
       "aliases": [],
       "file": "ExperimentStopped",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthExperiment",
       "status": "v2-draft"
     },
@@ -893,7 +893,7 @@
       "type": "ExperimentConcluded",
       "aliases": [],
       "file": "ExperimentConcluded",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthExperiment",
       "status": "v2-draft"
     },
@@ -901,7 +901,7 @@
       "type": "ExperimentSrmDetected",
       "aliases": [],
       "file": "ExperimentSrmDetected",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthExperiment",
       "status": "v2-draft"
     },
@@ -909,7 +909,7 @@
       "type": "ExperimentShipRequested",
       "aliases": [],
       "file": "ExperimentShipRequested",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthExperiment",
       "status": "v2-draft"
     },
@@ -917,7 +917,7 @@
       "type": "FraudCaseOpened",
       "aliases": [],
       "file": "FraudCaseOpened",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "FraudCase",
       "status": "v2-draft"
     },
@@ -925,7 +925,7 @@
       "type": "FraudCaseResolved",
       "aliases": [],
       "file": "FraudCaseResolved",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "FraudCase",
       "status": "v2-draft"
     },
@@ -933,7 +933,7 @@
       "type": "GrowthRecommendationProposed",
       "aliases": [],
       "file": "GrowthRecommendationProposed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthRecommendation",
       "status": "v2-draft"
     },
@@ -941,7 +941,7 @@
       "type": "GrowthRecommendationDecided",
       "aliases": [],
       "file": "GrowthRecommendationDecided",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthRecommendation",
       "status": "v2-draft"
     },
@@ -949,7 +949,7 @@
       "type": "GrowthJourneyPublished",
       "aliases": [],
       "file": "GrowthJourneyPublished",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthJourney",
       "status": "v2-draft"
     },
@@ -957,7 +957,7 @@
       "type": "GrowthJourneyKilled",
       "aliases": [],
       "file": "GrowthJourneyKilled",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "GrowthJourney",
       "status": "v2-draft"
     },
@@ -965,7 +965,7 @@
       "type": "MarketOnboardingStateChanged",
       "aliases": [],
       "file": "MarketOnboardingStateChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "MarketOnboarding",
       "status": "v2-draft"
     },
@@ -973,7 +973,7 @@
       "type": "SeoQualityGateFailed",
       "aliases": [],
       "file": "SeoQualityGateFailed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "SeoPage",
       "status": "v2-draft"
     },
@@ -981,7 +981,7 @@
       "type": "SeoVitalBudgetBreached",
       "aliases": [],
       "file": "SeoVitalBudgetBreached",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "SeoVital",
       "status": "v2-draft"
     },
@@ -989,7 +989,7 @@
       "type": "LoyaltyPointsAccrued",
       "aliases": [],
       "file": "LoyaltyPointsAccrued",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "LoyaltyAccount",
       "status": "v2-draft"
     },
@@ -997,7 +997,7 @@
       "type": "LoyaltyPointsConverted",
       "aliases": [],
       "file": "LoyaltyPointsConverted",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "LoyaltyAccount",
       "status": "v2-draft"
     },
@@ -1005,7 +1005,7 @@
       "type": "PartnershipCodeRedeemed",
       "aliases": [],
       "file": "PartnershipCodeRedeemed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "PartnershipProgram",
       "status": "v2-draft"
     },
@@ -1366,7 +1366,7 @@
       "type": "HealthPassportRedeemed",
       "aliases": [],
       "file": "HealthPassportRedeemed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "HealthPassport",
       "status": "v2-draft"
     },
@@ -1382,7 +1382,7 @@
       "type": "CommunicationDelivered",
       "aliases": [],
       "file": "CommunicationDelivered",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "Communication",
       "status": "v2-draft"
     },
@@ -1390,7 +1390,7 @@
       "type": "CommunicationRead",
       "aliases": [],
       "file": "CommunicationRead",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "Communication",
       "status": "v2-draft"
     },
@@ -1398,7 +1398,7 @@
       "type": "CommunicationFailed",
       "aliases": [],
       "file": "CommunicationFailed",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "Communication",
       "status": "v2-draft"
     },
@@ -1406,7 +1406,7 @@
       "type": "CommunicationOptOutRecorded",
       "aliases": [],
       "file": "CommunicationOptOutRecorded",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "CommunicationPreference",
       "status": "v2-draft"
     },
@@ -1454,7 +1454,7 @@
       "type": "PaymentIntentStatusChanged",
       "aliases": [],
       "file": "PaymentIntentStatusChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "PaymentIntent",
       "status": "v2-draft"
     },
@@ -1462,7 +1462,7 @@
       "type": "PaymentRefundStatusChanged",
       "aliases": [],
       "file": "PaymentRefundStatusChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "PaymentRefund",
       "status": "v2-draft"
     },
@@ -1558,7 +1558,7 @@
       "type": "ProviderRatingUpdated",
       "aliases": [],
       "file": "ProviderRatingUpdated",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ProviderRating",
       "status": "v2-draft"
     },
@@ -1566,7 +1566,7 @@
       "type": "ProviderApplicationStatusChanged",
       "aliases": [],
       "file": "ProviderApplicationStatusChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ProviderApplication",
       "status": "v2-draft"
     },
@@ -1574,9 +1574,9 @@
       "type": "ProviderCredentialStatusChanged",
       "aliases": [],
       "file": "ProviderCredentialStatusChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "producers": [
-        "kiorex",
+        "kiorly",
         "kiorly-clinic",
         "kiorly-pharmacy",
         "kiorly-lab",
@@ -1590,7 +1590,7 @@
       "type": "ProviderActivationChanged",
       "aliases": [],
       "file": "ProviderActivationChanged",
-      "producer": "kiorex",
+      "producer": "kiorly",
       "aggregateType": "ProviderActivation",
       "status": "v2-draft"
     },

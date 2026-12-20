@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/ExperimentShipRequested.schema.json",
+  "$id": "https://contracts.kiorly.com/events/ExperimentShipRequested.schema.json",
   "title": "ExperimentShipRequested",
-  "description": "INTERNAL (Kiorex outbox only). A winner was proposed for shipping; a human turns the flag on through the maker-checker (ship-winner never flips a flag). Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A winner was proposed for shipping; a human turns the flag on through the maker-checker (ship-winner never flips a flag). Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

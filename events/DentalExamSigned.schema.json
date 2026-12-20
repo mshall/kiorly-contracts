@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/DentalExamSigned.schema.json",
+  "$id": "https://contracts.kiorly.com/events/DentalExamSigned.schema.json",
   "title": "DentalExamSigned",
   "description": "A dentist signed a dental examination (sealed hash only) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
   "x-producer": "kiorly-dental",

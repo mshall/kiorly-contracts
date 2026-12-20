@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/LabResultDeliveryResolved.schema.json",
+  "$id": "https://contracts.kiorly.com/events/LabResultDeliveryResolved.schema.json",
   "title": "LabResultDeliveryResolved",
-  "description": "Kiorex operations decided a held lab result (1.42.0, additive): DELIVERED_TO_ORDER_ACCOUNT (placed in the account that placed the order) or REJECTED (not placed in any account; the laboratory corrects and releases again). Sent to the laboratory. Ids and closed codes only.",
-  "x-producer": "kiorex",
+  "description": "Kiorly operations decided a held lab result (1.42.0, additive): DELIVERED_TO_ORDER_ACCOUNT (placed in the account that placed the order) or REJECTED (not placed in any account; the laboratory corrects and releases again). Sent to the laboratory. Ids and closed codes only.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

@@ -6,6 +6,46 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.0.0 (MAJOR, BREAKING: legacy brand spelling removed from every wire name)
+
+Founder rule (12 Dec 2026): Kiorly names only; nothing old is accepted and there is no alias window. Every wire enum value, header, flag key, product value, OpenAPI file name, schema `$id` host and exported identifier that carried the retired brand word now carries `Kiorly`. Spelling only: every flag keeps its class, scopes, launch lock, default, dependencies and gate (verified entry by entry against 1.91.1), and no field, path shape or enum membership changed. Producers and consumers MUST upgrade together; a 1.x peer and a 2.0.0 peer will reject each other's wire values (that is intended).
+
+### Mapping (old to new; all case-preserving: `kiorex`/`Kiorex`/`KIOREX` become `kiorly`/`Kiorly`/`KIORLY`)
+
+| Kind | Old | New |
+|---|---|---|
+| Header | `X-Kiorex-Product-Key` (`CONTROL_PLANE_PRODUCT_KEY_HEADER`) | `X-Kiorly-Product-Key` |
+| Header | `X-Kiorex-Enrolment` (`INTAKE_ENROLMENT_HEADER`) | `X-Kiorly-Enrolment` |
+| Header | `X-Kiorex-Contract-Version` | `X-Kiorly-Contract-Version` |
+| Header | `X-Kiorex-Org-Id` | `X-Kiorly-Org-Id` |
+| Header | `X-Kiorex-Psp-Signature`, `X-Kiorex-Psp-Timestamp` | `X-Kiorly-Psp-Signature`, `X-Kiorly-Psp-Timestamp` |
+| Wire enum | `KIOREX_MARKETPLACE` (booking source, operating mode) | `KIORLY_MARKETPLACE` |
+| Wire enum | `KIOREX_WHATSAPP` (booking and consent channel) | `KIORLY_WHATSAPP` |
+| Wire enum | `KIOREX_VAULT` (consent channel) | `KIORLY_VAULT` |
+| Wire enum | `KIOREX_BOOKING`, `KIOREX_APP`, `KIOREX_OPS`, `KIOREX_CURATED`, `KIOREX_TELEMEDICINE` (issuer kind), `KIOREX_ORDERS`, `KIOREX_LISTING` | `KIORLY_BOOKING`, `KIORLY_APP`, `KIORLY_OPS`, `KIORLY_CURATED`, `KIORLY_TELEMEDICINE`, `KIORLY_ORDERS`, `KIORLY_LISTING` |
+| Wire enum | event `target` `KIOREX` | `KIORLY` |
+| Product value | `kiorex`, `kiorex-account` (flag product, per-purpose product lists) | `kiorly`, `kiorly-account` |
+| Flag keys (42) | `kiorex.<name>` (36), `clinic.kiorex_listing`, `pharmacy.kiorex_orders`, `lab.kiorex_bookings`, `nurse.individual_kiorex_listing`, `kiorex.category.*` | the same with `kiorly` (full list in the PR description; matches `Docs/FLAG_KEY_RENAME.md` in the marketplace) |
+| `FLAGS` constants | `FLAGS.KIOREX_*` | `FLAGS.KIORLY_*` |
+| Identifiers | `kiorexStatus`, `kiorexPatientRef`, `kiorexReviewId`, `kiorexRef`, `KiorexReview`, `KiorexEventEnvelope`, `kiorexReceiveOutboxEvent`, `kiorexOutboxEvent`, `kiorexVerifyFamilyGrant` | `kiorly*` / `Kiorly*` |
+| Event field/table names | `kiorex_listing`, `kiorex_orders`, `kiorex_bookings`, `kiorex_whatsapp` | `kiorly_*` |
+| OpenAPI files | `openapi/kiorex-{communications,control-plane,growth,partner-intake,provider-onboarding,reference-catalogue,vertical-grants,vertical-reliability,webhooks}.v1.openapi.json` | `openapi/kiorly-*.v1.openapi.json` |
+| Consumer contract | `consumer/kiorex-consumer-contract.json` | `consumer/kiorly-consumer-contract.json` |
+| Schema `$id` host | `contracts.kiorex.com` | `contracts.kiorly.com` |
+| Env var names in docs/examples | `KIOREX_RECORD_SHARE_HMAC_SECRET`, `KIOREX_OUTBOX_WEBHOOK_URL`, `KIOREX_WORKSPACE_CHECK_*`, `KIOREX_OIDC_ISSUER` | `KIORLY_*` |
+| Dev registration (never production) | `kl_dev_kiorex` / `dev_kiorex_secret_change_me` | `kl_dev_kiorly` / `dev_kiorly_secret_change_me` |
+
+### Changed
+- `CONTRACTS_VERSION` 2.0.0. Generated events, flags, types and OpenAPI-derived sources regenerated from the renamed definitions.
+- The webhook HMAC test vector body (target and booking source) and its expected signature were recomputed with the unchanged formula (`sha256 HMAC over "<timestamp>.<body>"`); the algorithm is not changed.
+- Removed stray tracked `*.ts-E` sed backup files under `test/`.
+
+### Not changed
+- `LICENSE` copyright holder line and this file's historical entries keep their original wording.
+
+### Consumer upgrade
+Release order and checks: see the contracts release plan (private). Remove marketplace `toWire`/`fromWire`, `toContractProduct`, `toContractIssuerKind` and the header fallbacks when bumping to 2.0.0.
+
 ## 1.91.1 (patch, additive)
 
 ### Added

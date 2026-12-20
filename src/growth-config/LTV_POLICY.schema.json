@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/LTV_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/LTV_POLICY.schema.json",
   "title": "Growth config: LTV_POLICY",
   "description": "Cohort retention and LTV model settings (GRW-P3-C). Reporting only (AD-10). Nothing here can lower the k-anonymity floor: both minimums are at least 10. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

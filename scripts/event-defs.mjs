@@ -1,6 +1,6 @@
 // Source of truth for events/*.schema.json and events/examples/*.example.json.
 // Run `npm run generate` after editing. Payload fields mirror what Kiorly Clinic emits today
-// (clinics-management/apps/api/src/messaging/*, marketplace/*, kiorex/*); where KX-09 differs, the code wins (see CHANGELOG).
+// (clinics-management/apps/api/src/messaging/*, marketplace/*, kiorly/*); where KX-09 differs, the code wins (see CHANGELOG).
 
 const S = { type: "string" };
 const ID = { type: "string", minLength: 1 };
@@ -8,10 +8,10 @@ const TS = { type: "string", format: "date-time" };
 const NSTR = { type: ["string", "null"] };
 const APPT_STATUS = { enum: ["SCHEDULED", "CONFIRMED", "CHECKED_IN", "COMPLETED", "CANCELLED", "NO_SHOW"] };
 const BOOKING_SOURCE = {
-  enum: ["FRONT_DESK", "PHONE", "WALK_IN", "CLINIC_LINK", "KIOREX_MARKETPLACE", "KIOREX_WHATSAPP", "INTEGRATION", "IMPORT"],
+  enum: ["FRONT_DESK", "PHONE", "WALK_IN", "CLINIC_LINK", "KIORLY_MARKETPLACE", "KIORLY_WHATSAPP", "INTEGRATION", "IMPORT"],
 };
 const LISTING_STATUS = { enum: ["DRAFT", "PENDING_VERIFICATION", "LIVE", "PAUSED"] };
-const LAB_SOURCE = { enum: ["KIOREX_BOOKING", "KIORLY_CLINIC"] };
+const LAB_SOURCE = { enum: ["KIORLY_BOOKING", "KIORLY_CLINIC"] };
 // 1.6.0: Kiorly Nurse is an EDITION of Kiorly Clinic (ADR-031), so nurse-collected orders keep source KIORLY_CLINIC and add this optional marker.
 const LAB_ORIGIN_EDITION = { enum: ["NURSE"], description: "Present when the order was collected by Kiorly Nurse (KIORLY_NURSE inbound client); source stays KIORLY_CLINIC (ADR-031). Additive in 1.6.0." };
 /** eRx P0-5 (contracts 1.15.0, additive): who signed the prescription. Names and licence are professional identity, never patient data. Absent = the issuer did not send it; consumers must show "unknown", never a placeholder. */
@@ -23,8 +23,8 @@ const SERVICE_LOCATION = { enum: ["IN_CLINIC", "HOME"] };
 // Rev 2.3: addresses, coordinates and phone numbers never travel in home-visit/safety/care-plan events (KX-09 §04, KX-08 §07 geostamp retention, ADR-013).
 const NO_LOCATION = { visitAddress: false, address: false, line1: false, lat: false, lng: false, latitude: false, longitude: false, geostamp: false, phone: false };
 // 1.10.0 growth engine (additive). Commission-relevant origin of a booking (ARCH section 6.1); see src/growth.ts.
-const ACQ_ORIGIN = { enum: ["PROVIDER_LED", "MARKETPLACE", "UNATTRIBUTED"], description: "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply." };
-const ACQ_DECISION_REF = { type: "string", minLength: 1, description: "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0." };
+const ACQ_ORIGIN = { enum: ["PROVIDER_LED", "MARKETPLACE", "UNATTRIBUTED"], description: "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply." };
+const ACQ_DECISION_REF = { type: "string", minLength: 1, description: "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0." };
 const LINK_ORG_REF = { type: "string", minLength: 1, description: "Organisation (tenant) reference that owns the link code; the same value the signed `lt` carries as `o`. Additive in 1.11.0 on ReferralLinkCreated (optional there); required on ReferralLinkRevoked." };
 const ACQ_POLICY_VERSION = { type: "string", minLength: 1, maxLength: 64, description: "Version id of the ATTRIBUTION_POLICY config that was ACTIVE at decision time. Additive in 1.10.0." };
 // 1.12.0 (additive). Product discriminator for the partner link registry and acquisition facts (Phase 4). Absent = CLINIC.
@@ -44,7 +44,7 @@ const apptBase = (nextStatus, extra = {}, required = []) => ({
     previousStatus: APPT_STATUS,
     nextStatus: nextStatus ? { const: nextStatus } : APPT_STATUS,
     bookingSource: BOOKING_SOURCE,
-    externalReference: { ...NSTR, description: "Kiorex booking reference (kx_bk_...) for marketplace bookings." },
+    externalReference: { ...NSTR, description: "Kiorly booking reference (kx_bk_...) for marketplace bookings." },
     source: { type: "string", description: "e.g. waitlist_autofill" },
     // KX-09 §04 fields not emitted by Kiorly today (kept optional so producers may add them additively):
     clinicianId: { type: "string" },
@@ -64,7 +64,7 @@ const apptExample = (next, prev, extra = {}) => ({
   clinicId: "clinic_01JF3Z7ZZZ",
   previousStatus: prev,
   nextStatus: next,
-  bookingSource: "KIOREX_MARKETPLACE",
+  bookingSource: "KIORLY_MARKETPLACE",
   externalReference: "kx_bk_01JF3Z8P2M",
   aggregateType: "Appointment",
   aggregateId: "apt_01JF3Z8Q0K",
@@ -73,8 +73,8 @@ const apptExample = (next, prev, extra = {}) => ({
 
 const cancelProps = (by) => ({
   cancelledBy: { enum: by },
-  cancellationReason: { ...NSTR, description: "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings." },
-  depositRefundable: { type: ["boolean", "null"], description: "Kiorex Pay refunds automatically when true (KXMPAY02)." },
+  cancellationReason: { ...NSTR, description: "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings." },
+  depositRefundable: { type: ["boolean", "null"], description: "Kiorly Pay refunds automatically when true (KXMPAY02)." },
 });
 
 const chargeProps = {
@@ -89,11 +89,11 @@ const chargeProps = {
   origin: ACQ_ORIGIN,
   policyVersion: ACQ_POLICY_VERSION,
   // 1.12.0 (additive, Rev 2.6): reproducible fee basis. A provider-sponsored discount never changes chargeability or attribution.
-  feeBasisMinor: { type: "integer", minimum: 0, description: "Fee the Kiorex fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)." },
+  feeBasisMinor: { type: "integer", minimum: 0, description: "Fee the Kiorly fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)." },
   sponsoredDiscountMinor: { type: "integer", minimum: 0, description: "Provider-sponsored discount on the booking, informational (additive, 1.12.0)." },
   basisPolicyVersion: { type: "string", minLength: 1, maxLength: 64, description: "Version id of the policy that fixed the basis (additive, 1.12.0)." },
-  // 1.13.0 (additive, COM-1 / COM-2): what Kiorex needs to mirror the charge as a claim and to reconcile it with the decision. All optional; Kiorly Clinic already sends them.
-  tenantId: { type: "string", minLength: 1, description: "Organisation (Clinic tenant) that owns the charge; the reference Kiorex collects against (additive, 1.13.0)." },
+  // 1.13.0 (additive, COM-1 / COM-2): what Kiorly needs to mirror the charge as a claim and to reconcile it with the decision. All optional; Kiorly Clinic already sends them.
+  tenantId: { type: "string", minLength: 1, description: "Organisation (Clinic tenant) that owns the charge; the reference Kiorly collects against (additive, 1.13.0)." },
   clinicId: { type: "string", minLength: 1, description: "Clinic of the visit (additive, 1.13.0)." },
   decisionAmount: { type: "string", pattern: "^-?\\d+(\\.\\d{1,2})?$", description: "Amount the append-only commission decision states, decimal string 2 dp; a charge whose amount differs is a reconciliation finding (additive, 1.13.0)." },
   disputeDeadline: { type: "string", format: "date-time", description: "End of the provider's dispute window (additive, 1.13.0)." },
@@ -172,7 +172,7 @@ const PATIENT_IDENTITY_EVENTS = [
   piEvent("PatientMigrationCompleted", "kiorly-clinic", "PatientMigration", "mig_01JF6P7000", "A patient data migration run completed; counts only",
     { migrationId: PI_ID, created: PI_COUNT, skipped: PI_COUNT, review: PI_COUNT, conflicts: PI_COUNT, invalid: PI_COUNT }, ["migrationId", "created", "skipped", "review", "conflicts", "invalid"],
     { migrationId: "mig_01JF6P7000", created: 120, skipped: 4, review: 7, conflicts: 2, invalid: 1 }),
-  piEvent("HealthPassportRedeemed", "kiorex", "HealthPassport", "jti_01JF6P8000", "A Kiorex health passport token was redeemed by a provider tenant for a purpose",
+  piEvent("HealthPassportRedeemed", "kiorly", "HealthPassport", "jti_01JF6P8000", "A Kiorly health passport token was redeemed by a provider tenant for a purpose",
     { subjectRef: PI_ID, jti: PI_ID, purpose: PI_CODE, providerTenantId: PI_ID }, ["subjectRef", "jti", "purpose", "providerTenantId"],
     { subjectRef: "sub_01JF3Z0001", jti: "jti_01JF6P8000", purpose: "TREATMENT", providerTenantId: "tenant_01JF6P9000" }),
 ];
@@ -200,8 +200,8 @@ const RAD_DENTAL_EVENTS = [
     { referralId: ID, organizationId: RD_ORG, trust: { enum: ["DIGITAL_ATTESTED", "MANUALLY_CONFIRMED", "UNVERIFIED_EXTERNAL"] } }, ["referralId", "organizationId", "trust"],
     { referralId: "ref_01JF6A0000", organizationId: "org_01JF5R2000", trust: "DIGITAL_ATTESTED" }),
   rd("RadiologyAppointmentBooked", "RadiologyBooking", "CROSS_PRODUCT", "PSEUDONYMOUS_PATIENT_REF", "An imaging appointment was confirmed",
-    { bookingId: ID, organizationId: RD_ORG, branchId: ID, channel: { enum: ["DIRECT", "KIOREX"] }, patientKey: RD_PKEY }, ["bookingId", "organizationId", "branchId", "channel", "patientKey"],
-    { bookingId: "bk_01JF6B0000", organizationId: "org_01JF5R2000", branchId: "br_01JF5R2001", channel: "KIOREX", patientKey: "pk_01JF6A0001" }),
+    { bookingId: ID, organizationId: RD_ORG, branchId: ID, channel: { enum: ["DIRECT", "KIORLY"] }, patientKey: RD_PKEY }, ["bookingId", "organizationId", "branchId", "channel", "patientKey"],
+    { bookingId: "bk_01JF6B0000", organizationId: "org_01JF5R2000", branchId: "br_01JF5R2001", channel: "KIORLY", patientKey: "pk_01JF6A0001" }),
   rd("RadiologyPatientCheckedIn", "RadiologyBooking", "LOCAL", "NO_PATIENT_REFERENCE", "The patient checked in for an imaging appointment",
     { bookingId: ID, organizationId: RD_ORG, branchId: ID }, ["bookingId", "organizationId", "branchId"],
     { bookingId: "bk_01JF6B0000", organizationId: "org_01JF5R2000", branchId: "br_01JF5R2001" }),
@@ -294,38 +294,38 @@ const cmEvent = (type, producer, aggregateType, description, properties, require
 });
 const COMMS_EVENTS = [
   cmEvent("CommunicationRequested", "kiorly-products", "CommunicationRequest",
-    "A product asks the Kiorex hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert",
+    "A product asks the Kiorly hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert",
     { idempotencyKey: CM_IDEM, orgId: CM_ID, branchId: CM_ID, market: { type: "string", pattern: "^[A-Z]{2}$" }, purpose: CM_PURPOSE, templateKey: { type: "string", pattern: "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,4}$", maxLength: 120 }, templateVersion: { type: "integer", minimum: 1 }, locale: { enum: ["ar", "en", "fr", "es"] },
       recipientRef: CM_ID, recipientKind: { enum: COMMS_RECIPIENT_KINDS }, subjectRef: CM_ID, contactRef: CM_ID, variables: CM_VARS, consentBasis: { enum: COMMS_CONSENT_BASES }, consentRef: { type: "string", maxLength: 128 },
       channels: { type: "array", items: CM_CHANNEL, minItems: 1, maxItems: 4, uniqueItems: true }, notBefore: { type: "string", format: "date-time" }, expiresAt: { type: "string", format: "date-time" },
       dedupeKey: { type: "string", maxLength: 128 }, dedupeWindowSeconds: { type: "integer", minimum: 60, maximum: 604800 }, deepLinkKind: { enum: COMMS_DEEP_LINK_KINDS }, deepLinkRef: { type: "string", maxLength: 128 }, dryRun: { type: "boolean" } },
     ["idempotencyKey", "orgId", "purpose", "templateKey", "recipientRef", "recipientKind", "consentBasis"],
     { idempotencyKey: "lab_ord_01JF9C:result_ready", orgId: "org_01JF9B0000", purpose: "RESULT_READY", templateKey: "lab.result_ready", locale: "ar", recipientRef: "pat_01JF9B0001", recipientKind: "PATIENT", contactRef: "pat_01JF9B0001", variables: { readyAt: "2027-03-04T09:00:00.000Z", linkToken: "lt_8f2c" }, consentBasis: "TRANSACTIONAL", deepLinkKind: "RESULT", deepLinkRef: "rep_01JF9B0002" }),
-  cmEvent("CommunicationDelivered", "kiorex", "Communication",
+  cmEvent("CommunicationDelivered", "kiorly", "Communication",
     "The hub has a delivery receipt for a communication on some channel (the first DELIVERED wins; later receipts are ignored). Sent to the requesting product only",
     { communicationId: CM_ID, idempotencyKey: CM_IDEM, orgId: CM_ID, recipientRef: CM_ID, purpose: CM_PURPOSE, channel: CM_CHANNEL, attemptNo: { type: "integer", minimum: 1 }, fallbackUsed: { type: "boolean", description: "True when an earlier channel in the chain failed or was skipped." }, deliveredAt: { type: "string", format: "date-time" } },
     ["communicationId", "idempotencyKey", "orgId", "purpose", "channel", "deliveredAt"],
     { communicationId: "cm_01JF9C1000", idempotencyKey: "appt_01JF9B:reminder:24h", orgId: "org_01JF9B0000", recipientRef: "pat_01JF9B0001", purpose: "APPOINTMENT_REMINDER", channel: "WHATSAPP", attemptNo: 1, fallbackUsed: false, deliveredAt: "2027-03-04T09:12:40.000Z" }),
-  cmEvent("CommunicationRead", "kiorex", "Communication",
+  cmEvent("CommunicationRead", "kiorly", "Communication",
     "The channel reported the communication as read (WhatsApp read receipt, push opened, e-mail open where tracked). Optional signal, never relied on for safety",
     { communicationId: CM_ID, idempotencyKey: CM_IDEM, orgId: CM_ID, recipientRef: CM_ID, purpose: CM_PURPOSE, channel: CM_CHANNEL, readAt: { type: "string", format: "date-time" } },
     ["communicationId", "idempotencyKey", "orgId", "purpose", "channel", "readAt"],
     { communicationId: "cm_01JF9C1000", idempotencyKey: "appt_01JF9B:reminder:24h", orgId: "org_01JF9B0000", recipientRef: "pat_01JF9B0001", purpose: "APPOINTMENT_REMINDER", channel: "WHATSAPP", readAt: "2027-03-04T09:20:00.000Z" }),
-  cmEvent("CommunicationFailed", "kiorex", "Communication",
+  cmEvent("CommunicationFailed", "kiorly", "Communication",
     "The communication ended without delivery: every channel in the chain failed or was skipped, it expired, was cancelled, or was refused by consent or suppression. Final. For SAFETY_ALERT the product's own escalation continues regardless",
     { communicationId: CM_ID, idempotencyKey: CM_IDEM, orgId: CM_ID, recipientRef: CM_ID, purpose: CM_PURPOSE, failureCode: { enum: COMMS_FAILURE_CODES }, channelsTried: { type: "array", items: CM_CHANNEL, maxItems: 4 }, lastChannel: CM_CHANNEL,
       resubmittable: { type: "boolean", description: "True when the product may try again with a NEW idempotency key (transient exhaustion), false for consent, suppression, template or address problems." },
       deadDeviceRefs: { type: "array", items: CM_ID, maxItems: 10, description: "Product deviceRefs whose push token the provider declared dead; the product revokes them." }, deadSubscriptionRefs: { type: "array", items: CM_ID, maxItems: 10, description: "Product subscriptionRefs whose browser Web Push subscription the push service declared gone (404/410); the product deletes them (1.40.0, additive)." }, failedAt: { type: "string", format: "date-time" } },
     ["communicationId", "idempotencyKey", "orgId", "purpose", "failureCode", "failedAt"],
     { communicationId: "cm_01JF9C2000", idempotencyKey: "crit_01JF9B:alert:1", orgId: "org_01JF9B0000", recipientRef: "usr_01JF9B0009", purpose: "SAFETY_ALERT", failureCode: "ALL_CHANNELS_FAILED", channelsTried: ["PUSH", "SMS", "WHATSAPP"], lastChannel: "WHATSAPP", resubmittable: true, deadDeviceRefs: ["dev_01JF9B0003"], failedAt: "2027-03-04T09:15:00.000Z" }),
-  cmEvent("CommunicationOptOutRecorded", "kiorex", "CommunicationPreference",
+  cmEvent("CommunicationOptOutRecorded", "kiorly", "CommunicationPreference",
     "The hub recorded an opt-out it captured itself (STOP keyword, one-click unsubscribe, hard bounce, complaint) or lifted one. Sent to every product that has messaged this recipient for the organisation so the consent owner (E19) records it too. The address is never in the event: products match by recipientRef",
     { orgId: CM_ID, market: { type: "string", pattern: "^[A-Z]{2}$" }, recipientRef: CM_ID, communicationId: CM_ID, channel: { enum: [...COMMS_CHANNELS, "ALL"] }, scope: { enum: COMMS_OPT_OUT_SCOPES }, source: { enum: COMMS_OPT_OUT_SOURCES }, lifted: { type: "boolean" }, recordedAt: { type: "string", format: "date-time" } },
     ["channel", "scope", "source", "recordedAt"],
     { orgId: "org_01JF9B0000", market: "EG", recipientRef: "pat_01JF9B0001", communicationId: "cm_01JF9C1000", channel: "WHATSAPP", scope: "ALL_NON_ESSENTIAL", source: "STOP_KEYWORD", lifted: false, recordedAt: "2027-03-04T10:00:00.000Z" }),
 ];
 
-// ---- 1.72.0 provider onboarding lifecycle (OB-05, mandate section 31; additive). Producer Kiorex (the provider application and marketplace listing live
+// ---- 1.72.0 provider onboarding lifecycle (OB-05, mandate section 31; additive). Producer Kiorly (the provider application and marketplace listing live
 // there); products emit ProviderCredentialStatusChanged for their staff credentials too. Ids, codes and dates only: no names, licence numbers, national ids
 // or documents. Every event carries correlationId (one onboarding journey) and causationId (the event or request that caused it). The Clinic-specific
 // ProviderVerificationDecided / ProviderVerificationUpdateRequested stay as they are; these are the cross-product lifecycle events.
@@ -346,7 +346,7 @@ const PROVIDER_ONBOARDING_EVENTS = [
     ex: { applicationId: "pap_01JG2A0001", market: "EG", verticals: ["PHARMACY"], from: "SUBMITTED", to: "AWAITING_MANUAL_REVIEW", reasonCode: "FIXTURE_VERIFICATION", verificationMode: "FIXTURE", policyPackVersion: "eg-provider-onboarding-1.0.0", at: "2027-03-04T09:12:44.000Z" } },
   { type: "ProviderCredentialStatusChanged", aggregateType: "ProviderCredential",
     desc: "A credential of a professional, facility or legal entity changed state: VERIFIED by a person, EXPIRING (renewal window open), EXPIRED, REVOKED or REJECTED. EXPIRED and REVOKED restrict only the listings the credential backs (OB-18); nothing re-activates by itself.",
-    props: { evidenceId: ID, subjectType: { enum: ["PROFESSIONAL", "FACILITY", "LEGAL_ENTITY"] }, subjectRef: ID, orgRef: ID, product: { enum: ["CLINIC", "NURSE", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL", "KIOREX"] },
+    props: { evidenceId: ID, subjectType: { enum: ["PROFESSIONAL", "FACILITY", "LEGAL_ENTITY"] }, subjectRef: ID, orgRef: ID, product: { enum: ["CLINIC", "NURSE", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL", "KIORLY"] },
       credentialKind: { enum: ["PROFESSIONAL_LICENCE", "SYNDICATE_REGISTRATION", "SPECIALTY_CERTIFICATE", "RADIATION_SAFETY", "FACILITY_LICENCE", "COMMERCIAL_REGISTRATION", "OTHER"] },
       status: { enum: ["VERIFIED", "EXPIRING", "EXPIRED", "REVOKED", "REJECTED"] }, validUntil: { type: "string", format: "date" }, verificationSource: { enum: ["FIXTURE", "SIMULATED", "PRODUCTION", "HUMAN"] }, at: TS },
     req: ["evidenceId", "subjectType", "subjectRef", "credentialKind", "status", "verificationSource", "at"],
@@ -358,7 +358,7 @@ const PROVIDER_ONBOARDING_EVENTS = [
     req: ["applicationId", "scope", "gate", "state", "at"],
     ex: { applicationId: "pap_01JG2A0001", scope: { level: "FACILITY", ref: "fac_01JG2A0005" }, gate: "MARKETPLACE_PARTICIPATION", state: "RESTRICTED", reasonCodes: ["CREDENTIAL_EXPIRED"], at: "2027-03-02T00:00:06.000Z" } },
 ].map(({ type, aggregateType, desc, props, req, ex }) => ({
-  type, producer: "kiorex", producers: type === "ProviderCredentialStatusChanged" ? ["kiorex", "kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental"] : undefined,
+  type, producer: "kiorly", producers: type === "ProviderCredentialStatusChanged" ? ["kiorly", "kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental"] : undefined,
   aggregateType, status: "v2-draft", privacy: "NO_PATIENT_REFERENCE", scope: "CROSS_PRODUCT",
   description: `${desc} Additive in 1.72.0 (provider onboarding, OB-05).`,
   data: { properties: { ...props, ...PO_TRACE, ...AGG }, required: [...req, "eventVersion", "correlationId"] },
@@ -389,7 +389,7 @@ export const EVENTS = [
   },
   {
     type: "CANCELLED_BY_PATIENT", producer: "kiorly-clinic", aggregateType: "Appointment", status: "emitted",
-    description: "Appointment CANCELLED by the patient (Kiorex or Kiorly). depositRefundable reflects the cancellation-window policy.",
+    description: "Appointment CANCELLED by the patient (Kiorly or Kiorly). depositRefundable reflects the cancellation-window policy.",
     data: apptBase("CANCELLED", cancelProps(["PATIENT"])),
     example: { aggregateId: "apt_01JF3Z8Q0K", data: apptExample("CANCELLED", "CONFIRMED", { cancelledBy: "PATIENT", cancellationReason: "Cannot attend", depositRefundable: false }) },
   },
@@ -398,7 +398,7 @@ export const EVENTS = [
     description: "Patient checked in at the clinic. Drives commission charge PENDING (Kiorly-side).",
     data: (() => {
       const d = apptBase("CHECKED_IN");
-      d.properties.checkedInAt = { ...TS, description: "Optional (1.13.0): when the front desk checked the patient in. A time only; used by Kiorex fraud rules (short visit), never for a fee." };
+      d.properties.checkedInAt = { ...TS, description: "Optional (1.13.0): when the front desk checked the patient in. A time only; used by Kiorly fraud rules (short visit), never for a fee." };
       return d;
     })(),
     example: { aggregateId: "apt_01JF3Z8Q0K", data: apptExample("CHECKED_IN", "CONFIRMED") },
@@ -420,14 +420,14 @@ export const EVENTS = [
     data: (() => {
       const d = apptBase("COMPLETED");
       d.properties.checkedInAt = { ...TS, description: "Optional (1.13.0): when the patient was checked in (absent when the visit was completed without a check-in)." };
-      d.properties.completedAt = { ...TS, description: "Optional (1.13.0): when the visit was completed. With checkedInAt it gives the visit length for the Kiorex short-visit fraud rule; a time only, never a fee input." };
+      d.properties.completedAt = { ...TS, description: "Optional (1.13.0): when the visit was completed. With checkedInAt it gives the visit length for the Kiorly short-visit fraud rule; a time only, never a fee input." };
       return d;
     })(),
     example: { aggregateId: "apt_01JF3Z8Q0K", data: apptExample("COMPLETED", "CHECKED_IN") },
   },
   {
     type: "NO_SHOW", producer: "kiorly-clinic", aggregateType: "Appointment", status: "emitted",
-    description: "Patient did not attend. Kiorex forfeits the deposit per policy.",
+    description: "Patient did not attend. Kiorly forfeits the deposit per policy.",
     data: apptBase("NO_SHOW"),
     example: { aggregateId: "apt_01JF3Z8Q0K", data: apptExample("NO_SHOW", "CONFIRMED") },
   },
@@ -439,14 +439,14 @@ export const EVENTS = [
   },
   {
     type: "PROVIDER_PROFILE_UPDATED", producer: "kiorly-clinic", aggregateType: "MarketplaceListing", status: "emitted",
-    description: "Published provider profile changed. Kiorex reindexes search.",
+    description: "Published provider profile changed. Kiorly reindexes search.",
     data: {
       properties: {
         listingId: ID, clinicId: ID, clinicianId: ID, status: LISTING_STATUS,
         completenessPercent: { type: "number", minimum: 0, maximum: 100 }, updatedAt: TS,
         provider: { type: "object", description: "Published provider profile (see provider-profile-schema in Kiorly)." },
         clinic: { type: "object", description: "Published clinic profile." },
-        widgetOrigins: { type: "array", maxItems: 10, uniqueItems: true, items: { type: "string", pattern: "^https://[a-z0-9.-]+(:[0-9]{1,5})?$", maxLength: 255 }, description: "Exact https origins the organisation allows to embed the Kiorex booking widget (no wildcard, at most 10). Additive in 1.10.0; absent = none." }, ...AGG,
+        widgetOrigins: { type: "array", maxItems: 10, uniqueItems: true, items: { type: "string", pattern: "^https://[a-z0-9.-]+(:[0-9]{1,5})?$", maxLength: 255 }, description: "Exact https origins the organisation allows to embed the Kiorly booking widget (no wildcard, at most 10). Additive in 1.10.0; absent = none." }, ...AGG,
       },
       required: ["listingId", "clinicId", "clinicianId", "status", "completenessPercent", "updatedAt", "provider", "clinic"],
     },
@@ -454,13 +454,13 @@ export const EVENTS = [
   },
   {
     type: "LISTING_STATUS_CHANGED", producer: "kiorly-clinic", aggregateType: "MarketplaceListing", status: "emitted",
-    description: "Listing moved between DRAFT / PENDING_VERIFICATION / LIVE / PAUSED. Kiorex hides listings that are not LIVE.",
+    description: "Listing moved between DRAFT / PENDING_VERIFICATION / LIVE / PAUSED. Kiorly hides listings that are not LIVE.",
     data: { properties: { listingId: ID, clinicId: ID, clinicianId: ID, previousStatus: LISTING_STATUS, nextStatus: LISTING_STATUS, ...AGG }, required: ["listingId", "clinicId", "clinicianId", "previousStatus", "nextStatus"] },
     example: { aggregateId: "lst_01JF3Z7BBB", data: { listingId: "lst_01JF3Z7BBB", clinicId: "clinic_01JF3Z7ZZZ", clinicianId: "clin_01JF3Z7AAA", previousStatus: "LIVE", nextStatus: "PAUSED", aggregateType: "MarketplaceListing", aggregateId: "lst_01JF3Z7BBB" } },
   },
   {
     type: "COMMISSION_CHARGE_CREATED", producer: "kiorly-clinic", aggregateType: "Appointment", status: "emitted",
-    description: "Commission charge created for an attended Kiorex-channel visit. Reporting only (Kiorly decides attendance). Aggregate is the appointment (unique per appointment).",
+    description: "Commission charge created for an attended Kiorly-channel visit. Reporting only (Kiorly decides attendance). Aggregate is the appointment (unique per appointment).",
     data: { properties: { ...chargeProps, ...AGG }, required: ["chargeId", "appointmentId", "amount", "currency", "status", "attendedAt"] },
     example: { aggregateId: "apt_01JF3Z8Q0K", data: { chargeId: "chg_01JF3Z9AAA", appointmentId: "apt_01JF3Z8Q0K", amount: "75.00", currency: "EGP", status: "PENDING", attendedAt: "2027-03-05T10:45:00.000Z", aggregateType: "Appointment", aggregateId: "apt_01JF3Z8Q0K" } },
   },
@@ -472,21 +472,21 @@ export const EVENTS = [
   },
   {
     type: "COMMISSION_CHARGE_STATUS_CHANGED", producer: "kiorly-clinic", aggregateType: "Appointment", status: "emitted",
-    description: "A commission charge changed status (confirmed, disputed, dispute rejected). Kiorex mirrors it as a claim, idempotently and in time order (an event older than the newest applied one is ignored). The Clinic stays the system of record for the charge and the decision; Kiorex's collection ledger follows this event. Additive in 1.13.0 (the Clinic has emitted it since COM-1).",
+    description: "A commission charge changed status (confirmed, disputed, dispute rejected). Kiorly mirrors it as a claim, idempotently and in time order (an event older than the newest applied one is ignored). The Clinic stays the system of record for the charge and the decision; Kiorly's collection ledger follows this event. Additive in 1.13.0 (the Clinic has emitted it since COM-1).",
     data: { properties: { ...chargeProps, confirmedAt: { type: ["string", "null"], format: "date-time", description: "When the charge was confirmed; null while it is not." }, ...AGG }, required: ["chargeId", "appointmentId", "amount", "currency", "status", "attendedAt"] },
     example: { aggregateId: "apt_01JF3Z8Q0K", data: { chargeId: "chg_01JF3Z9AAA", appointmentId: "apt_01JF3Z8Q0K", tenantId: "ten_01JF3Z7AAA", clinicId: "clinic_01JF3Z7ZZZ", amount: "75.00", decisionAmount: "75.00", currency: "EGP", status: "CONFIRMED", attendedAt: "2027-03-05T10:45:00.000Z", confirmedAt: "2027-03-05T12:45:00.000Z", disputeDeadline: "2027-03-12T10:45:00.000Z", disputeStatus: null, aggregateType: "Appointment", aggregateId: "apt_01JF3Z8Q0K" } },
   },
   {
     type: "REVIEW_INVITATION_ELIGIBLE", producer: "kiorly-clinic", aggregateType: "Appointment", status: "emitted",
-    description: "Completed Kiorex-channel visit is eligible for a verified-review invitation.",
+    description: "Completed Kiorly-channel visit is eligible for a verified-review invitation.",
     data: { properties: { appointmentId: ID, clinicId: ID, bookingSource: BOOKING_SOURCE, ...AGG }, required: ["appointmentId", "clinicId", "bookingSource"] },
-    example: { aggregateId: "apt_01JF3Z8Q0K", data: { appointmentId: "apt_01JF3Z8Q0K", clinicId: "clinic_01JF3Z7ZZZ", bookingSource: "KIOREX_MARKETPLACE", aggregateType: "Appointment", aggregateId: "apt_01JF3Z8Q0K" } },
+    example: { aggregateId: "apt_01JF3Z8Q0K", data: { appointmentId: "apt_01JF3Z8Q0K", clinicId: "clinic_01JF3Z7ZZZ", bookingSource: "KIORLY_MARKETPLACE", aggregateType: "Appointment", aggregateId: "apt_01JF3Z8Q0K" } },
   },
   {
-    type: "REVIEW_REPLY_POSTED", producer: "kiorly-clinic", aggregateType: "KiorexReview", status: "emitted",
+    type: "REVIEW_REPLY_POSTED", producer: "kiorly-clinic", aggregateType: "KiorlyReview", status: "emitted",
     description: "Clinic replied to a verified review.",
-    data: { properties: { kiorexReviewId: ID, clinicId: ID, replyText: S, repliedAt: TS, ...AGG }, required: ["kiorexReviewId", "clinicId", "replyText", "repliedAt"] },
-    example: { aggregateId: "rv_01JF3ZAAAA", data: { kiorexReviewId: "kx_rv_01JF3ZABCD", clinicId: "clinic_01JF3Z7ZZZ", replyText: "Thank you for your feedback.", repliedAt: "2027-03-08T12:00:00.000Z", aggregateType: "KiorexReview", aggregateId: "rv_01JF3ZAAAA" } },
+    data: { properties: { kiorlyReviewId: ID, clinicId: ID, replyText: S, repliedAt: TS, ...AGG }, required: ["kiorlyReviewId", "clinicId", "replyText", "repliedAt"] },
+    example: { aggregateId: "rv_01JF3ZAAAA", data: { kiorlyReviewId: "kx_rv_01JF3ZABCD", clinicId: "clinic_01JF3Z7ZZZ", replyText: "Thank you for your feedback.", repliedAt: "2027-03-08T12:00:00.000Z", aggregateType: "KiorlyReview", aggregateId: "rv_01JF3ZAAAA" } },
   },
   // ---- Emitted by Kiorly today but absent from KX-09 §04 ----
   {
@@ -497,12 +497,12 @@ export const EVENTS = [
   },
   {
     type: "VISIT_SUMMARY_SHARED", producer: "kiorly-clinic", aggregateType: "Encounter", aggregateTypeAlt: ["Record"], status: "kiorly-extra",
-    description: "Signed visit summary pushed to the Kiorex record vault after patient consent (KX-11). Not in KX-09 §04. Contains clinical content: never log it.",
+    description: "Signed visit summary pushed to the Kiorly record vault after patient consent (KX-11). Not in KX-09 §04. Contains clinical content: never log it.",
     data: {
       properties: {
         patientId: ID, scope: { const: "VISIT_SUMMARY" },
         summary: { type: "object", properties: { encounterId: ID, clinicId: ID, signedAt: TS, soap: { type: "object", properties: { chiefComplaint: NSTR, subjective: NSTR, objective: NSTR, assessment: NSTR, plan: NSTR } } }, required: ["encounterId", "clinicId", "signedAt", "soap"] },
-        signature: { type: "string", description: "hex HMAC-SHA256 over JSON.stringify(summary) with KIOREX_RECORD_SHARE_HMAC_SECRET." },
+        signature: { type: "string", description: "hex HMAC-SHA256 over JSON.stringify(summary) with KIORLY_RECORD_SHARE_HMAC_SECRET." },
         followUp: { type: "object", description: "Optional follow-up hint (additive, 1.12.0), beside `summary` so the signature over `summary` is unchanged. The interval only; never a diagnosis.", properties: { intervalDays: { type: "integer", minimum: 1, maximum: 730 } }, required: ["intervalDays"] }, ...AGG,
       },
       required: ["patientId", "scope", "summary", "signature"],
@@ -512,18 +512,18 @@ export const EVENTS = [
   {
     type: "PRESCRIPTION_SHARED", producer: "kiorly-clinic", aggregateType: "Encounter", aggregateTypeAlt: ["Record"], status: "kiorly-extra",
     description: "Prescription of a signed encounter shared with the patient app after consent. Not in KX-09 §04.",
-    data: { properties: { patientId: ID, scope: { const: "PRESCRIPTIONS" }, encounterId: ID, clinicId: ID, signedAt: TS, appointmentId: { ...ID, description: "Optional (1.13.0): the Clinic appointment of the visit the prescription was written in. Kiorex uses it to link a downstream pharmacy order to the visit; absent = Kiorex infers the visit (same patient and clinic, attended, within 7 days). An id only, never clinical content." }, items: { type: "array", maxItems: 50, description: "Optional structured Rx lines (additive, 1.12.0); the signed PDF stays the legal document. 1.15.0 adds the optional strength, form, route, quantity, quantityUnit, refills and quantitySource: when `quantity` is absent the issuer did not state one and consumers must not invent it.", items: { type: "object", properties: { name: { type: "string", maxLength: 200 }, dose: { type: "string", maxLength: 100 }, frequency: { type: "string", maxLength: 100 }, durationDays: { type: "integer", minimum: 1, maximum: 3650 }, activeIngredient: { type: "string", maxLength: 200 }, strength: { type: "string", maxLength: 100 }, form: { type: "string", maxLength: 100 }, route: { type: "string", maxLength: 100 }, quantity: { type: "number", exclusiveMinimum: 0, description: "Units to dispense as written by the prescriber or derived from dose, frequency and duration (see quantitySource)." }, quantityUnit: { type: "string", maxLength: 40 }, refills: { type: "integer", minimum: 0, maximum: 24 }, quantitySource: { enum: ["PRESCRIBER", "DERIVED", "UNSPECIFIED"] } }, required: ["name"] } }, validUntil: { ...TS, description: "Optional (1.15.0): last instant the prescription may be dispensed, set by the issuer or its market policy." }, validityDays: { type: "integer", minimum: 1, maximum: 3650, description: "Optional (1.15.0): validity length counted from signedAt, when the issuer states days instead of a date." }, prescriber: PRESCRIBER, pdf: { type: "object", description: "Signed expiring public link to the Rx PDF (additive, 1.1.0); fetch it into the patient vault before expiresAt.", properties: { url: { type: "string", format: "uri" }, expiresAt: TS }, required: ["url", "expiresAt"] }, ...AGG }, required: ["patientId", "scope", "encounterId", "clinicId", "signedAt"] },
+    data: { properties: { patientId: ID, scope: { const: "PRESCRIPTIONS" }, encounterId: ID, clinicId: ID, signedAt: TS, appointmentId: { ...ID, description: "Optional (1.13.0): the Clinic appointment of the visit the prescription was written in. Kiorly uses it to link a downstream pharmacy order to the visit; absent = Kiorly infers the visit (same patient and clinic, attended, within 7 days). An id only, never clinical content." }, items: { type: "array", maxItems: 50, description: "Optional structured Rx lines (additive, 1.12.0); the signed PDF stays the legal document. 1.15.0 adds the optional strength, form, route, quantity, quantityUnit, refills and quantitySource: when `quantity` is absent the issuer did not state one and consumers must not invent it.", items: { type: "object", properties: { name: { type: "string", maxLength: 200 }, dose: { type: "string", maxLength: 100 }, frequency: { type: "string", maxLength: 100 }, durationDays: { type: "integer", minimum: 1, maximum: 3650 }, activeIngredient: { type: "string", maxLength: 200 }, strength: { type: "string", maxLength: 100 }, form: { type: "string", maxLength: 100 }, route: { type: "string", maxLength: 100 }, quantity: { type: "number", exclusiveMinimum: 0, description: "Units to dispense as written by the prescriber or derived from dose, frequency and duration (see quantitySource)." }, quantityUnit: { type: "string", maxLength: 40 }, refills: { type: "integer", minimum: 0, maximum: 24 }, quantitySource: { enum: ["PRESCRIBER", "DERIVED", "UNSPECIFIED"] } }, required: ["name"] } }, validUntil: { ...TS, description: "Optional (1.15.0): last instant the prescription may be dispensed, set by the issuer or its market policy." }, validityDays: { type: "integer", minimum: 1, maximum: 3650, description: "Optional (1.15.0): validity length counted from signedAt, when the issuer states days instead of a date." }, prescriber: PRESCRIBER, pdf: { type: "object", description: "Signed expiring public link to the Rx PDF (additive, 1.1.0); fetch it into the patient vault before expiresAt.", properties: { url: { type: "string", format: "uri" }, expiresAt: TS }, required: ["url", "expiresAt"] }, ...AGG }, required: ["patientId", "scope", "encounterId", "clinicId", "signedAt"] },
     example: { aggregateId: "enc_01JF3ZB000", data: { patientId: "pat_01JF3Z0000", scope: "PRESCRIPTIONS", encounterId: "enc_01JF3ZB000", clinicId: "clinic_01JF3Z7ZZZ", signedAt: "2027-03-05T11:10:00.000Z", pdf: { url: "https://app.kiorly.com/api/v1/public/rx/verify/abc123/pdf", expiresAt: "2027-03-19T11:10:00.000Z" }, aggregateType: "Encounter", aggregateId: "enc_01JF3ZB000" } },
   },
   {
     type: "RECORD_SHARE_REVOKED", producer: "kiorly-clinic", aggregateType: "Patient", aggregateTypeAlt: ["Record"], status: "kiorly-extra",
-    description: "Patient revoked a record-share scope; Kiorex must delete the shared copies. Not in KX-09 §04.",
+    description: "Patient revoked a record-share scope; Kiorly must delete the shared copies. Not in KX-09 §04.",
     data: { properties: { patientId: ID, scope: { enum: ["VISIT_SUMMARY", "PRESCRIPTIONS", "LAB_RESULTS", "SHARE_WITH_OTHER_CLINICS"] }, action: { const: "DELETE_REQUESTED" }, ...AGG }, required: ["patientId", "scope", "action"] },
     example: { aggregateId: "pat_01JF3Z0000", data: { patientId: "pat_01JF3Z0000", scope: "VISIT_SUMMARY", action: "DELETE_REQUESTED", aggregateType: "Patient", aggregateId: "pat_01JF3Z0000" } },
   },
   {
     type: "WAITLIST_OFFER", producer: "kiorly-clinic", aggregateType: "WaitlistOffer", status: "emitted",
-    description: "A slot opened (cancellation) and Kiorly's FS-03 auto-fill offers it to a Kiorex-sourced waitlist entry. Kiorex notifies the patient, who accepts/declines via POST /waitlist/offers/{offerId}/accept|decline before expiresAt. Additive in 1.1.0.",
+    description: "A slot opened (cancellation) and Kiorly's FS-03 auto-fill offers it to a Kiorly-sourced waitlist entry. Kiorly notifies the patient, who accepts/declines via POST /waitlist/offers/{offerId}/accept|decline before expiresAt. Additive in 1.1.0.",
     data: {
       properties: {
         offerId: ID, waitlistRef: { type: "string", description: "The externalRef the patient joined with." }, clinicId: ID, clinicianId: ID, typeId: ID,
@@ -536,10 +536,10 @@ export const EVENTS = [
   // ---- v2 events (not yet emitted by any product; drafts for Pharmacy M9 / Lab M15) ----
   {
     type: "PrescriptionIssued", producer: "kiorly-clinic", aggregateType: "Prescription", status: "emitted",
-    description: "Kiorly Clinic issued an e-prescription for hand-off to Kiorly Pharmacy via Kiorex. A patient consent token is required (KPRX01). Emitted by Kiorly Clinic (KCV203, clinic.eprescription_handoff) when staff hand off a signed Rx; one event per encounter (prescriptionId = encounterId). Until 1.15.0 Kiorly had no pack count, so item quantity was the placeholder 1; from 1.15.0 the optional quantitySource says whether the quantity is the prescriber's, derived, or that legacy placeholder, and validUntil, validityDays and prescriber (name, licence, facility) are additive optional fields. From 1.22.0 an optional `signature` carries the detached ES256 JWS of the snapshot digest.",
+    description: "Kiorly Clinic issued an e-prescription for hand-off to Kiorly Pharmacy via Kiorly. A patient consent token is required (KPRX01). Emitted by Kiorly Clinic (KCV203, clinic.eprescription_handoff) when staff hand off a signed Rx; one event per encounter (prescriptionId = encounterId). Until 1.15.0 Kiorly had no pack count, so item quantity was the placeholder 1; from 1.15.0 the optional quantitySource says whether the quantity is the prescriber's, derived, or that legacy placeholder, and validUntil, validityDays and prescriber (name, licence, facility) are additive optional fields. From 1.22.0 an optional `signature` carries the detached ES256 JWS of the snapshot digest.",
     data: {
       properties: {
-        prescriptionId: ID, encounterId: ID, clinicId: ID, patientRef: { type: "string", description: "Kiorex subject or Kiorly patient reference; never a national ID." },
+        prescriptionId: ID, encounterId: ID, clinicId: ID, patientRef: { type: "string", description: "Kiorly subject or Kiorly patient reference; never a national ID." },
         prescriberId: ID, consentToken: { type: "string", minLength: 1, description: "Opaque token derived from the patient's active PRESCRIPTIONS record-share grant (rsc_...)." }, issuedAt: TS, ...AGG,
         validUntil: { ...TS, description: "Optional (1.15.0): last instant the prescription may be dispensed. Absent = the issuer stated no validity and the consumer must apply its market policy, not invent a window." }, validityDays: { type: "integer", minimum: 1, maximum: 3650 }, prescriber: PRESCRIBER,
         signature: { type: "object", description: "Optional (1.22.0, additive; eRx signing, ADR-066): the issuer's detached ES256 JWS over a statement of ids and the snapshot digest (never prescription content). The receiver rebuilds the statement from its own copy, verifies against the issuer's published key set (jwksUrl) and fails closed on any mismatch. Absent = L1 (token only). A signature is an integrity control, not a statement of legal validity.", properties: { jws: { type: "string", minLength: 10, maxLength: 2048, description: "Detached compact JWS `header..signature` (RFC 7515 appendix F)." }, kid: { type: "string", minLength: 1 }, alg: { const: "ES256" }, digestSha256: { type: "string", pattern: "^[a-f0-9]{64}$", description: "SHA-256 of the canonical snapshot the Clinic signed." }, contentSha256: { type: "string", pattern: "^[a-f0-9]{64}$", description: "SHA-256 of the canonical JSON of the hand-off content (prescriptionId, clinicId, issuedAt, validUntil, validityDays, prescriber, items). The receiver recomputes it from what it RECEIVED; any change to drugs, quantities, validity or prescriber then fails verification. Added in 1.24.0." }, version: { type: "integer", minimum: 1 }, issuer: S, signedAt: TS, jwksUrl: { type: "string", format: "uri", description: "Where the issuer publishes its public keys (JWKS, public keys only)." }, trustLevel: { enum: ["L1", "L2", "L3", "L4"], description: "Level the issuer claims; the receiver recomputes it from the key, never trusts this field." } }, required: ["jws", "kid", "alg", "digestSha256", "version", "issuer", "signedAt"] },
@@ -551,7 +551,7 @@ export const EVENTS = [
   },
   {
     type: "PrescriptionCancelled", producer: "kiorly-clinic", aggregateType: "Prescription", status: "v2-draft",
-    description: "The issuing Clinic cancelled an issued prescription (1.16.0, additive; eRx P1-3). Consumers (Kiorex vault, Kiorly Pharmacy, any registry) must stop honouring every version of the prescription: Pharmacy refuses to validate or dispense it and shows the cancellation to the pharmacist, Kiorex shows it as cancelled and revokes its tokens. Idempotent on eventId and on prescriptionId (a second cancel changes nothing). Identifiers, a closed reason code and times only: no free text (the doctor's note stays in the Clinic, it can contain clinical content), no patient name, no drug names. A dispense that already happened is not undone by this event.",
+    description: "The issuing Clinic cancelled an issued prescription (1.16.0, additive; eRx P1-3). Consumers (Kiorly vault, Kiorly Pharmacy, any registry) must stop honouring every version of the prescription: Pharmacy refuses to validate or dispense it and shows the cancellation to the pharmacist, Kiorly shows it as cancelled and revokes its tokens. Idempotent on eventId and on prescriptionId (a second cancel changes nothing). Identifiers, a closed reason code and times only: no free text (the doctor's note stays in the Clinic, it can contain clinical content), no patient name, no drug names. A dispense that already happened is not undone by this event.",
     data: {
       properties: {
         prescriptionId: { ...ID, description: "Same id the PrescriptionIssued event used for the cancelled version (encounterId for v1, `<encounterId>:v<N>` for later versions)." },
@@ -639,14 +639,14 @@ export const EVENTS = [
     example: { aggregateId: "rx_01JF3ZC000", data: { clarificationId: "clr_01JF3ZG000", prescriptionId: "rx_01JF3ZC000", clinicId: "clinic_01JF3Z7ZZZ", pharmacyRef: "ph_01JF3ZD000", outcome: "CONFIRMED_AS_WRITTEN", answeredAt: "2027-03-05T15:00:00.000Z", answeredBy: { id: "clin_01JF3Z7AAA" }, aggregateType: "Prescription", aggregateId: "rx_01JF3ZC000" } },
   },
   {
-    type: "PrescriptionPharmacyChosen", producer: "kiorex", aggregateType: "Prescription", status: "v2-draft",
-    description: "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorex sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
+    type: "PrescriptionPharmacyChosen", producer: "kiorly", aggregateType: "Prescription", status: "v2-draft",
+    description: "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorly sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
     data: {
       properties: {
         prescriptionId: { ...ID, description: "Id of the prescription version as sent in its PrescriptionIssued (`<encounterId>` for v1, `<encounterId>:v<N>` later)." },
         encounterId: ID, clinicId: ID,
         choiceKind: { enum: ["CHOSEN", "CHANGED"], description: "CHOSEN: first choice. CHANGED: replaced an earlier choice before anything was dispensed." },
-        pharmacyRef: { type: "string", minLength: 1, description: "Opaque Kiorex id of the chosen pharmacy." },
+        pharmacyRef: { type: "string", minLength: 1, description: "Opaque Kiorly id of the chosen pharmacy." },
         pharmacyName: { type: "string", minLength: 1, maxLength: 120, description: "Business name of the chosen pharmacy." },
         chosenAt: TS,
         ...AGG,
@@ -678,12 +678,12 @@ export const EVENTS = [
   },
   {
     type: "LabOrderPlaced", producer: "kiorly-clinic", aggregateType: "LabOrder", status: "emitted",
-    description: "Kiorly Clinic handed a lab order to Kiorly Lab via Kiorex (KCV204, clinic.lab_order_handoff). A patient consent token (LAB_RESULTS record-share grant) is required. One event per order. Additive in 1.1.0; 1.6.0 adds the optional Nurse-edition fields (originEdition, prescriberName, identifiersChecked, patient, nurseCollection).",
+    description: "Kiorly Clinic handed a lab order to Kiorly Lab via Kiorly (KCV204, clinic.lab_order_handoff). A patient consent token (LAB_RESULTS record-share grant) is required. One event per order. Additive in 1.1.0; 1.6.0 adds the optional Nurse-edition fields (originEdition, prescriberName, identifiersChecked, patient, nurseCollection).",
     data: {
       properties: {
         orderId: ID, encounterId: ID, clinicId: ID, patientRef: { type: "string", minLength: 1, description: "Kiorly patient reference; never a national ID." },
         orderingClinicianId: ID, consentToken: { type: "string", minLength: 1 }, orderedAt: TS,
-        appointmentId: { ...ID, description: "Optional (1.13.0): the Clinic appointment of the visit the order was placed in (id only). Absent = Kiorex infers the visit within 7 days." },
+        appointmentId: { ...ID, description: "Optional (1.13.0): the Clinic appointment of the visit the order was placed in (id only). Absent = Kiorly infers the visit within 7 days." },
         items: { type: "array", minItems: 1, items: { type: "object", properties: { code: S, nameEn: { type: "string", minLength: 1 }, nameAr: S }, required: ["nameEn"] } },
         notes: S, preferredLabId: ID, ...AGG,
         // 1.6.0 (KNLAB01 / KLORD05, ratified optional fields): nurse-collected samples. Present only for originEdition NURSE.
@@ -691,7 +691,7 @@ export const EVENTS = [
         prescriberName: { type: "string", description: "Doctor who requested the tests (nurse transcribes a doctor's order); relayed as referringDoctor.name." },
         identifiersChecked: { type: "array", minItems: 2, items: { enum: ["fullName", "dateOfBirth", "phone", "nationalId", "externalId"] }, description: "Kinds of the >= 2 DISTINCT identifiers the nurse verified against the patient record at collection (the Lab's vocabulary, plus fullName for nurse intake). Kinds only, never values." },
         patient: {
-          type: "object", description: "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorex relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
+          type: "object", description: "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorly relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
           properties: { fullName: { type: "string", minLength: 2 }, dateOfBirth: S, sex: { enum: ["M", "F", "OTHER", "UNKNOWN"] }, phone: S, preferredLocale: { enum: ["ar", "en", "fr", "es"] } }, required: ["fullName"],
         },
         nurseCollection: {
@@ -716,7 +716,7 @@ export const EVENTS = [
   },
   {
     type: "OrderOutForDelivery", producer: "kiorly-pharmacy", aggregateType: "PharmacyOrder", status: "v2-draft",
-    description: "Pharmacy handed a READY DELIVERY order to the courier (1.8.0, additive). Sits between OrderReady and DispenseCompleted; Kiorex mirrors it as OUT_FOR_DELIVERY and notifies the patient. Only for deliveryMethod DELIVERY. Carries no address and no courier contact (no PHI).",
+    description: "Pharmacy handed a READY DELIVERY order to the courier (1.8.0, additive). Sits between OrderReady and DispenseCompleted; Kiorly mirrors it as OUT_FOR_DELIVERY and notifies the patient. Only for deliveryMethod DELIVERY. Carries no address and no courier contact (no PHI).",
     data: { properties: { orderId: ID, pharmacyId: ID, branchId: ID, outForDeliveryAt: TS, estimatedDeliveryMinutes: { type: "integer", minimum: 1, maximum: 1440, description: "Optional courier ETA in minutes from outForDeliveryAt." }, dispatchedBy: { type: "object", properties: { userId: ID }, required: ["userId"], description: "Pharmacy staff user who dispatched the order." } }, required: ["orderId", "pharmacyId", "outForDeliveryAt"] },
     example: { aggregateId: "ord_01JF3ZD000", data: { orderId: "ord_01JF3ZD000", pharmacyId: "ph_01", branchId: "br_01", outForDeliveryAt: "2027-03-05T12:10:00.000Z", estimatedDeliveryMinutes: 45, dispatchedBy: { userId: "usr_01" } } },
   },
@@ -726,9 +726,9 @@ export const EVENTS = [
     data: {
       properties: {
         orderId: ID, pharmacyId: ID, branchId: ID, dispensedAt: TS, pharmacistSignoff: { type: "object", properties: { userId: ID, signedAt: TS }, required: ["userId", "signedAt"] }, partial: { type: "boolean" },
-        // 1.8.0 (additive, optional): per-line fulfilment so Kiorex can refund the rejected/unavailable lines pro-rata (partial-fulfilment policy). Absent => Kiorex parks the order in PARTIAL_REVIEW (ops decides).
+        // 1.8.0 (additive, optional): per-line fulfilment so Kiorly can refund the rejected/unavailable lines pro-rata (partial-fulfilment policy). Absent => Kiorly parks the order in PARTIAL_REVIEW (ops decides).
         lines: { type: "array", description: "Per-line fulfilment (1.8.0). `sku` = the catalogue sku of the order line; `quantityDispensed` <= `quantityRequested`.", items: { type: "object", properties: { sku: ID, quantityRequested: { type: "integer", minimum: 1 }, quantityDispensed: { type: "integer", minimum: 0 } }, required: ["sku", "quantityRequested", "quantityDispensed"] } },
-        deliveryMade: { type: "boolean", description: "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorex refunds the delivery fee per the market policy). Absent = delivered / not applicable." },
+        deliveryMade: { type: "boolean", description: "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorly refunds the delivery fee per the market policy). Absent = delivered / not applicable." },
       },
       required: ["orderId", "pharmacyId", "dispensedAt", "pharmacistSignoff"],
     },
@@ -736,20 +736,20 @@ export const EVENTS = [
   },
   {
     type: "OrderRejected", producer: "kiorly-pharmacy", aggregateType: "PharmacyOrder", status: "v2-draft",
-    description: "Pharmacy rejected the order (KPMKT02). Kiorex refunds per policy.",
+    description: "Pharmacy rejected the order (KPMKT02). Kiorly refunds per policy.",
     data: { properties: { orderId: ID, pharmacyId: ID, rejectedAt: TS, reason: { type: "string", minLength: 1 }, reasonCode: S }, required: ["orderId", "pharmacyId", "rejectedAt", "reason"] },
     example: { aggregateId: "ord_01JF3ZD000", data: { orderId: "ord_01JF3ZD000", pharmacyId: "ph_01", rejectedAt: "2027-03-05T11:00:00.000Z", reason: "Out of stock", reasonCode: "OUT_OF_STOCK" } },
   },
   {
     type: "LabResultReleased", producer: "kiorly-lab", aggregateType: "LabReport", status: "v2-draft",
     description: "Authorized lab report released. Carries the signed report version and a secure link only, never raw result values (KLCRIT03).",
-    data: { properties: { reportId: ID, orderId: ID, labId: ID, patientRef: ID, reportVersion: { type: "integer", minimum: 1 }, signedAt: TS, secureLink: { type: "string", format: "uri" }, channels: { type: "array", items: { enum: ["PATIENT_LINK", "KIOREX_VAULT", "KIORLY_CLINIC", "PRINTED"] } }, values: false, results: false }, required: ["reportId", "orderId", "labId", "patientRef", "reportVersion", "signedAt", "secureLink"] },
-    example: { aggregateId: "rep_01JF3ZE000", data: { reportId: "rep_01JF3ZE000", orderId: "lab_ord_01", labId: "lab_01", patientRef: "sub_01JF3Z0001", reportVersion: 1, signedAt: "2027-03-05T15:00:00.000Z", secureLink: "https://lab.kiorly.com/r/abc123", channels: ["KIOREX_VAULT"] } },
+    data: { properties: { reportId: ID, orderId: ID, labId: ID, patientRef: ID, reportVersion: { type: "integer", minimum: 1 }, signedAt: TS, secureLink: { type: "string", format: "uri" }, channels: { type: "array", items: { enum: ["PATIENT_LINK", "KIORLY_VAULT", "KIORLY_CLINIC", "PRINTED"] } }, values: false, results: false }, required: ["reportId", "orderId", "labId", "patientRef", "reportVersion", "signedAt", "secureLink"] },
+    example: { aggregateId: "rep_01JF3ZE000", data: { reportId: "rep_01JF3ZE000", orderId: "lab_ord_01", labId: "lab_01", patientRef: "sub_01JF3Z0001", reportVersion: 1, signedAt: "2027-03-05T15:00:00.000Z", secureLink: "https://lab.kiorly.com/r/abc123", channels: ["KIORLY_VAULT"] } },
   },
   // ---- Laboratory programme 1.17.0 (additive): report revocation, electronic lab orders, structured results to the patient wallet ----
   {
     type: "LabReportRevoked", producer: "kiorly-lab", aggregateType: "LabReport", status: "v2-draft",
-    description: "The laboratory revoked a signed report version (1.17.0, additive; ADR-064). Consumers (Kiorex vault, Kiorly Clinic imports, the shared verification portal) must stop presenting that version as valid and show it as withdrawn. Ids and a closed reason code only: the free-text reason stays in the laboratory. The version is not deleted; a corrected report arrives through LabReportCorrected / LabResultReleased.",
+    description: "The laboratory revoked a signed report version (1.17.0, additive; ADR-064). Consumers (Kiorly vault, Kiorly Clinic imports, the shared verification portal) must stop presenting that version as valid and show it as withdrawn. Ids and a closed reason code only: the free-text reason stays in the laboratory. The version is not deleted; a corrected report arrives through LabReportCorrected / LabResultReleased.",
     data: {
       properties: {
         reportId: ID, orderId: ID, labId: ID,
@@ -765,11 +765,11 @@ export const EVENTS = [
   },
   {
     type: "LabOrderIssued", producer: "kiorly-clinic", aggregateType: "LabOrderDocument", status: "v2-draft",
-    description: "A verified practitioner issued an electronic laboratory order (1.17.0, additive; Laboratory programme L-P1-1). Mirrors PrescriptionIssued: an immutable, hashed snapshot per version. Producers: Kiorly Clinic, Kiorex telemedicine, an external doctor through the intake API. Patient self-booking is NOT an order: it never carries this event. Needs a patient consent token. Nothing here authorises an additional chargeable test; reflex testing needs its own authorisation.",
+    description: "A verified practitioner issued an electronic laboratory order (1.17.0, additive; Laboratory programme L-P1-1). Mirrors PrescriptionIssued: an immutable, hashed snapshot per version. Producers: Kiorly Clinic, Kiorly telemedicine, an external doctor through the intake API. Patient self-booking is NOT an order: it never carries this event. Needs a patient consent token. Nothing here authorises an additional chargeable test; reflex testing needs its own authorisation.",
     data: {
       properties: {
         labOrderId: { ...ID, description: "Id of this version of the order: the order id for version 1, `<orderId>:v<N>` later. Same convention as PrescriptionIssued." },
-        issuerKind: { enum: ["KIORLY_CLINIC", "KIOREX_TELEMEDICINE", "EXTERNAL_DOCTOR"] },
+        issuerKind: { enum: ["KIORLY_CLINIC", "KIORLY_TELEMEDICINE", "EXTERNAL_DOCTOR"] },
         encounterId: ID, clinicId: ID,
         patientRef: { type: "string", minLength: 1, description: "Opaque patient reference, never a national ID." },
         version: { type: "integer", minimum: 1 },
@@ -821,13 +821,13 @@ export const EVENTS = [
   },
   {
     type: "LabStructuredResultsShared", producer: "kiorly-lab", aggregateType: "LabReport", status: "v2-draft",
-    description: "Structured results of a released report version for the patient's Kiorex Diagnostic Wallet (1.17.0, additive; L-P1-2). Unlike LabResultReleased this carries result values, so it is sent only to a consenting vault (consentToken, channel KIOREX_VAULT). Original value, original unit, original reference interval, performing laboratory and method are preserved; a consumer may add a normalised unit but must not replace the original. Comparability across reports is the consumer's decision and requires the same method and unit family.",
+    description: "Structured results of a released report version for the patient's Kiorly Diagnostic Wallet (1.17.0, additive; L-P1-2). Unlike LabResultReleased this carries result values, so it is sent only to a consenting vault (consentToken, channel KIORLY_VAULT). Original value, original unit, original reference interval, performing laboratory and method are preserved; a consumer may add a normalised unit but must not replace the original. Comparability across reports is the consumer's decision and requires the same method and unit family.",
     data: {
       properties: {
         reportId: ID, orderId: ID, reportVersion: { type: "integer", minimum: 1 },
         patientRef: { type: "string", minLength: 1 },
         consentToken: { type: "string", minLength: 1 },
-        consentEvidence: { type: "object", description: "1.18.0 (additive). Evidence the patient's release consent was captured by the lab before this event was sent. The Lab sends LabStructuredResultsShared only with it; a consumer may refuse an event without it. No free text, no identity data.", properties: { capturedAt: TS, channel: { enum: ["PRINTED", "PATIENT_LINK_OTP", "KIORLY_CLINIC_IMPORT", "KIORLY_NURSE_IMPORT", "KIOREX_VAULT"] }, scope: { type: "array", description: "1.34.0 (additive): KIORLY_CLINIC_IMPORT and KIORLY_NURSE_IMPORT for a copy sent directly to the ordering Kiorly Clinic or Nurse under that release consent (ADR-080 amendment, G-XP-05). A consumer accepts only the scope that names itself.", items: { enum: ["KIOREX_VAULT", "KIORLY_CLINIC_IMPORT", "KIORLY_NURSE_IMPORT"] }, minItems: 1 }, expiresAt: TS, revoked: { type: "boolean" } }, required: ["capturedAt", "channel", "scope"] },
+        consentEvidence: { type: "object", description: "1.18.0 (additive). Evidence the patient's release consent was captured by the lab before this event was sent. The Lab sends LabStructuredResultsShared only with it; a consumer may refuse an event without it. No free text, no identity data.", properties: { capturedAt: TS, channel: { enum: ["PRINTED", "PATIENT_LINK_OTP", "KIORLY_CLINIC_IMPORT", "KIORLY_NURSE_IMPORT", "KIORLY_VAULT"] }, scope: { type: "array", description: "1.34.0 (additive): KIORLY_CLINIC_IMPORT and KIORLY_NURSE_IMPORT for a copy sent directly to the ordering Kiorly Clinic or Nurse under that release consent (ADR-080 amendment, G-XP-05). A consumer accepts only the scope that names itself.", items: { enum: ["KIORLY_VAULT", "KIORLY_CLINIC_IMPORT", "KIORLY_NURSE_IMPORT"] }, minItems: 1 }, expiresAt: TS, revoked: { type: "boolean" } }, required: ["capturedAt", "channel", "scope"] },
         verifyRef: { type: "string", pattern: "^[A-Za-z0-9_-]{24}$", description: "Opaque ADR-064 reference so the wallet can show the live verification status." },
         performingLab: { type: "object", properties: { labId: ID, name: { type: "string", maxLength: 200 }, branch: { type: "string", maxLength: 200 } }, required: ["labId", "name"] },
         collectedAt: TS, releasedAt: TS,
@@ -842,20 +842,20 @@ export const EVENTS = [
       },
       required: ["reportId", "orderId", "reportVersion", "patientRef", "consentToken", "performingLab", "items"],
     },
-    example: { aggregateId: "rep_01JF3ZE000", data: { reportId: "rep_01JF3ZE000", orderId: "lab_ord_01", reportVersion: 1, patientRef: "sub_01JF3Z0001", consentToken: "ct_01JF3ZC111", verifyRef: "AbCdEfGhIjKlMnOpQrStUvWx", consentEvidence: { capturedAt: "2027-03-04T08:05:00.000Z", channel: "PATIENT_LINK_OTP", scope: ["KIOREX_VAULT"] }, performingLab: { labId: "lab_01", name: "Synthetic Cairo Lab" }, collectedAt: "2027-03-04T08:00:00.000Z", releasedAt: "2027-03-04T14:00:00.000Z", items: [{ testCode: "GLU", loincNum: "2345-7", analyteName: "Glucose", valueType: "NUMERIC", value: 90, unit: "mg/dL", ucumUnit: "mg/dL", refLow: 70, refHigh: 99, flag: "NORMAL", method: "Hexokinase" }] } },
+    example: { aggregateId: "rep_01JF3ZE000", data: { reportId: "rep_01JF3ZE000", orderId: "lab_ord_01", reportVersion: 1, patientRef: "sub_01JF3Z0001", consentToken: "ct_01JF3ZC111", verifyRef: "AbCdEfGhIjKlMnOpQrStUvWx", consentEvidence: { capturedAt: "2027-03-04T08:05:00.000Z", channel: "PATIENT_LINK_OTP", scope: ["KIORLY_VAULT"] }, performingLab: { labId: "lab_01", name: "Synthetic Cairo Lab" }, collectedAt: "2027-03-04T08:00:00.000Z", releasedAt: "2027-03-04T14:00:00.000Z", items: [{ testCode: "GLU", loincNum: "2345-7", analyteName: "Glucose", valueType: "NUMERIC", value: 90, unit: "mg/dL", ucumUnit: "mg/dL", refLow: 70, refHigh: 99, flag: "NORMAL", method: "Hexokinase" }] } },
   },
   // ---- Kiorly Lab local drafts (NH-LB-025; mirror kiorly-lab apps/api outbox emitters; additive in 1.3.0) ----
   {
     type: "LabOrderCreated", producer: "kiorly-lab", aggregateType: "LabOrder", status: "v2-draft",
-    description: "Kiorly Lab created an order that came from Kiorex (KIOREX_BOOKING) or Kiorly Clinic (KIORLY_CLINIC). Not emitted for walk-in or referring-doctor orders. Draft (NH-LB-025).",
+    description: "Kiorly Lab created an order that came from Kiorly (KIORLY_BOOKING) or Kiorly Clinic (KIORLY_CLINIC). Not emitted for walk-in or referring-doctor orders. Draft (NH-LB-025).",
     data: { properties: { orderId: ID, orderNumber: ID, source: LAB_SOURCE, originEdition: LAB_ORIGIN_EDITION, sourceRef: { type: ["string", "null"], description: "Caller's idempotency reference from POST /integration/v1/orders." }, labId: ID }, required: ["orderId", "orderNumber", "source", "labId"] },
-    example: { aggregateId: "lord_01JF3ZF000", data: { orderId: "lord_01JF3ZF000", orderNumber: "LAB-2027-000123", source: "KIOREX_BOOKING", sourceRef: "bk_01JF3ZG000", labId: "lab_01JF3Z8AAA" } },
+    example: { aggregateId: "lord_01JF3ZF000", data: { orderId: "lord_01JF3ZF000", orderNumber: "LAB-2027-000123", source: "KIORLY_BOOKING", sourceRef: "bk_01JF3ZG000", labId: "lab_01JF3Z8AAA" } },
   },
   {
     type: "LabOrderStatusChanged", producer: "kiorly-lab", aggregateType: "LabOrder", status: "v2-draft",
-    description: "Derived order status moved (only for KIOREX_BOOKING / KIORLY_CLINIC orders). Event id is deterministic per (order, nextStatus). Draft (NH-LB-025).",
+    description: "Derived order status moved (only for KIORLY_BOOKING / KIORLY_CLINIC orders). Event id is deterministic per (order, nextStatus). Draft (NH-LB-025).",
     data: { properties: { orderId: ID, orderNumber: ID, source: LAB_SOURCE, originEdition: LAB_ORIGIN_EDITION, sourceRef: { type: ["string", "null"] }, labOrderId: { type: "string", minLength: 1, description: "1.18.0 (additive, optional). The id of the electronic laboratory order (LabOrderIssued.labOrderId) this lab order belongs to; present only for orders created from one. A consumer that issued the order (the Clinic) matches on it, whatever `sourceRef` is." }, previousStatus: LAB_ORDER_STATUS, nextStatus: LAB_ORDER_STATUS }, required: ["orderId", "orderNumber", "source", "previousStatus", "nextStatus"] },
-    example: { aggregateId: "lord_01JF3ZF000", data: { orderId: "lord_01JF3ZF000", orderNumber: "LAB-2027-000123", source: "KIOREX_BOOKING", sourceRef: "bk_01JF3ZG000", previousStatus: "AWAITING_COLLECTION", nextStatus: "COLLECTED" } },
+    example: { aggregateId: "lord_01JF3ZF000", data: { orderId: "lord_01JF3ZF000", orderNumber: "LAB-2027-000123", source: "KIORLY_BOOKING", sourceRef: "bk_01JF3ZG000", previousStatus: "AWAITING_COLLECTION", nextStatus: "COLLECTED" } },
   },
   {
     type: "LabCriticalEscalated", producer: "kiorly-lab", aggregateType: "CriticalAlert", status: "v2-draft",
@@ -865,13 +865,13 @@ export const EVENTS = [
   },
   {
     type: "LabCriticalAcknowledged", producer: "kiorly-clinic", aggregateType: "CriticalAlert", status: "v2-draft",
-    description: "A doctor acknowledged a critical laboratory result (1.18.0, additive; closes the Lab critical-result loop for ordering clinics). Ids, who, when and channel only, never result values. The Lab stops escalation of the alert when it receives this from the ordering clinic; if the alert cannot be matched the Lab keeps escalating (fail safe). Relay to the Lab may go through Kiorex.",
-    data: { properties: { alertId: ID, orderId: { type: ["string", "null"], description: "Lab order id when known." }, labOrderId: { type: ["string", "null"], description: "Clinic electronic order id (the sourceRef the Lab holds)." }, reportId: { type: ["string", "null"] }, clinicId: ID, acknowledgedBy: { type: "object", properties: { id: ID, role: { enum: ["DOCTOR", "NURSE", "OTHER"] } }, required: ["id"] }, acknowledgedAt: TS, channel: { enum: ["CLINIC_UI", "PHONE", "KIOREX_APP", "OTHER"] }, values: false, results: false }, required: ["alertId", "clinicId", "acknowledgedBy", "acknowledgedAt", "channel"] },
+    description: "A doctor acknowledged a critical laboratory result (1.18.0, additive; closes the Lab critical-result loop for ordering clinics). Ids, who, when and channel only, never result values. The Lab stops escalation of the alert when it receives this from the ordering clinic; if the alert cannot be matched the Lab keeps escalating (fail safe). Relay to the Lab may go through Kiorly.",
+    data: { properties: { alertId: ID, orderId: { type: ["string", "null"], description: "Lab order id when known." }, labOrderId: { type: ["string", "null"], description: "Clinic electronic order id (the sourceRef the Lab holds)." }, reportId: { type: ["string", "null"] }, clinicId: ID, acknowledgedBy: { type: "object", properties: { id: ID, role: { enum: ["DOCTOR", "NURSE", "OTHER"] } }, required: ["id"] }, acknowledgedAt: TS, channel: { enum: ["CLINIC_UI", "PHONE", "KIORLY_APP", "OTHER"] }, values: false, results: false }, required: ["alertId", "clinicId", "acknowledgedBy", "acknowledgedAt", "channel"] },
     example: { aggregateId: "calert_01JF3ZH000", data: { alertId: "calert_01JF3ZH000", orderId: "lord_01JF3ZF000", labOrderId: "lo_01JF3ZK000", reportId: "rep_01JF3ZE000", clinicId: "clinic_01JF3Z7ZZZ", acknowledgedBy: { id: "usr_01JF3Z8AAA", role: "DOCTOR" }, acknowledgedAt: "2027-03-04T14:20:00.000Z", channel: "CLINIC_UI" } },
   },
   {
-    type: "LabResultDeliveryHeld", producer: "kiorex", aggregateType: "LabResultDelivery", status: "v2-draft",
-    description: "Kiorex held a lab result instead of placing it in a patient's account (1.42.0, additive; G-P1-07 Lab merges). Sent to the laboratory that released it, so its own merge review can act. Reason ACCOUNT_MISMATCH: the order belongs to one Kiorex account but the result names another (for example after the laboratory merged two patients). Nothing was stored for either account. Ids and closed codes only: never a patient reference, a value or a person.",
+    type: "LabResultDeliveryHeld", producer: "kiorly", aggregateType: "LabResultDelivery", status: "v2-draft",
+    description: "Kiorly held a lab result instead of placing it in a patient's account (1.42.0, additive; G-P1-07 Lab merges). Sent to the laboratory that released it, so its own merge review can act. Reason ACCOUNT_MISMATCH: the order belongs to one Kiorly account but the result names another (for example after the laboratory merged two patients). Nothing was stored for either account. Ids and closed codes only: never a patient reference, a value or a person.",
     data: {
       properties: {
         holdId: ID, labId: ID, orderId: ID, reportId: ID,
@@ -886,8 +886,8 @@ export const EVENTS = [
     example: { aggregateId: "lrh_01JF7A0000", data: { holdId: "lrh_01JF7A0000", labId: "lab_01", orderId: "lab_ord_01", reportId: "rep_01JF3ZE000", reportVersion: 1, reasonCode: "ACCOUNT_MISMATCH", mergeId: "mrg_pat_01", heldAt: "2027-03-06T08:00:00.000Z" } },
   },
   {
-    type: "LabResultDeliveryResolved", producer: "kiorex", aggregateType: "LabResultDelivery", status: "v2-draft",
-    description: "Kiorex operations decided a held lab result (1.42.0, additive): DELIVERED_TO_ORDER_ACCOUNT (placed in the account that placed the order) or REJECTED (not placed in any account; the laboratory corrects and releases again). Sent to the laboratory. Ids and closed codes only.",
+    type: "LabResultDeliveryResolved", producer: "kiorly", aggregateType: "LabResultDelivery", status: "v2-draft",
+    description: "Kiorly operations decided a held lab result (1.42.0, additive): DELIVERED_TO_ORDER_ACCOUNT (placed in the account that placed the order) or REJECTED (not placed in any account; the laboratory corrects and releases again). Sent to the laboratory. Ids and closed codes only.",
     data: {
       properties: {
         holdId: ID, labId: ID, orderId: ID, reportId: ID,
@@ -908,31 +908,31 @@ export const EVENTS = [
   },
   {
     type: "LabInvoiceIssued", producer: "kiorly-lab", aggregateType: "Invoice", status: "v2-draft",
-    description: "Lab invoice issued for a KIOREX_BOOKING order. Total is a decimal in major units of `currency`, VAT is a configurable line on the lab's own invoice (no tax-authority reporting).",
+    description: "Lab invoice issued for a KIORLY_BOOKING order. Total is a decimal in major units of `currency`, VAT is a configurable line on the lab's own invoice (no tax-authority reporting).",
     data: { properties: { invoiceId: ID, orderId: ID, sourceRef: { type: ["string", "null"] }, currency: { type: "string", minLength: 3, maxLength: 3 }, total: { type: "number", minimum: 0 } }, required: ["invoiceId", "orderId", "currency", "total"] },
     example: { aggregateId: "inv_01JF3ZJ000", data: { invoiceId: "inv_01JF3ZJ000", orderId: "lord_01JF3ZF000", sourceRef: "bk_01JF3ZG000", currency: "EGP", total: 450 } },
   },
   {
     type: "LabPaymentRecorded", producer: "kiorly-lab", aggregateType: "Payment", status: "v2-draft",
-    description: "A payment was recorded at the lab against a KIOREX_BOOKING order invoice (cash or card). Amount is a decimal in major units. Lab-side ledger only; never commingled with Kiorex Pay.",
+    description: "A payment was recorded at the lab against a KIORLY_BOOKING order invoice (cash or card). Amount is a decimal in major units. Lab-side ledger only; never commingled with Kiorly Pay.",
     data: { properties: { paymentId: ID, invoiceId: ID, sourceRef: { type: ["string", "null"] }, method: { enum: ["CASH", "CARD"] }, amount: { type: "number", exclusiveMinimum: 0 }, currency: { type: "string", minLength: 3, maxLength: 3 } }, required: ["paymentId", "invoiceId", "method", "amount", "currency"] },
     example: { aggregateId: "pay_01JF3ZK000", data: { paymentId: "pay_01JF3ZK000", invoiceId: "inv_01JF3ZJ000", sourceRef: "bk_01JF3ZG000", method: "CASH", amount: 450, currency: "EGP" } },
   },
-  // ---- Identity (Kiorex Account, KX-04 KA05/KA07) ----
+  // ---- Identity (Kiorly Account, KX-04 KA05/KA07) ----
   {
-    type: "subject.deleted", producer: "kiorex-account", aggregateType: "Subject", status: "v2-draft",
+    type: "subject.deleted", producer: "kiorly-account", aggregateType: "Subject", status: "v2-draft",
     description: "Subject account deleted (KA07). Products must delete or anonymise non-legally-required data; legal records are retained.",
     data: { properties: { sub: ID, deletedAt: TS, requestedBy: { enum: ["subject", "operator", "guardian"] }, retainLegalRecords: { type: "boolean" } }, required: ["sub", "deletedAt"] },
     example: { aggregateId: "sub_01JF3Z0001", data: { sub: "sub_01JF3Z0001", deletedAt: "2027-04-01T08:00:00.000Z", requestedBy: "subject" } },
   },
   {
-    type: "session.revoked", producer: "kiorex-account", aggregateType: "Session", status: "v2-draft",
+    type: "session.revoked", producer: "kiorly-account", aggregateType: "Session", status: "v2-draft",
     description: "Back-channel logout (KA05): revoke the product sessions bound to this sub and/or sid.",
     data: { properties: { sub: ID, sid: ID, revokedAt: TS, reason: { enum: ["logout", "remote_revoke", "reuse_detected", "password_or_credential_change", "admin"] } }, required: ["sub", "revokedAt"]},
     example: { aggregateId: "sid_01JF3ZF000", data: { sub: "sub_01JF3Z0001", sid: "sid_01JF3ZF000", revokedAt: "2027-04-01T08:00:00.000Z", reason: "remote_revoke" } },
   },
   {
-    type: "guardian.link.changed", producer: "kiorex-account", aggregateType: "GuardianLink", status: "v2-draft",
+    type: "guardian.link.changed", producer: "kiorly-account", aggregateType: "GuardianLink", status: "v2-draft",
     description: "A guardian <-> dependant link was created, activated (co-guardian accepted), revoked or expired at the age of majority (KA06). Identifiers and relationship facts only; no clinical data (ADR-013). Additive in 1.2.0.",
     data: {
       properties: {
@@ -949,7 +949,7 @@ export const EVENTS = [
     example: { aggregateId: "gl_01JF3ZG000", data: { linkId: "gl_01JF3ZG000", guardianSub: "sub_01JF3Z0001", dependantSub: "sub_01JF3Z0002", change: "created", relationship: "parent", evidenceType: "self_declared", expiresAt: "2044-05-01T00:00:00.000Z", effectiveAt: "2026-11-19T08:00:00.000Z" } },
   },
   {
-    type: "membership.changed", producer: "kiorex-account", aggregateType: "Membership", status: "v2-draft",
+    type: "membership.changed", producer: "kiorly-account", aggregateType: "Membership", status: "v2-draft",
     description: "An organisation membership hint was added, changed or removed (KA09). Hint only: the product decides permissions. No clinical data. Additive in 1.2.0.",
     data: {
       properties: {
@@ -961,7 +961,7 @@ export const EVENTS = [
     example: { aggregateId: "org_01JF3ZH000:sub_01JF3Z0001", data: { orgId: "org_01JF3ZH000", sub: "sub_01JF3Z0001", roleHint: "doctor", change: "added", at: "2026-11-19T08:00:00.000Z" } },
   },
   {
-    type: "account.merged", producer: "kiorex-account", aggregateType: "Account", status: "v2-draft",
+    type: "account.merged", producer: "kiorly-account", aggregateType: "Account", status: "v2-draft",
     description: "Two Passports were merged after operator review, or a merge was reversed (KA08). Products merge or split their OWN patient links separately and with review; this event never implies a clinical merge. Additive in 1.2.0.",
     data: {
       properties: {
@@ -973,18 +973,18 @@ export const EVENTS = [
   },
   // ---- Feature-flag control plane ----
   {
-    type: "flag.changed", producer: "kiorex-control-plane", aggregateType: "Flag", status: "v2-draft",
-    description: "A flag changed in the control plane. Products refresh their snapshot immediately (delivered to POST /api/v1/feature-flags/kiorex/changed, HMAC).",
+    type: "flag.changed", producer: "kiorly-control-plane", aggregateType: "Flag", status: "v2-draft",
+    description: "A flag changed in the control plane. Products refresh their snapshot immediately (delivered to POST /api/v1/feature-flags/kiorly/changed, HMAC).",
     data: {
       properties: {
-        product: { enum: ["kiorly-clinic", "kiorex", "kiorex-account", "kiorly-pharmacy", "kiorly-lab"] },
+        product: { enum: ["kiorly-clinic", "kiorly", "kiorly-account", "kiorly-pharmacy", "kiorly-lab"] },
         key: ID, scope: { enum: ["global", "market", "org"] }, scopeId: { type: ["string", "null"], description: "Market code or org id; null for global." },
         previousValue: { enum: ["ON", "OFF", "INHERIT"] }, newValue: { enum: ["ON", "OFF", "INHERIT"] },
         snapshotVersion: { type: "integer", minimum: 0 }, changedAt: TS, reason: S, actor: S, expiresAt: { ...TS, description: "Optional auto-revert time for an OFF." },
       },
       required: ["product", "key", "scope", "newValue", "snapshotVersion", "changedAt"],
     },
-    example: { aggregateId: "kiorex.marketplace", data: { product: "kiorly-clinic", key: "kiorex.marketplace", scope: "market", scopeId: "EG", previousValue: "INHERIT", newValue: "OFF", snapshotVersion: 42, changedAt: "2027-05-01T09:00:00.000Z", reason: "PSP incident", actor: "ops@kiorex.com" } },
+    example: { aggregateId: "kiorly.marketplace", data: { product: "kiorly-clinic", key: "kiorly.marketplace", scope: "market", scopeId: "EG", previousValue: "INHERIT", newValue: "OFF", snapshotVersion: 42, changedAt: "2027-05-01T09:00:00.000Z", reason: "PSP incident", actor: "ops@kiorly.com" } },
   },
 
   // ---- Rev 2.3 home visits, safety, care plans, cross-tenant sharing (KX-09 §04 v2.3, KX-05 §08, KX-23; additive in 1.5.0) ----
@@ -994,7 +994,7 @@ export const EVENTS = [
     data: {
       properties: {
         appointmentId: ID, clinicId: ID,
-        externalReference: { ...NSTR, description: "Kiorex booking reference (kx_bk_...) for marketplace bookings." },
+        externalReference: { ...NSTR, description: "Kiorly booking reference (kx_bk_...) for marketplace bookings." },
         serviceLocation: { const: "HOME" },
         assignee: {
           type: "object",
@@ -1020,7 +1020,7 @@ export const EVENTS = [
     data: {
       properties: {
         appointmentId: ID, clinicId: ID,
-        externalReference: { ...NSTR, description: "Kiorex booking reference (kx_bk_...) for marketplace bookings." },
+        externalReference: { ...NSTR, description: "Kiorly booking reference (kx_bk_...) for marketplace bookings." },
         serviceLocation: { const: "HOME" },
         enRouteAt: TS,
         etaMinutes: { type: "integer", minimum: 0, maximum: 480, description: "Optional coarse ETA in minutes from enRouteAt." },
@@ -1032,11 +1032,11 @@ export const EVENTS = [
   },
   {
     type: "HOME_VISIT_ABORTED_UNSAFE", producer: "kiorly-clinic", aggregateType: "Appointment", status: "v2-draft", group: "rev23",
-    description: "The clinician used 'Leave visit - unsafe' (BR61). Goes to Kiorex ops. It is never a no-show and never forfeits the deposit without human review: noShow is const false and depositAction is const HOLD_FOR_REVIEW (KX-09 §09 hold-for-review ledger state). Reason is a category only (no free text), location at district level only.",
+    description: "The clinician used 'Leave visit - unsafe' (BR61). Goes to Kiorly ops. It is never a no-show and never forfeits the deposit without human review: noShow is const false and depositAction is const HOLD_FOR_REVIEW (KX-09 §09 hold-for-review ledger state). Reason is a category only (no free text), location at district level only.",
     data: {
       properties: {
         appointmentId: ID, clinicId: ID,
-        externalReference: { ...NSTR, description: "Kiorex booking reference (kx_bk_...) for marketplace bookings." },
+        externalReference: { ...NSTR, description: "Kiorly booking reference (kx_bk_...) for marketplace bookings." },
         serviceLocation: { const: "HOME" },
         abortedAt: TS,
         reasonCategory: { enum: ["THREAT_OR_VIOLENCE", "UNSAFE_ENVIRONMENT", "PATIENT_IMPAIRED_OR_AGGRESSIVE", "OTHER"], description: "Assumption: narrowest category set; no free text (may contain PHI/address)." },
@@ -1052,15 +1052,15 @@ export const EVENTS = [
   },
   {
     type: "SAFETY_ALERT_RAISED", producer: "kiorly-clinic", aggregateType: "SafetyAlert", status: "v2-draft", group: "rev23",
-    description: "A home-visit safety alert (safety-timer expiry, SOS or unsafe abort; never a flag, ADR-025). Delivered to the organization's safety contact and, for Kiorex bookings, Kiorex ops within 60 s; the producer raises an on-call alarm if undelivered, and escalates to Kiorex ops on-call / org owner after 10 min without acknowledgement (KX-09 §08). No address, coordinates, phone or free text.",
+    description: "A home-visit safety alert (safety-timer expiry, SOS or unsafe abort; never a flag, ADR-025). Delivered to the organization's safety contact and, for Kiorly bookings, Kiorly ops within 60 s; the producer raises an on-call alarm if undelivered, and escalates to Kiorly ops on-call / org owner after 10 min without acknowledgement (KX-09 §08). No address, coordinates, phone or free text.",
     data: {
       properties: {
         alertId: ID, clinicId: ID,
         appointmentId: ID,
-        externalReference: { ...NSTR, description: "Kiorex booking reference (kx_bk_...) when the visit came from Kiorex." },
+        externalReference: { ...NSTR, description: "Kiorly booking reference (kx_bk_...) when the visit came from Kiorly." },
         kind: { enum: ["TIMER_EXPIRED", "SOS", "UNSAFE_ABORT"] },
         raisedAt: TS,
-        deliverTo: { type: "array", minItems: 1, uniqueItems: true, items: { enum: ["ORG_SAFETY_CONTACT", "KIOREX_OPS"] } },
+        deliverTo: { type: "array", minItems: 1, uniqueItems: true, items: { enum: ["ORG_SAFETY_CONTACT", "KIORLY_OPS"] } },
         deliverWithinSeconds: { const: 60 },
         district: { type: "string", description: "District code only." },
         message: false,
@@ -1068,7 +1068,7 @@ export const EVENTS = [
       },
       required: ["alertId", "clinicId", "kind", "raisedAt", "deliverTo", "deliverWithinSeconds"],
     },
-    example: { aggregateId: "alert_01JF3ZS001", data: { alertId: "alert_01JF3ZS001", clinicId: "clinic_01JF3Z7ZZZ", appointmentId: "apt_01JF3ZH001", externalReference: "kx_bk_01JF3ZH000", kind: "SOS", raisedAt: "2027-03-05T09:58:00.000Z", deliverTo: ["ORG_SAFETY_CONTACT", "KIOREX_OPS"], deliverWithinSeconds: 60, district: "nasr-city", aggregateType: "SafetyAlert", aggregateId: "alert_01JF3ZS001" } },
+    example: { aggregateId: "alert_01JF3ZS001", data: { alertId: "alert_01JF3ZS001", clinicId: "clinic_01JF3Z7ZZZ", appointmentId: "apt_01JF3ZH001", externalReference: "kx_bk_01JF3ZH000", kind: "SOS", raisedAt: "2027-03-05T09:58:00.000Z", deliverTo: ["ORG_SAFETY_CONTACT", "KIORLY_OPS"], deliverWithinSeconds: 60, district: "nasr-city", aggregateType: "SafetyAlert", aggregateId: "alert_01JF3ZS001" } },
   },
   {
     type: "CARE_PLAN_CONFIRMED", producer: "kiorly-clinic", aggregateType: "CarePlan", status: "v2-draft", group: "rev23",
@@ -1076,7 +1076,7 @@ export const EVENTS = [
     data: {
       properties: {
         carePlanId: ID, clinicId: ID,
-        requestRef: { ...NSTR, description: "requestRef of the Kiorex care-plan request, when it originated there." },
+        requestRef: { ...NSTR, description: "requestRef of the Kiorly care-plan request, when it originated there." },
         edition: { const: "NURSE" },
         confirmedAt: TS,
         visits: {
@@ -1091,17 +1091,17 @@ export const EVENTS = [
   },
   {
     type: "CARE_PLAN_SUGGESTED", producer: "kiorly-clinic", aggregateType: "Encounter", status: "v2-draft", group: "growth",
-    description: "Optional (1.13.0): the treating clinician of a signed visit suggested follow-up care at home (a Nurse care plan). A prompt only: it carries ids and a time, never the reason, the diagnosis or any note, and it is sent only when the patient's VISIT_SUMMARY record-share consent is active. Kiorex may show the patient a card; the patient decides. Absent = Kiorex follows any attended visit of the last 30 days.",
+    description: "Optional (1.13.0): the treating clinician of a signed visit suggested follow-up care at home (a Nurse care plan). A prompt only: it carries ids and a time, never the reason, the diagnosis or any note, and it is sent only when the patient's VISIT_SUMMARY record-share consent is active. Kiorly may show the patient a card; the patient decides. Absent = Kiorly follows any attended visit of the last 30 days.",
     data: { properties: { patientId: ID, encounterId: ID, clinicId: ID, appointmentId: ID, suggestedAt: TS, ...AGG }, required: ["patientId", "encounterId", "clinicId", "suggestedAt"] },
     example: { aggregateId: "enc_01JF3ZB000", data: { patientId: "pat_01JF3Z0000", encounterId: "enc_01JF3ZB000", clinicId: "clinic_01JF3Z7ZZZ", appointmentId: "apt_01JF3ZH001", suggestedAt: "2027-03-05T11:20:00.000Z", aggregateType: "Encounter", aggregateId: "enc_01JF3ZB000" } },
   },
   {
     type: "CARE_PLAN_ENDED", producer: "kiorly-clinic", aggregateType: "CarePlan", status: "v2-draft", group: "rev23",
-    description: "DRAFT (phase P3, Nurse edition): a confirmed care plan ended. Follow-up visits of a care plan are never charged a Kiorex fee (KX-23). IDs and counts only.",
+    description: "DRAFT (phase P3, Nurse edition): a confirmed care plan ended. Follow-up visits of a care plan are never charged a Kiorly fee (KX-23). IDs and counts only.",
     data: {
       properties: {
         carePlanId: ID, clinicId: ID,
-        requestRef: { ...NSTR, description: "requestRef of the Kiorex care-plan request, when it originated there." },
+        requestRef: { ...NSTR, description: "requestRef of the Kiorly care-plan request, when it originated there." },
         endedAt: TS,
         reason: { enum: ["COMPLETED", "CANCELLED_BY_PATIENT", "CANCELLED_BY_PROVIDER", "EXPIRED"], description: "Assumption: narrowest set; no clinical reason." },
         visitsCompleted: { type: "integer", minimum: 0 },
@@ -1114,13 +1114,13 @@ export const EVENTS = [
   },
   {
     type: "ReferralIssued", producer: "kiorly-clinic", aggregateType: "Referral", status: "v2-draft", group: "rev23",
-    description: "A clinic issued a referral to a clinic of another tenant (e.g. physiotherapy, PT04) through Kiorex. A patient consent token is required (KX-09 §04). Carries a secure link and ids only; the referral content is fetched by the receiver with the consent token, never embedded here.",
+    description: "A clinic issued a referral to a clinic of another tenant (e.g. physiotherapy, PT04) through Kiorly. A patient consent token is required (KX-09 §04). Carries a secure link and ids only; the referral content is fetched by the receiver with the consent token, never embedded here.",
     data: {
       properties: {
         referralId: ID, fromClinicId: ID,
-        toClinicId: { type: "string", minLength: 1, description: "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorex." },
+        toClinicId: { type: "string", minLength: 1, description: "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorly." },
         toProfession: PROFESSION,
-        patientRef: { type: "string", minLength: 1, description: "Kiorex subject or Kiorly patient reference; never a national ID." },
+        patientRef: { type: "string", minLength: 1, description: "Kiorly subject or Kiorly patient reference; never a national ID." },
         referrerId: ID,
         consentToken: { type: "string", minLength: 1, description: "Opaque token derived from the patient's active record-share grant (rsc_...)." },
         issuedAt: TS,
@@ -1135,12 +1135,12 @@ export const EVENTS = [
   },
   {
     type: "MedicationOrderShared", producer: "kiorly-clinic", aggregateType: "DoctorOrder", status: "v2-draft", group: "rev23",
-    description: "A doctor's signed medication order was shared with a Nurse-edition tenant through Kiorex consent (a nurse may only administer against a doctor's order, BR57; MAR checks are never a flag). Carries the signed order version, expiry and a secure link only: medicine lines, doses and clinical text are never embedded.",
+    description: "A doctor's signed medication order was shared with a Nurse-edition tenant through Kiorly consent (a nurse may only administer against a doctor's order, BR57; MAR checks are never a flag). Carries the signed order version, expiry and a secure link only: medicine lines, doses and clinical text are never embedded.",
     data: {
       properties: {
         orderId: ID, fromClinicId: ID,
         toClinicId: { type: "string", minLength: 1, description: "Receiving Nurse-edition tenant (organization of one for a solo nurse)." },
-        patientRef: { type: "string", minLength: 1, description: "Kiorex subject or Kiorly patient reference; never a national ID." },
+        patientRef: { type: "string", minLength: 1, description: "Kiorly subject or Kiorly patient reference; never a national ID." },
         prescriberId: ID,
         orderVersion: { type: "integer", minimum: 1 },
         signedAt: TS,
@@ -1166,14 +1166,14 @@ export const EVENTS = [
         adjustedAmount: { type: "string", pattern: "^-?\\d+(\\.\\d{1,2})?$", description: "Decimal string, 2 dp; 0.00 when waived." },
         currency: { type: "string", minLength: 3, maxLength: 3 },
         reason: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,63}$", description: "Machine reason, e.g. PROVIDER_LED_EVIDENCE, GOODWILL_WAIVER, POLICY_CORRECTION." },
-        feeBasisMinor: { type: "integer", minimum: 0, description: "Fee the Kiorex fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)." }, sponsoredDiscountMinor: { type: "integer", minimum: 0, description: "Provider-sponsored discount on the booking, informational: it never changes chargeability or attribution (additive, 1.12.0)." }, basisPolicyVersion: { type: "string", minLength: 1, maxLength: 64, description: "Version id of the policy that fixed the basis (additive, 1.12.0)." }, decisionRef: ACQ_DECISION_REF, origin: ACQ_ORIGIN, policyVersion: ACQ_POLICY_VERSION, adjustedAt: TS, ...AGG,
+        feeBasisMinor: { type: "integer", minimum: 0, description: "Fee the Kiorly fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)." }, sponsoredDiscountMinor: { type: "integer", minimum: 0, description: "Provider-sponsored discount on the booking, informational: it never changes chargeability or attribution (additive, 1.12.0)." }, basisPolicyVersion: { type: "string", minLength: 1, maxLength: 64, description: "Version id of the policy that fixed the basis (additive, 1.12.0)." }, decisionRef: ACQ_DECISION_REF, origin: ACQ_ORIGIN, policyVersion: ACQ_POLICY_VERSION, adjustedAt: TS, ...AGG,
       },
       required: ["chargeId", "appointmentId", "previousAmount", "adjustedAmount", "currency", "reason", "adjustedAt"],
     },
     example: { aggregateId: "apt_01JF3Z8Q0K", data: { chargeId: "chg_01JF3Z9AAA", appointmentId: "apt_01JF3Z8Q0K", previousAmount: "40.00", adjustedAmount: "0.00", currency: "EGP", reason: "PROVIDER_LED_EVIDENCE", decisionRef: "cdc_01JF3ZA000", origin: "PROVIDER_LED", policyVersion: "agp_01JF3Z0000", adjustedAt: "2027-03-12T10:00:00.000Z", aggregateType: "Appointment", aggregateId: "apt_01JF3Z8Q0K" } },
   },
   {
-    type: "PatientConsentUpdated", producer: "kiorex", aggregateType: "PatientConsent", status: "v2-draft", group: "growth",
+    type: "PatientConsentUpdated", producer: "kiorly", aggregateType: "PatientConsent", status: "v2-draft", group: "growth",
     description: "A patient or visitor granted or withdrew a consent purpose. The payload carries an opaque subject reference only: no name, phone, email or health data. Append-only history; the latest row wins; withdrawal is effective for the send gate within 60 seconds.",
     data: {
       properties: {
@@ -1190,111 +1190,111 @@ export const EVENTS = [
     example: { aggregateId: "cns_01JF3ZB000", data: { subRef: "sref_01JF3ZB111", purpose: "MARKETING_WHATSAPP", channel: "WHATSAPP", granted: false, textVersion: "TODO_NEEDS_HUMAN_v0", source: "app", at: "2027-03-12T10:00:00.000Z", aggregateType: "PatientConsent", aggregateId: "cns_01JF3ZB000" } },
   },
   {
-    type: "AttributionAssigned", producer: "kiorex", aggregateType: "BookingIntent", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only, not delivered to partners). The deterministic attribution function produced a decision for a booking. One per booking and policy version.",
+    type: "AttributionAssigned", producer: "kiorly", aggregateType: "BookingIntent", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only, not delivered to partners). The deterministic attribution function produced a decision for a booking. One per booking and policy version.",
     data: { properties: { bookingId: ID, decisionId: ID, origin: ACQ_ORIGIN, reason: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,63}$" }, policyVersion: ACQ_POLICY_VERSION, market: { type: "string", pattern: "^[A-Z]{2}$" }, decidedAt: TS, ...AGG }, required: ["bookingId", "decisionId", "origin", "reason", "policyVersion"] },
     example: { aggregateId: "bk_01JF3ZC000", data: { bookingId: "bk_01JF3ZC000", decisionId: "atd_01JF3ZC111", origin: "PROVIDER_LED", reason: "EXPLICIT_PROVIDER_CHANNEL", policyVersion: "agp_01JF3Z0000", market: "EG", decidedAt: "2027-03-04T09:12:44.000Z", aggregateType: "BookingIntent", aggregateId: "bk_01JF3ZC000" } },
   },
   {
-    type: "PatientAcquisitionRecorded", producer: "kiorex", aggregateType: "PatientProfile", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only). The first time a subject receives an acquisition origin (registration or first booking). Origin, source kind and market only: no identifiers beyond the aggregate.",
+    type: "PatientAcquisitionRecorded", producer: "kiorly", aggregateType: "PatientProfile", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only). The first time a subject receives an acquisition origin (registration or first booking). Origin, source kind and market only: no identifiers beyond the aggregate.",
     data: { properties: { origin: ACQ_ORIGIN, sourceKind: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,32}$" }, market: { type: "string", pattern: "^[A-Z]{2}$" }, product: { ...PRODUCT, description: "Aggregate rollup dimension (1.13.0, optional). Absent = CLINIC." }, recordedAt: TS, ...AGG }, required: ["origin", "sourceKind", "market"] },
     example: { aggregateId: "pp_01JF3ZD000", data: { origin: "MARKETPLACE", sourceKind: "ORGANIC_SEARCH", market: "EG", recordedAt: "2027-03-04T09:12:44.000Z", aggregateType: "PatientProfile", aggregateId: "pp_01JF3ZD000" } },
   },
   {
     type: "ReferralLinkCreated", producer: "kiorly-clinic", producers: ["kiorly-clinic", "kiorly-pharmacy", "kiorly-lab"], aggregateType: "ProviderReferralLink", status: "v2-draft", group: "growth",
-    description: "A provider created a referral link or QR. Since 1.11.0 the Clinic delivers it to Kiorex through its outbox with the organisation reference (`orgRef`), so the link registry knows a code before its first signed token. Link code, scope, channel and organisation reference only: never patient data.",
+    description: "A provider created a referral link or QR. Since 1.11.0 the Clinic delivers it to Kiorly through its outbox with the organisation reference (`orgRef`), so the link registry knows a code before its first signed token. Link code, scope, channel and organisation reference only: never patient data.",
     data: { properties: { linkCode: { type: "string", pattern: "^[0-9A-HJKMNP-TV-Z]{8}$", description: "8 Crockford base32 characters (no I, L, O, U); ARCH section 4.2." }, ownerScope: { enum: ["ORG", "CLINIC", "BRANCH", "DOCTOR", "DESK"] }, channelKind: { enum: ["WEB_LINK", "QR_POSTER", "QR_DESK", "SOCIAL", "SMS", "WHATSAPP_SHARE", "EMAIL_SIG", "GOOGLE_PROFILE"] }, orgRef: LINK_ORG_REF, clinicRef: { type: ["string", "null"], description: "Clinic the link belongs to, when scoped to one. Additive in 1.11.0." }, product: PRODUCT, createdAt: TS, ...AGG }, required: ["linkCode", "ownerScope", "channelKind"] },
     example: { aggregateId: "prl_01JF3ZE000", data: { linkCode: "7K2M9X4Q", ownerScope: "DOCTOR", channelKind: "QR_DESK", orgRef: "ten_01JF3Z0000", clinicRef: "clinic_01JF3Z7ZZZ", createdAt: "2027-03-04T09:12:44.000Z", aggregateType: "ProviderReferralLink", aggregateId: "prl_01JF3ZE000" } },
   },
   {
     type: "ReferralLinkRevoked", producer: "kiorly-clinic", producers: ["kiorly-clinic", "kiorly-pharmacy", "kiorly-lab"], aggregateType: "ProviderReferralLink", status: "v2-draft", group: "growth",
-    description: "A provider revoked a referral link or QR (1.11.0, additive). Delivered to Kiorex through the Clinic outbox so the link registry stops treating the code as provider-led for NEW bookings; a still-valid signed `lt` of this code no longer decides PROVIDER_LED. Revocation can only remove a fee, never add one. Link code and organisation reference only: never patient data.",
+    description: "A provider revoked a referral link or QR (1.11.0, additive). Delivered to Kiorly through the Clinic outbox so the link registry stops treating the code as provider-led for NEW bookings; a still-valid signed `lt` of this code no longer decides PROVIDER_LED. Revocation can only remove a fee, never add one. Link code and organisation reference only: never patient data.",
     data: { properties: { linkCode: { type: "string", pattern: "^[0-9A-HJKMNP-TV-Z]{8}$", description: "8 Crockford base32 characters (ARCH section 4.2)." }, orgRef: LINK_ORG_REF, clinicRef: { type: ["string", "null"] }, revokedAt: TS, reason: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,63}$", description: "Optional machine reason, e.g. PROVIDER_REQUEST, ABUSE, REPLACED." }, product: PRODUCT, ...AGG }, required: ["linkCode", "orgRef", "revokedAt"] },
     example: { aggregateId: "prl_01JF3ZE000", data: { linkCode: "7K2M9X4Q", orgRef: "ten_01JF3Z0000", clinicRef: "clinic_01JF3Z7ZZZ", revokedAt: "2027-03-20T08:00:00.000Z", reason: "PROVIDER_REQUEST", aggregateType: "ProviderReferralLink", aggregateId: "prl_01JF3ZE000" } },
   },
   // ===================== 1.12.0 (additive): growth Phase 2 =====================
   {
-    type: "CampaignCreated", producer: "kiorex", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only). An ops user created a campaign plan (never an ad-platform object). Ids, market, channel labels and budget figures only: no patient data (1.12.0).",
+    type: "CampaignCreated", producer: "kiorly", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only). An ops user created a campaign plan (never an ad-platform object). Ids, market, channel labels and budget figures only: no patient data (1.12.0).",
     data: { properties: { campaignId: ID, market: MARKET, key: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{1,47}$" }, objective: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,31}$" }, channels: { type: "array", items: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,31}$" }, maxItems: 12 }, budgetTotalMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, createdAt: TS, ...AGG }, required: ["campaignId", "market", "key", "objective", "budgetTotalMinor", "currency"] },
     example: { aggregateId: "cmp_01JF3ZF000", data: { campaignId: "cmp_01JF3ZF000", market: "EG", key: "ramadan-checkup", objective: "AWARENESS", channels: ["ORGANIC_SEARCH", "EMAIL"], budgetTotalMinor: 5000000, currency: "EGP", createdAt: "2027-03-04T09:12:44.000Z", aggregateType: "GrowthCampaign", aggregateId: "cmp_01JF3ZF000" } },
   },
   {
-    type: "CampaignStatusChanged", producer: "kiorex", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
+    type: "CampaignStatusChanged", producer: "kiorly", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
     description: "INTERNAL. A campaign moved between states (DRAFT, PENDING_APPROVAL, SCHEDULED, ACTIVE, PAUSED, COMPLETED, ARCHIVED). One event per transition, idempotent on (campaignId, to, at). Reason code only, never free text about people (1.12.0).",
     data: { properties: { campaignId: ID, market: MARKET, from: CAMPAIGN_STATUS, to: CAMPAIGN_STATUS, reasonCode: REASON_CODE, actorKind: { enum: ["USER", "SYSTEM"] }, at: TS, ...AGG }, required: ["campaignId", "from", "to", "reasonCode", "at"] },
     example: { aggregateId: "cmp_01JF3ZF000", data: { campaignId: "cmp_01JF3ZF000", market: "EG", from: "ACTIVE", to: "PAUSED", reasonCode: "BUDGET", actorKind: "SYSTEM", at: "2027-03-12T10:00:00.000Z", aggregateType: "GrowthCampaign", aggregateId: "cmp_01JF3ZF000" } },
   },
   {
-    type: "CampaignBudgetThresholdReached", producer: "kiorex", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
+    type: "CampaignBudgetThresholdReached", producer: "kiorly", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
     description: "INTERNAL. Approved spend crossed a budget alert threshold (50, 80 or 100 percent of the total budget). Emitted once per threshold per campaign (1.12.0).",
     data: { properties: { campaignId: ID, market: MARKET, thresholdBp: { enum: [5000, 8000, 10000] }, utilisationBp: { type: "integer", minimum: 0 }, spentMinor: { type: "integer", minimum: 0 }, budgetTotalMinor: { type: "integer", minimum: 1 }, at: TS, ...AGG }, required: ["campaignId", "thresholdBp", "utilisationBp", "at"] },
     example: { aggregateId: "cmp_01JF3ZF000", data: { campaignId: "cmp_01JF3ZF000", market: "EG", thresholdBp: 8000, utilisationBp: 8120, spentMinor: 4060000, budgetTotalMinor: 5000000, at: "2027-03-12T10:00:00.000Z", aggregateType: "GrowthCampaign", aggregateId: "cmp_01JF3ZF000" } },
   },
   {
-    type: "CampaignApprovalDecided", producer: "kiorex", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
+    type: "CampaignApprovalDecided", producer: "kiorly", aggregateType: "GrowthCampaign", status: "v2-draft", group: "growth",
     description: "INTERNAL. A second ops user approved or rejected a campaign activation, budget increase or reactivation (maker-checker). The decider is never the requester (1.12.0).",
     data: { properties: { campaignId: ID, approvalId: ID, kind: { enum: ["ACTIVATE", "BUDGET_INCREASE", "REACTIVATE"] }, decision: { enum: ["APPROVED", "REJECTED"] }, snapshotHash: { type: "string", pattern: "^[0-9a-f]{64}$" }, decidedAt: TS, ...AGG }, required: ["campaignId", "approvalId", "kind", "decision", "decidedAt"] },
     example: { aggregateId: "cmp_01JF3ZF000", data: { campaignId: "cmp_01JF3ZF000", approvalId: "cma_01JF3ZF111", kind: "ACTIVATE", decision: "APPROVED", snapshotHash: "a".repeat(64), decidedAt: "2027-03-05T09:00:00.000Z", aggregateType: "GrowthCampaign", aggregateId: "cmp_01JF3ZF000" } },
   },
   {
-    type: "ReferralCodeIssued", producer: "kiorex", aggregateType: "ReferralCode", status: "v2-draft", group: "growth",
+    type: "ReferralCodeIssued", producer: "kiorly", aggregateType: "ReferralCode", status: "v2-draft", group: "growth",
     description: "INTERNAL. A patient referral code was issued (8 Crockford base32 characters). Opaque references only: no name, phone or email (1.12.0).",
     data: { properties: { codeRef: ID, market: MARKET, code: { type: "string", pattern: "^[0-9A-HJKMNP-TV-Z]{8}$" }, issuedAt: TS, ...AGG }, required: ["codeRef", "code", "issuedAt"] },
     example: { aggregateId: "rfc_01JF3ZG000", data: { codeRef: "rfc_01JF3ZG000", market: "EG", code: "7K2M9X4Q", issuedAt: "2027-03-04T09:12:44.000Z", aggregateType: "ReferralCode", aggregateId: "rfc_01JF3ZG000" } },
   },
   {
-    type: "ReferralRelationshipCreated", producer: "kiorex", aggregateType: "ReferralRelationship", status: "v2-draft", group: "growth",
+    type: "ReferralRelationshipCreated", producer: "kiorly", aggregateType: "ReferralRelationship", status: "v2-draft", group: "growth",
     description: "INTERNAL. An invited person claimed a patient referral code and a relationship was recorded. Opaque references only (1.12.0).",
     data: { properties: { relationshipRef: ID, market: MARKET, ruleVersion: { type: "string", minLength: 1, maxLength: 64 }, createdAt: TS, ...AGG }, required: ["relationshipRef", "createdAt"] },
     example: { aggregateId: "rfr_01JF3ZG111", data: { relationshipRef: "rfr_01JF3ZG111", market: "EG", ruleVersion: "rrv_01JF3Z0000", createdAt: "2027-03-04T09:12:44.000Z", aggregateType: "ReferralRelationship", aggregateId: "rfr_01JF3ZG111" } },
   },
   {
-    type: "ReferralQualified", producer: "kiorex", aggregateType: "ReferralRelationship", status: "v2-draft", group: "growth",
+    type: "ReferralQualified", producer: "kiorly", aggregateType: "ReferralRelationship", status: "v2-draft", group: "growth",
     description: "INTERNAL. A referral met the qualification rules (attended, hold days passed, checks passed). Never changes an attribution decision or a commission (1.12.0).",
     data: { properties: { relationshipRef: ID, market: MARKET, ruleVersion: { type: "string", minLength: 1, maxLength: 64 }, qualifiedAt: TS, ...AGG }, required: ["relationshipRef", "qualifiedAt"] },
     example: { aggregateId: "rfr_01JF3ZG111", data: { relationshipRef: "rfr_01JF3ZG111", market: "EG", ruleVersion: "rrv_01JF3Z0000", qualifiedAt: "2027-03-20T09:12:44.000Z", aggregateType: "ReferralRelationship", aggregateId: "rfr_01JF3ZG111" } },
   },
   {
-    type: "ReferralRejected", producer: "kiorex", aggregateType: "ReferralRelationship", status: "v2-draft", group: "growth",
+    type: "ReferralRejected", producer: "kiorly", aggregateType: "ReferralRelationship", status: "v2-draft", group: "growth",
     description: "INTERNAL. A referral failed a check or expired. Machine reason code only (1.12.0).",
     data: { properties: { relationshipRef: ID, market: MARKET, reasonCode: REASON_CODE, rejectedAt: TS, ...AGG }, required: ["relationshipRef", "reasonCode", "rejectedAt"] },
     example: { aggregateId: "rfr_01JF3ZG111", data: { relationshipRef: "rfr_01JF3ZG111", market: "EG", reasonCode: "SELF_REFERRAL", rejectedAt: "2027-03-05T09:12:44.000Z", aggregateType: "ReferralRelationship", aggregateId: "rfr_01JF3ZG111" } },
   },
   ...["RewardIssued", "RewardRedeemed", "RewardReversed", "RewardExpired", "RewardHeld"].map((t) => ({
-    type: t, producer: "kiorex", aggregateType: "RewardLot", status: "v2-draft", group: "growth",
+    type: t, producer: "kiorly", aggregateType: "RewardLot", status: "v2-draft", group: "growth",
     description: `INTERNAL. Reward ledger event ${t} (append-only ledger; rewards are funded by the platform marketing budget, never charged to providers, never change an attribution decision). Opaque lot reference, mode and amount only (1.12.0).`,
     data: { properties: { lotRef: ID, market: MARKET, mode: { enum: ["CREDIT", "COUPON"] }, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, reasonCode: REASON_CODE, idempotencyKey: { type: "string", pattern: "^rwd:[a-z0-9_-]{1,40}:[A-Za-z0-9_-]{1,64}$", description: "Format rwd:<entry type lower case>:<opaque id>." }, at: TS, ...AGG }, required: ["lotRef", "mode", "amountMinor", "currency", "reasonCode", "idempotencyKey", "at"] },
     example: { aggregateId: "rwl_01JF3ZH000", data: { lotRef: "rwl_01JF3ZH000", market: "EG", mode: "COUPON", amountMinor: 5000, currency: "EGP", reasonCode: "REFERRER_QUALIFIED", idempotencyKey: `rwd:${t.slice(6).toLowerCase()}:rfr_01JF3ZG111`, at: "2027-03-20T09:12:44.000Z", aggregateType: "RewardLot", aggregateId: "rwl_01JF3ZH000" } },
   })),
   {
-    type: "AssistantConversationEscalated", producer: "kiorex", aggregateType: "AssistantSession", status: "v2-draft", group: "growth",
+    type: "AssistantConversationEscalated", producer: "kiorly", aggregateType: "AssistantSession", status: "v2-draft", group: "growth",
     description: "INTERNAL. The WhatsApp assistant handed a conversation to a human (emergency wording, repeated misunderstanding, patient request or budget breaker). Reason code only: no message text, no phone number (1.12.0).",
     data: { properties: { sessionRef: ID, market: MARKET, reasonCode: REASON_CODE, slaDueAt: TS, at: TS, ...AGG }, required: ["sessionRef", "reasonCode", "at"] },
     example: { aggregateId: "ass_01JF3ZI000", data: { sessionRef: "ass_01JF3ZI000", market: "EG", reasonCode: "PATIENT_REQUEST", slaDueAt: "2027-03-04T09:42:44.000Z", at: "2027-03-04T09:12:44.000Z", aggregateType: "AssistantSession", aggregateId: "ass_01JF3ZI000" } },
   },
   {
-    type: "AssistantBudgetBreakerTripped", producer: "kiorex", aggregateType: "AssistantUsageDaily", status: "v2-draft", group: "growth",
+    type: "AssistantBudgetBreakerTripped", producer: "kiorly", aggregateType: "AssistantUsageDaily", status: "v2-draft", group: "growth",
     description: "INTERNAL. The per-market daily cost or token cap of the assistant was reached; the router answers DETERMINISTIC until the next market-local midnight or a manual reset (1.12.0).",
     data: { properties: { market: MARKET, day: { type: "string", format: "date" }, capKind: { enum: ["TOKENS", "COST"] }, usedMinor: { type: "integer", minimum: 0 }, capMinor: { type: "integer", minimum: 0 }, at: TS, ...AGG }, required: ["market", "day", "capKind", "at"] },
     example: { aggregateId: "asu_01JF3ZI111", data: { market: "EG", day: "2027-03-04", capKind: "COST", usedMinor: 200000, capMinor: 200000, at: "2027-03-04T09:12:44.000Z", aggregateType: "AssistantUsageDaily", aggregateId: "asu_01JF3ZI111" } },
   },
   {
-    type: "LifecycleDecisionRecorded", producer: "kiorex", aggregateType: "LifecycleJourney", status: "v2-draft", group: "growth",
+    type: "LifecycleDecisionRecorded", producer: "kiorly", aggregateType: "LifecycleJourney", status: "v2-draft", group: "growth",
     description: "INTERNAL. Aggregate counters of lifecycle send decisions for one journey step and day: counts only, never a person, a phone number, a message body or any health data (1.12.0).",
     data: { properties: { market: MARKET, journeyKey: { type: "string", pattern: "^[a-z0-9][a-z0-9_-]{1,47}$" }, step: { type: "integer", minimum: 0 }, messageClass: { enum: ["TRANSACTIONAL", "SECURITY", "CLINICAL", "MARKETING"] }, day: { type: "string", format: "date" }, sent: { type: "integer", minimum: 0 }, skipped: { type: "integer", minimum: 0 }, ...AGG }, required: ["journeyKey", "step", "messageClass", "day", "sent", "skipped"] },
     example: { aggregateId: "ljn_01JF3ZJ000", data: { market: "EG", journeyKey: "welcome", step: 1, messageClass: "TRANSACTIONAL", day: "2027-03-04", sent: 120, skipped: 14, aggregateType: "LifecycleJourney", aggregateId: "ljn_01JF3ZJ000" } },
   },
   {
-    type: "IntegrationRunFailed", producer: "kiorex", aggregateType: "GrowthIntegrationRun", status: "v2-draft", group: "growth",
+    type: "IntegrationRunFailed", producer: "kiorly", aggregateType: "GrowthIntegrationRun", status: "v2-draft", group: "growth",
     description: "INTERNAL. A read-only marketing integration pull failed (the circuit counts consecutive failures). Kind, mode and a machine error code only; never credentials or response bodies (1.12.0).",
     data: { properties: { kind: { type: "string", pattern: "^[a-z][a-z0-9_]{1,31}$" }, market: MARKET, mode: { enum: ["mock", "real"] }, errorCode: REASON_CODE, consecutiveFailures: { type: "integer", minimum: 1 }, at: TS, ...AGG }, required: ["kind", "mode", "errorCode", "at"] },
     example: { aggregateId: "gir_01JF3ZK000", data: { kind: "googleads", market: "EG", mode: "mock", errorCode: "UPSTREAM_TIMEOUT", consecutiveFailures: 2, at: "2027-03-04T09:12:44.000Z", aggregateType: "GrowthIntegrationRun", aggregateId: "gir_01JF3ZK000" } },
   },
   {
-    type: "ProductAcquisitionFact", producer: "kiorex", aggregateType: "ProductAcquisition", status: "v2-draft", group: "growth",
-    description: "Kiorex tells a partner product (Pharmacy, Lab, Nurse) how an order or booking that Kiorex took on its public page was acquired (1.12.0; used by Phase 4 package P4-B). Mirror of the Clinic acquisition block: origin, reason, decision and policy references, evidence hash. It can only remove a fee, never add one; today pharmacy and lab take rates are 0. Never patient data.",
+    type: "ProductAcquisitionFact", producer: "kiorly", aggregateType: "ProductAcquisition", status: "v2-draft", group: "growth",
+    description: "Kiorly tells a partner product (Pharmacy, Lab, Nurse) how an order or booking that Kiorly took on its public page was acquired (1.12.0; used by Phase 4 package P4-B). Mirror of the Clinic acquisition block: origin, reason, decision and policy references, evidence hash. It can only remove a fee, never add one; today pharmacy and lab take rates are 0. Never patient data.",
     data: { properties: { factId: ID, product: { enum: ["PHARMACY", "LAB", "NURSE"] }, orgRef: LINK_ORG_REF, orderRef: { type: "string", minLength: 1, description: "The partner's own reference of the order or booking (opaque)." }, origin: ACQ_ORIGIN, reason: REASON_CODE, decisionId: ACQ_DECISION_REF, policyVersion: ACQ_POLICY_VERSION, evidenceHash: { type: "string", pattern: "^[0-9a-f]{64}$" }, linkCode: { type: "string", pattern: "^[0-9A-HJKMNP-TV-Z]{8}$" }, outcome: { enum: ["ORDERED", "COMPLETED", "CANCELLED"] }, occurredAt: TS, ...AGG }, required: ["factId", "product", "orgRef", "orderRef", "origin", "reason", "decisionId", "policyVersion", "evidenceHash", "outcome", "occurredAt"] },
     example: { aggregateId: "paf_01JF3ZL000", data: { factId: "paf_01JF3ZL000", product: "PHARMACY", orgRef: "ten_01JF3Z0000", orderRef: "ord_01JF3ZL111", origin: "PROVIDER_LED", reason: "EXPLICIT_PROVIDER_CHANNEL", decisionId: "atd_01JF3ZC111", policyVersion: "agp_01JF3Z0000", evidenceHash: "b".repeat(64), linkCode: "7K2M9X4Q", outcome: "ORDERED", occurredAt: "2027-03-04T09:12:44.000Z", aggregateType: "ProductAcquisition", aggregateId: "paf_01JF3ZL000" } },
   },
@@ -1305,14 +1305,14 @@ export const EVENTS = [
     example: { aggregateId: "pvu_01JF3ZM000", data: { requestRef: "pvu_01JF3ZM000", orgRef: "ten_01JF3Z0000", clinicId: "clinic_01JF3Z7ZZZ", field: "LICENSE_NUMBER", evidenceCount: 2, requestedAt: "2027-03-04T09:12:44.000Z", aggregateType: "ProviderVerificationUpdate", aggregateId: "pvu_01JF3ZM000" } },
   },
   {
-    type: "ProviderVerificationDecided", producer: "kiorex", aggregateType: "ProviderVerificationUpdate", status: "v2-draft", group: "growth",
-    description: "Kiorex ops decided a provider verification update request (approved, rejected or needs more information). Delivered to the Clinic so the provider sees the outcome; the decision note is short and never contains a person's data (1.12.0).",
-    data: { properties: { requestRef: ID, kiorexRef: ID, orgRef: LINK_ORG_REF, clinicId: ID, decision: { enum: ["APPROVED", "REJECTED", "NEEDS_INFO"] }, note: { type: "string", maxLength: 300 }, decidedAt: TS, ...AGG }, required: ["requestRef", "orgRef", "clinicId", "decision", "decidedAt"] },
-    example: { aggregateId: "pvu_01JF3ZM000", data: { requestRef: "pvu_01JF3ZM000", kiorexRef: "kvr_01JF3ZM111", orgRef: "ten_01JF3Z0000", clinicId: "clinic_01JF3Z7ZZZ", decision: "NEEDS_INFO", note: "Please upload a clearer licence scan.", decidedAt: "2027-03-05T09:12:44.000Z", aggregateType: "ProviderVerificationUpdate", aggregateId: "pvu_01JF3ZM000" } },
+    type: "ProviderVerificationDecided", producer: "kiorly", aggregateType: "ProviderVerificationUpdate", status: "v2-draft", group: "growth",
+    description: "Kiorly ops decided a provider verification update request (approved, rejected or needs more information). Delivered to the Clinic so the provider sees the outcome; the decision note is short and never contains a person's data (1.12.0).",
+    data: { properties: { requestRef: ID, kiorlyRef: ID, orgRef: LINK_ORG_REF, clinicId: ID, decision: { enum: ["APPROVED", "REJECTED", "NEEDS_INFO"] }, note: { type: "string", maxLength: 300 }, decidedAt: TS, ...AGG }, required: ["requestRef", "orgRef", "clinicId", "decision", "decidedAt"] },
+    example: { aggregateId: "pvu_01JF3ZM000", data: { requestRef: "pvu_01JF3ZM000", kiorlyRef: "kvr_01JF3ZM111", orgRef: "ten_01JF3Z0000", clinicId: "clinic_01JF3Z7ZZZ", decision: "NEEDS_INFO", note: "Please upload a clearer licence scan.", decidedAt: "2027-03-05T09:12:44.000Z", aggregateType: "ProviderVerificationUpdate", aggregateId: "pvu_01JF3ZM000" } },
   },
   {
     type: "WAITLIST_OFFER_CREATED", producer: "kiorly-clinic", aggregateType: "WaitlistOffer", status: "v2-draft", group: "growth",
-    description: "Kiorly FS-03 created an offer for a Kiorex-sourced waitlist entry (1.12.0). Same payload as WAITLIST_OFFER, which stays the delivered event; this name is the explicit, symmetric counterpart of WAITLIST_OFFER_EXPIRED so Kiorly stays the single system of record.",
+    description: "Kiorly FS-03 created an offer for a Kiorly-sourced waitlist entry (1.12.0). Same payload as WAITLIST_OFFER, which stays the delivered event; this name is the explicit, symmetric counterpart of WAITLIST_OFFER_EXPIRED so Kiorly stays the single system of record.",
     data: { properties: { offerId: ID, waitlistRef: ID, clinicId: ID, clinicianId: ID, startsAt: TS, expiresAt: TS, ...AGG }, required: ["offerId", "waitlistRef", "clinicId", "clinicianId", "startsAt", "expiresAt"] },
     example: { aggregateId: "wo_01JF3ZN000", data: { offerId: "wo_01JF3ZN000", waitlistRef: "kx_wl_01JF3ZN111", clinicId: "clinic_01JF3Z7ZZZ", clinicianId: "cln_01JF3Z8000", startsAt: "2027-03-05T10:00:00.000Z", expiresAt: "2027-03-05T09:30:00.000Z", aggregateType: "WaitlistOffer", aggregateId: "wo_01JF3ZN000" } },
   },
@@ -1323,69 +1323,69 @@ export const EVENTS = [
     example: { aggregateId: "wo_01JF3ZN000", data: { offerId: "wo_01JF3ZN000", waitlistRef: "kx_wl_01JF3ZN111", clinicId: "clinic_01JF3Z7ZZZ", reason: "EXPIRED", at: "2027-03-05T09:31:00.000Z", aggregateType: "WaitlistOffer", aggregateId: "wo_01JF3ZN000" } },
   },
   // ===================== 1.12.0 (additive), Rev 2.6 amendment: two separate credit systems and sponsored promotions =====================
-  // Patient credit events (Kiorex, internal) NEVER reach a clinic; provider credit events (Clinic) NEVER reach a patient surface.
+  // Patient credit events (Kiorly, internal) NEVER reach a clinic; provider credit events (Clinic) NEVER reach a patient surface.
   {
-    type: "RefundDestinationChosen", producer: "kiorex", aggregateType: "RefundDestinationChoice", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only, never delivered to a clinic). The patient chose where a refund of card money goes: the original payment method (default) or Kiorex credit (an option, never forced). Immutable once the refund executed. Opaque references, no identity (1.12.0).",
+    type: "RefundDestinationChosen", producer: "kiorly", aggregateType: "RefundDestinationChoice", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only, never delivered to a clinic). The patient chose where a refund of card money goes: the original payment method (default) or Kiorly credit (an option, never forced). Immutable once the refund executed. Opaque references, no identity (1.12.0).",
     data: { properties: { choiceRef: ID, market: MARKET, refundRef: ID, choice: { enum: ["ORIGINAL", "CREDIT"] }, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, source: { enum: ["PATIENT_CANCEL", "PATIENT_REFUND_REQUEST"] }, chosenAt: TS, ...AGG }, required: ["choiceRef", "refundRef", "choice", "amountMinor", "currency", "chosenAt"] },
     example: { aggregateId: "rdc_01JF3ZP000", data: { choiceRef: "rdc_01JF3ZP000", market: "EG", refundRef: "rfd_01JF3ZP111", choice: "ORIGINAL", amountMinor: 25000, currency: "EGP", source: "PATIENT_CANCEL", chosenAt: "2027-03-04T09:12:44.000Z", aggregateType: "RefundDestinationChoice", aggregateId: "rdc_01JF3ZP000" } },
   },
   {
-    type: "RewardRestored", producer: "kiorex", aggregateType: "RewardLot", status: "v2-draft", group: "growth",
+    type: "RewardRestored", producer: "kiorly", aggregateType: "RewardLot", status: "v2-draft", group: "growth",
     description: "INTERNAL. Credit used on a booking was given back because the booking was refunded or cancelled: to the same lot when it is still unexpired, otherwise to a new restored lot (1.12.0).",
     data: { properties: { lotRef: ID, restoredLotRef: ID, market: MARKET, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, reasonCode: REASON_CODE, at: TS, ...AGG }, required: ["lotRef", "amountMinor", "currency", "reasonCode", "at"] },
     example: { aggregateId: "rwl_01JF3ZH000", data: { lotRef: "rwl_01JF3ZH000", market: "EG", amountMinor: 15000, currency: "EGP", reasonCode: "BOOKING_CANCELLED", at: "2027-03-04T09:12:44.000Z", aggregateType: "RewardLot", aggregateId: "rwl_01JF3ZH000" } },
   },
   {
-    type: "GoodwillGranted", producer: "kiorex", aggregateType: "GoodwillGrant", status: "v2-draft", group: "growth",
+    type: "GoodwillGranted", producer: "kiorly", aggregateType: "GoodwillGrant", status: "v2-draft", group: "growth",
     description: "INTERNAL. Support granted a service-recovery coupon or credit. Reason code from a closed list; no patient identity (1.12.0).",
     data: { properties: { grantRef: ID, lotRef: ID, market: MARKET, reason: { enum: ["PROVIDER_LATE_CANCEL", "LONG_WAIT", "FAILED_BOOKING", "PAYMENT_ISSUE", "OTHER_APPROVED"] }, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, secondApproval: { type: "boolean" }, at: TS, ...AGG }, required: ["grantRef", "lotRef", "reason", "amountMinor", "currency", "at"] },
     example: { aggregateId: "gwg_01JF3ZQ000", data: { grantRef: "gwg_01JF3ZQ000", lotRef: "rwl_01JF3ZH111", market: "EG", reason: "LONG_WAIT", amountMinor: 5000, currency: "EGP", secondApproval: false, at: "2027-03-04T09:12:44.000Z", aggregateType: "GoodwillGrant", aggregateId: "gwg_01JF3ZQ000" } },
   },
   ...["ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired"].map((t) => ({
     type: t, producer: "kiorly-clinic", aggregateType: "CreditWallet", status: "v2-draft", group: "growth",
-    description: `INTERNAL to the Clinic (aggregate-only toward Kiorex ops). Provider credit wallet event ${t} (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).`,
+    description: `INTERNAL to the Clinic (aggregate-only toward Kiorly ops). Provider credit wallet event ${t} (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).`,
     data: { properties: { walletRef: ID, orgRef: LINK_ORG_REF, category: { type: "string", pattern: "^[A-Z][A-Z0-9_]{2,40}$" }, reason: REASON_CODE, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, at: TS, ...AGG }, required: ["walletRef", "orgRef", "category", "amountMinor", "currency", "at"] },
     example: { aggregateId: "cwl_01JF3ZR000", data: { walletRef: "cwl_01JF3ZR000", orgRef: "ten_01JF3Z0000", category: "FEE_OFFSET", reason: t === "ProviderCreditGranted" ? "DISPUTE_WON" : t === "ProviderCreditConsumed" ? "COMMISSION_DRAWDOWN" : "EXPIRED", amountMinor: 4000, currency: "EGP", at: "2027-03-04T09:12:44.000Z", aggregateType: "CreditWallet", aggregateId: "cwl_01JF3ZR000" } },
   })),
   {
     type: "PROVIDER_PROMOTION_UPDATED", producer: "kiorly-clinic", aggregateType: "SponsoredPromotion", status: "v2-draft", group: "growth",
-    description: "A clinic created, changed, paused or ended a provider-sponsored promotion; Kiorex keeps a projection of the ACTIVE ones to show 'Discount sponsored by <clinic>' and to quote (1.12.0, work package P2-S). The patient copy is public advertising text, reviewed before activation; never clinical content.",
-    data: { properties: { promotionId: ID, version: { type: "integer", minimum: 1 }, orgRef: LINK_ORG_REF, clinicId: ID, status: { enum: ["DRAFT", "SUBMITTED", "IN_REVIEW", "APPROVED", "ACTIVE", "PAUSED", "EXHAUSTED", "EXPIRED", "REJECTED", "ARCHIVED"] }, discount: { type: "object", properties: { kind: { enum: ["FIXED_MINOR", "PERCENT_BP"] }, value: { type: "integer", minimum: 1 }, maxPerBookingMinor: { type: "integer", minimum: 1 } }, required: ["kind", "value"] }, scope: { type: "object", properties: { doctorIds: { type: "array", items: ID, maxItems: 200 }, appointmentTypeIds: { type: "array", items: ID, maxItems: 200 }, careTypes: { type: "array", items: { enum: ["IN_CLINIC", "VIDEO", "HOME_VISIT"] } } } }, startsAt: TS, endsAt: TS, patientCopy: { type: "object", properties: { ar: { type: "string", maxLength: 300 }, en: { type: "string", maxLength: 300 } } }, contentHash: { type: "string", pattern: "^[0-9a-f]{64}$" }, name: { type: "object", properties: { ar: { type: "string", maxLength: 120 }, en: { type: "string", maxLength: 120 } }, description: "Promotion name in both languages (1.13.0, optional)." }, budgetCapMinor: { type: "integer", minimum: 0, description: "Funding ceiling in minor units (1.13.0, optional)." }, perPatientLimit: { type: "integer", minimum: 1, description: "Redemptions per patient (1.13.0, optional)." }, eligibility: { type: "object", description: "Non-clinical eligibility rules the Kiorex quote evaluates (1.13.0, optional)." }, fundingMode: { enum: ["WALLET_ONLY", "WALLET_THEN_INVOICE"], description: "1.13.0, optional." }, reviewKinds: { type: "array", items: { type: "string", pattern: "^[A-Z][A-Z_]{2,40}$" }, maxItems: 10, description: "Why the review was required (1.13.0, optional)." }, at: TS, ...AGG }, required: ["promotionId", "version", "orgRef", "status", "at"] },
+    description: "A clinic created, changed, paused or ended a provider-sponsored promotion; Kiorly keeps a projection of the ACTIVE ones to show 'Discount sponsored by <clinic>' and to quote (1.12.0, work package P2-S). The patient copy is public advertising text, reviewed before activation; never clinical content.",
+    data: { properties: { promotionId: ID, version: { type: "integer", minimum: 1 }, orgRef: LINK_ORG_REF, clinicId: ID, status: { enum: ["DRAFT", "SUBMITTED", "IN_REVIEW", "APPROVED", "ACTIVE", "PAUSED", "EXHAUSTED", "EXPIRED", "REJECTED", "ARCHIVED"] }, discount: { type: "object", properties: { kind: { enum: ["FIXED_MINOR", "PERCENT_BP"] }, value: { type: "integer", minimum: 1 }, maxPerBookingMinor: { type: "integer", minimum: 1 } }, required: ["kind", "value"] }, scope: { type: "object", properties: { doctorIds: { type: "array", items: ID, maxItems: 200 }, appointmentTypeIds: { type: "array", items: ID, maxItems: 200 }, careTypes: { type: "array", items: { enum: ["IN_CLINIC", "VIDEO", "HOME_VISIT"] } } } }, startsAt: TS, endsAt: TS, patientCopy: { type: "object", properties: { ar: { type: "string", maxLength: 300 }, en: { type: "string", maxLength: 300 } } }, contentHash: { type: "string", pattern: "^[0-9a-f]{64}$" }, name: { type: "object", properties: { ar: { type: "string", maxLength: 120 }, en: { type: "string", maxLength: 120 } }, description: "Promotion name in both languages (1.13.0, optional)." }, budgetCapMinor: { type: "integer", minimum: 0, description: "Funding ceiling in minor units (1.13.0, optional)." }, perPatientLimit: { type: "integer", minimum: 1, description: "Redemptions per patient (1.13.0, optional)." }, eligibility: { type: "object", description: "Non-clinical eligibility rules the Kiorly quote evaluates (1.13.0, optional)." }, fundingMode: { enum: ["WALLET_ONLY", "WALLET_THEN_INVOICE"], description: "1.13.0, optional." }, reviewKinds: { type: "array", items: { type: "string", pattern: "^[A-Z][A-Z_]{2,40}$" }, maxItems: 10, description: "Why the review was required (1.13.0, optional)." }, at: TS, ...AGG }, required: ["promotionId", "version", "orgRef", "status", "at"] },
     example: { aggregateId: "spr_01JF3ZS000", data: { promotionId: "spr_01JF3ZS000", version: 2, orgRef: "ten_01JF3Z0000", clinicId: "clinic_01JF3Z7ZZZ", status: "ACTIVE", discount: { kind: "FIXED_MINOR", value: 10000, maxPerBookingMinor: 10000 }, scope: { careTypes: ["IN_CLINIC"] }, startsAt: "2027-03-10T00:00:00.000Z", endsAt: "2027-04-10T00:00:00.000Z", patientCopy: { ar: "خصم برعاية العيادة", en: "Discount sponsored by the clinic" }, contentHash: "c".repeat(64), at: "2027-03-04T09:12:44.000Z", aggregateType: "SponsoredPromotion", aggregateId: "spr_01JF3ZS000" } },
   },
   {
-    type: "PromotionReviewDecided", producer: "kiorex", aggregateType: "SponsoredPromotion", status: "v2-draft", group: "growth",
-    description: "Kiorex ops decided the advertising and compliance review of a promotion version (content, scope or high value; high value needs a second approver). Delivered to the Clinic that owns the promotion (1.12.0, work package P2-S).",
+    type: "PromotionReviewDecided", producer: "kiorly", aggregateType: "SponsoredPromotion", status: "v2-draft", group: "growth",
+    description: "Kiorly ops decided the advertising and compliance review of a promotion version (content, scope or high value; high value needs a second approver). Delivered to the Clinic that owns the promotion (1.12.0, work package P2-S).",
     data: { properties: { promotionId: ID, version: { type: "integer", minimum: 1 }, orgRef: LINK_ORG_REF, reviewKind: { enum: ["CONTENT", "SCOPE", "HIGH_VALUE"] }, decision: { enum: ["APPROVED", "REJECTED", "NEEDS_CHANGES"] }, note: { type: "string", maxLength: 300 }, decidedAt: TS, ...AGG }, required: ["promotionId", "version", "orgRef", "reviewKind", "decision", "decidedAt"] },
     example: { aggregateId: "spr_01JF3ZS000", data: { promotionId: "spr_01JF3ZS000", version: 2, orgRef: "ten_01JF3Z0000", reviewKind: "CONTENT", decision: "APPROVED", decidedAt: "2027-03-05T09:12:44.000Z", aggregateType: "SponsoredPromotion", aggregateId: "spr_01JF3ZS000" } },
   },
   ...["SponsoredDiscountReserved", "SponsoredDiscountDebited", "SponsoredDiscountReleased", "SponsoredDiscountReversed"].map((t) => ({
     type: t, producer: "kiorly-clinic", aggregateType: "SponsoredPromotion", status: "v2-draft", group: "growth",
-    description: `The Clinic tells Kiorex the state of the budget entry of a sponsored discount for one booking: ${t}. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorex keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.`,
+    description: `The Clinic tells Kiorly the state of the budget entry of a sponsored discount for one booking: ${t}. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorly keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.`,
     data: { properties: { promotionId: ID, version: { type: "integer", minimum: 1 }, reservationRef: ID, bookingRef: ID, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, reason: REASON_CODE, at: TS, ...AGG }, required: ["promotionId", "version", "reservationRef", "bookingRef", "amountMinor", "currency", "at"] },
     example: { aggregateId: "spr_01JF3ZS000", data: { promotionId: "spr_01JF3ZS000", version: 2, reservationRef: "rsv_01JF3ZT000", bookingRef: "kx_bk_01JF3Z8P2M", amountMinor: 10000, currency: "EGP", reason: t === "SponsoredDiscountReserved" ? "HELD" : t === "SponsoredDiscountDebited" ? "VISIT_COMPLETED" : t === "SponsoredDiscountReleased" ? "CANCELLED" : "REFUNDED", at: "2027-03-12T10:00:00.000Z", aggregateType: "SponsoredPromotion", aggregateId: "spr_01JF3ZS000" } },
   })),
   // ── Phase 4 corporate programme (GRW-P4-C; additive, work package order 1.14.0, still unreleased: see CHANGELOG "Unreleased")
   {
-    type: "CorporateAccountCreated", producer: "kiorex", aggregateType: "CorporateAccount", status: "v2-draft", group: "growth",
-    description: "INTERNAL. A corporate account was opened by Kiorex ops (status LEAD). Opaque account reference, market and funding mode only: no company contact, no contract text, no member data (work package P4-C).",
+    type: "CorporateAccountCreated", producer: "kiorly", aggregateType: "CorporateAccount", status: "v2-draft", group: "growth",
+    description: "INTERNAL. A corporate account was opened by Kiorly ops (status LEAD). Opaque account reference, market and funding mode only: no company contact, no contract text, no member data (work package P4-C).",
     data: { properties: { accountRef: ID, market: MARKET, fundingMode: { enum: ["SPONSOR_CREDIT", "PLATFORM_PROMO"] }, createdAt: TS, ...AGG }, required: ["accountRef", "fundingMode", "createdAt"] },
     example: { aggregateId: "cac_01JF3ZC000", data: { accountRef: "cac_01JF3ZC000", market: "EG", fundingMode: "SPONSOR_CREDIT", createdAt: "2027-03-04T09:12:44.000Z", aggregateType: "CorporateAccount", aggregateId: "cac_01JF3ZC000" } },
   },
   {
-    type: "CorporateCodeRedeemed", producer: "kiorex", aggregateType: "CorporateAccount", status: "v2-draft", group: "growth",
+    type: "CorporateCodeRedeemed", producer: "kiorly", aggregateType: "CorporateAccount", status: "v2-draft", group: "growth",
     description: "INTERNAL. A verified patient joined a corporate programme with a code, an e-mail domain or an HR list. The employer never receives this event: it carries the verification method and an opaque member reference only, never the person, the code or any booking (work package P4-C).",
     data: { properties: { accountRef: ID, memberRef: ID, market: MARKET, verifiedBy: { enum: ["CODE", "DOMAIN_EMAIL", "HR_LIST"] }, at: TS, ...AGG }, required: ["accountRef", "memberRef", "verifiedBy", "at"] },
     example: { aggregateId: "cac_01JF3ZC000", data: { accountRef: "cac_01JF3ZC000", memberRef: "cmb_01JF3ZC111", market: "EG", verifiedBy: "CODE", at: "2027-03-04T09:12:44.000Z", aggregateType: "CorporateAccount", aggregateId: "cac_01JF3ZC000" } },
   },
   {
     type: "CorporateLeadReferred", producer: "kiorly-clinic", aggregateType: "ProviderB2BReferral", status: "v2-draft", group: "growth",
-    description: "A provider referred a company to Kiorex as an enterprise lead (Clinic to Kiorex). Company name, an optional size bucket and an opaque contact reference only: never a staff member's name, phone or e-mail, never a patient datum. No fee share or reward is created by this event (work package P4-C; any fee share is counsel and CEO gated).",
-    data: { properties: { referralId: ID, orgRef: LINK_ORG_REF, clinicId: ID, companyName: { type: "string", minLength: 2, maxLength: 120 }, sizeBucket: { enum: ["1_49", "50_199", "200_999", "1000_PLUS", "UNKNOWN"] }, contactRef: { type: "string", maxLength: 80, description: "Opaque reference held by the referring provider; Kiorex ops asks the provider for the contact. Never a name, phone or e-mail." }, referredAt: TS, ...AGG }, required: ["referralId", "orgRef", "companyName", "referredAt"] },
+    description: "A provider referred a company to Kiorly as an enterprise lead (Clinic to Kiorly). Company name, an optional size bucket and an opaque contact reference only: never a staff member's name, phone or e-mail, never a patient datum. No fee share or reward is created by this event (work package P4-C; any fee share is counsel and CEO gated).",
+    data: { properties: { referralId: ID, orgRef: LINK_ORG_REF, clinicId: ID, companyName: { type: "string", minLength: 2, maxLength: 120 }, sizeBucket: { enum: ["1_49", "50_199", "200_999", "1000_PLUS", "UNKNOWN"] }, contactRef: { type: "string", maxLength: 80, description: "Opaque reference held by the referring provider; Kiorly ops asks the provider for the contact. Never a name, phone or e-mail." }, referredAt: TS, ...AGG }, required: ["referralId", "orgRef", "companyName", "referredAt"] },
     example: { aggregateId: "b2b_01JF3ZC222", data: { referralId: "b2b_01JF3ZC222", orgRef: "ten_01JF3Z0000", clinicId: "clinic_01JF3Z7ZZZ", companyName: "Nile Logistics", sizeBucket: "200_999", contactRef: "ref-hr-1", referredAt: "2027-03-04T09:12:44.000Z", aggregateType: "ProviderB2BReferral", aggregateId: "b2b_01JF3ZC222" } },
   },
-  // ── 1.13.0 consolidated additive set (wave 7 to 9 lanes; see CHANGELOG "1.13.0"). Kiorex-internal growth events: aggregate references and counters only, never a person.
+  // ── 1.13.0 consolidated additive set (wave 7 to 9 lanes; see CHANGELOG "1.13.0"). Kiorly-internal growth events: aggregate references and counters only, never a person.
   ...[
     ["ExperimentStarted", "GrowthExperiment", "An experiment moved to RUNNING."],
     ["ExperimentStopped", "GrowthExperiment", "An experiment was stopped by a person or by the kill switch (reason is a short operator text, never a person)."],
@@ -1393,62 +1393,62 @@ export const EVENTS = [
     ["ExperimentSrmDetected", "GrowthExperiment", "The sample-ratio-mismatch check failed; results are hidden until a person looks."],
     ["ExperimentShipRequested", "GrowthExperiment", "A winner was proposed for shipping; a human turns the flag on through the maker-checker (ship-winner never flips a flag)."],
   ].map(([t, agg, d]) => ({
-    type: t, producer: "kiorex", aggregateType: agg, status: "v2-draft", group: "growth",
-    description: `INTERNAL (Kiorex outbox only). ${d} Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).`,
+    type: t, producer: "kiorly", aggregateType: agg, status: "v2-draft", group: "growth",
+    description: `INTERNAL (Kiorly outbox only). ${d} Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).`,
     data: { properties: { experimentId: ID, market: MARKET, key: { type: "string", minLength: 1, maxLength: 80 }, surface: { type: "string", maxLength: 120 }, reason: { type: "string", maxLength: 200 }, by: { enum: ["HUMAN", "SYSTEM", "KILL_SWITCH"] }, verdict: { type: "string", pattern: "^[A-Z][A-Z_]{2,32}$" }, pValue: { type: "number", minimum: 0, maximum: 1 }, at: TS, ...AGG }, required: ["experimentId", "market", "at"] },
     example: { aggregateId: "exp_01JF3ZE000", data: { experimentId: "exp_01JF3ZE000", market: "EG", key: "winback-subject-a-b", at: "2027-03-04T09:12:44.000Z", aggregateType: agg, aggregateId: "exp_01JF3ZE000" } },
   })),
   ...["FraudCaseOpened", "FraudCaseResolved"].map((t) => ({
-    type: t, producer: "kiorex", aggregateType: "FraudCase", status: "v2-draft", group: "growth",
-    description: `INTERNAL (Kiorex outbox only). ${t === "FraudCaseOpened" ? "A fraud case was opened (shadow or enforced)" : "A fraud case was resolved by a person or expired"}. Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.`,
+    type: t, producer: "kiorly", aggregateType: "FraudCase", status: "v2-draft", group: "growth",
+    description: `INTERNAL (Kiorly outbox only). ${t === "FraudCaseOpened" ? "A fraud case was opened (shadow or enforced)" : "A fraud case was resolved by a person or expired"}. Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.`,
     data: { properties: { caseId: ID, market: MARKET, surface: { enum: ["REFERRAL_CLAIM", "REWARD", "REFERRAL_ELIGIBILITY", "WIDGET", "TOUCH", "PROVIDER_REVIEW"] }, band: { enum: ["LOW", "MEDIUM", "HIGH"] }, ruleIds: { type: "array", items: { type: "string", pattern: "^r_[a-z_]{2,30}$" }, maxItems: 20 }, enforced: { type: "boolean" }, resolution: { enum: ["CONFIRMED", "DISMISSED", "UPHELD_APPEAL", "EXPIRED"] }, at: TS, ...AGG }, required: ["caseId", "surface", "at"] },
     example: { aggregateId: "fc_01JF3ZF000", data: { caseId: "fc_01JF3ZF000", market: "EG", surface: "REWARD", band: "HIGH", ruleIds: ["r_farm"], enforced: false, ...(t === "FraudCaseResolved" ? { resolution: "DISMISSED" } : {}), at: "2027-03-04T09:12:44.000Z", aggregateType: "FraudCase", aggregateId: "fc_01JF3ZF000" } },
   })),
   ...["GrowthRecommendationProposed", "GrowthRecommendationDecided"].map((t) => ({
-    type: t, producer: "kiorex", aggregateType: "GrowthRecommendation", status: "v2-draft", group: "growth",
-    description: `INTERNAL (Kiorex outbox only). ${t === "GrowthRecommendationProposed" ? "A recommendation was proposed from aggregate counts" : "A person accepted, dismissed or let a recommendation expire"}. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.`,
+    type: t, producer: "kiorly", aggregateType: "GrowthRecommendation", status: "v2-draft", group: "growth",
+    description: `INTERNAL (Kiorly outbox only). ${t === "GrowthRecommendationProposed" ? "A recommendation was proposed from aggregate counts" : "A person accepted, dismissed or let a recommendation expire"}. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.`,
     data: { properties: { recommendationId: ID, market: MARKET, kind: { type: "string", pattern: "^[A-Z][A-Z_]{2,40}$" }, ruleId: { type: "string", maxLength: 60 }, decision: { enum: ["ACCEPTED", "DISMISSED", "EXPIRED"] }, at: TS, ...AGG }, required: ["recommendationId", "kind", "at"] },
     example: { aggregateId: "rec_01JF3ZG000", data: { recommendationId: "rec_01JF3ZG000", market: "EG", kind: "PAUSE_CAMPAIGN", ruleId: "campaign-cpa-high", ...(t === "GrowthRecommendationDecided" ? { decision: "DISMISSED" } : {}), at: "2027-03-04T09:12:44.000Z", aggregateType: "GrowthRecommendation", aggregateId: "rec_01JF3ZG000" } },
   })),
   ...["GrowthJourneyPublished", "GrowthJourneyKilled"].map((t) => ({
-    type: t, producer: "kiorex", aggregateType: "GrowthJourney", status: "v2-draft", group: "growth",
-    description: `INTERNAL (Kiorex outbox only). ${t === "GrowthJourneyPublished" ? "A custom automation journey was published (two-person rule)" : "A custom journey was killed or auto-stopped"}. Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.`,
+    type: t, producer: "kiorly", aggregateType: "GrowthJourney", status: "v2-draft", group: "growth",
+    description: `INTERNAL (Kiorly outbox only). ${t === "GrowthJourneyPublished" ? "A custom automation journey was published (two-person rule)" : "A custom journey was killed or auto-stopped"}. Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.`,
     data: { properties: { journeyId: ID, version: { type: "integer", minimum: 1 }, market: MARKET, checksum: { type: "string", pattern: "^[0-9a-f]{16,64}$" }, reason: { type: "string", maxLength: 200 }, at: TS, ...AGG }, required: ["journeyId", "at"] },
     example: { aggregateId: "jny_01JF3ZH000", data: { journeyId: "jny_01JF3ZH000", version: 1, market: "EG", checksum: "a".repeat(32), at: "2027-03-04T09:12:44.000Z", aggregateType: "GrowthJourney", aggregateId: "jny_01JF3ZH000" } },
   })),
   {
-    type: "MarketOnboardingStateChanged", producer: "kiorex", aggregateType: "MarketOnboarding", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only). A market moved between onboarding states (DRAFT, STAGED, READY, LIVE_REQUESTED, PAUSED). `market.<cc>.live` stays the human gate; this event records the step, never turns anything on (1.13.0).",
+    type: "MarketOnboardingStateChanged", producer: "kiorly", aggregateType: "MarketOnboarding", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only). A market moved between onboarding states (DRAFT, STAGED, READY, LIVE_REQUESTED, PAUSED). `market.<cc>.live` stays the human gate; this event records the step, never turns anything on (1.13.0).",
     data: { properties: { market: MARKET, from: { type: "string", pattern: "^[A-Z][A-Z_]{2,30}$" }, to: { type: "string", pattern: "^[A-Z][A-Z_]{2,30}$" }, at: TS, ...AGG }, required: ["market", "to", "at"] },
     example: { aggregateId: "ZY", data: { market: "ZY", from: "DRAFT", to: "STAGED", at: "2027-03-04T09:12:44.000Z", aggregateType: "MarketOnboarding", aggregateId: "ZY" } },
   },
   {
-    type: "SeoQualityGateFailed", producer: "kiorex", aggregateType: "SeoPage", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
+    type: "SeoQualityGateFailed", producer: "kiorly", aggregateType: "SeoPage", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
     data: { properties: { market: MARKET, pageKey: { type: "string", minLength: 1, maxLength: 300 }, locale: { enum: ["ar", "en", "fr", "es"] }, templateKind: { type: "string", maxLength: 40 }, score: { type: "number", minimum: 0, maximum: 100 }, failedChecks: { type: "array", items: { type: "string", maxLength: 60 }, maxItems: 30 }, wouldNoindex: { type: "boolean" }, at: TS, ...AGG }, required: ["market", "pageKey", "locale", "failedChecks", "at"] },
     example: { aggregateId: "doctor/dr-sample|ar", data: { market: "EG", pageKey: "doctor/dr-sample", locale: "ar", templateKind: "doctor", score: 61, failedChecks: ["thin-content"], wouldNoindex: true, at: "2027-03-04T09:12:44.000Z", aggregateType: "SeoPage", aggregateId: "doctor/dr-sample|ar" } },
   },
   {
-    type: "SeoVitalBudgetBreached", producer: "kiorex", aggregateType: "SeoVital", status: "v2-draft", group: "growth",
-    description: "INTERNAL (Kiorex outbox only). A Core Web Vitals p75 (lab or field) of a template went over its budget from SEO_AUTOMATION.vitals. Template kind, metric, source and the p75 only. Blocks nothing in code (1.13.0).",
+    type: "SeoVitalBudgetBreached", producer: "kiorly", aggregateType: "SeoVital", status: "v2-draft", group: "growth",
+    description: "INTERNAL (Kiorly outbox only). A Core Web Vitals p75 (lab or field) of a template went over its budget from SEO_AUTOMATION.vitals. Template kind, metric, source and the p75 only. Blocks nothing in code (1.13.0).",
     data: { properties: { market: MARKET, templateKind: { type: "string", maxLength: 40 }, metric: { enum: ["lcpMs", "inpMs", "cls", "tbtMs", "perfScore"] }, source: { enum: ["LAB", "FIELD"] }, p75: { type: "number" }, budget: { type: "number" }, day: { type: "string", pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }, targets: { type: "array", items: { type: "string", maxLength: 80 }, maxItems: 10 }, ...AGG }, required: ["market", "templateKind", "metric", "source", "p75", "day"] },
     example: { aggregateId: "doctor|lcpMs|FIELD", data: { market: "EG", templateKind: "doctor", metric: "lcpMs", source: "FIELD", p75: 3100, budget: 2500, day: "2027-03-04", targets: ["ops"], aggregateType: "SeoVital", aggregateId: "doctor|lcpMs|FIELD" } },
   },
   // ── Phase 4 loyalty and partnerships (GRW-P4-D; additive, still unreleased: see CHANGELOG "Unreleased")
   {
-    type: "LoyaltyPointsAccrued", producer: "kiorex", aggregateType: "LoyaltyAccount", status: "v2-draft", group: "growth",
+    type: "LoyaltyPointsAccrued", producer: "kiorly", aggregateType: "LoyaltyAccount", status: "v2-draft", group: "growth",
     description: "INTERNAL. Loyalty points were added to a patient's separate points ledger for a COMPLETED booking (or a tier bonus). Opaque account reference and amounts only: no booking, provider, specialty or person. Points are not money (work package P4-D).",
     data: { properties: { accountRef: ID, market: MARKET, entryType: { enum: ["ACCRUE", "TIER_BONUS"] }, points: { type: "integer", minimum: 1 }, tier: { enum: ["NONE", "SILVER", "GOLD", "PLATINUM"] }, at: TS, ...AGG }, required: ["accountRef", "entryType", "points", "at"] },
     example: { aggregateId: "lac_01JF4DA000", data: { accountRef: "lac_01JF4DA000", market: "EG", entryType: "ACCRUE", points: 10, tier: "SILVER", at: "2027-03-04T09:12:44.000Z", aggregateType: "LoyaltyAccount", aggregateId: "lac_01JF4DA000" } },
   },
   {
-    type: "LoyaltyPointsConverted", producer: "kiorex", aggregateType: "LoyaltyAccount", status: "v2-draft", group: "growth",
+    type: "LoyaltyPointsConverted", producer: "kiorly", aggregateType: "LoyaltyAccount", status: "v2-draft", group: "growth",
     description: "INTERNAL. Points were converted into a reward lot of kind LOYALTY in the existing patient reward ledger (one transaction). The lot reference and its value are the only link; there is no cash, top-up or transfer path (work package P4-D).",
     data: { properties: { accountRef: ID, market: MARKET, points: { type: "integer", minimum: 1 }, lotRef: ID, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, at: TS, ...AGG }, required: ["accountRef", "points", "lotRef", "amountMinor", "currency", "at"] },
     example: { aggregateId: "lac_01JF4DA000", data: { accountRef: "lac_01JF4DA000", market: "EG", points: 100, lotRef: "rwl_01JF4DB000", amountMinor: 5000, currency: "EGP", at: "2027-03-04T09:12:44.000Z", aggregateType: "LoyaltyAccount", aggregateId: "lac_01JF4DA000" } },
   },
   {
-    type: "PartnershipCodeRedeemed", producer: "kiorex", aggregateType: "PartnershipProgram", status: "v2-draft", group: "growth",
+    type: "PartnershipCodeRedeemed", producer: "kiorly", aggregateType: "PartnershipProgram", status: "v2-draft", group: "growth",
     description: "INTERNAL. A patient redeemed a partnership code; a reward lot was issued inside the program budget (enforced in the database). Opaque program, redemption and lot references only: never the person or the code (work package P4-D).",
     data: { properties: { programRef: ID, redemptionRef: ID, lotRef: ID, market: MARKET, kind: { enum: ["CODE_DISCOUNT", "CO_PROMO", "CARD_OFFER"] }, amountMinor: { type: "integer", minimum: 1 }, currency: { type: "string", minLength: 3, maxLength: 3 }, at: TS, ...AGG }, required: ["programRef", "redemptionRef", "lotRef", "amountMinor", "currency", "at"] },
     example: { aggregateId: "ptp_01JF4DC000", data: { programRef: "ptp_01JF4DC000", redemptionRef: "pcr_01JF4DD000", lotRef: "rwl_01JF4DB001", market: "EG", kind: "CODE_DISCOUNT", amountMinor: 3000, currency: "EGP", at: "2027-03-04T09:12:44.000Z", aggregateType: "PartnershipProgram", aggregateId: "ptp_01JF4DC000" } },
@@ -1510,10 +1510,10 @@ export const EVENTS = [
   // privacy (NO_PATIENT_REFERENCE | PSEUDONYMOUS_PATIENT_REF: an organisation-local opaque key, never a name, contact, national id, finding or note) and
   // scope (CROSS_PRODUCT: a consumer in another product may subscribe; LOCAL: the producer's own outbox and audit trail, a consumer needs a reviewed change).
   ...RAD_DENTAL_EVENTS,
-  // ---- 1.21.0 Patient identity programme (additive). Opaque ids, closed codes, counts and timestamps only: never names, phones, national ids, dates of birth, addresses, e-mail or free text. Mirrors @kiorex/patient-identity src/events.ts. ----
+  // ---- 1.21.0 Patient identity programme (additive). Opaque ids, closed codes, counts and timestamps only: never names, phones, national ids, dates of birth, addresses, e-mail or free text. Mirrors @kiorly/patient-identity src/events.ts. ----
   ...PATIENT_IDENTITY_EVENTS,
   ...COMMS_EVENTS,
-  // ── 1.29.0 (G-P1-03, additive): Kiorly Clinic telehealth session events, registered under the wire names the Clinic already emits (lowercase dotted, ADR-039; proposal Docs/contracts/telehealth-contract-change.md in the Clinic repo). Sent to Kiorex only for Kiorex-booked visits. Ids, times and closed codes; `joinUrl` is the patient's bearer link (shown by Kiorex to the booking patient only), never logged.
+  // ── 1.29.0 (G-P1-03, additive): Kiorly Clinic telehealth session events, registered under the wire names the Clinic already emits (lowercase dotted, ADR-039; proposal Docs/contracts/telehealth-contract-change.md in the Clinic repo). Sent to Kiorly only for Kiorly-booked visits. Ids, times and closed codes; `joinUrl` is the patient's bearer link (shown by Kiorly to the booking patient only), never logged.
   ...[
     ["telehealth.session.created", "A telehealth session was created for a VIDEO visit (one per appointment).", { status: { const: "SCHEDULED" }, mode: { enum: ["VIDEO", "AUDIO"] }, linkVersion: { type: "integer", minimum: 1 }, joinUrl: { type: "string", format: "uri", maxLength: 2000 }, opensAt: TS, closesAt: TS }, ["joinUrl", "opensAt", "closesAt"], { status: "SCHEDULED", mode: "VIDEO", linkVersion: 1, joinUrl: "https://app.kiorly.example/v/tok_example", opensAt: "2027-03-04T09:50:00.000Z", closesAt: "2027-03-04T11:30:00.000Z" }],
     ["telehealth.session.started", "Both parties joined and the session became ACTIVE.", { status: { const: "ACTIVE" }, startedAt: TS }, ["startedAt"], { status: "ACTIVE", startedAt: "2027-03-04T10:01:00.000Z" }],
@@ -1526,7 +1526,7 @@ export const EVENTS = [
     data: { properties: { sessionId: ID, appointmentId: ID, clinicId: ID, externalReference: { type: ["string", "null"], maxLength: 200 }, serviceLocation: { const: "VIDEO" }, visitType: { const: "TELEHEALTH" }, ...props, ...AGG }, required: ["sessionId", "appointmentId", "clinicId", "serviceLocation", "visitType", "status", ...req], additionalProperties: false },
     example: { aggregateId: "ths_01JF3ZT000", data: { sessionId: "ths_01JF3ZT000", appointmentId: "apt_01JF3Z8Q0K", clinicId: "clinic_01JF3Z7ZZZ", externalReference: "kx_bk_01JF3Z", serviceLocation: "VIDEO", visitType: "TELEHEALTH", ...ex, aggregateType: "TelehealthSession", aggregateId: "ths_01JF3ZT000" } },
   })),
-  // ---- Kiorly Pay (1.46.0, additive; WS1). Produced by the Kiorly Pay orchestration core in kiorex-platform. Ids, amounts in integer minor units and closed codes only:
+  // ---- Kiorly Pay (1.46.0, additive; WS1). Produced by the Kiorly Pay orchestration core in kiorly-platform. Ids, amounts in integer minor units and closed codes only:
   // never a provider credential, card data, payer contact or clinical content. Products fulfil on SUCCEEDED (or AUTHORIZED with MANUAL capture), never on a redirect.
   ...[
     { type: "PaymentIntentStatusChanged", aggregateType: "PaymentIntent", desc: "A Kiorly Pay payment intent changed status. Ordered per intent (`sequence`); a consumer ignores a sequence it has already applied. UNKNOWN means the outcome is being resolved with the provider: never fulfil and never fail the order on it.",
@@ -1538,12 +1538,12 @@ export const EVENTS = [
       req: ["refundId", "intentId", "status"],
       ex: { refundId: "rf_01JF3ZR000", intentId: "pi_01JF3ZP000", status: "SUCCEEDED", reason: "CANCELLED_SERVICE" } },
   ].map(({ type, aggregateType, desc, props, req, ex }) => ({
-    type, producer: "kiorex", aggregateType, status: "v2-draft", privacy: "NO_PATIENT_REFERENCE", scope: "CROSS_PRODUCT",
+    type, producer: "kiorly", aggregateType, status: "v2-draft", privacy: "NO_PATIENT_REFERENCE", scope: "CROSS_PRODUCT",
     description: `${desc} Additive in 1.46.0 (Kiorly Pay WS1).`,
     data: {
       properties: {
         ...props,
-        merchantRef: { type: "object", properties: { product: { enum: ["CLINIC", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL", "NURSE", "KIOREX"] }, orgId: ID, merchantId: ID, branchId: ID }, required: ["product", "orgId"], additionalProperties: false },
+        merchantRef: { type: "object", properties: { product: { enum: ["CLINIC", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL", "NURSE", "KIORLY"] }, orgId: ID, merchantId: ID, branchId: ID }, required: ["product", "orgId"], additionalProperties: false },
         subject: { type: "object", properties: { type: { type: "string", pattern: "^[A-Za-z_]{2,40}$" }, id: ID }, required: ["type", "id"], additionalProperties: false },
         amountMinor: { type: "integer", minimum: 0, description: "Integer minor units of `currency` (ISO 4217 exponent: JPY 0, EGP 2, KWD 3)." },
         currency: { type: "string", pattern: "^[A-Z]{3}$" },
@@ -1567,17 +1567,17 @@ export const EVENTS = [
     const VERT = ["kiorly-dental", "kiorly-radiology", "kiorly-clinic"];
     return [
       wc("VerticalBookingHeld", "VerticalBookingHold", "kiorly-dental", VERT, "PSEUDONYMOUS_PATIENT_REF", "A slot was held for an online self-booking in a vertical product (S01); a deposit, when the provider requires one, is recorded and never charged here",
-        { holdId: ID, product: VP, orgRef: ORG, serviceRef: ID, startsAt: TS, endsAt: TS, holdExpiresAt: TS, channel: { enum: ["KIOREX_APP", "WEB_WIDGET", "STAFF"] }, patientRef: RD_PKEY, depositRequiredMinor: RD_MINOR, currency: RD_CUR },
+        { holdId: ID, product: VP, orgRef: ORG, serviceRef: ID, startsAt: TS, endsAt: TS, holdExpiresAt: TS, channel: { enum: ["KIORLY_APP", "WEB_WIDGET", "STAFF"] }, patientRef: RD_PKEY, depositRequiredMinor: RD_MINOR, currency: RD_CUR },
         ["holdId", "product", "orgRef", "serviceRef", "startsAt", "endsAt", "holdExpiresAt", "channel"],
-        { holdId: "hold_01JG0A0000", product: "DENTAL", orgRef: "org_01JG0A0001", serviceRef: "svc_01JG0A0002", startsAt: T1, endsAt: "2027-03-04T09:30:00.000Z", holdExpiresAt: "2027-03-03T21:10:00.000Z", channel: "KIOREX_APP", patientRef: "pt_01JG0A0003" }),
+        { holdId: "hold_01JG0A0000", product: "DENTAL", orgRef: "org_01JG0A0001", serviceRef: "svc_01JG0A0002", startsAt: T1, endsAt: "2027-03-04T09:30:00.000Z", holdExpiresAt: "2027-03-03T21:10:00.000Z", channel: "KIORLY_APP", patientRef: "pt_01JG0A0003" }),
       wc("VerticalBookingHoldResolved", "VerticalBookingHold", "kiorly-dental", VERT, "NO_PATIENT_REFERENCE", "A vertical booking hold ended: confirmed into a booking, expired or released",
         { holdId: ID, product: VP, orgRef: ORG, outcome: { enum: ["CONFIRMED", "EXPIRED", "RELEASED"] }, bookingRef: ID, resolvedAt: TS },
         ["holdId", "product", "orgRef", "outcome", "resolvedAt"],
         { holdId: "hold_01JG0A0000", product: "DENTAL", orgRef: "org_01JG0A0001", outcome: "CONFIRMED", bookingRef: "bk_01JG0A0004", resolvedAt: T1 }),
-      // 1.66.0 patient reliability (founder 4 Dec 2026: no public patient rating; a private, fact-based record). Kiorex records it only for a booking made in the Kiorex
+      // 1.66.0 patient reliability (founder 4 Dec 2026: no public patient rating; a private, fact-based record). Kiorly records it only for a booking made in the Kiorly
       // app at the SENDING organisation. Facts only: no patient reference, no service, diagnosis, note, opinion or free text.
       { type: "VerticalVisitOutcome", producer: "kiorly-dental", producers: VERT, aggregateType: "VerticalBooking", status: "v2-draft", group: "verticals-wc", scope: "CROSS_PRODUCT", privacy: "NO_PATIENT_REFERENCE",
-        description: "What happened at a Kiorex vertical booking: attended, no-show or late cancellation, and optionally whether its payment is settled or overdue (1.66.0, additive). Kiorex applies it only to a booking made in the Kiorex app at the sending organisation. No patient reference. Never names, contacts, services, diagnoses, findings, notes, opinions or free text.",
+        description: "What happened at a Kiorly vertical booking: attended, no-show or late cancellation, and optionally whether its payment is settled or overdue (1.66.0, additive). Kiorly applies it only to a booking made in the Kiorly app at the sending organisation. No patient reference. Never names, contacts, services, diagnoses, findings, notes, opinions or free text.",
         data: { properties: { holdId: ID, bookingRef: ID, product: { enum: ["DENTAL", "RADIOLOGY", "NURSE", "PHYSIO"] }, orgRef: ORG, outcome: { enum: ["ATTENDED", "NO_SHOW", "LATE_CANCELLED"] },
           payment: { enum: ["SETTLED", "OVERDUE"], description: "Optional: a settled payment supersedes an earlier overdue one for the same booking." },
           urgent: { type: "boolean", description: "Urgent or emergency visit: recorded for the patient's own view only, never counted against them." }, occurredAt: TS, ...AGG },
@@ -1602,12 +1602,12 @@ export const EVENTS = [
         { recordId: ID, product: VP, orgRef: ORG, instrumentRef: ID, instrumentVersion: { type: "integer", minimum: 1 }, completedBy: { enum: ["PATIENT", "CLINICIAN"] }, patientRef: RD_PKEY, scoredAt: TS },
         ["recordId", "product", "orgRef", "instrumentRef", "instrumentVersion", "completedBy", "patientRef", "scoredAt"],
         { recordId: "as_01JG0E0000", product: "PHYSIO", orgRef: "org_01JG0E0001", instrumentRef: "inst_local_pain_scale", instrumentVersion: 1, completedBy: "PATIENT", patientRef: "pt_01JG0E0002", scoredAt: T1 }),
-      // 1.67.0 patient feedback engine: Kiorex tells the products the public rating of a provider after every change. Ids and numbers only.
+      // 1.67.0 patient feedback engine: Kiorly tells the products the public rating of a provider after every change. Ids and numbers only.
       {
-        ...wc("ProviderRatingUpdated", "ProviderRating", "kiorex", null, "NO_PATIENT_REFERENCE", "x",
+        ...wc("ProviderRatingUpdated", "ProviderRating", "kiorly", null, "NO_PATIENT_REFERENCE", "x",
           { ratingId: { type: "string", minLength: 1, maxLength: 160, description: "providerType:providerRef (stable per provider)." },
             providerType: { enum: ["CLINIC_DOCTOR", "NURSE", "PHYSIO", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL"] },
-            providerRef: { type: "string", minLength: 1, maxLength: 128, description: "Kiorex listing id (Clinic listing, pharmacy id, lab id, imaging facility id) or the product organisation reference." },
+            providerRef: { type: "string", minLength: 1, maxLength: 128, description: "Kiorly listing id (Clinic listing, pharmacy id, lab id, imaging facility id) or the product organisation reference." },
             orgRef: { type: "string", minLength: 1, maxLength: 128, description: "Producing organisation reference in the product, when known." },
             average: { type: "number", minimum: 0, maximum: 5, description: "Mean of the overall stars of the reviews that count (two decimals); 0 when count is 0." },
             count: { type: "integer", minimum: 0 },
@@ -1617,7 +1617,7 @@ export const EVENTS = [
             updatedAt: TS },
           ["ratingId", "providerType", "providerRef", "average", "count", "distribution", "dimensions", "updatedAt"],
           { ratingId: "RADIOLOGY:fac_01JG0F0001", providerType: "RADIOLOGY", providerRef: "fac_01JG0F0001", orgRef: "org_01JG0F0002", average: 4.62, count: 37, distribution: { "1": 0, "2": 1, "3": 2, "4": 7, "5": 27 }, dimensions: { overall: 4.62, comfort: 4.7, report_turnaround: 4.4 }, updatedAt: T1 }),
-        description: "The public rating of a provider changed on Kiorex (1.67.0, additive): a review was published, edited, hidden or restored. Ids and numbers only: never review text, tags, a patient, a visit or anything clinical. Consumers keep the latest per ratingId (compare updatedAt).",
+        description: "The public rating of a provider changed on Kiorly (1.67.0, additive): a review was published, edited, hidden or restored. Ids and numbers only: never review text, tags, a patient, a visit or anything clinical. Consumers keep the latest per ratingId (compare updatedAt).",
       },
     ];
   })(),
@@ -1627,8 +1627,8 @@ export const EVENTS = [
 
 export const ENVELOPE = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
-  $id: "https://contracts.kiorex.com/events/envelope.schema.json",
-  title: "KiorexEventEnvelope",
+  $id: "https://contracts.kiorly.com/events/envelope.schema.json",
+  title: "KiorlyEventEnvelope",
   description: "Outbox/webhook envelope. Kiorly's body is exactly {eventId,type,aggregateType,aggregateId,target,occurredAt,data}. Consumers de-duplicate on eventId (at-least-once).",
   type: "object",
   properties: {
@@ -1636,7 +1636,7 @@ export const ENVELOPE = {
     type: { type: "string", minLength: 1 },
     aggregateType: { type: "string", minLength: 1 },
     aggregateId: { type: "string", minLength: 1 },
-    target: { type: "string", description: "Kiorly outbox target, e.g. KIOREX. Optional for other producers." },
+    target: { type: "string", description: "Kiorly outbox target, e.g. KIORLY. Optional for other producers." },
     occurredAt: { type: "string", format: "date-time" },
     data: { type: "object" },
   },
@@ -1648,7 +1648,7 @@ export function buildSchema(ev) {
   const types = [ev.type, ...(ev.aliases ?? [])];
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
-    $id: `https://contracts.kiorex.com/events/${file}.schema.json`,
+    $id: `https://contracts.kiorly.com/events/${file}.schema.json`,
     title: file,
     description: ev.description,
     "x-producer": ev.producer,
@@ -1670,7 +1670,7 @@ export function buildExample(ev) {
     type: ev.type,
     aggregateType: ev.aggregateType,
     aggregateId: ev.example.aggregateId,
-    ...(ev.producer === "kiorly-clinic" || (ev.producer === "kiorly-lab" && ev.type !== "LabResultReleased") ? { target: "KIOREX" } : {}),
+    ...(ev.producer === "kiorly-clinic" || (ev.producer === "kiorly-lab" && ev.type !== "LabResultReleased") ? { target: "KIORLY" } : {}),
     occurredAt: "2027-03-04T09:12:44.000Z",
     data: ev.example.data,
   };

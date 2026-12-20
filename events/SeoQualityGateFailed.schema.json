@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/SeoQualityGateFailed.schema.json",
+  "$id": "https://contracts.kiorly.com/events/SeoQualityGateFailed.schema.json",
   "title": "SeoQualityGateFailed",
-  "description": "INTERNAL (Kiorex outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/SPONSORED_PROMOTION_POLICY.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/SPONSORED_PROMOTION_POLICY.schema.json",
   "title": "Growth config: SPONSORED_PROMOTION_POLICY",
-  "description": "Rules of provider-sponsored promotions (GRW-P2-S, ADR-048 Proposed): the commission basis, the high-value review thresholds and the funding defaults. The clinic funds its own promotion; it is never a Kiorex discount and never a conversion of credit. Money relevant: effective at least 7 days after approval, two approvers. Added in contracts 1.12.0 (Rev 2.6). PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
+  "description": "Rules of provider-sponsored promotions (GRW-P2-S, ADR-048 Proposed): the commission basis, the high-value review thresholds and the funding defaults. The clinic funds its own promotion; it is never a Kiorly discount and never a conversion of credit. Money relevant: effective at least 7 days after approval, two approvers. Added in contracts 1.12.0 (Rev 2.6). PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -11,7 +11,7 @@
         "GROSS_BEFORE_SPONSORED",
         "NET_AFTER_SPONSORED"
       ],
-      "description": "GROSS_BEFORE_SPONSORED (default): the Kiorex fee is computed on the fee before any sponsored discount. NET_AFTER_SPONSORED exists for a future percentage model only."
+      "description": "GROSS_BEFORE_SPONSORED (default): the Kiorly fee is computed on the fee before any sponsored discount. NET_AFTER_SPONSORED exists for a future percentage model only."
     },
     "highValueBudgetMinor": {
       "type": "integer",

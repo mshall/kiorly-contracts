@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/ATTRIBUTION_MODELS.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/ATTRIBUTION_MODELS.schema.json",
   "title": "Growth config: ATTRIBUTION_MODELS",
   "description": "Reporting models only (GRW-P3-B): windows, half-life, position shares and the data-driven gate. NEVER read by the money decision (ATTRIBUTION_POLICY owns that); no model changes a commission. Added in 1.13.0. PROPOSED_DEFAULT until ratified. Unknown keys rejected.",
   "type": "object",

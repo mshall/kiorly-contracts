@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/growth-config/SEO.schema.json",
+  "$id": "https://contracts.kiorly.com/growth-config/SEO.schema.json",
   "title": "Growth config: SEO",
   "description": "Public site and landing page rules (ARCH sections 4 and 5). Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
   "type": "object",
@@ -9,7 +9,7 @@
     "canonicalHost": {
       "type": "string",
       "pattern": "^https://[a-z0-9.-]+$",
-      "description": "Absolute canonical origin, e.g. https://kiorex.com (NEEDS_HUMAN per environment)."
+      "description": "Absolute canonical origin, e.g. https://kiorly.com (NEEDS_HUMAN per environment)."
     },
     "locales": {
       "type": "array",
@@ -83,7 +83,7 @@
     "templates": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Title and description templates per locale and page type (PROPOSED_DEFAULT: the built-in copy; Arabic needs CMO review). Placeholders: {name} {specialty} {city} {district} {country} {clinic} {count} {fees} {rating} {where} {care} {brand}; unknown placeholders, markup and unbalanced braces are rejected by the Kiorex write path. Additive in 1.11.0.",
+      "description": "Title and description templates per locale and page type (PROPOSED_DEFAULT: the built-in copy; Arabic needs CMO review). Placeholders: {name} {specialty} {city} {district} {country} {clinic} {count} {fees} {rating} {where} {care} {brand}; unknown placeholders, markup and unbalanced braces are rejected by the Kiorly write path. Additive in 1.11.0.",
       "properties": {
         "ar": {
           "type": "object",

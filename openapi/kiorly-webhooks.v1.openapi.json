@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Kiorex Webhook Receivers API",
+    "title": "Kiorly Webhook Receivers API",
     "version": "1.3.0",
-    "description": "Inbound webhooks implemented by kiorex-platform: Kiorly outbox events (KX-09 §02/§04), PSP callbacks (Kiorex Pay, KX-09 §06) and OIDC back-channel logout (KX-04 KA05). Kiorly's signing scheme is taken from clinics-management outbox-delivery.service.ts (the code wins over KX-09 prose). v1.2.0 (contracts 1.12.0, additive): delivery shapes of ProductAcquisitionFact (Kiorex to Pharmacy, Lab, Nurse partner products) and of the provider verification update loop (ProviderVerificationUpdateRequested from the Clinic, ProviderVerificationDecided from Kiorex)."
+    "description": "Inbound webhooks implemented by kiorly-platform: Kiorly outbox events (KX-09 §02/§04), PSP callbacks (Kiorly Pay, KX-09 §06) and OIDC back-channel logout (KX-04 KA05). Kiorly's signing scheme is taken from clinics-management outbox-delivery.service.ts (the code wins over KX-09 prose). v1.2.0 (contracts 1.12.0, additive): delivery shapes of ProductAcquisitionFact (Kiorly to Pharmacy, Lab, Nurse partner products) and of the provider verification update loop (ProviderVerificationUpdateRequested from the Clinic, ProviderVerificationDecided from Kiorly)."
   },
   "servers": [
     {
@@ -83,14 +83,14 @@
                 "type": "APPOINTMENT_CONFIRMED",
                 "aggregateType": "Appointment",
                 "aggregateId": "apt_01JF3Z8Q0K",
-                "target": "KIOREX",
+                "target": "KIORLY",
                 "occurredAt": "2027-03-04T09:12:44.000Z",
                 "data": {
                   "appointmentId": "apt_01JF3Z8Q0K",
                   "clinicId": "clinic_01",
                   "previousStatus": "SCHEDULED",
                   "nextStatus": "CONFIRMED",
-                  "bookingSource": "KIOREX_MARKETPLACE",
+                  "bookingSource": "KIORLY_MARKETPLACE",
                   "externalReference": "kx_bk_01JF3Z8P2M"
                 }
               }
@@ -158,7 +158,7 @@
           "psp"
         ],
         "summary": "PSP webhook (normalised shape; sandbox-fake and adapter output)",
-        "description": "Provider-native payloads (Paymob, Fawry, InstaPay) are verified and mapped by the PSP adapter inside kiorex-platform with the provider's own scheme. The `sandbox-fake` provider (PSP_MODE=sandbox-fake, served by /api/v1/pay/fake-checkout/:intentId) posts this normalised body signed with `X-Kiorex-Psp-Signature: sha256=<hex HMAC-SHA256(PSP_WEBHOOK_SECRET, `${X-Kiorex-Psp-Timestamp}.${rawBody}`)>`. Handlers must be idempotent on pspEventId and must reconcile against intentId. Amounts are integer minor units.",
+        "description": "Provider-native payloads (Paymob, Fawry, InstaPay) are verified and mapped by the PSP adapter inside kiorly-platform with the provider's own scheme. The `sandbox-fake` provider (PSP_MODE=sandbox-fake, served by /api/v1/pay/fake-checkout/:intentId) posts this normalised body signed with `X-Kiorly-Psp-Signature: sha256=<hex HMAC-SHA256(PSP_WEBHOOK_SECRET, `${X-Kiorly-Psp-Timestamp}.${rawBody}`)>`. Handlers must be idempotent on pspEventId and must reconcile against intentId. Amounts are integer minor units.",
         "parameters": [
           {
             "name": "provider",
@@ -174,7 +174,7 @@
             }
           },
           {
-            "name": "X-Kiorex-Psp-Timestamp",
+            "name": "X-Kiorly-Psp-Timestamp",
             "in": "header",
             "required": false,
             "schema": {
@@ -184,7 +184,7 @@
             "description": "Unix seconds (sandbox-fake)."
           },
           {
-            "name": "X-Kiorex-Psp-Signature",
+            "name": "X-Kiorly-Psp-Signature",
             "in": "header",
             "required": false,
             "schema": {
@@ -254,7 +254,7 @@
           "identity"
         ],
         "summary": "OIDC back-channel logout (session.revoked / subject.deleted)",
-        "description": "Kiorex Account POSTs a signed logout_token (JWT, RS256, verified against the issuer JWKS) per OIDC Back-Channel Logout 1.0. Claims: iss, aud, iat, jti, sub and/or sid, events[\"http://schemas.openid.net/event/backchannel-logout\"], plus Kiorex extension claim `kx_event` = session.revoked | subject.deleted. Kiorly Clinic hosts the same contract at /api/v1/auth/kiorex/backchannel-logout. Products retain legally required records on subject.deleted.",
+        "description": "Kiorly Account POSTs a signed logout_token (JWT, RS256, verified against the issuer JWKS) per OIDC Back-Channel Logout 1.0. Claims: iss, aud, iat, jti, sub and/or sid, events[\"http://schemas.openid.net/event/backchannel-logout\"], plus Kiorly extension claim `kx_event` = session.revoked | subject.deleted. Kiorly Clinic hosts the same contract at /api/v1/auth/kiorly/backchannel-logout. Products retain legally required records on subject.deleted.",
         "requestBody": {
           "required": true,
           "content": {
@@ -298,7 +298,7 @@
           "pharmacy"
         ],
         "summary": "Kiorly Pharmacy outbox event receiver (OrderReady / OrderOutForDelivery / DispenseCompleted / OrderRejected).",
-        "description": "Kiorly Pharmacy outbox event receiver (OrderReady / OrderOutForDelivery / DispenseCompleted / OrderRejected). Same signature scheme and eventId de-duplication as /webhooks/kiorly, but the secret is PER PARTNER: the sender adds `X-Kiorly-Client-Key` (its integration client key) and Kiorex verifies with that partner registration's webhook secret (dev: kx_dev_pharmacy_webhook_secret). Unknown client key => 401.",
+        "description": "Kiorly Pharmacy outbox event receiver (OrderReady / OrderOutForDelivery / DispenseCompleted / OrderRejected). Same signature scheme and eventId de-duplication as /webhooks/kiorly, but the secret is PER PARTNER: the sender adds `X-Kiorly-Client-Key` (its integration client key) and Kiorly verifies with that partner registration's webhook secret (dev: kx_dev_pharmacy_webhook_secret). Unknown client key => 401.",
         "security": [
           {
             "kiorlyWebhookHmac": []
@@ -431,7 +431,7 @@
           "lab"
         ],
         "summary": "Kiorly Lab outbox event receiver (LabResultReleased carries a secure link only; Lab* draft events are acknowledged).",
-        "description": "Kiorly Lab outbox event receiver (LabResultReleased carries a secure link only; Lab* draft events are acknowledged). Same signature scheme and eventId de-duplication as /webhooks/kiorly, but the secret is PER PARTNER: the sender adds `X-Kiorly-Client-Key` (its integration client key) and Kiorex verifies with that partner registration's webhook secret (dev: kx_dev_lab_webhook_secret). Unknown client key => 401.",
+        "description": "Kiorly Lab outbox event receiver (LabResultReleased carries a secure link only; Lab* draft events are acknowledged). Same signature scheme and eventId de-duplication as /webhooks/kiorly, but the secret is PER PARTNER: the sender adds `X-Kiorly-Client-Key` (its integration client key) and Kiorly verifies with that partner registration's webhook secret (dev: kx_dev_lab_webhook_secret). Unknown client key => 401.",
         "security": [
           {
             "kiorlyWebhookHmac": []
@@ -564,7 +564,7 @@
           "lab"
         ],
         "summary": "Kiorly Lab posts a facility verification state (1.18.0, additive)",
-        "description": "Product-key HMAC (product `kiorly-lab` only; any other product is refused with 403 PRODUCT_NOT_ALLOWED). Idempotent upsert by labId; send the Lab event id in X-Kiorly-Event-Id. Not a webhook: the Lab calls it when a facility verification state changes (verified, expired, revoked) and Kiorex never writes back.",
+        "description": "Product-key HMAC (product `kiorly-lab` only; any other product is refused with 403 PRODUCT_NOT_ALLOWED). Idempotent upsert by labId; send the Lab event id in X-Kiorly-Event-Id. Not a webhook: the Lab calls it when a facility verification state changes (verified, expired, revoked) and Kiorly never writes back.",
         "security": [
           {
             "kiorlyWebhookHmac": []
@@ -738,7 +738,7 @@
           },
           "intentId": {
             "type": "string",
-            "description": "Kiorex Pay payment intent id (merchant reference)."
+            "description": "Kiorly Pay payment intent id (merchant reference)."
           },
           "pspReference": {
             "type": "string"
@@ -818,7 +818,7 @@
           },
           "data": {
             "type": "object",
-            "description": "Same payload as events/ProductAcquisitionFact.schema.json. Signed with the partner's webhook secret like every Kiorex-to-partner delivery; de-duplicate on eventId and factId. A partner that does not know the event ignores it (today pharmacy and lab take rates are 0, so there is no money effect)."
+            "description": "Same payload as events/ProductAcquisitionFact.schema.json. Signed with the partner's webhook secret like every Kiorly-to-partner delivery; de-duplicate on eventId and factId. A partner that does not know the event ignores it (today pharmacy and lab take rates are 0, so there is no money effect)."
           }
         }
       },
@@ -895,7 +895,7 @@
           "labId",
           "verification"
         ],
-        "description": "1.18.0 (additive). Facility verification state the Lab (not Kiorex, not the lab owner) maintains through maker-checker. Kiorex shows accreditation to patients only from a VERIFIED record that names a body and an unexpired validity; everything else is shown as not verified. Self-declared fields (hours, location, homeCollection, branches) are labelled declared in the UI. Never carries licence documents or personal data.",
+        "description": "1.18.0 (additive). Facility verification state the Lab (not Kiorly, not the lab owner) maintains through maker-checker. Kiorly shows accreditation to patients only from a VERIFIED record that names a body and an unexpired validity; everything else is shown as not verified. Self-declared fields (hours, location, homeCollection, branches) are labelled declared in the UI. Never carries licence documents or personal data.",
         "properties": {
           "labId": {
             "type": "string",

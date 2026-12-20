@@ -2,8 +2,8 @@
 
 export const ENVELOPE_SCHEMA = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/envelope.schema.json",
-  "title": "KiorexEventEnvelope",
+  "$id": "https://contracts.kiorly.com/events/envelope.schema.json",
+  "title": "KiorlyEventEnvelope",
   "description": "Outbox/webhook envelope. Kiorly's body is exactly {eventId,type,aggregateType,aggregateId,target,occurredAt,data}. Consumers de-duplicate on eventId (at-least-once).",
   "type": "object",
   "properties": {
@@ -26,7 +26,7 @@ export const ENVELOPE_SCHEMA = {
     },
     "target": {
       "type": "string",
-      "description": "Kiorly outbox target, e.g. KIOREX. Optional for other producers."
+      "description": "Kiorly outbox target, e.g. KIORLY. Optional for other producers."
     },
     "occurredAt": {
       "type": "string",
@@ -49,7 +49,7 @@ export const ENVELOPE_SCHEMA = {
 export const EVENT_SCHEMAS = {
   "APPOINTMENT_CONFIRMED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/APPOINTMENT_CONFIRMED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/APPOINTMENT_CONFIRMED.schema.json",
     "title": "APPOINTMENT_CONFIRMED",
     "description": "Appointment became CONFIRMED (auto-confirm, staff confirm, WhatsApp confirm, waitlist autofill). Ordered per appointment aggregate.",
     "x-producer": "kiorly-clinic",
@@ -97,8 +97,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -108,7 +108,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -138,7 +138,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -166,7 +166,7 @@ export const EVENT_SCHEMAS = {
   },
   "RESCHEDULED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/APPOINTMENT_RESCHEDULED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/APPOINTMENT_RESCHEDULED.schema.json",
     "title": "APPOINTMENT_RESCHEDULED",
     "description": "Appointment start time changed. Kiorly emits the type string RESCHEDULED (KX-09 names it APPOINTMENT_RESCHEDULED; both are accepted by validateEvent).",
     "x-producer": "kiorly-clinic",
@@ -236,7 +236,7 @@ export const EVENT_SCHEMAS = {
   },
   "CANCELLED_BY_CLINIC": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CANCELLED_BY_CLINIC.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CANCELLED_BY_CLINIC.schema.json",
     "title": "CANCELLED_BY_CLINIC",
     "description": "Appointment CANCELLED by clinic staff or by the system (e.g. MARKETPLACE_BOOKING_CONFIRM_TIMEOUT; cancelledBy=SYSTEM). Reason/refund metadata are present for clinic-initiated cancellations.",
     "x-producer": "kiorly-clinic",
@@ -284,8 +284,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -295,7 +295,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -325,7 +325,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -346,14 +346,14 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings."
+            "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings."
           },
           "depositRefundable": {
             "type": [
               "boolean",
               "null"
             ],
-            "description": "Kiorex Pay refunds automatically when true (KXMPAY02)."
+            "description": "Kiorly Pay refunds automatically when true (KXMPAY02)."
           }
         },
         "required": [
@@ -373,9 +373,9 @@ export const EVENT_SCHEMAS = {
   },
   "CANCELLED_BY_PATIENT": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CANCELLED_BY_PATIENT.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CANCELLED_BY_PATIENT.schema.json",
     "title": "CANCELLED_BY_PATIENT",
-    "description": "Appointment CANCELLED by the patient (Kiorex or Kiorly). depositRefundable reflects the cancellation-window policy.",
+    "description": "Appointment CANCELLED by the patient (Kiorly or Kiorly). depositRefundable reflects the cancellation-window policy.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -421,8 +421,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -432,7 +432,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -462,7 +462,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -482,14 +482,14 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorex bookings."
+            "description": "Shown to the patient. Required (min 3 chars) by Kiorly for clinic cancellations of Kiorly bookings."
           },
           "depositRefundable": {
             "type": [
               "boolean",
               "null"
             ],
-            "description": "Kiorex Pay refunds automatically when true (KXMPAY02)."
+            "description": "Kiorly Pay refunds automatically when true (KXMPAY02)."
           }
         },
         "required": [
@@ -509,7 +509,7 @@ export const EVENT_SCHEMAS = {
   },
   "CHECKED_IN": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CHECKED_IN.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CHECKED_IN.schema.json",
     "title": "CHECKED_IN",
     "description": "Patient checked in at the clinic. Drives commission charge PENDING (Kiorly-side).",
     "x-producer": "kiorly-clinic",
@@ -557,8 +557,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -568,7 +568,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -598,7 +598,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -611,7 +611,7 @@ export const EVENT_SCHEMAS = {
           "checkedInAt": {
             "type": "string",
             "format": "date-time",
-            "description": "Optional (1.13.0): when the front desk checked the patient in. A time only; used by Kiorex fraud rules (short visit), never for a fee."
+            "description": "Optional (1.13.0): when the front desk checked the patient in. A time only; used by Kiorly fraud rules (short visit), never for a fee."
           }
         },
         "required": [
@@ -631,7 +631,7 @@ export const EVENT_SCHEMAS = {
   },
   "CHECK_IN_REVERTED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CHECK_IN_REVERTED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CHECK_IN_REVERTED.schema.json",
     "title": "CHECK_IN_REVERTED",
     "description": "Check-in undone (previous status CHECKED_IN, next status neither CHECKED_IN nor COMPLETED).",
     "x-producer": "kiorly-clinic",
@@ -677,8 +677,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -688,7 +688,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -718,7 +718,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -746,7 +746,7 @@ export const EVENT_SCHEMAS = {
   },
   "COMPLETED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/COMPLETED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/COMPLETED.schema.json",
     "title": "COMPLETED",
     "description": "Visit completed. Drives commission confirmation and review eligibility.",
     "x-producer": "kiorly-clinic",
@@ -794,8 +794,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -805,7 +805,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -835,7 +835,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -853,7 +853,7 @@ export const EVENT_SCHEMAS = {
           "completedAt": {
             "type": "string",
             "format": "date-time",
-            "description": "Optional (1.13.0): when the visit was completed. With checkedInAt it gives the visit length for the Kiorex short-visit fraud rule; a time only, never a fee input."
+            "description": "Optional (1.13.0): when the visit was completed. With checkedInAt it gives the visit length for the Kiorly short-visit fraud rule; a time only, never a fee input."
           }
         },
         "required": [
@@ -873,9 +873,9 @@ export const EVENT_SCHEMAS = {
   },
   "NO_SHOW": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/NO_SHOW.schema.json",
+    "$id": "https://contracts.kiorly.com/events/NO_SHOW.schema.json",
     "title": "NO_SHOW",
-    "description": "Patient did not attend. Kiorex forfeits the deposit per policy.",
+    "description": "Patient did not attend. Kiorly forfeits the deposit per policy.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -921,8 +921,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -932,7 +932,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "source": {
             "type": "string",
@@ -962,7 +962,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "aggregateType": {
             "type": "string",
@@ -990,7 +990,7 @@ export const EVENT_SCHEMAS = {
   },
   "SLOTS_CHANGED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SLOTS_CHANGED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SLOTS_CHANGED.schema.json",
     "title": "SLOTS_CHANGED",
     "description": "Slot availability changed for a clinician. Cache invalidation only. Kiorly sets aggregateType=Clinic and aggregateId=clinicianId.",
     "x-producer": "kiorly-clinic",
@@ -1051,9 +1051,9 @@ export const EVENT_SCHEMAS = {
   },
   "PROVIDER_PROFILE_UPDATED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PROVIDER_PROFILE_UPDATED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PROVIDER_PROFILE_UPDATED.schema.json",
     "title": "PROVIDER_PROFILE_UPDATED",
-    "description": "Published provider profile changed. Kiorex reindexes search.",
+    "description": "Published provider profile changed. Kiorly reindexes search.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -1118,7 +1118,7 @@ export const EVENT_SCHEMAS = {
               "pattern": "^https://[a-z0-9.-]+(:[0-9]{1,5})?$",
               "maxLength": 255
             },
-            "description": "Exact https origins the organisation allows to embed the Kiorex booking widget (no wildcard, at most 10). Additive in 1.10.0; absent = none."
+            "description": "Exact https origins the organisation allows to embed the Kiorly booking widget (no wildcard, at most 10). Additive in 1.10.0; absent = none."
           },
           "aggregateType": {
             "type": "string",
@@ -1149,9 +1149,9 @@ export const EVENT_SCHEMAS = {
   },
   "LISTING_STATUS_CHANGED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LISTING_STATUS_CHANGED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LISTING_STATUS_CHANGED.schema.json",
     "title": "LISTING_STATUS_CHANGED",
-    "description": "Listing moved between DRAFT / PENDING_VERIFICATION / LIVE / PAUSED. Kiorex hides listings that are not LIVE.",
+    "description": "Listing moved between DRAFT / PENDING_VERIFICATION / LIVE / PAUSED. Kiorly hides listings that are not LIVE.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -1224,9 +1224,9 @@ export const EVENT_SCHEMAS = {
   },
   "COMMISSION_CHARGE_CREATED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/COMMISSION_CHARGE_CREATED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/COMMISSION_CHARGE_CREATED.schema.json",
     "title": "COMMISSION_CHARGE_CREATED",
-    "description": "Commission charge created for an attended Kiorex-channel visit. Reporting only (Kiorly decides attendance). Aggregate is the appointment (unique per appointment).",
+    "description": "Commission charge created for an attended Kiorly-channel visit. Reporting only (Kiorly decides attendance). Aggregate is the appointment (unique per appointment).",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -1280,7 +1280,7 @@ export const EVENT_SCHEMAS = {
           "decisionRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+            "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
           },
           "origin": {
             "enum": [
@@ -1288,7 +1288,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "policyVersion": {
             "type": "string",
@@ -1299,7 +1299,7 @@ export const EVENT_SCHEMAS = {
           "feeBasisMinor": {
             "type": "integer",
             "minimum": 0,
-            "description": "Fee the Kiorex fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
+            "description": "Fee the Kiorly fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
           },
           "sponsoredDiscountMinor": {
             "type": "integer",
@@ -1315,7 +1315,7 @@ export const EVENT_SCHEMAS = {
           "tenantId": {
             "type": "string",
             "minLength": 1,
-            "description": "Organisation (Clinic tenant) that owns the charge; the reference Kiorex collects against (additive, 1.13.0)."
+            "description": "Organisation (Clinic tenant) that owns the charge; the reference Kiorly collects against (additive, 1.13.0)."
           },
           "clinicId": {
             "type": "string",
@@ -1373,7 +1373,7 @@ export const EVENT_SCHEMAS = {
   },
   "COMMISSION_CHARGE_REVERSED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/COMMISSION_CHARGE_REVERSED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/COMMISSION_CHARGE_REVERSED.schema.json",
     "title": "COMMISSION_CHARGE_REVERSED",
     "description": "Commission charge reversed (check-in reverted, dispute upheld, etc.).",
     "x-producer": "kiorly-clinic",
@@ -1429,7 +1429,7 @@ export const EVENT_SCHEMAS = {
           "decisionRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+            "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
           },
           "origin": {
             "enum": [
@@ -1437,7 +1437,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "policyVersion": {
             "type": "string",
@@ -1448,7 +1448,7 @@ export const EVENT_SCHEMAS = {
           "feeBasisMinor": {
             "type": "integer",
             "minimum": 0,
-            "description": "Fee the Kiorex fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
+            "description": "Fee the Kiorly fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
           },
           "sponsoredDiscountMinor": {
             "type": "integer",
@@ -1464,7 +1464,7 @@ export const EVENT_SCHEMAS = {
           "tenantId": {
             "type": "string",
             "minLength": 1,
-            "description": "Organisation (Clinic tenant) that owns the charge; the reference Kiorex collects against (additive, 1.13.0)."
+            "description": "Organisation (Clinic tenant) that owns the charge; the reference Kiorly collects against (additive, 1.13.0)."
           },
           "clinicId": {
             "type": "string",
@@ -1526,9 +1526,9 @@ export const EVENT_SCHEMAS = {
   },
   "COMMISSION_CHARGE_STATUS_CHANGED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/COMMISSION_CHARGE_STATUS_CHANGED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/COMMISSION_CHARGE_STATUS_CHANGED.schema.json",
     "title": "COMMISSION_CHARGE_STATUS_CHANGED",
-    "description": "A commission charge changed status (confirmed, disputed, dispute rejected). Kiorex mirrors it as a claim, idempotently and in time order (an event older than the newest applied one is ignored). The Clinic stays the system of record for the charge and the decision; Kiorex's collection ledger follows this event. Additive in 1.13.0 (the Clinic has emitted it since COM-1).",
+    "description": "A commission charge changed status (confirmed, disputed, dispute rejected). Kiorly mirrors it as a claim, idempotently and in time order (an event older than the newest applied one is ignored). The Clinic stays the system of record for the charge and the decision; Kiorly's collection ledger follows this event. Additive in 1.13.0 (the Clinic has emitted it since COM-1).",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -1582,7 +1582,7 @@ export const EVENT_SCHEMAS = {
           "decisionRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+            "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
           },
           "origin": {
             "enum": [
@@ -1590,7 +1590,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "policyVersion": {
             "type": "string",
@@ -1601,7 +1601,7 @@ export const EVENT_SCHEMAS = {
           "feeBasisMinor": {
             "type": "integer",
             "minimum": 0,
-            "description": "Fee the Kiorex fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
+            "description": "Fee the Kiorly fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
           },
           "sponsoredDiscountMinor": {
             "type": "integer",
@@ -1617,7 +1617,7 @@ export const EVENT_SCHEMAS = {
           "tenantId": {
             "type": "string",
             "minLength": 1,
-            "description": "Organisation (Clinic tenant) that owns the charge; the reference Kiorex collects against (additive, 1.13.0)."
+            "description": "Organisation (Clinic tenant) that owns the charge; the reference Kiorly collects against (additive, 1.13.0)."
           },
           "clinicId": {
             "type": "string",
@@ -1683,9 +1683,9 @@ export const EVENT_SCHEMAS = {
   },
   "REVIEW_INVITATION_ELIGIBLE": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/REVIEW_INVITATION_ELIGIBLE.schema.json",
+    "$id": "https://contracts.kiorly.com/events/REVIEW_INVITATION_ELIGIBLE.schema.json",
     "title": "REVIEW_INVITATION_ELIGIBLE",
-    "description": "Completed Kiorex-channel visit is eligible for a verified-review invitation.",
+    "description": "Completed Kiorly-channel visit is eligible for a verified-review invitation.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -1718,8 +1718,8 @@ export const EVENT_SCHEMAS = {
               "PHONE",
               "WALK_IN",
               "CLINIC_LINK",
-              "KIOREX_MARKETPLACE",
-              "KIOREX_WHATSAPP",
+              "KIORLY_MARKETPLACE",
+              "KIORLY_WHATSAPP",
               "INTEGRATION",
               "IMPORT"
             ]
@@ -1748,7 +1748,7 @@ export const EVENT_SCHEMAS = {
   },
   "REVIEW_REPLY_POSTED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/REVIEW_REPLY_POSTED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/REVIEW_REPLY_POSTED.schema.json",
     "title": "REVIEW_REPLY_POSTED",
     "description": "Clinic replied to a verified review.",
     "x-producer": "kiorly-clinic",
@@ -1764,12 +1764,12 @@ export const EVENT_SCHEMAS = {
         "const": "REVIEW_REPLY_POSTED"
       },
       "aggregateType": {
-        "const": "KiorexReview"
+        "const": "KiorlyReview"
       },
       "data": {
         "type": "object",
         "properties": {
-          "kiorexReviewId": {
+          "kiorlyReviewId": {
             "type": "string",
             "minLength": 1
           },
@@ -1794,7 +1794,7 @@ export const EVENT_SCHEMAS = {
           }
         },
         "required": [
-          "kiorexReviewId",
+          "kiorlyReviewId",
           "clinicId",
           "replyText",
           "repliedAt"
@@ -1809,7 +1809,7 @@ export const EVENT_SCHEMAS = {
   },
   "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MARKETPLACE_BOOKING_CONFIRM_TIMEOUT.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MARKETPLACE_BOOKING_CONFIRM_TIMEOUT.schema.json",
     "title": "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT",
     "description": "A PENDING marketplace booking was not confirmed by the clinic in time and was auto-cancelled (KXMBK06). Emitted in addition to CANCELLED_BY_CLINIC. Not in KX-09 §04.",
     "x-producer": "kiorly-clinic",
@@ -1873,9 +1873,9 @@ export const EVENT_SCHEMAS = {
   },
   "VISIT_SUMMARY_SHARED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/VISIT_SUMMARY_SHARED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/VISIT_SUMMARY_SHARED.schema.json",
     "title": "VISIT_SUMMARY_SHARED",
-    "description": "Signed visit summary pushed to the Kiorex record vault after patient consent (KX-11). Not in KX-09 §04. Contains clinical content: never log it.",
+    "description": "Signed visit summary pushed to the Kiorly record vault after patient consent (KX-11). Not in KX-09 §04. Contains clinical content: never log it.",
     "x-producer": "kiorly-clinic",
     "x-status": "kiorly-extra",
     "allOf": [
@@ -1964,7 +1964,7 @@ export const EVENT_SCHEMAS = {
           },
           "signature": {
             "type": "string",
-            "description": "hex HMAC-SHA256 over JSON.stringify(summary) with KIOREX_RECORD_SHARE_HMAC_SECRET."
+            "description": "hex HMAC-SHA256 over JSON.stringify(summary) with KIORLY_RECORD_SHARE_HMAC_SECRET."
           },
           "followUp": {
             "type": "object",
@@ -2005,7 +2005,7 @@ export const EVENT_SCHEMAS = {
   },
   "PRESCRIPTION_SHARED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PRESCRIPTION_SHARED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PRESCRIPTION_SHARED.schema.json",
     "title": "PRESCRIPTION_SHARED",
     "description": "Prescription of a signed encounter shared with the patient app after consent. Not in KX-09 §04.",
     "x-producer": "kiorly-clinic",
@@ -2051,7 +2051,7 @@ export const EVENT_SCHEMAS = {
           "appointmentId": {
             "type": "string",
             "minLength": 1,
-            "description": "Optional (1.13.0): the Clinic appointment of the visit the prescription was written in. Kiorex uses it to link a downstream pharmacy order to the visit; absent = Kiorex infers the visit (same patient and clinic, attended, within 7 days). An id only, never clinical content."
+            "description": "Optional (1.13.0): the Clinic appointment of the visit the prescription was written in. Kiorly uses it to link a downstream pharmacy order to the visit; absent = Kiorly infers the visit (same patient and clinic, attended, within 7 days). An id only, never clinical content."
           },
           "items": {
             "type": "array",
@@ -2223,9 +2223,9 @@ export const EVENT_SCHEMAS = {
   },
   "RECORD_SHARE_REVOKED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RECORD_SHARE_REVOKED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RECORD_SHARE_REVOKED.schema.json",
     "title": "RECORD_SHARE_REVOKED",
-    "description": "Patient revoked a record-share scope; Kiorex must delete the shared copies. Not in KX-09 §04.",
+    "description": "Patient revoked a record-share scope; Kiorly must delete the shared copies. Not in KX-09 §04.",
     "x-producer": "kiorly-clinic",
     "x-status": "kiorly-extra",
     "allOf": [
@@ -2286,9 +2286,9 @@ export const EVENT_SCHEMAS = {
   },
   "WAITLIST_OFFER": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/WAITLIST_OFFER.schema.json",
+    "$id": "https://contracts.kiorly.com/events/WAITLIST_OFFER.schema.json",
     "title": "WAITLIST_OFFER",
-    "description": "A slot opened (cancellation) and Kiorly's FS-03 auto-fill offers it to a Kiorex-sourced waitlist entry. Kiorex notifies the patient, who accepts/declines via POST /waitlist/offers/{offerId}/accept|decline before expiresAt. Additive in 1.1.0.",
+    "description": "A slot opened (cancellation) and Kiorly's FS-03 auto-fill offers it to a Kiorly-sourced waitlist entry. Kiorly notifies the patient, who accepts/declines via POST /waitlist/offers/{offerId}/accept|decline before expiresAt. Additive in 1.1.0.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -2371,9 +2371,9 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionIssued.schema.json",
     "title": "PrescriptionIssued",
-    "description": "Kiorly Clinic issued an e-prescription for hand-off to Kiorly Pharmacy via Kiorex. A patient consent token is required (KPRX01). Emitted by Kiorly Clinic (KCV203, clinic.eprescription_handoff) when staff hand off a signed Rx; one event per encounter (prescriptionId = encounterId). Until 1.15.0 Kiorly had no pack count, so item quantity was the placeholder 1; from 1.15.0 the optional quantitySource says whether the quantity is the prescriber's, derived, or that legacy placeholder, and validUntil, validityDays and prescriber (name, licence, facility) are additive optional fields. From 1.22.0 an optional `signature` carries the detached ES256 JWS of the snapshot digest.",
+    "description": "Kiorly Clinic issued an e-prescription for hand-off to Kiorly Pharmacy via Kiorly. A patient consent token is required (KPRX01). Emitted by Kiorly Clinic (KCV203, clinic.eprescription_handoff) when staff hand off a signed Rx; one event per encounter (prescriptionId = encounterId). Until 1.15.0 Kiorly had no pack count, so item quantity was the placeholder 1; from 1.15.0 the optional quantitySource says whether the quantity is the prescriber's, derived, or that legacy placeholder, and validUntil, validityDays and prescriber (name, licence, facility) are additive optional fields. From 1.22.0 an optional `signature` carries the detached ES256 JWS of the snapshot digest.",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -2406,7 +2406,7 @@ export const EVENT_SCHEMAS = {
           },
           "patientRef": {
             "type": "string",
-            "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+            "description": "Kiorly subject or Kiorly patient reference; never a national ID."
           },
           "prescriberId": {
             "type": "string",
@@ -2629,9 +2629,9 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionCancelled": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionCancelled.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionCancelled.schema.json",
     "title": "PrescriptionCancelled",
-    "description": "The issuing Clinic cancelled an issued prescription (1.16.0, additive; eRx P1-3). Consumers (Kiorex vault, Kiorly Pharmacy, any registry) must stop honouring every version of the prescription: Pharmacy refuses to validate or dispense it and shows the cancellation to the pharmacist, Kiorex shows it as cancelled and revokes its tokens. Idempotent on eventId and on prescriptionId (a second cancel changes nothing). Identifiers, a closed reason code and times only: no free text (the doctor's note stays in the Clinic, it can contain clinical content), no patient name, no drug names. A dispense that already happened is not undone by this event.",
+    "description": "The issuing Clinic cancelled an issued prescription (1.16.0, additive; eRx P1-3). Consumers (Kiorly vault, Kiorly Pharmacy, any registry) must stop honouring every version of the prescription: Pharmacy refuses to validate or dispense it and shows the cancellation to the pharmacist, Kiorly shows it as cancelled and revokes its tokens. Idempotent on eventId and on prescriptionId (a second cancel changes nothing). Identifiers, a closed reason code and times only: no free text (the doctor's note stays in the Clinic, it can contain clinical content), no patient name, no drug names. A dispense that already happened is not undone by this event.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -2731,7 +2731,7 @@ export const EVENT_SCHEMAS = {
   },
   "ResultReviewed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ResultReviewed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ResultReviewed.schema.json",
     "title": "ResultReviewed",
     "description": "The responsible team recorded that a released result or report was reviewed (1.87.0, additive; Depth Master 06.07). A patient message being sent proves nothing about review: only this event closes the review obligation, and only for the version it names (an amended result needs a new event). Identifiers, a closed outcome code and times only: no result values, no free text, no patient name. Idempotent on eventId and on (referralRef, version). The Platform continuity queue is the consumer; sending is behind clinic.continuity_events and lab.continuity_events (default OFF).",
     "x-producer": "kiorly-clinic",
@@ -2825,7 +2825,7 @@ export const EVENT_SCHEMAS = {
   },
   "RecallInstructionIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RecallInstructionIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RecallInstructionIssued.schema.json",
     "title": "RecallInstructionIssued",
     "description": "A clinician instructed a recall: follow-up, repeat care or vaccination (1.87.0, additive; Depth Master 06.08). It is the clinician approval the Platform requires before it may remind the patient; without it no repeat-care or vaccination reminder exists. Identifiers, a closed kind and a due date only: no condition, medicine, vaccine or free text. Idempotent on eventId and on approvalRef. The patient can opt out and the Platform sends nothing without consent.",
     "x-producer": "kiorly-clinic",
@@ -2904,7 +2904,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionClarificationRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionClarificationRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionClarificationRequested.schema.json",
     "title": "PrescriptionClarificationRequested",
     "description": "An authorised pharmacy asks the prescribing Clinic to clarify a prescription before it can be filled (1.87.0, additive; Depth Master 06.06). A closed reason code only: no free text, no drug names, no patient name. The pharmacy never changes, substitutes or fills the prescription on its own; the answer is a new version, a cancellation or a confirmation by the prescriber. Relayed by the Platform rx-relay. Idempotent on eventId and clarificationId.",
     "x-producer": "kiorly-pharmacy",
@@ -2986,7 +2986,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionClarificationAnswered": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionClarificationAnswered.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionClarificationAnswered.schema.json",
     "title": "PrescriptionClarificationAnswered",
     "description": "The prescribing Clinic answered a pharmacy clarification request (1.87.0, additive; Depth Master 06.06). Closed outcome only; when the prescriber amends or cancels, the usual PrescriptionSuperseded or PrescriptionCancelled event carries it. No free text. Idempotent on eventId and clarificationId.",
     "x-producer": "kiorly-clinic",
@@ -3074,10 +3074,10 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionPharmacyChosen": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionPharmacyChosen.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionPharmacyChosen.schema.json",
     "title": "PrescriptionPharmacyChosen",
-    "description": "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorex sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
-    "x-producer": "kiorex",
+    "description": "The patient chose, or changed, the pharmacy that receives an issued prescription (1.23.0, additive; eRx notifications). Kiorly sends it to the issuing Clinic so the prescribing doctor can be told. Identifiers, a closed choice kind, the pharmacy's business name and a time only: no patient name, no drug names, no free text. Idempotent on eventId.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -3118,7 +3118,7 @@ export const EVENT_SCHEMAS = {
           "pharmacyRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Opaque Kiorex id of the chosen pharmacy."
+            "description": "Opaque Kiorly id of the chosen pharmacy."
           },
           "pharmacyName": {
             "type": "string",
@@ -3157,7 +3157,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionSuperseded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionSuperseded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionSuperseded.schema.json",
     "title": "PrescriptionSuperseded",
     "description": "The issuing Clinic amended and re-signed a prescription; the earlier version is replaced (1.16.0, additive; eRx P1-3). Until 1.16.0 the new version arrived only as a fresh PrescriptionIssued with prescriptionId `<encounterId>:v<N>` and the consumer had to guess it replaced the earlier one. Now the Clinic sends this event for the OLD version, naming the new one. Consumers mark the old version SUPERSEDED, refuse to dispense from it and point to supersededBy; a dispense of the old version that already completed stays on record. Idempotent on eventId and on (prescriptionId, supersededBy). Identifiers and times only.",
     "x-producer": "kiorly-clinic",
@@ -3258,9 +3258,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabOrderPlaced": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabOrderPlaced.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabOrderPlaced.schema.json",
     "title": "LabOrderPlaced",
-    "description": "Kiorly Clinic handed a lab order to Kiorly Lab via Kiorex (KCV204, clinic.lab_order_handoff). A patient consent token (LAB_RESULTS record-share grant) is required. One event per order. Additive in 1.1.0; 1.6.0 adds the optional Nurse-edition fields (originEdition, prescriberName, identifiersChecked, patient, nurseCollection).",
+    "description": "Kiorly Clinic handed a lab order to Kiorly Lab via Kiorly (KCV204, clinic.lab_order_handoff). A patient consent token (LAB_RESULTS record-share grant) is required. One event per order. Additive in 1.1.0; 1.6.0 adds the optional Nurse-edition fields (originEdition, prescriberName, identifiersChecked, patient, nurseCollection).",
     "x-producer": "kiorly-clinic",
     "x-status": "emitted",
     "allOf": [
@@ -3311,7 +3311,7 @@ export const EVENT_SCHEMAS = {
           "appointmentId": {
             "type": "string",
             "minLength": 1,
-            "description": "Optional (1.13.0): the Clinic appointment of the visit the order was placed in (id only). Absent = Kiorex infers the visit within 7 days."
+            "description": "Optional (1.13.0): the Clinic appointment of the visit the order was placed in (id only). Absent = Kiorly infers the visit within 7 days."
           },
           "items": {
             "type": "array",
@@ -3377,7 +3377,7 @@ export const EVENT_SCHEMAS = {
           },
           "patient": {
             "type": "object",
-            "description": "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorex relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
+            "description": "Minimum demographics the lab needs to accession a nurse-collected sample, sent only under the consent token. Kiorly relays it to the lab and does not store it (receipt payload is redacted). Never a national id.",
             "properties": {
               "fullName": {
                 "type": "string",
@@ -3491,7 +3491,7 @@ export const EVENT_SCHEMAS = {
   },
   "OrderReady": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/OrderReady.schema.json",
+    "$id": "https://contracts.kiorly.com/events/OrderReady.schema.json",
     "title": "OrderReady",
     "description": "Pharmacy order is ready for pickup/delivery. Pharmacist sign-off must be present.",
     "x-producer": "kiorly-pharmacy",
@@ -3562,9 +3562,9 @@ export const EVENT_SCHEMAS = {
   },
   "OrderOutForDelivery": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/OrderOutForDelivery.schema.json",
+    "$id": "https://contracts.kiorly.com/events/OrderOutForDelivery.schema.json",
     "title": "OrderOutForDelivery",
-    "description": "Pharmacy handed a READY DELIVERY order to the courier (1.8.0, additive). Sits between OrderReady and DispenseCompleted; Kiorex mirrors it as OUT_FOR_DELIVERY and notifies the patient. Only for deliveryMethod DELIVERY. Carries no address and no courier contact (no PHI).",
+    "description": "Pharmacy handed a READY DELIVERY order to the courier (1.8.0, additive). Sits between OrderReady and DispenseCompleted; Kiorly mirrors it as OUT_FOR_DELIVERY and notifies the patient. Only for deliveryMethod DELIVERY. Carries no address and no courier contact (no PHI).",
     "x-producer": "kiorly-pharmacy",
     "x-status": "v2-draft",
     "allOf": [
@@ -3634,7 +3634,7 @@ export const EVENT_SCHEMAS = {
   },
   "DispenseCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DispenseCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DispenseCompleted.schema.json",
     "title": "DispenseCompleted",
     "description": "Order dispensed to the patient. Pharmacist sign-off must be present (KPRX06).",
     "x-producer": "kiorly-pharmacy",
@@ -3719,7 +3719,7 @@ export const EVENT_SCHEMAS = {
           },
           "deliveryMade": {
             "type": "boolean",
-            "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorex refunds the delivery fee per the market policy). Absent = delivered / not applicable."
+            "description": "1.8.0: DELIVERY orders only. false = the pharmacy did not deliver (Kiorly refunds the delivery fee per the market policy). Absent = delivered / not applicable."
           }
         },
         "required": [
@@ -3738,9 +3738,9 @@ export const EVENT_SCHEMAS = {
   },
   "OrderRejected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/OrderRejected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/OrderRejected.schema.json",
     "title": "OrderRejected",
-    "description": "Pharmacy rejected the order (KPMKT02). Kiorex refunds per policy.",
+    "description": "Pharmacy rejected the order (KPMKT02). Kiorly refunds per policy.",
     "x-producer": "kiorly-pharmacy",
     "x-status": "v2-draft",
     "allOf": [
@@ -3795,7 +3795,7 @@ export const EVENT_SCHEMAS = {
   },
   "LabResultReleased": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabResultReleased.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabResultReleased.schema.json",
     "title": "LabResultReleased",
     "description": "Authorized lab report released. Carries the signed report version and a secure link only, never raw result values (KLCRIT03).",
     "x-producer": "kiorly-lab",
@@ -3849,7 +3849,7 @@ export const EVENT_SCHEMAS = {
             "items": {
               "enum": [
                 "PATIENT_LINK",
-                "KIOREX_VAULT",
+                "KIORLY_VAULT",
                 "KIORLY_CLINIC",
                 "PRINTED"
               ]
@@ -3877,9 +3877,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabReportRevoked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabReportRevoked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabReportRevoked.schema.json",
     "title": "LabReportRevoked",
-    "description": "The laboratory revoked a signed report version (1.17.0, additive; ADR-064). Consumers (Kiorex vault, Kiorly Clinic imports, the shared verification portal) must stop presenting that version as valid and show it as withdrawn. Ids and a closed reason code only: the free-text reason stays in the laboratory. The version is not deleted; a corrected report arrives through LabReportCorrected / LabResultReleased.",
+    "description": "The laboratory revoked a signed report version (1.17.0, additive; ADR-064). Consumers (Kiorly vault, Kiorly Clinic imports, the shared verification portal) must stop presenting that version as valid and show it as withdrawn. Ids and a closed reason code only: the free-text reason stays in the laboratory. The version is not deleted; a corrected report arrives through LabReportCorrected / LabResultReleased.",
     "x-producer": "kiorly-lab",
     "x-status": "v2-draft",
     "allOf": [
@@ -3953,9 +3953,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabOrderIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabOrderIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabOrderIssued.schema.json",
     "title": "LabOrderIssued",
-    "description": "A verified practitioner issued an electronic laboratory order (1.17.0, additive; Laboratory programme L-P1-1). Mirrors PrescriptionIssued: an immutable, hashed snapshot per version. Producers: Kiorly Clinic, Kiorex telemedicine, an external doctor through the intake API. Patient self-booking is NOT an order: it never carries this event. Needs a patient consent token. Nothing here authorises an additional chargeable test; reflex testing needs its own authorisation.",
+    "description": "A verified practitioner issued an electronic laboratory order (1.17.0, additive; Laboratory programme L-P1-1). Mirrors PrescriptionIssued: an immutable, hashed snapshot per version. Producers: Kiorly Clinic, Kiorly telemedicine, an external doctor through the intake API. Patient self-booking is NOT an order: it never carries this event. Needs a patient consent token. Nothing here authorises an additional chargeable test; reflex testing needs its own authorisation.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -3982,7 +3982,7 @@ export const EVENT_SCHEMAS = {
           "issuerKind": {
             "enum": [
               "KIORLY_CLINIC",
-              "KIOREX_TELEMEDICINE",
+              "KIORLY_TELEMEDICINE",
               "EXTERNAL_DOCTOR"
             ]
           },
@@ -4161,7 +4161,7 @@ export const EVENT_SCHEMAS = {
   },
   "LabOrderCancelled": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabOrderCancelled.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabOrderCancelled.schema.json",
     "title": "LabOrderCancelled",
     "description": "The issuer cancelled an electronic laboratory order (1.17.0, additive). The laboratory must stop collection and processing of tests not yet started; results already released are unaffected and handled by the correction workflow. Ids and a closed reason code only.",
     "x-producer": "kiorly-clinic",
@@ -4237,7 +4237,7 @@ export const EVENT_SCHEMAS = {
   },
   "LabOrderSuperseded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabOrderSuperseded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabOrderSuperseded.schema.json",
     "title": "LabOrderSuperseded",
     "description": "The issuer amended an electronic laboratory order; the earlier version is replaced (1.17.0, additive). The laboratory keeps work already started under the old version and applies the new version to everything not yet started. Added tests that are chargeable are shown to the patient for confirmation by the consumer.",
     "x-producer": "kiorly-clinic",
@@ -4323,9 +4323,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabStructuredResultsShared": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabStructuredResultsShared.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabStructuredResultsShared.schema.json",
     "title": "LabStructuredResultsShared",
-    "description": "Structured results of a released report version for the patient's Kiorex Diagnostic Wallet (1.17.0, additive; L-P1-2). Unlike LabResultReleased this carries result values, so it is sent only to a consenting vault (consentToken, channel KIOREX_VAULT). Original value, original unit, original reference interval, performing laboratory and method are preserved; a consumer may add a normalised unit but must not replace the original. Comparability across reports is the consumer's decision and requires the same method and unit family.",
+    "description": "Structured results of a released report version for the patient's Kiorly Diagnostic Wallet (1.17.0, additive; L-P1-2). Unlike LabResultReleased this carries result values, so it is sent only to a consenting vault (consentToken, channel KIORLY_VAULT). Original value, original unit, original reference interval, performing laboratory and method are preserved; a consumer may add a normalised unit but must not replace the original. Comparability across reports is the consumer's decision and requires the same method and unit family.",
     "x-producer": "kiorly-lab",
     "x-status": "v2-draft",
     "allOf": [
@@ -4378,7 +4378,7 @@ export const EVENT_SCHEMAS = {
                   "PATIENT_LINK_OTP",
                   "KIORLY_CLINIC_IMPORT",
                   "KIORLY_NURSE_IMPORT",
-                  "KIOREX_VAULT"
+                  "KIORLY_VAULT"
                 ]
               },
               "scope": {
@@ -4386,7 +4386,7 @@ export const EVENT_SCHEMAS = {
                 "description": "1.34.0 (additive): KIORLY_CLINIC_IMPORT and KIORLY_NURSE_IMPORT for a copy sent directly to the ordering Kiorly Clinic or Nurse under that release consent (ADR-080 amendment, G-XP-05). A consumer accepts only the scope that names itself.",
                 "items": {
                   "enum": [
-                    "KIOREX_VAULT",
+                    "KIORLY_VAULT",
                     "KIORLY_CLINIC_IMPORT",
                     "KIORLY_NURSE_IMPORT"
                   ]
@@ -4545,9 +4545,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabOrderCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabOrderCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabOrderCreated.schema.json",
     "title": "LabOrderCreated",
-    "description": "Kiorly Lab created an order that came from Kiorex (KIOREX_BOOKING) or Kiorly Clinic (KIORLY_CLINIC). Not emitted for walk-in or referring-doctor orders. Draft (NH-LB-025).",
+    "description": "Kiorly Lab created an order that came from Kiorly (KIORLY_BOOKING) or Kiorly Clinic (KIORLY_CLINIC). Not emitted for walk-in or referring-doctor orders. Draft (NH-LB-025).",
     "x-producer": "kiorly-lab",
     "x-status": "v2-draft",
     "allOf": [
@@ -4576,7 +4576,7 @@ export const EVENT_SCHEMAS = {
           },
           "source": {
             "enum": [
-              "KIOREX_BOOKING",
+              "KIORLY_BOOKING",
               "KIORLY_CLINIC"
             ]
           },
@@ -4614,9 +4614,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabOrderStatusChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabOrderStatusChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabOrderStatusChanged.schema.json",
     "title": "LabOrderStatusChanged",
-    "description": "Derived order status moved (only for KIOREX_BOOKING / KIORLY_CLINIC orders). Event id is deterministic per (order, nextStatus). Draft (NH-LB-025).",
+    "description": "Derived order status moved (only for KIORLY_BOOKING / KIORLY_CLINIC orders). Event id is deterministic per (order, nextStatus). Draft (NH-LB-025).",
     "x-producer": "kiorly-lab",
     "x-status": "v2-draft",
     "allOf": [
@@ -4645,7 +4645,7 @@ export const EVENT_SCHEMAS = {
           },
           "source": {
             "enum": [
-              "KIOREX_BOOKING",
+              "KIORLY_BOOKING",
               "KIORLY_CLINIC"
             ]
           },
@@ -4710,7 +4710,7 @@ export const EVENT_SCHEMAS = {
   },
   "LabCriticalEscalated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabCriticalEscalated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabCriticalEscalated.schema.json",
     "title": "LabCriticalEscalated",
     "description": "A critical-value alert passed its acknowledgement deadline and escalated one level (KLCRIT). Carries ids and the level only, never result values.",
     "x-producer": "kiorly-lab",
@@ -4763,9 +4763,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabCriticalAcknowledged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabCriticalAcknowledged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabCriticalAcknowledged.schema.json",
     "title": "LabCriticalAcknowledged",
-    "description": "A doctor acknowledged a critical laboratory result (1.18.0, additive; closes the Lab critical-result loop for ordering clinics). Ids, who, when and channel only, never result values. The Lab stops escalation of the alert when it receives this from the ordering clinic; if the alert cannot be matched the Lab keeps escalating (fail safe). Relay to the Lab may go through Kiorex.",
+    "description": "A doctor acknowledged a critical laboratory result (1.18.0, additive; closes the Lab critical-result loop for ordering clinics). Ids, who, when and channel only, never result values. The Lab stops escalation of the alert when it receives this from the ordering clinic; if the alert cannot be matched the Lab keeps escalating (fail safe). Relay to the Lab may go through Kiorly.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -4839,7 +4839,7 @@ export const EVENT_SCHEMAS = {
             "enum": [
               "CLINIC_UI",
               "PHONE",
-              "KIOREX_APP",
+              "KIORLY_APP",
               "OTHER"
             ]
           },
@@ -4863,10 +4863,10 @@ export const EVENT_SCHEMAS = {
   },
   "LabResultDeliveryHeld": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabResultDeliveryHeld.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabResultDeliveryHeld.schema.json",
     "title": "LabResultDeliveryHeld",
-    "description": "Kiorex held a lab result instead of placing it in a patient's account (1.42.0, additive; G-P1-07 Lab merges). Sent to the laboratory that released it, so its own merge review can act. Reason ACCOUNT_MISMATCH: the order belongs to one Kiorex account but the result names another (for example after the laboratory merged two patients). Nothing was stored for either account. Ids and closed codes only: never a patient reference, a value or a person.",
-    "x-producer": "kiorex",
+    "description": "Kiorly held a lab result instead of placing it in a patient's account (1.42.0, additive; G-P1-07 Lab merges). Sent to the laboratory that released it, so its own merge review can act. Reason ACCOUNT_MISMATCH: the order belongs to one Kiorly account but the result names another (for example after the laboratory merged two patients). Nothing was stored for either account. Ids and closed codes only: never a patient reference, a value or a person.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -4943,10 +4943,10 @@ export const EVENT_SCHEMAS = {
   },
   "LabResultDeliveryResolved": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabResultDeliveryResolved.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabResultDeliveryResolved.schema.json",
     "title": "LabResultDeliveryResolved",
-    "description": "Kiorex operations decided a held lab result (1.42.0, additive): DELIVERED_TO_ORDER_ACCOUNT (placed in the account that placed the order) or REJECTED (not placed in any account; the laboratory corrects and releases again). Sent to the laboratory. Ids and closed codes only.",
-    "x-producer": "kiorex",
+    "description": "Kiorly operations decided a held lab result (1.42.0, additive): DELIVERED_TO_ORDER_ACCOUNT (placed in the account that placed the order) or REJECTED (not placed in any account; the laboratory corrects and releases again). Sent to the laboratory. Ids and closed codes only.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5017,7 +5017,7 @@ export const EVENT_SCHEMAS = {
   },
   "LabReportCorrected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabReportCorrected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabReportCorrected.schema.json",
     "title": "LabReportCorrected",
     "description": "A corrected report (version > 1) was released. Ids and version only; the patient fetches the new version via the secure link / vault. Never raw result values.",
     "x-producer": "kiorly-lab",
@@ -5068,9 +5068,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabInvoiceIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabInvoiceIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabInvoiceIssued.schema.json",
     "title": "LabInvoiceIssued",
-    "description": "Lab invoice issued for a KIOREX_BOOKING order. Total is a decimal in major units of `currency`, VAT is a configurable line on the lab's own invoice (no tax-authority reporting).",
+    "description": "Lab invoice issued for a KIORLY_BOOKING order. Total is a decimal in major units of `currency`, VAT is a configurable line on the lab's own invoice (no tax-authority reporting).",
     "x-producer": "kiorly-lab",
     "x-status": "v2-draft",
     "allOf": [
@@ -5129,9 +5129,9 @@ export const EVENT_SCHEMAS = {
   },
   "LabPaymentRecorded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LabPaymentRecorded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LabPaymentRecorded.schema.json",
     "title": "LabPaymentRecorded",
-    "description": "A payment was recorded at the lab against a KIOREX_BOOKING order invoice (cash or card). Amount is a decimal in major units. Lab-side ledger only; never commingled with Kiorex Pay.",
+    "description": "A payment was recorded at the lab against a KIORLY_BOOKING order invoice (cash or card). Amount is a decimal in major units. Lab-side ledger only; never commingled with Kiorly Pay.",
     "x-producer": "kiorly-lab",
     "x-status": "v2-draft",
     "allOf": [
@@ -5197,10 +5197,10 @@ export const EVENT_SCHEMAS = {
   },
   "subject.deleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/subject.deleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/subject.deleted.schema.json",
     "title": "subject.deleted",
     "description": "Subject account deleted (KA07). Products must delete or anonymise non-legally-required data; legal records are retained.",
-    "x-producer": "kiorex-account",
+    "x-producer": "kiorly-account",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5251,10 +5251,10 @@ export const EVENT_SCHEMAS = {
   },
   "session.revoked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/session.revoked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/session.revoked.schema.json",
     "title": "session.revoked",
     "description": "Back-channel logout (KA05): revoke the product sessions bound to this sub and/or sid.",
-    "x-producer": "kiorex-account",
+    "x-producer": "kiorly-account",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5308,10 +5308,10 @@ export const EVENT_SCHEMAS = {
   },
   "guardian.link.changed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/guardian.link.changed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/guardian.link.changed.schema.json",
     "title": "guardian.link.changed",
     "description": "A guardian <-> dependant link was created, activated (co-guardian accepted), revoked or expired at the age of majority (KA06). Identifiers and relationship facts only; no clinical data (ADR-013). Additive in 1.2.0.",
-    "x-producer": "kiorex-account",
+    "x-producer": "kiorly-account",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5396,10 +5396,10 @@ export const EVENT_SCHEMAS = {
   },
   "membership.changed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/membership.changed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/membership.changed.schema.json",
     "title": "membership.changed",
     "description": "An organisation membership hint was added, changed or removed (KA09). Hint only: the product decides permissions. No clinical data. Additive in 1.2.0.",
-    "x-producer": "kiorex-account",
+    "x-producer": "kiorly-account",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5458,10 +5458,10 @@ export const EVENT_SCHEMAS = {
   },
   "account.merged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/account.merged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/account.merged.schema.json",
     "title": "account.merged",
     "description": "Two Passports were merged after operator review, or a merge was reversed (KA08). Products merge or split their OWN patient links separately and with review; this event never implies a clinical merge. Additive in 1.2.0.",
-    "x-producer": "kiorex-account",
+    "x-producer": "kiorly-account",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5522,10 +5522,10 @@ export const EVENT_SCHEMAS = {
   },
   "flag.changed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/flag.changed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/flag.changed.schema.json",
     "title": "flag.changed",
-    "description": "A flag changed in the control plane. Products refresh their snapshot immediately (delivered to POST /api/v1/feature-flags/kiorex/changed, HMAC).",
-    "x-producer": "kiorex-control-plane",
+    "description": "A flag changed in the control plane. Products refresh their snapshot immediately (delivered to POST /api/v1/feature-flags/kiorly/changed, HMAC).",
+    "x-producer": "kiorly-control-plane",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -5546,8 +5546,8 @@ export const EVENT_SCHEMAS = {
           "product": {
             "enum": [
               "kiorly-clinic",
-              "kiorex",
-              "kiorex-account",
+              "kiorly",
+              "kiorly-account",
               "kiorly-pharmacy",
               "kiorly-lab"
             ]
@@ -5622,7 +5622,7 @@ export const EVENT_SCHEMAS = {
   },
   "HOME_VISIT_ASSIGNED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/HOME_VISIT_ASSIGNED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/HOME_VISIT_ASSIGNED.schema.json",
     "title": "HOME_VISIT_ASSIGNED",
     "description": "A clinician was assigned to a HOME visit (Clinic or Nurse edition; for agencies this is the dispatcher's assignment, shown to the patient before arrival, KNKX01). Carries the assignee's display name, photo URL and verification badge only. Never a phone number, address or coordinates (KX-09 §04). Ordered per appointment aggregate.",
     "x-producer": "kiorly-clinic",
@@ -5656,7 +5656,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "serviceLocation": {
             "const": "HOME"
@@ -5743,7 +5743,7 @@ export const EVENT_SCHEMAS = {
   },
   "HOME_VISIT_EN_ROUTE": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/HOME_VISIT_EN_ROUTE.schema.json",
+    "$id": "https://contracts.kiorly.com/events/HOME_VISIT_EN_ROUTE.schema.json",
     "title": "HOME_VISIT_EN_ROUTE",
     "description": "The assigned clinician tapped 'On my way' (address is revealed to them at this point; it is never in this event). Ordered per appointment aggregate. Optional coarse ETA only: no coordinates, no address, no phone.",
     "x-producer": "kiorly-clinic",
@@ -5777,7 +5777,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "serviceLocation": {
             "const": "HOME"
@@ -5826,9 +5826,9 @@ export const EVENT_SCHEMAS = {
   },
   "HOME_VISIT_ABORTED_UNSAFE": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/HOME_VISIT_ABORTED_UNSAFE.schema.json",
+    "$id": "https://contracts.kiorly.com/events/HOME_VISIT_ABORTED_UNSAFE.schema.json",
     "title": "HOME_VISIT_ABORTED_UNSAFE",
-    "description": "The clinician used 'Leave visit - unsafe' (BR61). Goes to Kiorex ops. It is never a no-show and never forfeits the deposit without human review: noShow is const false and depositAction is const HOLD_FOR_REVIEW (KX-09 §09 hold-for-review ledger state). Reason is a category only (no free text), location at district level only.",
+    "description": "The clinician used 'Leave visit - unsafe' (BR61). Goes to Kiorly ops. It is never a no-show and never forfeits the deposit without human review: noShow is const false and depositAction is const HOLD_FOR_REVIEW (KX-09 §09 hold-for-review ledger state). Reason is a category only (no free text), location at district level only.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -5860,7 +5860,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) for marketplace bookings."
+            "description": "Kiorly booking reference (kx_bk_...) for marketplace bookings."
           },
           "serviceLocation": {
             "const": "HOME"
@@ -5926,9 +5926,9 @@ export const EVENT_SCHEMAS = {
   },
   "SAFETY_ALERT_RAISED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SAFETY_ALERT_RAISED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SAFETY_ALERT_RAISED.schema.json",
     "title": "SAFETY_ALERT_RAISED",
-    "description": "A home-visit safety alert (safety-timer expiry, SOS or unsafe abort; never a flag, ADR-025). Delivered to the organization's safety contact and, for Kiorex bookings, Kiorex ops within 60 s; the producer raises an on-call alarm if undelivered, and escalates to Kiorex ops on-call / org owner after 10 min without acknowledgement (KX-09 §08). No address, coordinates, phone or free text.",
+    "description": "A home-visit safety alert (safety-timer expiry, SOS or unsafe abort; never a flag, ADR-025). Delivered to the organization's safety contact and, for Kiorly bookings, Kiorly ops within 60 s; the producer raises an on-call alarm if undelivered, and escalates to Kiorly ops on-call / org owner after 10 min without acknowledgement (KX-09 §08). No address, coordinates, phone or free text.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -5964,7 +5964,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "Kiorex booking reference (kx_bk_...) when the visit came from Kiorex."
+            "description": "Kiorly booking reference (kx_bk_...) when the visit came from Kiorly."
           },
           "kind": {
             "enum": [
@@ -5984,7 +5984,7 @@ export const EVENT_SCHEMAS = {
             "items": {
               "enum": [
                 "ORG_SAFETY_CONTACT",
-                "KIOREX_OPS"
+                "KIORLY_OPS"
               ]
             }
           },
@@ -6032,7 +6032,7 @@ export const EVENT_SCHEMAS = {
   },
   "CARE_PLAN_CONFIRMED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CARE_PLAN_CONFIRMED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CARE_PLAN_CONFIRMED.schema.json",
     "title": "CARE_PLAN_CONFIRMED",
     "description": "DRAFT (phase P3, Nurse edition, nurse.care_plans / gate GKN1): the provider confirmed a care plan requested through POST /marketplace/v1/care-plan-requests. Carries the schedule with appointment IDs only; no clinical content, no address.",
     "x-producer": "kiorly-clinic",
@@ -6066,7 +6066,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "requestRef of the Kiorex care-plan request, when it originated there."
+            "description": "requestRef of the Kiorly care-plan request, when it originated there."
           },
           "edition": {
             "const": "NURSE"
@@ -6140,9 +6140,9 @@ export const EVENT_SCHEMAS = {
   },
   "CARE_PLAN_SUGGESTED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CARE_PLAN_SUGGESTED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CARE_PLAN_SUGGESTED.schema.json",
     "title": "CARE_PLAN_SUGGESTED",
-    "description": "Optional (1.13.0): the treating clinician of a signed visit suggested follow-up care at home (a Nurse care plan). A prompt only: it carries ids and a time, never the reason, the diagnosis or any note, and it is sent only when the patient's VISIT_SUMMARY record-share consent is active. Kiorex may show the patient a card; the patient decides. Absent = Kiorex follows any attended visit of the last 30 days.",
+    "description": "Optional (1.13.0): the treating clinician of a signed visit suggested follow-up care at home (a Nurse care plan). A prompt only: it carries ids and a time, never the reason, the diagnosis or any note, and it is sent only when the patient's VISIT_SUMMARY record-share consent is active. Kiorly may show the patient a card; the patient decides. Absent = Kiorly follows any attended visit of the last 30 days.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -6206,9 +6206,9 @@ export const EVENT_SCHEMAS = {
   },
   "CARE_PLAN_ENDED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CARE_PLAN_ENDED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CARE_PLAN_ENDED.schema.json",
     "title": "CARE_PLAN_ENDED",
-    "description": "DRAFT (phase P3, Nurse edition): a confirmed care plan ended. Follow-up visits of a care plan are never charged a Kiorex fee (KX-23). IDs and counts only.",
+    "description": "DRAFT (phase P3, Nurse edition): a confirmed care plan ended. Follow-up visits of a care plan are never charged a Kiorly fee (KX-23). IDs and counts only.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -6240,7 +6240,7 @@ export const EVENT_SCHEMAS = {
               "string",
               "null"
             ],
-            "description": "requestRef of the Kiorex care-plan request, when it originated there."
+            "description": "requestRef of the Kiorly care-plan request, when it originated there."
           },
           "endedAt": {
             "type": "string",
@@ -6300,9 +6300,9 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralIssued.schema.json",
     "title": "ReferralIssued",
-    "description": "A clinic issued a referral to a clinic of another tenant (e.g. physiotherapy, PT04) through Kiorex. A patient consent token is required (KX-09 §04). Carries a secure link and ids only; the referral content is fetched by the receiver with the consent token, never embedded here.",
+    "description": "A clinic issued a referral to a clinic of another tenant (e.g. physiotherapy, PT04) through Kiorly. A patient consent token is required (KX-09 §04). Carries a secure link and ids only; the referral content is fetched by the receiver with the consent token, never embedded here.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -6332,7 +6332,7 @@ export const EVENT_SCHEMAS = {
           "toClinicId": {
             "type": "string",
             "minLength": 1,
-            "description": "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorex."
+            "description": "Receiving clinic when the patient chose one; otherwise the receiver is resolved by Kiorly."
           },
           "toProfession": {
             "enum": [
@@ -6346,7 +6346,7 @@ export const EVENT_SCHEMAS = {
           "patientRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+            "description": "Kiorly subject or Kiorly patient reference; never a national ID."
           },
           "referrerId": {
             "type": "string",
@@ -6399,9 +6399,9 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationOrderShared": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationOrderShared.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationOrderShared.schema.json",
     "title": "MedicationOrderShared",
-    "description": "A doctor's signed medication order was shared with a Nurse-edition tenant through Kiorex consent (a nurse may only administer against a doctor's order, BR57; MAR checks are never a flag). Carries the signed order version, expiry and a secure link only: medicine lines, doses and clinical text are never embedded.",
+    "description": "A doctor's signed medication order was shared with a Nurse-edition tenant through Kiorly consent (a nurse may only administer against a doctor's order, BR57; MAR checks are never a flag). Carries the signed order version, expiry and a secure link only: medicine lines, doses and clinical text are never embedded.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -6436,7 +6436,7 @@ export const EVENT_SCHEMAS = {
           "patientRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Kiorex subject or Kiorly patient reference; never a national ID."
+            "description": "Kiorly subject or Kiorly patient reference; never a national ID."
           },
           "prescriberId": {
             "type": "string",
@@ -6495,7 +6495,7 @@ export const EVENT_SCHEMAS = {
   },
   "CommissionAdjusted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CommissionAdjusted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CommissionAdjusted.schema.json",
     "title": "CommissionAdjusted",
     "description": "A commission charge amount was waived or changed (for example a PROVIDER_LED_EVIDENCE dispute was approved). A full reversal stays COMMISSION_CHARGE_REVERSED. Carries the decision that explains it. No patient data.",
     "x-producer": "kiorly-clinic",
@@ -6547,7 +6547,7 @@ export const EVENT_SCHEMAS = {
           "feeBasisMinor": {
             "type": "integer",
             "minimum": 0,
-            "description": "Fee the Kiorex fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
+            "description": "Fee the Kiorly fee was computed on, before any sponsored discount (additive, 1.12.0; policy SPONSORED_PROMOTION_POLICY.commissionBasis)."
           },
           "sponsoredDiscountMinor": {
             "type": "integer",
@@ -6563,7 +6563,7 @@ export const EVENT_SCHEMAS = {
           "decisionRef": {
             "type": "string",
             "minLength": 1,
-            "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+            "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
           },
           "origin": {
             "enum": [
@@ -6571,7 +6571,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "policyVersion": {
             "type": "string",
@@ -6611,10 +6611,10 @@ export const EVENT_SCHEMAS = {
   },
   "PatientConsentUpdated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientConsentUpdated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientConsentUpdated.schema.json",
     "title": "PatientConsentUpdated",
     "description": "A patient or visitor granted or withdrew a consent purpose. The payload carries an opaque subject reference only: no name, phone, email or health data. Append-only history; the latest row wins; withdrawal is effective for the send gate within 60 seconds.",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -6696,10 +6696,10 @@ export const EVENT_SCHEMAS = {
   },
   "AttributionAssigned": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/AttributionAssigned.schema.json",
+    "$id": "https://contracts.kiorly.com/events/AttributionAssigned.schema.json",
     "title": "AttributionAssigned",
-    "description": "INTERNAL (Kiorex outbox only, not delivered to partners). The deterministic attribution function produced a decision for a booking. One per booking and policy version.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only, not delivered to partners). The deterministic attribution function produced a decision for a booking. One per booking and policy version.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -6731,7 +6731,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "reason": {
             "type": "string",
@@ -6777,10 +6777,10 @@ export const EVENT_SCHEMAS = {
   },
   "PatientAcquisitionRecorded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientAcquisitionRecorded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientAcquisitionRecorded.schema.json",
     "title": "PatientAcquisitionRecorded",
-    "description": "INTERNAL (Kiorex outbox only). The first time a subject receives an acquisition origin (registration or first booking). Origin, source kind and market only: no identifiers beyond the aggregate.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). The first time a subject receives an acquisition origin (registration or first booking). Origin, source kind and market only: no identifiers beyond the aggregate.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -6804,7 +6804,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "sourceKind": {
             "type": "string",
@@ -6851,9 +6851,9 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralLinkCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralLinkCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralLinkCreated.schema.json",
     "title": "ReferralLinkCreated",
-    "description": "A provider created a referral link or QR. Since 1.11.0 the Clinic delivers it to Kiorex through its outbox with the organisation reference (`orgRef`), so the link registry knows a code before its first signed token. Link code, scope, channel and organisation reference only: never patient data.",
+    "description": "A provider created a referral link or QR. Since 1.11.0 the Clinic delivers it to Kiorly through its outbox with the organisation reference (`orgRef`), so the link registry knows a code before its first signed token. Link code, scope, channel and organisation reference only: never patient data.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -6947,9 +6947,9 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralLinkRevoked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralLinkRevoked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralLinkRevoked.schema.json",
     "title": "ReferralLinkRevoked",
-    "description": "A provider revoked a referral link or QR (1.11.0, additive). Delivered to Kiorex through the Clinic outbox so the link registry stops treating the code as provider-led for NEW bookings; a still-valid signed `lt` of this code no longer decides PROVIDER_LED. Revocation can only remove a fee, never add one. Link code and organisation reference only: never patient data.",
+    "description": "A provider revoked a referral link or QR (1.11.0, additive). Delivered to Kiorly through the Clinic outbox so the link registry stops treating the code as provider-led for NEW bookings; a still-valid signed `lt` of this code no longer decides PROVIDER_LED. Revocation can only remove a fee, never add one. Link code and organisation reference only: never patient data.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -7026,10 +7026,10 @@ export const EVENT_SCHEMAS = {
   },
   "CampaignCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CampaignCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CampaignCreated.schema.json",
     "title": "CampaignCreated",
-    "description": "INTERNAL (Kiorex outbox only). An ops user created a campaign plan (never an ad-platform object). Ids, market, channel labels and budget figures only: no patient data (1.12.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). An ops user created a campaign plan (never an ad-platform object). Ids, market, channel labels and budget figures only: no patient data (1.12.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7111,10 +7111,10 @@ export const EVENT_SCHEMAS = {
   },
   "CampaignStatusChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CampaignStatusChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CampaignStatusChanged.schema.json",
     "title": "CampaignStatusChanged",
     "description": "INTERNAL. A campaign moved between states (DRAFT, PENDING_APPROVAL, SCHEDULED, ACTIVE, PAUSED, COMPLETED, ARCHIVED). One event per transition, idempotent on (campaignId, to, at). Reason code only, never free text about people (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7202,10 +7202,10 @@ export const EVENT_SCHEMAS = {
   },
   "CampaignBudgetThresholdReached": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CampaignBudgetThresholdReached.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CampaignBudgetThresholdReached.schema.json",
     "title": "CampaignBudgetThresholdReached",
     "description": "INTERNAL. Approved spend crossed a budget alert threshold (50, 80 or 100 percent of the total budget). Emitted once per threshold per campaign (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7279,10 +7279,10 @@ export const EVENT_SCHEMAS = {
   },
   "CampaignApprovalDecided": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CampaignApprovalDecided.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CampaignApprovalDecided.schema.json",
     "title": "CampaignApprovalDecided",
     "description": "INTERNAL. A second ops user approved or rejected a campaign activation, budget increase or reactivation (maker-checker). The decider is never the requester (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7355,10 +7355,10 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralCodeIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralCodeIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralCodeIssued.schema.json",
     "title": "ReferralCodeIssued",
     "description": "INTERNAL. A patient referral code was issued (8 Crockford base32 characters). Opaque references only: no name, phone or email (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7416,10 +7416,10 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralRelationshipCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralRelationshipCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralRelationshipCreated.schema.json",
     "title": "ReferralRelationshipCreated",
     "description": "INTERNAL. An invited person claimed a patient referral code and a relationship was recorded. Opaque references only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7477,10 +7477,10 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralQualified": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralQualified.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralQualified.schema.json",
     "title": "ReferralQualified",
     "description": "INTERNAL. A referral met the qualification rules (attended, hold days passed, checks passed). Never changes an attribution decision or a commission (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7538,10 +7538,10 @@ export const EVENT_SCHEMAS = {
   },
   "ReferralRejected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ReferralRejected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ReferralRejected.schema.json",
     "title": "ReferralRejected",
     "description": "INTERNAL. A referral failed a check or expired. Machine reason code only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7599,10 +7599,10 @@ export const EVENT_SCHEMAS = {
   },
   "RewardIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RewardIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RewardIssued.schema.json",
     "title": "RewardIssued",
     "description": "INTERNAL. Reward ledger event RewardIssued (append-only ledger; rewards are funded by the platform marketing budget, never charged to providers, never change an attribution decision). Opaque lot reference, mode and amount only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7684,10 +7684,10 @@ export const EVENT_SCHEMAS = {
   },
   "RewardRedeemed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RewardRedeemed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RewardRedeemed.schema.json",
     "title": "RewardRedeemed",
     "description": "INTERNAL. Reward ledger event RewardRedeemed (append-only ledger; rewards are funded by the platform marketing budget, never charged to providers, never change an attribution decision). Opaque lot reference, mode and amount only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7769,10 +7769,10 @@ export const EVENT_SCHEMAS = {
   },
   "RewardReversed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RewardReversed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RewardReversed.schema.json",
     "title": "RewardReversed",
     "description": "INTERNAL. Reward ledger event RewardReversed (append-only ledger; rewards are funded by the platform marketing budget, never charged to providers, never change an attribution decision). Opaque lot reference, mode and amount only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7854,10 +7854,10 @@ export const EVENT_SCHEMAS = {
   },
   "RewardExpired": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RewardExpired.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RewardExpired.schema.json",
     "title": "RewardExpired",
     "description": "INTERNAL. Reward ledger event RewardExpired (append-only ledger; rewards are funded by the platform marketing budget, never charged to providers, never change an attribution decision). Opaque lot reference, mode and amount only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -7939,10 +7939,10 @@ export const EVENT_SCHEMAS = {
   },
   "RewardHeld": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RewardHeld.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RewardHeld.schema.json",
     "title": "RewardHeld",
     "description": "INTERNAL. Reward ledger event RewardHeld (append-only ledger; rewards are funded by the platform marketing budget, never charged to providers, never change an attribution decision). Opaque lot reference, mode and amount only (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8024,10 +8024,10 @@ export const EVENT_SCHEMAS = {
   },
   "AssistantConversationEscalated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/AssistantConversationEscalated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/AssistantConversationEscalated.schema.json",
     "title": "AssistantConversationEscalated",
     "description": "INTERNAL. The WhatsApp assistant handed a conversation to a human (emergency wording, repeated misunderstanding, patient request or budget breaker). Reason code only: no message text, no phone number (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8089,10 +8089,10 @@ export const EVENT_SCHEMAS = {
   },
   "AssistantBudgetBreakerTripped": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/AssistantBudgetBreakerTripped.schema.json",
+    "$id": "https://contracts.kiorly.com/events/AssistantBudgetBreakerTripped.schema.json",
     "title": "AssistantBudgetBreakerTripped",
     "description": "INTERNAL. The per-market daily cost or token cap of the assistant was reached; the router answers DETERMINISTIC until the next market-local midnight or a manual reset (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8161,10 +8161,10 @@ export const EVENT_SCHEMAS = {
   },
   "LifecycleDecisionRecorded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LifecycleDecisionRecorded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LifecycleDecisionRecorded.schema.json",
     "title": "LifecycleDecisionRecorded",
     "description": "INTERNAL. Aggregate counters of lifecycle send decisions for one journey step and day: counts only, never a person, a phone number, a message body or any health data (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8241,10 +8241,10 @@ export const EVENT_SCHEMAS = {
   },
   "IntegrationRunFailed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/IntegrationRunFailed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/IntegrationRunFailed.schema.json",
     "title": "IntegrationRunFailed",
     "description": "INTERNAL. A read-only marketing integration pull failed (the circuit counts consecutive failures). Kind, mode and a machine error code only; never credentials or response bodies (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8313,10 +8313,10 @@ export const EVENT_SCHEMAS = {
   },
   "ProductAcquisitionFact": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProductAcquisitionFact.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProductAcquisitionFact.schema.json",
     "title": "ProductAcquisitionFact",
-    "description": "Kiorex tells a partner product (Pharmacy, Lab, Nurse) how an order or booking that Kiorex took on its public page was acquired (1.12.0; used by Phase 4 package P4-B). Mirror of the Clinic acquisition block: origin, reason, decision and policy references, evidence hash. It can only remove a fee, never add one; today pharmacy and lab take rates are 0. Never patient data.",
-    "x-producer": "kiorex",
+    "description": "Kiorly tells a partner product (Pharmacy, Lab, Nurse) how an order or booking that Kiorly took on its public page was acquired (1.12.0; used by Phase 4 package P4-B). Mirror of the Clinic acquisition block: origin, reason, decision and policy references, evidence hash. It can only remove a fee, never add one; today pharmacy and lab take rates are 0. Never patient data.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8361,7 +8361,7 @@ export const EVENT_SCHEMAS = {
               "MARKETPLACE",
               "UNATTRIBUTED"
             ],
-            "description": "Commission-relevant acquisition origin decided by the Kiorex attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
+            "description": "Commission-relevant acquisition origin decided by the Kiorly attribution function (additive in 1.10.0). Absent = UNATTRIBUTED and today's rules apply."
           },
           "reason": {
             "type": "string",
@@ -8370,7 +8370,7 @@ export const EVENT_SCHEMAS = {
           "decisionId": {
             "type": "string",
             "minLength": 1,
-            "description": "Id of the Kiorex AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
+            "description": "Id of the Kiorly AttributionDecision (or the Clinic CommissionDecision) that explains the outcome. Additive in 1.10.0."
           },
           "policyVersion": {
             "type": "string",
@@ -8429,7 +8429,7 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderVerificationUpdateRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderVerificationUpdateRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderVerificationUpdateRequested.schema.json",
     "title": "ProviderVerificationUpdateRequested",
     "description": "A provider asked to change a verified listing field (licence number, specialty, address, display name, photo or a document). The Clinic sends the reference, the field and evidence file references; the new value itself travels in the signed request body of the marketplace call, never in the event (1.12.0).",
     "x-producer": "kiorly-clinic",
@@ -8508,10 +8508,10 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderVerificationDecided": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderVerificationDecided.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderVerificationDecided.schema.json",
     "title": "ProviderVerificationDecided",
-    "description": "Kiorex ops decided a provider verification update request (approved, rejected or needs more information). Delivered to the Clinic so the provider sees the outcome; the decision note is short and never contains a person's data (1.12.0).",
-    "x-producer": "kiorex",
+    "description": "Kiorly ops decided a provider verification update request (approved, rejected or needs more information). Delivered to the Clinic so the provider sees the outcome; the decision note is short and never contains a person's data (1.12.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8533,7 +8533,7 @@ export const EVENT_SCHEMAS = {
             "type": "string",
             "minLength": 1
           },
-          "kiorexRef": {
+          "kiorlyRef": {
             "type": "string",
             "minLength": 1
           },
@@ -8587,9 +8587,9 @@ export const EVENT_SCHEMAS = {
   },
   "WAITLIST_OFFER_CREATED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/WAITLIST_OFFER_CREATED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/WAITLIST_OFFER_CREATED.schema.json",
     "title": "WAITLIST_OFFER_CREATED",
-    "description": "Kiorly FS-03 created an offer for a Kiorex-sourced waitlist entry (1.12.0). Same payload as WAITLIST_OFFER, which stays the delivered event; this name is the explicit, symmetric counterpart of WAITLIST_OFFER_EXPIRED so Kiorly stays the single system of record.",
+    "description": "Kiorly FS-03 created an offer for a Kiorly-sourced waitlist entry (1.12.0). Same payload as WAITLIST_OFFER, which stays the delivered event; this name is the explicit, symmetric counterpart of WAITLIST_OFFER_EXPIRED so Kiorly stays the single system of record.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -8659,7 +8659,7 @@ export const EVENT_SCHEMAS = {
   },
   "WAITLIST_OFFER_EXPIRED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/WAITLIST_OFFER_EXPIRED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/WAITLIST_OFFER_EXPIRED.schema.json",
     "title": "WAITLIST_OFFER_EXPIRED",
     "description": "A waitlist offer expired or was withdrawn without a booking (1.12.0).",
     "x-producer": "kiorly-clinic",
@@ -8729,10 +8729,10 @@ export const EVENT_SCHEMAS = {
   },
   "RefundDestinationChosen": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RefundDestinationChosen.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RefundDestinationChosen.schema.json",
     "title": "RefundDestinationChosen",
-    "description": "INTERNAL (Kiorex outbox only, never delivered to a clinic). The patient chose where a refund of card money goes: the original payment method (default) or Kiorex credit (an option, never forced). Immutable once the refund executed. Opaque references, no identity (1.12.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only, never delivered to a clinic). The patient chose where a refund of card money goes: the original payment method (default) or Kiorly credit (an option, never forced). Immutable once the refund executed. Opaque references, no identity (1.12.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8814,10 +8814,10 @@ export const EVENT_SCHEMAS = {
   },
   "RewardRestored": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RewardRestored.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RewardRestored.schema.json",
     "title": "RewardRestored",
     "description": "INTERNAL. Credit used on a booking was given back because the booking was refunded or cancelled: to the same lot when it is still unexpired, otherwise to a new restored lot (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8890,10 +8890,10 @@ export const EVENT_SCHEMAS = {
   },
   "GoodwillGranted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/GoodwillGranted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/GoodwillGranted.schema.json",
     "title": "GoodwillGranted",
     "description": "INTERNAL. Support granted a service-recovery coupon or credit. Reason code from a closed list; no patient identity (1.12.0).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -8975,9 +8975,9 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderCreditGranted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderCreditGranted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderCreditGranted.schema.json",
     "title": "ProviderCreditGranted",
-    "description": "INTERNAL to the Clinic (aggregate-only toward Kiorex ops). Provider credit wallet event ProviderCreditGranted (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).",
+    "description": "INTERNAL to the Clinic (aggregate-only toward Kiorly ops). Provider credit wallet event ProviderCreditGranted (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9053,9 +9053,9 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderCreditConsumed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderCreditConsumed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderCreditConsumed.schema.json",
     "title": "ProviderCreditConsumed",
-    "description": "INTERNAL to the Clinic (aggregate-only toward Kiorex ops). Provider credit wallet event ProviderCreditConsumed (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).",
+    "description": "INTERNAL to the Clinic (aggregate-only toward Kiorly ops). Provider credit wallet event ProviderCreditConsumed (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9131,9 +9131,9 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderCreditExpired": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderCreditExpired.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderCreditExpired.schema.json",
     "title": "ProviderCreditExpired",
-    "description": "INTERNAL to the Clinic (aggregate-only toward Kiorex ops). Provider credit wallet event ProviderCreditExpired (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).",
+    "description": "INTERNAL to the Clinic (aggregate-only toward Kiorly ops). Provider credit wallet event ProviderCreditExpired (the existing CR-05 wallet: fee offsets, waivers, dispute-win credit, promotion credit). Tenant reference, category and amount only; it is a different ledger from the patient credit and never carries a patient identity (1.12.0).",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9209,9 +9209,9 @@ export const EVENT_SCHEMAS = {
   },
   "PROVIDER_PROMOTION_UPDATED": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PROVIDER_PROMOTION_UPDATED.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PROVIDER_PROMOTION_UPDATED.schema.json",
     "title": "PROVIDER_PROMOTION_UPDATED",
-    "description": "A clinic created, changed, paused or ended a provider-sponsored promotion; Kiorex keeps a projection of the ACTIVE ones to show 'Discount sponsored by <clinic>' and to quote (1.12.0, work package P2-S). The patient copy is public advertising text, reviewed before activation; never clinical content.",
+    "description": "A clinic created, changed, paused or ended a provider-sponsored promotion; Kiorly keeps a projection of the ACTIVE ones to show 'Discount sponsored by <clinic>' and to quote (1.12.0, work package P2-S). The patient copy is public advertising text, reviewed before activation; never clinical content.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9366,7 +9366,7 @@ export const EVENT_SCHEMAS = {
           },
           "eligibility": {
             "type": "object",
-            "description": "Non-clinical eligibility rules the Kiorex quote evaluates (1.13.0, optional)."
+            "description": "Non-clinical eligibility rules the Kiorly quote evaluates (1.13.0, optional)."
           },
           "fundingMode": {
             "enum": [
@@ -9414,10 +9414,10 @@ export const EVENT_SCHEMAS = {
   },
   "PromotionReviewDecided": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PromotionReviewDecided.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PromotionReviewDecided.schema.json",
     "title": "PromotionReviewDecided",
-    "description": "Kiorex ops decided the advertising and compliance review of a promotion version (content, scope or high value; high value needs a second approver). Delivered to the Clinic that owns the promotion (1.12.0, work package P2-S).",
-    "x-producer": "kiorex",
+    "description": "Kiorly ops decided the advertising and compliance review of a promotion version (content, scope or high value; high value needs a second approver). Delivered to the Clinic that owns the promotion (1.12.0, work package P2-S).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -9497,9 +9497,9 @@ export const EVENT_SCHEMAS = {
   },
   "SponsoredDiscountReserved": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SponsoredDiscountReserved.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SponsoredDiscountReserved.schema.json",
     "title": "SponsoredDiscountReserved",
-    "description": "The Clinic tells Kiorex the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountReserved. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorex keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
+    "description": "The Clinic tells Kiorly the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountReserved. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorly keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9579,9 +9579,9 @@ export const EVENT_SCHEMAS = {
   },
   "SponsoredDiscountDebited": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SponsoredDiscountDebited.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SponsoredDiscountDebited.schema.json",
     "title": "SponsoredDiscountDebited",
-    "description": "The Clinic tells Kiorex the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountDebited. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorex keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
+    "description": "The Clinic tells Kiorly the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountDebited. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorly keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9661,9 +9661,9 @@ export const EVENT_SCHEMAS = {
   },
   "SponsoredDiscountReleased": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SponsoredDiscountReleased.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SponsoredDiscountReleased.schema.json",
     "title": "SponsoredDiscountReleased",
-    "description": "The Clinic tells Kiorex the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountReleased. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorex keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
+    "description": "The Clinic tells Kiorly the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountReleased. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorly keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9743,9 +9743,9 @@ export const EVENT_SCHEMAS = {
   },
   "SponsoredDiscountReversed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SponsoredDiscountReversed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SponsoredDiscountReversed.schema.json",
     "title": "SponsoredDiscountReversed",
-    "description": "The Clinic tells Kiorex the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountReversed. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorex keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
+    "description": "The Clinic tells Kiorly the state of the budget entry of a sponsored discount for one booking: SponsoredDiscountReversed. Opaque booking and reservation references and amounts only; never a patient identity (1.12.0, work package P2-S). Kiorly keeps one BookingSponsoredDiscount per booking and compares it with the Clinic ledger every day.",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -9825,10 +9825,10 @@ export const EVENT_SCHEMAS = {
   },
   "CorporateAccountCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CorporateAccountCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CorporateAccountCreated.schema.json",
     "title": "CorporateAccountCreated",
-    "description": "INTERNAL. A corporate account was opened by Kiorex ops (status LEAD). Opaque account reference, market and funding mode only: no company contact, no contract text, no member data (work package P4-C).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL. A corporate account was opened by Kiorly ops (status LEAD). Opaque account reference, market and funding mode only: no company contact, no contract text, no member data (work package P4-C).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -9888,10 +9888,10 @@ export const EVENT_SCHEMAS = {
   },
   "CorporateCodeRedeemed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CorporateCodeRedeemed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CorporateCodeRedeemed.schema.json",
     "title": "CorporateCodeRedeemed",
     "description": "INTERNAL. A verified patient joined a corporate programme with a code, an e-mail domain or an HR list. The employer never receives this event: it carries the verification method and an opaque member reference only, never the person, the code or any booking (work package P4-C).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -9957,9 +9957,9 @@ export const EVENT_SCHEMAS = {
   },
   "CorporateLeadReferred": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CorporateLeadReferred.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CorporateLeadReferred.schema.json",
     "title": "CorporateLeadReferred",
-    "description": "A provider referred a company to Kiorex as an enterprise lead (Clinic to Kiorex). Company name, an optional size bucket and an opaque contact reference only: never a staff member's name, phone or e-mail, never a patient datum. No fee share or reward is created by this event (work package P4-C; any fee share is counsel and CEO gated).",
+    "description": "A provider referred a company to Kiorly as an enterprise lead (Clinic to Kiorly). Company name, an optional size bucket and an opaque contact reference only: never a staff member's name, phone or e-mail, never a patient datum. No fee share or reward is created by this event (work package P4-C; any fee share is counsel and CEO gated).",
     "x-producer": "kiorly-clinic",
     "x-status": "v2-draft",
     "allOf": [
@@ -10008,7 +10008,7 @@ export const EVENT_SCHEMAS = {
           "contactRef": {
             "type": "string",
             "maxLength": 80,
-            "description": "Opaque reference held by the referring provider; Kiorex ops asks the provider for the contact. Never a name, phone or e-mail."
+            "description": "Opaque reference held by the referring provider; Kiorly ops asks the provider for the contact. Never a name, phone or e-mail."
           },
           "referredAt": {
             "type": "string",
@@ -10039,10 +10039,10 @@ export const EVENT_SCHEMAS = {
   },
   "ExperimentStarted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ExperimentStarted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ExperimentStarted.schema.json",
     "title": "ExperimentStarted",
-    "description": "INTERNAL (Kiorex outbox only). An experiment moved to RUNNING. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). An experiment moved to RUNNING. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10125,10 +10125,10 @@ export const EVENT_SCHEMAS = {
   },
   "ExperimentStopped": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ExperimentStopped.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ExperimentStopped.schema.json",
     "title": "ExperimentStopped",
-    "description": "INTERNAL (Kiorex outbox only). An experiment was stopped by a person or by the kill switch (reason is a short operator text, never a person). Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). An experiment was stopped by a person or by the kill switch (reason is a short operator text, never a person). Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10211,10 +10211,10 @@ export const EVENT_SCHEMAS = {
   },
   "ExperimentConcluded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ExperimentConcluded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ExperimentConcluded.schema.json",
     "title": "ExperimentConcluded",
-    "description": "INTERNAL (Kiorex outbox only). An experiment reached a verdict. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). An experiment reached a verdict. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10297,10 +10297,10 @@ export const EVENT_SCHEMAS = {
   },
   "ExperimentSrmDetected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ExperimentSrmDetected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ExperimentSrmDetected.schema.json",
     "title": "ExperimentSrmDetected",
-    "description": "INTERNAL (Kiorex outbox only). The sample-ratio-mismatch check failed; results are hidden until a person looks. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). The sample-ratio-mismatch check failed; results are hidden until a person looks. Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10383,10 +10383,10 @@ export const EVENT_SCHEMAS = {
   },
   "ExperimentShipRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ExperimentShipRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ExperimentShipRequested.schema.json",
     "title": "ExperimentShipRequested",
-    "description": "INTERNAL (Kiorex outbox only). A winner was proposed for shipping; a human turns the flag on through the maker-checker (ship-winner never flips a flag). Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A winner was proposed for shipping; a human turns the flag on through the maker-checker (ship-winner never flips a flag). Experiment id, market and key; never a visitor, a person or a health datum (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10469,10 +10469,10 @@ export const EVENT_SCHEMAS = {
   },
   "FraudCaseOpened": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/FraudCaseOpened.schema.json",
+    "$id": "https://contracts.kiorly.com/events/FraudCaseOpened.schema.json",
     "title": "FraudCaseOpened",
-    "description": "INTERNAL (Kiorex outbox only). A fraud case was opened (shadow or enforced). Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A fraud case was opened (shadow or enforced). Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10562,10 +10562,10 @@ export const EVENT_SCHEMAS = {
   },
   "FraudCaseResolved": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/FraudCaseResolved.schema.json",
+    "$id": "https://contracts.kiorly.com/events/FraudCaseResolved.schema.json",
     "title": "FraudCaseResolved",
-    "description": "INTERNAL (Kiorex outbox only). A fraud case was resolved by a person or expired. Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A fraud case was resolved by a person or expired. Case id, surface, band and rule ids only: never an identity, a phone, a device id or a reward holder (identity lookup is a separate audited action). 1.13.0.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10655,10 +10655,10 @@ export const EVENT_SCHEMAS = {
   },
   "GrowthRecommendationProposed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/GrowthRecommendationProposed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/GrowthRecommendationProposed.schema.json",
     "title": "GrowthRecommendationProposed",
-    "description": "INTERNAL (Kiorex outbox only). A recommendation was proposed from aggregate counts. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A recommendation was proposed from aggregate counts. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10727,10 +10727,10 @@ export const EVENT_SCHEMAS = {
   },
   "GrowthRecommendationDecided": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/GrowthRecommendationDecided.schema.json",
+    "$id": "https://contracts.kiorly.com/events/GrowthRecommendationDecided.schema.json",
     "title": "GrowthRecommendationDecided",
-    "description": "INTERNAL (Kiorex outbox only). A person accepted, dismissed or let a recommendation expire. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A person accepted, dismissed or let a recommendation expire. Rule id, kind and market only; a recommendation is built from aggregates (k >= 10) and never carries a person (error RECOMMENDATION_NOT_AGGREGATE). 1.13.0.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10799,10 +10799,10 @@ export const EVENT_SCHEMAS = {
   },
   "GrowthJourneyPublished": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/GrowthJourneyPublished.schema.json",
+    "$id": "https://contracts.kiorly.com/events/GrowthJourneyPublished.schema.json",
     "title": "GrowthJourneyPublished",
-    "description": "INTERNAL (Kiorex outbox only). A custom automation journey was published (two-person rule). Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A custom automation journey was published (two-person rule). Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10867,10 +10867,10 @@ export const EVENT_SCHEMAS = {
   },
   "GrowthJourneyKilled": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/GrowthJourneyKilled.schema.json",
+    "$id": "https://contracts.kiorly.com/events/GrowthJourneyKilled.schema.json",
     "title": "GrowthJourneyKilled",
-    "description": "INTERNAL (Kiorex outbox only). A custom journey was killed or auto-stopped. Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A custom journey was killed or auto-stopped. Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10935,10 +10935,10 @@ export const EVENT_SCHEMAS = {
   },
   "MarketOnboardingStateChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MarketOnboardingStateChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MarketOnboardingStateChanged.schema.json",
     "title": "MarketOnboardingStateChanged",
-    "description": "INTERNAL (Kiorex outbox only). A market moved between onboarding states (DRAFT, STAGED, READY, LIVE_REQUESTED, PAUSED). `market.<cc>.live` stays the human gate; this event records the step, never turns anything on (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A market moved between onboarding states (DRAFT, STAGED, READY, LIVE_REQUESTED, PAUSED). `market.<cc>.live` stays the human gate; this event records the step, never turns anything on (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -10996,10 +10996,10 @@ export const EVENT_SCHEMAS = {
   },
   "SeoQualityGateFailed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SeoQualityGateFailed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SeoQualityGateFailed.schema.json",
     "title": "SeoQualityGateFailed",
-    "description": "INTERNAL (Kiorex outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A public page failed a blocking SEO quality check (thin content, near duplicate, AR/EN parity, structured data, canonical, hreflang, claims, empty page, review markup, available providers). Page key and check ids only. `wouldNoindex` says what autoNoindex would do; nothing changes unless SEO_AUTOMATION.autoNoindex is on (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -11084,10 +11084,10 @@ export const EVENT_SCHEMAS = {
   },
   "SeoVitalBudgetBreached": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SeoVitalBudgetBreached.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SeoVitalBudgetBreached.schema.json",
     "title": "SeoVitalBudgetBreached",
-    "description": "INTERNAL (Kiorex outbox only). A Core Web Vitals p75 (lab or field) of a template went over its budget from SEO_AUTOMATION.vitals. Template kind, metric, source and the p75 only. Blocks nothing in code (1.13.0).",
-    "x-producer": "kiorex",
+    "description": "INTERNAL (Kiorly outbox only). A Core Web Vitals p75 (lab or field) of a template went over its budget from SEO_AUTOMATION.vitals. Template kind, metric, source and the p75 only. Blocks nothing in code (1.13.0).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -11173,10 +11173,10 @@ export const EVENT_SCHEMAS = {
   },
   "LoyaltyPointsAccrued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LoyaltyPointsAccrued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LoyaltyPointsAccrued.schema.json",
     "title": "LoyaltyPointsAccrued",
     "description": "INTERNAL. Loyalty points were added to a patient's separate points ledger for a COMPLETED booking (or a tier bonus). Opaque account reference and amounts only: no booking, provider, specialty or person. Points are not money (work package P4-D).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -11249,10 +11249,10 @@ export const EVENT_SCHEMAS = {
   },
   "LoyaltyPointsConverted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/LoyaltyPointsConverted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/LoyaltyPointsConverted.schema.json",
     "title": "LoyaltyPointsConverted",
     "description": "INTERNAL. Points were converted into a reward lot of kind LOYALTY in the existing patient reward ledger (one transaction). The lot reference and its value are the only link; there is no cash, top-up or transfer path (work package P4-D).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -11326,10 +11326,10 @@ export const EVENT_SCHEMAS = {
   },
   "PartnershipCodeRedeemed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PartnershipCodeRedeemed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PartnershipCodeRedeemed.schema.json",
     "title": "PartnershipCodeRedeemed",
     "description": "INTERNAL. A patient redeemed a partnership code; a reward lot was issued inside the program budget (enforced in the database). Opaque program, redemption and lot references only: never the person or the code (work package P4-D).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -11410,7 +11410,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReferralIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReferralIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReferralIssued.schema.json",
     "title": "RadiologyReferralIssued",
     "description": "A verified practitioner issued an electronic radiology referral (1.19.0, additive). Immutable hashed snapshot per version; same trust model as the Prescription and Lab order events. The opaque referral reference is NEVER in the event: it is shown to the patient only. Needs patient consent; patient self-booking never uses this event.",
     "x-producer": "kiorly-clinic",
@@ -11529,7 +11529,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReferralCancelled": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReferralCancelled.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReferralCancelled.schema.json",
     "title": "RadiologyReferralCancelled",
     "description": "The issuer cancelled a radiology referral (1.19.0, additive). The imaging centre must revoke the reference and stop booking against it; examinations already performed are unaffected. Ids and a closed reason code only.",
     "x-producer": "kiorly-clinic",
@@ -11605,7 +11605,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReferralSuperseded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReferralSuperseded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReferralSuperseded.schema.json",
     "title": "RadiologyReferralSuperseded",
     "description": "The issuer amended a radiology referral; the earlier version and its reference are replaced (1.19.0, additive). Work already started under the old version is kept; the new version governs everything not yet started.",
     "x-producer": "kiorly-clinic",
@@ -11690,7 +11690,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReportReleased": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReportReleased.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReportReleased.schema.json",
     "title": "RadiologyReportReleased",
     "description": "A signed radiology report version was released to the patient and the referrer (1.19.0, additive). Ids, version and the sealed content hash only: the report text and findings are fetched by the authorised reader from the Radiology service, never carried in the event.",
     "x-producer": "kiorly-radiology",
@@ -11762,7 +11762,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyCriticalFindingEscalated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyCriticalFindingEscalated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyCriticalFindingEscalated.schema.json",
     "title": "RadiologyCriticalFindingEscalated",
     "description": "A critical imaging finding was not acknowledged in time and moved to the next escalation level (1.19.0, additive). Ids and the level only: the finding text is never in the event; the referrer is reached through a non-push channel by the Radiology service.",
     "x-producer": "kiorly-radiology",
@@ -11829,7 +11829,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReferralCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReferralCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReferralCreated.schema.json",
     "title": "RadiologyReferralCreated",
     "description": "A radiology centre recorded a referral (digital, manual or paper intake) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -11897,7 +11897,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReferralVerified": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReferralVerified.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReferralVerified.schema.json",
     "title": "RadiologyReferralVerified",
     "description": "The centre verified a referral and recorded its trust level (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -11960,7 +11960,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyAppointmentBooked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyAppointmentBooked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyAppointmentBooked.schema.json",
     "title": "RadiologyAppointmentBooked",
     "description": "An imaging appointment was confirmed (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -11998,7 +11998,7 @@ export const EVENT_SCHEMAS = {
           "channel": {
             "enum": [
               "DIRECT",
-              "KIOREX"
+              "KIORLY"
             ]
           },
           "patientKey": {
@@ -12034,7 +12034,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyPatientCheckedIn": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyPatientCheckedIn.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyPatientCheckedIn.schema.json",
     "title": "RadiologyPatientCheckedIn",
     "description": "The patient checked in for an imaging appointment (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12094,7 +12094,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyExaminationStarted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyExaminationStarted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyExaminationStarted.schema.json",
     "title": "RadiologyExaminationStarted",
     "description": "An imaging examination started on a machine (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12173,7 +12173,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyExaminationCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyExaminationCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyExaminationCompleted.schema.json",
     "title": "RadiologyExaminationCompleted",
     "description": "An imaging examination was completed (images acquired) (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12247,7 +12247,7 @@ export const EVENT_SCHEMAS = {
   },
   "ImagingStudyReceived": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ImagingStudyReceived.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ImagingStudyReceived.schema.json",
     "title": "ImagingStudyReceived",
     "description": "The PACS confirmed the study for an examination; the DICOM Study Instance UID travels only as a SHA-256 hash (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12312,7 +12312,7 @@ export const EVENT_SCHEMAS = {
   },
   "ImagingQualityCheckCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ImagingQualityCheckCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ImagingQualityCheckCompleted.schema.json",
     "title": "ImagingQualityCheckCompleted",
     "description": "The technologist recorded the image quality check (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12374,7 +12374,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReportSigned": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReportSigned.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReportSigned.schema.json",
     "title": "RadiologyReportSigned",
     "description": "A radiologist signed a report version (sealed content hash only); release is a separate event (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12439,7 +12439,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReportAmended": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReportAmended.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReportAmended.schema.json",
     "title": "RadiologyReportAmended",
     "description": "A signed report was amended or received an addendum; the new version supersedes the earlier one and readers must re-fetch (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12504,7 +12504,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyChargeCaptured": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyChargeCaptured.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyChargeCaptured.schema.json",
     "title": "RadiologyChargeCaptured",
     "description": "One charge was captured for a completed examination (idempotent per examination; never gates care) (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12571,7 +12571,7 @@ export const EVENT_SCHEMAS = {
   },
   "RadiologyReportShared": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/RadiologyReportShared.schema.json",
+    "$id": "https://contracts.kiorly.com/events/RadiologyReportShared.schema.json",
     "title": "RadiologyReportShared",
     "description": "A time-limited share of a released report was created under a recorded consent basis (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12639,7 +12639,7 @@ export const EVENT_SCHEMAS = {
   },
   "CriticalFindingAcknowledged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CriticalFindingAcknowledged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CriticalFindingAcknowledged.schema.json",
     "title": "CriticalFindingAcknowledged",
     "description": "A responsible clinician acknowledged a critical imaging finding; escalation stops (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-radiology",
@@ -12706,7 +12706,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalExamSigned": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalExamSigned.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalExamSigned.schema.json",
     "title": "DentalExamSigned",
     "description": "A dentist signed a dental examination (sealed hash only) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -12781,7 +12781,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalTreatmentPlanAccepted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalTreatmentPlanAccepted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalTreatmentPlanAccepted.schema.json",
     "title": "DentalTreatmentPlanAccepted",
     "description": "The patient (or guardian) accepted a treatment plan version (digest of the accepted plan only) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -12851,7 +12851,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalTreatmentItemCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalTreatmentItemCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalTreatmentItemCompleted.schema.json",
     "title": "DentalTreatmentItemCompleted",
     "description": "A treatment plan item was completed (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -12915,7 +12915,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalWorkOrderStateChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalWorkOrderStateChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalWorkOrderStateChanged.schema.json",
     "title": "DentalWorkOrderStateChanged",
     "description": "A dental laboratory (prosthetic) work order changed state; not a pathology or Kiorly Lab order (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -12979,7 +12979,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalSterilizationRecallRaised": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalSterilizationRecallRaised.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalSterilizationRecallRaised.schema.json",
     "title": "DentalSterilizationRecallRaised",
     "description": "A failed sterilization cycle raised a recall over the affected cycles (counts only) (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13051,7 +13051,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalImagingRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalImagingRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalImagingRequested.schema.json",
     "title": "DentalImagingRequested",
     "description": "A dentist requested imaging (in-clinic capture or a radiology referral) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13125,7 +13125,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalAppointmentStateChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalAppointmentStateChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalAppointmentStateChanged.schema.json",
     "title": "DentalAppointmentStateChanged",
     "description": "A dental chair appointment changed state (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13194,7 +13194,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalConsentSigned": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalConsentSigned.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalConsentSigned.schema.json",
     "title": "DentalConsentSigned",
     "description": "A procedure consent was signed on an approved template version (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13265,7 +13265,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalInvoiceIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalInvoiceIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalInvoiceIssued.schema.json",
     "title": "DentalInvoiceIssued",
     "description": "A dental invoice was issued (total only) (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13336,7 +13336,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalPaymentRecorded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalPaymentRecorded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalPaymentRecorded.schema.json",
     "title": "DentalPaymentRecorded",
     "description": "A receipt or refund was recorded against a dental invoice (idempotent per request key) (1.26.0, additive). No patient reference. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13412,7 +13412,7 @@ export const EVENT_SCHEMAS = {
   },
   "DentalPrescriptionIssued": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DentalPrescriptionIssued.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DentalPrescriptionIssued.schema.json",
     "title": "DentalPrescriptionIssued",
     "description": "A dental prescription RECORD was issued for print. Not an electronic prescription and not legally valid by itself; controlled medicines are never issued (1.26.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -13472,7 +13472,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientRegistrationStarted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientRegistrationStarted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientRegistrationStarted.schema.json",
     "title": "PatientRegistrationStarted",
     "description": "A patient registration (front desk, QR self-registration, kiosk, WhatsApp or voice draft) was started (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -13550,7 +13550,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientRegistrationCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientRegistrationCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientRegistrationCompleted.schema.json",
     "title": "PatientRegistrationCompleted",
     "description": "A patient registration completed and produced a patient identity (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -13634,7 +13634,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientRegistrationFailed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientRegistrationFailed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientRegistrationFailed.schema.json",
     "title": "PatientRegistrationFailed",
     "description": "A patient registration failed; closed reason code only (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -13706,7 +13706,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientIdentityCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientIdentityCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientIdentityCreated.schema.json",
     "title": "PatientIdentityCreated",
     "description": "A new patient identity was created at an identity level (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -13778,7 +13778,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientIdentityVerified": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientIdentityVerified.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientIdentityVerified.schema.json",
     "title": "PatientIdentityVerified",
     "description": "A patient identity was verified by a method and reached an identity level (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -13856,7 +13856,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientIdentityMatched": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientIdentityMatched.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientIdentityMatched.schema.json",
     "title": "PatientIdentityMatched",
     "description": "The identity match engine compared a patient with a candidate and produced an outcome and a score (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -13938,7 +13938,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientIdentityConflictDetected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientIdentityConflictDetected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientIdentityConflictDetected.schema.json",
     "title": "PatientIdentityConflictDetected",
     "description": "A conflict between two patient identities was detected; closed conflict codes only (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14020,7 +14020,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientProfileUpdated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientProfileUpdated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientProfileUpdated.schema.json",
     "title": "PatientProfileUpdated",
     "description": "A patient profile was updated; field names only, never values (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14096,7 +14096,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientRecordLinked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientRecordLinked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientRecordLinked.schema.json",
     "title": "PatientRecordLinked",
     "description": "A record was linked to a patient identity (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14174,7 +14174,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientIdentityMerged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientIdentityMerged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientIdentityMerged.schema.json",
     "title": "PatientIdentityMerged",
     "description": "Two patient identities were merged into a survivor (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14252,7 +14252,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientConsentGranted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientConsentGranted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientConsentGranted.schema.json",
     "title": "PatientConsentGranted",
     "description": "A patient granted a consent for a purpose and scope (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14336,7 +14336,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientConsentRevoked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientConsentRevoked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientConsentRevoked.schema.json",
     "title": "PatientConsentRevoked",
     "description": "A patient revoked a consent (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14414,7 +14414,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientRelationshipCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientRelationshipCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientRelationshipCreated.schema.json",
     "title": "PatientRelationshipCreated",
     "description": "A relationship (guardian, dependant, family) between a patient and another person was created (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14492,7 +14492,7 @@ export const EVENT_SCHEMAS = {
   },
   "PatientMigrationCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PatientMigrationCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PatientMigrationCompleted.schema.json",
     "title": "PatientMigrationCompleted",
     "description": "A patient data migration run completed; counts only (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
     "x-producer": "kiorly-clinic",
@@ -14583,10 +14583,10 @@ export const EVENT_SCHEMAS = {
   },
   "HealthPassportRedeemed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/HealthPassportRedeemed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/HealthPassportRedeemed.schema.json",
     "title": "HealthPassportRedeemed",
-    "description": "A Kiorex health passport token was redeemed by a provider tenant for a purpose (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
-    "x-producer": "kiorex",
+    "description": "A Kiorly health passport token was redeemed by a provider tenant for a purpose (1.21.0, additive). Minimal PII: opaque ids, closed codes, counts and timestamps only; never a name, phone, national id, date of birth, address, e-mail or free text. Consumers look the person up by opaque id through an authorised API.",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -14667,9 +14667,9 @@ export const EVENT_SCHEMAS = {
   },
   "CommunicationRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CommunicationRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CommunicationRequested.schema.json",
     "title": "CommunicationRequested",
-    "description": "A product asks the Kiorex hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
+    "description": "A product asks the Kiorly hub to send one communication, through its transactional outbox (asynchronous alternative to POST /comms/v1/requests; any Kiorly product may produce it). The hub fetches contact points by contactRef through the product's signed recipient lookup, so the event itself carries none. SAFETY_ALERT must not use this path alone: the product keeps its local in-app/staff-dashboard alert (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
     "x-producer": "kiorly-products",
     "x-status": "v2-draft",
     "allOf": [
@@ -14903,10 +14903,10 @@ export const EVENT_SCHEMAS = {
   },
   "CommunicationDelivered": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CommunicationDelivered.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CommunicationDelivered.schema.json",
     "title": "CommunicationDelivered",
     "description": "The hub has a delivery receipt for a communication on some channel (the first DELIVERED wins; later receipts are ignored). Sent to the requesting product only (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -15028,10 +15028,10 @@ export const EVENT_SCHEMAS = {
   },
   "CommunicationRead": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CommunicationRead.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CommunicationRead.schema.json",
     "title": "CommunicationRead",
     "description": "The channel reported the communication as read (WhatsApp read receipt, push opened, e-mail open where tracked). Optional signal, never relied on for safety (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -15145,10 +15145,10 @@ export const EVENT_SCHEMAS = {
   },
   "CommunicationFailed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CommunicationFailed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CommunicationFailed.schema.json",
     "title": "CommunicationFailed",
     "description": "The communication ended without delivery: every channel in the chain failed or was skipped, it expired, was cancelled, or was refused by consent or suppression. Final. For SAFETY_ALERT the product's own escalation continues regardless (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -15318,10 +15318,10 @@ export const EVENT_SCHEMAS = {
   },
   "CommunicationOptOutRecorded": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/CommunicationOptOutRecorded.schema.json",
+    "$id": "https://contracts.kiorly.com/events/CommunicationOptOutRecorded.schema.json",
     "title": "CommunicationOptOutRecorded",
     "description": "The hub recorded an opt-out it captured itself (STOP keyword, one-click unsubscribe, hard bounce, complaint) or lifted one. Sent to every product that has messaged this recipient for the organisation so the consent owner (E19) records it too. The address is never in the event: products match by recipientRef (1.28.0, additive, ADR-101). Opaque ids, closed codes and times only; never a phone number, e-mail address, device token, name, rendered text or clinical content. Idempotent on eventId.",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -15425,7 +15425,7 @@ export const EVENT_SCHEMAS = {
   },
   "telehealth.session.created": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/telehealth.session.created.schema.json",
+    "$id": "https://contracts.kiorly.com/events/telehealth.session.created.schema.json",
     "title": "telehealth.session.created",
     "description": "A telehealth session was created for a VIDEO visit (one per appointment). Kiorly Clinic telehealth (ADR-039), additive 1.29.0. Ids, times and closed codes only; never a name, phone, note or clinical content.",
     "x-producer": "kiorly-clinic",
@@ -15531,7 +15531,7 @@ export const EVENT_SCHEMAS = {
   },
   "telehealth.session.started": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/telehealth.session.started.schema.json",
+    "$id": "https://contracts.kiorly.com/events/telehealth.session.started.schema.json",
     "title": "telehealth.session.started",
     "description": "Both parties joined and the session became ACTIVE. Kiorly Clinic telehealth (ADR-039), additive 1.29.0. Ids, times and closed codes only; never a name, phone, note or clinical content.",
     "x-producer": "kiorly-clinic",
@@ -15616,7 +15616,7 @@ export const EVENT_SCHEMAS = {
   },
   "telehealth.session.ended": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/telehealth.session.ended.schema.json",
+    "$id": "https://contracts.kiorly.com/events/telehealth.session.ended.schema.json",
     "title": "telehealth.session.ended",
     "description": "The session ended. `attended` says whether a consultation took place. Kiorly Clinic telehealth (ADR-039), additive 1.29.0. Ids, times and closed codes only; never a name, phone, note or clinical content.",
     "x-producer": "kiorly-clinic",
@@ -15713,7 +15713,7 @@ export const EVENT_SCHEMAS = {
   },
   "telehealth.session.missed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/telehealth.session.missed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/telehealth.session.missed.schema.json",
     "title": "telehealth.session.missed",
     "description": "Nobody, or one party, joined before the window closed. Doctor absent: needsStaffReview true, the appointment stays open and the patient is never charged; patient absent: the usual NO_SHOW follows. Kiorly Clinic telehealth (ADR-039), additive 1.29.0. Ids, times and closed codes only; never a name, phone, note or clinical content.",
     "x-producer": "kiorly-clinic",
@@ -15813,10 +15813,10 @@ export const EVENT_SCHEMAS = {
   },
   "PaymentIntentStatusChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PaymentIntentStatusChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PaymentIntentStatusChanged.schema.json",
     "title": "PaymentIntentStatusChanged",
     "description": "A Kiorly Pay payment intent changed status. Ordered per intent (`sequence`); a consumer ignores a sequence it has already applied. UNKNOWN means the outcome is being resolved with the provider: never fulfil and never fail the order on it. Additive in 1.46.0 (Kiorly Pay WS1).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -15918,7 +15918,7 @@ export const EVENT_SCHEMAS = {
                   "RADIOLOGY",
                   "DENTAL",
                   "NURSE",
-                  "KIOREX"
+                  "KIORLY"
                 ]
               },
               "orgId": {
@@ -16009,10 +16009,10 @@ export const EVENT_SCHEMAS = {
   },
   "PaymentRefundStatusChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PaymentRefundStatusChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PaymentRefundStatusChanged.schema.json",
     "title": "PaymentRefundStatusChanged",
     "description": "A Kiorly Pay refund changed status. The refund always runs on the original provider and provider account. UNKNOWN means it is being resolved with the provider. Additive in 1.46.0 (Kiorly Pay WS1).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -16080,7 +16080,7 @@ export const EVENT_SCHEMAS = {
                   "RADIOLOGY",
                   "DENTAL",
                   "NURSE",
-                  "KIOREX"
+                  "KIORLY"
                 ]
               },
               "orgId": {
@@ -16169,7 +16169,7 @@ export const EVENT_SCHEMAS = {
   },
   "VerticalBookingHeld": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/VerticalBookingHeld.schema.json",
+    "$id": "https://contracts.kiorly.com/events/VerticalBookingHeld.schema.json",
     "title": "VerticalBookingHeld",
     "description": "A slot was held for an online self-booking in a vertical product (S01); a deposit, when the provider requires one, is recorded and never charged here (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -16229,7 +16229,7 @@ export const EVENT_SCHEMAS = {
           },
           "channel": {
             "enum": [
-              "KIOREX_APP",
+              "KIORLY_APP",
               "WEB_WIDGET",
               "STAFF"
             ]
@@ -16279,7 +16279,7 @@ export const EVENT_SCHEMAS = {
   },
   "VerticalBookingHoldResolved": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/VerticalBookingHoldResolved.schema.json",
+    "$id": "https://contracts.kiorly.com/events/VerticalBookingHoldResolved.schema.json",
     "title": "VerticalBookingHoldResolved",
     "description": "A vertical booking hold ended: confirmed into a booking, expired or released (1.56.0, additive). No patient reference. Never names, contacts, answers, scores, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -16363,9 +16363,9 @@ export const EVENT_SCHEMAS = {
   },
   "VerticalVisitOutcome": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/VerticalVisitOutcome.schema.json",
+    "$id": "https://contracts.kiorly.com/events/VerticalVisitOutcome.schema.json",
     "title": "VerticalVisitOutcome",
-    "description": "What happened at a Kiorex vertical booking: attended, no-show or late cancellation, and optionally whether its payment is settled or overdue (1.66.0, additive). Kiorex applies it only to a booking made in the Kiorex app at the sending organisation. No patient reference. Never names, contacts, services, diagnoses, findings, notes, opinions or free text.",
+    "description": "What happened at a Kiorly vertical booking: attended, no-show or late cancellation, and optionally whether its payment is settled or overdue (1.66.0, additive). Kiorly applies it only to a booking made in the Kiorly app at the sending organisation. No patient reference. Never names, contacts, services, diagnoses, findings, notes, opinions or free text.",
     "x-producer": "kiorly-dental",
     "x-status": "v2-draft",
     "allOf": [
@@ -16455,7 +16455,7 @@ export const EVENT_SCHEMAS = {
   },
   "FormSubmitted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/FormSubmitted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/FormSubmitted.schema.json",
     "title": "FormSubmitted",
     "description": "A patient or staff member submitted a digital intake, consent or questionnaire form (S03); only the sealed hash of the answers travels (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -16566,7 +16566,7 @@ export const EVENT_SCHEMAS = {
   },
   "InsuranceClaimStateChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/InsuranceClaimStateChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/InsuranceClaimStateChanged.schema.json",
     "title": "InsuranceClaimStateChanged",
     "description": "An insurance eligibility check, pre-authorisation or claim changed state (S06); payers are MANUAL or MOCK until a real payer adapter exists (no invented payer interface) (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
     "x-producer": "kiorly-dental",
@@ -16697,7 +16697,7 @@ export const EVENT_SCHEMAS = {
   },
   "SerialDispensed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SerialDispensed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SerialDispensed.schema.json",
     "title": "SerialDispensed",
     "description": "A serialised medicine pack (GS1 GTIN + serial) was dispensed (P01); national track-and-trace verification is MOCK or NOT_CHECKED until an adapter is verified (1.56.0, additive). No patient reference. Never names, contacts, answers, scores, findings, notes or free text.",
     "x-producer": "kiorly-pharmacy",
@@ -16788,7 +16788,7 @@ export const EVENT_SCHEMAS = {
   },
   "AssessmentScored": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/AssessmentScored.schema.json",
+    "$id": "https://contracts.kiorly.com/events/AssessmentScored.schema.json",
     "title": "AssessmentScored",
     "description": "A structured assessment or outcome measure was completed and scored (N01, T02); the score itself is read through the product API by an authorised reader (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
     "x-producer": "kiorly-clinic",
@@ -16884,10 +16884,10 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderRatingUpdated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderRatingUpdated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderRatingUpdated.schema.json",
     "title": "ProviderRatingUpdated",
-    "description": "The public rating of a provider changed on Kiorex (1.67.0, additive): a review was published, edited, hidden or restored. Ids and numbers only: never review text, tags, a patient, a visit or anything clinical. Consumers keep the latest per ratingId (compare updatedAt).",
-    "x-producer": "kiorex",
+    "description": "The public rating of a provider changed on Kiorly (1.67.0, additive): a review was published, edited, hidden or restored. Ids and numbers only: never review text, tags, a patient, a visit or anything clinical. Consumers keep the latest per ratingId (compare updatedAt).",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -16926,7 +16926,7 @@ export const EVENT_SCHEMAS = {
             "type": "string",
             "minLength": 1,
             "maxLength": 128,
-            "description": "Kiorex listing id (Clinic listing, pharmacy id, lab id, imaging facility id) or the product organisation reference."
+            "description": "Kiorly listing id (Clinic listing, pharmacy id, lab id, imaging facility id) or the product organisation reference."
           },
           "orgRef": {
             "type": "string",
@@ -17030,10 +17030,10 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderApplicationStatusChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderApplicationStatusChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderApplicationStatusChanged.schema.json",
     "title": "ProviderApplicationStatusChanged",
     "description": "A provider application moved between engine states (submitted, waiting for documents, manual review, ready for activation, activated, rejected, expired...). Additive in 1.72.0 (provider onboarding, OB-05).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -17213,10 +17213,10 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderCredentialStatusChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderCredentialStatusChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderCredentialStatusChanged.schema.json",
     "title": "ProviderCredentialStatusChanged",
     "description": "A credential of a professional, facility or legal entity changed state: VERIFIED by a person, EXPIRING (renewal window open), EXPIRED, REVOKED or REJECTED. EXPIRED and REVOKED restrict only the listings the credential backs (OB-18); nothing re-activates by itself. Additive in 1.72.0 (provider onboarding, OB-05).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -17261,7 +17261,7 @@ export const EVENT_SCHEMAS = {
               "LAB",
               "RADIOLOGY",
               "DENTAL",
-              "KIOREX"
+              "KIORLY"
             ]
           },
           "credentialKind": {
@@ -17368,10 +17368,10 @@ export const EVENT_SCHEMAS = {
   },
   "ProviderActivationChanged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/ProviderActivationChanged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/ProviderActivationChanged.schema.json",
     "title": "ProviderActivationChanged",
     "description": "An activation gate opened or closed for one scope (organisation, facility, service or professional): partial activation and restriction. A gate opens only when the engine says so with production or human verification; FIXTURE and SIMULATED never open MARKETPLACE_PARTICIPATION or REGULATED_CLINICAL. Additive in 1.72.0 (provider onboarding, OB-05).",
-    "x-producer": "kiorex",
+    "x-producer": "kiorly",
     "x-status": "v2-draft",
     "allOf": [
       {
@@ -17520,7 +17520,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionCreated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionCreated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionCreated.schema.json",
     "title": "PrescriptionCreated",
     "description": "A draft prescription was created. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -17632,7 +17632,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionUpdated": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionUpdated.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionUpdated.schema.json",
     "title": "PrescriptionUpdated",
     "description": "A draft prescription was changed. A signed prescription is never updated: a change creates a new version that supersedes it. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -17744,7 +17744,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionClinicalReviewCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionClinicalReviewCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionClinicalReviewCompleted.schema.json",
     "title": "PrescriptionClinicalReviewCompleted",
     "description": "Clinical safety review finished for a version. Counts and a closed outcome only. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -17876,7 +17876,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionReadyForSignature": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionReadyForSignature.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionReadyForSignature.schema.json",
     "title": "PrescriptionReadyForSignature",
     "description": "The version is complete and waiting for the prescriber to sign. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -17993,7 +17993,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionSignatureRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionSignatureRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionSignatureRequested.schema.json",
     "title": "PrescriptionSignatureRequested",
     "description": "A signing session was opened with a trust provider. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -18122,7 +18122,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionSignatureCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionSignatureCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionSignatureCompleted.schema.json",
     "title": "PrescriptionSignatureCompleted",
     "description": "The provider returned a valid signature. Evidence stays in the owning product. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -18256,7 +18256,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionSignatureFailed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionSignatureFailed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionSignatureFailed.schema.json",
     "title": "PrescriptionSignatureFailed",
     "description": "A signing attempt failed. Closed failure code, no provider message. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -18384,7 +18384,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionShared": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionShared.v1.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionShared.v1.schema.json",
     "title": "PrescriptionShared.v1",
     "description": "The prescription was shared with the patient or a chosen pharmacy. Kiorly name for PRESCRIPTION_SHARED, which is co-emitted until retired. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -18508,7 +18508,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionVerified": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionVerified.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionVerified.schema.json",
     "title": "PrescriptionVerified",
     "description": "A verification returned a positive verdict. The verifier is a class, never a person. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -18633,7 +18633,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionVerificationFailed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionVerificationFailed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionVerificationFailed.schema.json",
     "title": "PrescriptionVerificationFailed",
     "description": "A verification did not return a valid verdict (not found, expired, revoked, modified, signature or policy failure). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -18758,7 +18758,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionRevoked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionRevoked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionRevoked.schema.json",
     "title": "PrescriptionRevoked",
     "description": "The prescriber revoked the prescription. Kiorly name for PrescriptionCancelled, which is co-emitted until retired. A dispense that already happened is not undone. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -18880,7 +18880,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionExpired": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionExpired.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionExpired.schema.json",
     "title": "PrescriptionExpired",
     "description": "The validity window ended without full dispensing. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -18992,7 +18992,7 @@ export const EVENT_SCHEMAS = {
   },
   "PharmacyPrescriptionAccepted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PharmacyPrescriptionAccepted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PharmacyPrescriptionAccepted.schema.json",
     "title": "PharmacyPrescriptionAccepted",
     "description": "A pharmacy accepted the prescription for fulfilment. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19110,7 +19110,7 @@ export const EVENT_SCHEMAS = {
   },
   "PharmacyPrescriptionRejected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PharmacyPrescriptionRejected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PharmacyPrescriptionRejected.schema.json",
     "title": "PharmacyPrescriptionRejected",
     "description": "A pharmacy rejected the prescription. Closed reason code only. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19228,7 +19228,7 @@ export const EVENT_SCHEMAS = {
   },
   "PharmacistClarificationRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PharmacistClarificationRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PharmacistClarificationRequested.schema.json",
     "title": "PharmacistClarificationRequested",
     "description": "The pharmacist asked the prescriber a question. The text stays in the product; only a topic code travels. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19358,7 +19358,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationAvailabilityConfirmed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationAvailabilityConfirmed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationAvailabilityConfirmed.schema.json",
     "title": "MedicationAvailabilityConfirmed",
     "description": "The pharmacy confirmed which lines it can supply. Counts only. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19481,7 +19481,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationReserved": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationReserved.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationReserved.schema.json",
     "title": "MedicationReserved",
     "description": "A dispensing entitlement was reserved (ledger reserve). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19610,7 +19610,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationReservationExpired": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationReservationExpired.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationReservationExpired.schema.json",
     "title": "MedicationReservationExpired",
     "description": "A reservation expired without commit and the entitlement was released. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19729,7 +19729,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationSubstitutionApproved": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationSubstitutionApproved.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationSubstitutionApproved.schema.json",
     "title": "MedicationSubstitutionApproved",
     "description": "A substitution was approved by the permitted party under policy. Never decided by AI. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19861,7 +19861,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationDispensingAuthorized": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationDispensingAuthorized.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationDispensingAuthorized.schema.json",
     "title": "MedicationDispensingAuthorized",
     "description": "Dispensing was authorised after the verification and ledger checks passed. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -19980,7 +19980,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationPartiallyDispensed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationPartiallyDispensed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationPartiallyDispensed.schema.json",
     "title": "MedicationPartiallyDispensed",
     "description": "Part of the prescription was dispensed. Remaining entitlement stays on the ledger. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -20114,7 +20114,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationFullyDispensed": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationFullyDispensed.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationFullyDispensed.schema.json",
     "title": "MedicationFullyDispensed",
     "description": "The prescription was fully dispensed. Co-emitted with DispenseCompleted. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -20238,7 +20238,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationDispensingCorrected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationDispensingCorrected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationDispensingCorrected.schema.json",
     "title": "MedicationDispensingCorrected",
     "description": "A committed dispense was corrected through the ledger correct operation. The original record stays. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -20368,7 +20368,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationPickupCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationPickupCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationPickupCompleted.schema.json",
     "title": "MedicationPickupCompleted",
     "description": "The patient or an authorised person collected the medication. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -20492,7 +20492,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationDeliveryCompleted": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationDeliveryCompleted.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationDeliveryCompleted.schema.json",
     "title": "MedicationDeliveryCompleted",
     "description": "An authorised delivery completed. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-pharmacy",
@@ -20616,7 +20616,7 @@ export const EVENT_SCHEMAS = {
   },
   "MedicationReminderScheduled": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/MedicationReminderScheduled.schema.json",
+    "$id": "https://contracts.kiorly.com/events/MedicationReminderScheduled.schema.json",
     "title": "MedicationReminderScheduled",
     "description": "A medication reminder schedule was created. Delivery goes through the Messaging Hub; no schedule content travels here. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -20734,7 +20734,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionRefillRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionRefillRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionRefillRequested.schema.json",
     "title": "PrescriptionRefillRequested",
     "description": "A refill was requested. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -20854,7 +20854,7 @@ export const EVENT_SCHEMAS = {
   },
   "PrescriptionRefillAuthorized": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/PrescriptionRefillAuthorized.schema.json",
+    "$id": "https://contracts.kiorly.com/events/PrescriptionRefillAuthorized.schema.json",
     "title": "PrescriptionRefillAuthorized",
     "description": "The prescriber authorised a refill. Only the prescriber can; AI cannot. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-clinic",
@@ -20973,7 +20973,7 @@ export const EVENT_SCHEMAS = {
   },
   "DigitalCertificateExpiring": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DigitalCertificateExpiring.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DigitalCertificateExpiring.schema.json",
     "title": "DigitalCertificateExpiring",
     "description": "A signing certificate expires soon. Subject is an opaque id. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -21096,7 +21096,7 @@ export const EVENT_SCHEMAS = {
   },
   "DigitalCertificateRevoked": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/DigitalCertificateRevoked.schema.json",
+    "$id": "https://contracts.kiorly.com/events/DigitalCertificateRevoked.schema.json",
     "title": "DigitalCertificateRevoked",
     "description": "A signing certificate was revoked. New signings with it stop at once; earlier signatures follow the provider's revocation semantics. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -21219,7 +21219,7 @@ export const EVENT_SCHEMAS = {
   },
   "SigningProviderUnavailable": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/SigningProviderUnavailable.schema.json",
+    "$id": "https://contracts.kiorly.com/events/SigningProviderUnavailable.schema.json",
     "title": "SigningProviderUnavailable",
     "description": "A signing provider is unavailable (circuit open or health check failed). (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -21339,7 +21339,7 @@ export const EVENT_SCHEMAS = {
   },
   "NationalPrescriptionSubmissionRequested": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/NationalPrescriptionSubmissionRequested.schema.json",
+    "$id": "https://contracts.kiorly.com/events/NationalPrescriptionSubmissionRequested.schema.json",
     "title": "NationalPrescriptionSubmissionRequested",
     "description": "A submission to a national gateway was requested. Only emitted when a country policy enables a gateway; none is assumed. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -21463,7 +21463,7 @@ export const EVENT_SCHEMAS = {
   },
   "NationalPrescriptionAcknowledged": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/NationalPrescriptionAcknowledged.schema.json",
+    "$id": "https://contracts.kiorly.com/events/NationalPrescriptionAcknowledged.schema.json",
     "title": "NationalPrescriptionAcknowledged",
     "description": "The national gateway acknowledged a submission. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -21587,7 +21587,7 @@ export const EVENT_SCHEMAS = {
   },
   "NationalPrescriptionRejected": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://contracts.kiorex.com/events/NationalPrescriptionRejected.schema.json",
+    "$id": "https://contracts.kiorly.com/events/NationalPrescriptionRejected.schema.json",
     "title": "NationalPrescriptionRejected",
     "description": "The national gateway rejected a submission. Closed code only; gateway text stays in the product. (1.85.0, additive; e-Prescription and Digital Trust, spec section 34). Identifiers, closed codes and times only: no patient reference, no drug names, no free text, no clinical content, no tokens or keys. Idempotent on eventId.",
     "x-producer": "kiorly-platform",
@@ -21717,14 +21717,14 @@ export const EVENT_EXAMPLES = {
     "type": "APPOINTMENT_CONFIRMED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "SCHEDULED",
       "nextStatus": "CONFIRMED",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K"
@@ -21735,7 +21735,7 @@ export const EVENT_EXAMPLES = {
     "type": "RESCHEDULED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
@@ -21750,14 +21750,14 @@ export const EVENT_EXAMPLES = {
     "type": "CANCELLED_BY_CLINIC",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "CONFIRMED",
       "nextStatus": "CANCELLED",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K",
@@ -21771,14 +21771,14 @@ export const EVENT_EXAMPLES = {
     "type": "CANCELLED_BY_PATIENT",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "CONFIRMED",
       "nextStatus": "CANCELLED",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K",
@@ -21792,14 +21792,14 @@ export const EVENT_EXAMPLES = {
     "type": "CHECKED_IN",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "CONFIRMED",
       "nextStatus": "CHECKED_IN",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K"
@@ -21810,14 +21810,14 @@ export const EVENT_EXAMPLES = {
     "type": "CHECK_IN_REVERTED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "CHECKED_IN",
       "nextStatus": "CONFIRMED",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K"
@@ -21828,14 +21828,14 @@ export const EVENT_EXAMPLES = {
     "type": "COMPLETED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "CHECKED_IN",
       "nextStatus": "COMPLETED",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K"
@@ -21846,14 +21846,14 @@ export const EVENT_EXAMPLES = {
     "type": "NO_SHOW",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "previousStatus": "CONFIRMED",
       "nextStatus": "NO_SHOW",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "externalReference": "kx_bk_01JF3Z8P2M",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K"
@@ -21864,7 +21864,7 @@ export const EVENT_EXAMPLES = {
     "type": "SLOTS_CHANGED",
     "aggregateType": "Clinic",
     "aggregateId": "clin_01JF3Z7AAA",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "clinicId": "clinic_01JF3Z7ZZZ",
@@ -21878,7 +21878,7 @@ export const EVENT_EXAMPLES = {
     "type": "PROVIDER_PROFILE_UPDATED",
     "aggregateType": "MarketplaceListing",
     "aggregateId": "lst_01JF3Z7BBB",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "listingId": "lst_01JF3Z7BBB",
@@ -21902,7 +21902,7 @@ export const EVENT_EXAMPLES = {
     "type": "LISTING_STATUS_CHANGED",
     "aggregateType": "MarketplaceListing",
     "aggregateId": "lst_01JF3Z7BBB",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "listingId": "lst_01JF3Z7BBB",
@@ -21919,7 +21919,7 @@ export const EVENT_EXAMPLES = {
     "type": "COMMISSION_CHARGE_CREATED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "chargeId": "chg_01JF3Z9AAA",
@@ -21937,7 +21937,7 @@ export const EVENT_EXAMPLES = {
     "type": "COMMISSION_CHARGE_REVERSED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "chargeId": "chg_01JF3Z9AAA",
@@ -21956,7 +21956,7 @@ export const EVENT_EXAMPLES = {
     "type": "COMMISSION_CHARGE_STATUS_CHANGED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "chargeId": "chg_01JF3Z9AAA",
@@ -21980,12 +21980,12 @@ export const EVENT_EXAMPLES = {
     "type": "REVIEW_INVITATION_ELIGIBLE",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
       "clinicId": "clinic_01JF3Z7ZZZ",
-      "bookingSource": "KIOREX_MARKETPLACE",
+      "bookingSource": "KIORLY_MARKETPLACE",
       "aggregateType": "Appointment",
       "aggregateId": "apt_01JF3Z8Q0K"
     }
@@ -21993,16 +21993,16 @@ export const EVENT_EXAMPLES = {
   "REVIEW_REPLY_POSTED": {
     "eventId": "01JF3ZEVTREVIEWRE",
     "type": "REVIEW_REPLY_POSTED",
-    "aggregateType": "KiorexReview",
+    "aggregateType": "KiorlyReview",
     "aggregateId": "rv_01JF3ZAAAA",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
-      "kiorexReviewId": "kx_rv_01JF3ZABCD",
+      "kiorlyReviewId": "kx_rv_01JF3ZABCD",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "replyText": "Thank you for your feedback.",
       "repliedAt": "2027-03-08T12:00:00.000Z",
-      "aggregateType": "KiorexReview",
+      "aggregateType": "KiorlyReview",
       "aggregateId": "rv_01JF3ZAAAA"
     }
   },
@@ -22011,7 +22011,7 @@ export const EVENT_EXAMPLES = {
     "type": "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3Z8Q0K",
@@ -22027,7 +22027,7 @@ export const EVENT_EXAMPLES = {
     "type": "VISIT_SUMMARY_SHARED",
     "aggregateType": "Encounter",
     "aggregateId": "enc_01JF3ZB000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF3Z0000",
@@ -22054,7 +22054,7 @@ export const EVENT_EXAMPLES = {
     "type": "PRESCRIPTION_SHARED",
     "aggregateType": "Encounter",
     "aggregateId": "enc_01JF3ZB000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF3Z0000",
@@ -22075,7 +22075,7 @@ export const EVENT_EXAMPLES = {
     "type": "RECORD_SHARE_REVOKED",
     "aggregateType": "Patient",
     "aggregateId": "pat_01JF3Z0000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF3Z0000",
@@ -22090,7 +22090,7 @@ export const EVENT_EXAMPLES = {
     "type": "WAITLIST_OFFER",
     "aggregateType": "WaitlistOffer",
     "aggregateId": "wlo_01JF3ZG000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "offerId": "wlo_01JF3ZG000",
@@ -22111,7 +22111,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionIssued",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "prescriptionId": "rx_01JF3ZC000",
@@ -22135,7 +22135,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionCancelled",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "prescriptionId": "rx_01JF3ZC000",
@@ -22157,7 +22157,7 @@ export const EVENT_EXAMPLES = {
     "type": "ResultReviewed",
     "aggregateType": "Referral",
     "aggregateId": "lab:lo_01JF3ZE000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "referralRef": "lab:lo_01JF3ZE000",
@@ -22178,7 +22178,7 @@ export const EVENT_EXAMPLES = {
     "type": "RecallInstructionIssued",
     "aggregateType": "Recall",
     "aggregateId": "rc_01JF3ZF000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "approvalRef": "CLN-APPR-0001",
@@ -22214,7 +22214,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionClarificationAnswered",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "clarificationId": "clr_01JF3ZG000",
@@ -22253,7 +22253,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionSuperseded",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "prescriptionId": "rx_01JF3ZC000",
@@ -22274,7 +22274,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabOrderPlaced",
     "aggregateType": "LabOrder",
     "aggregateId": "lord_01JF3ZF000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "orderId": "lord_01JF3ZF000",
@@ -22373,7 +22373,7 @@ export const EVENT_EXAMPLES = {
       "signedAt": "2027-03-05T15:00:00.000Z",
       "secureLink": "https://lab.kiorly.com/r/abc123",
       "channels": [
-        "KIOREX_VAULT"
+        "KIORLY_VAULT"
       ]
     }
   },
@@ -22382,7 +22382,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabReportRevoked",
     "aggregateType": "LabReport",
     "aggregateId": "rep_01JF3ZE000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "reportId": "rep_01JF3ZE000",
@@ -22399,7 +22399,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabOrderIssued",
     "aggregateType": "LabOrderDocument",
     "aggregateId": "lo_01JF3ZK000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "labOrderId": "lo_01JF3ZK000",
@@ -22430,7 +22430,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabOrderCancelled",
     "aggregateType": "LabOrderDocument",
     "aggregateId": "lo_01JF3ZK000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "labOrderId": "lo_01JF3ZK000",
@@ -22446,7 +22446,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabOrderSuperseded",
     "aggregateType": "LabOrderDocument",
     "aggregateId": "lo_01JF3ZK000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "labOrderId": "lo_01JF3ZK000",
@@ -22464,7 +22464,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabStructuredResultsShared",
     "aggregateType": "LabReport",
     "aggregateId": "rep_01JF3ZE000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "reportId": "rep_01JF3ZE000",
@@ -22477,7 +22477,7 @@ export const EVENT_EXAMPLES = {
         "capturedAt": "2027-03-04T08:05:00.000Z",
         "channel": "PATIENT_LINK_OTP",
         "scope": [
-          "KIOREX_VAULT"
+          "KIORLY_VAULT"
         ]
       },
       "performingLab": {
@@ -22508,12 +22508,12 @@ export const EVENT_EXAMPLES = {
     "type": "LabOrderCreated",
     "aggregateType": "LabOrder",
     "aggregateId": "lord_01JF3ZF000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "orderId": "lord_01JF3ZF000",
       "orderNumber": "LAB-2027-000123",
-      "source": "KIOREX_BOOKING",
+      "source": "KIORLY_BOOKING",
       "sourceRef": "bk_01JF3ZG000",
       "labId": "lab_01JF3Z8AAA"
     }
@@ -22523,12 +22523,12 @@ export const EVENT_EXAMPLES = {
     "type": "LabOrderStatusChanged",
     "aggregateType": "LabOrder",
     "aggregateId": "lord_01JF3ZF000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "orderId": "lord_01JF3ZF000",
       "orderNumber": "LAB-2027-000123",
-      "source": "KIOREX_BOOKING",
+      "source": "KIORLY_BOOKING",
       "sourceRef": "bk_01JF3ZG000",
       "previousStatus": "AWAITING_COLLECTION",
       "nextStatus": "COLLECTED"
@@ -22539,7 +22539,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabCriticalEscalated",
     "aggregateType": "CriticalAlert",
     "aggregateId": "calert_01JF3ZH000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "alertId": "calert_01JF3ZH000",
@@ -22552,7 +22552,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabCriticalAcknowledged",
     "aggregateType": "CriticalAlert",
     "aggregateId": "calert_01JF3ZH000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "alertId": "calert_01JF3ZH000",
@@ -22606,7 +22606,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabReportCorrected",
     "aggregateType": "LabReport",
     "aggregateId": "rep_01JF3ZE001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "reportId": "rep_01JF3ZE001",
@@ -22619,7 +22619,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabInvoiceIssued",
     "aggregateType": "Invoice",
     "aggregateId": "inv_01JF3ZJ000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "invoiceId": "inv_01JF3ZJ000",
@@ -22634,7 +22634,7 @@ export const EVENT_EXAMPLES = {
     "type": "LabPaymentRecorded",
     "aggregateType": "Payment",
     "aggregateId": "pay_01JF3ZK000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "paymentId": "pay_01JF3ZK000",
@@ -22720,11 +22720,11 @@ export const EVENT_EXAMPLES = {
     "eventId": "01JF3ZEVTFLAGCHAN",
     "type": "flag.changed",
     "aggregateType": "Flag",
-    "aggregateId": "kiorex.marketplace",
+    "aggregateId": "kiorly.marketplace",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "product": "kiorly-clinic",
-      "key": "kiorex.marketplace",
+      "key": "kiorly.marketplace",
       "scope": "market",
       "scopeId": "EG",
       "previousValue": "INHERIT",
@@ -22732,7 +22732,7 @@ export const EVENT_EXAMPLES = {
       "snapshotVersion": 42,
       "changedAt": "2027-05-01T09:00:00.000Z",
       "reason": "PSP incident",
-      "actor": "ops@kiorex.com"
+      "actor": "ops@kiorly.com"
     }
   },
   "HOME_VISIT_ASSIGNED": {
@@ -22740,7 +22740,7 @@ export const EVENT_EXAMPLES = {
     "type": "HOME_VISIT_ASSIGNED",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3ZH001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3ZH001",
@@ -22764,7 +22764,7 @@ export const EVENT_EXAMPLES = {
     "type": "HOME_VISIT_EN_ROUTE",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3ZH001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3ZH001",
@@ -22782,7 +22782,7 @@ export const EVENT_EXAMPLES = {
     "type": "HOME_VISIT_ABORTED_UNSAFE",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3ZH001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "appointmentId": "apt_01JF3ZH001",
@@ -22803,7 +22803,7 @@ export const EVENT_EXAMPLES = {
     "type": "SAFETY_ALERT_RAISED",
     "aggregateType": "SafetyAlert",
     "aggregateId": "alert_01JF3ZS001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "alertId": "alert_01JF3ZS001",
@@ -22814,7 +22814,7 @@ export const EVENT_EXAMPLES = {
       "raisedAt": "2027-03-05T09:58:00.000Z",
       "deliverTo": [
         "ORG_SAFETY_CONTACT",
-        "KIOREX_OPS"
+        "KIORLY_OPS"
       ],
       "deliverWithinSeconds": 60,
       "district": "nasr-city",
@@ -22827,7 +22827,7 @@ export const EVENT_EXAMPLES = {
     "type": "CARE_PLAN_CONFIRMED",
     "aggregateType": "CarePlan",
     "aggregateId": "cp_01JF3ZP001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "carePlanId": "cp_01JF3ZP001",
@@ -22858,7 +22858,7 @@ export const EVENT_EXAMPLES = {
     "type": "CARE_PLAN_SUGGESTED",
     "aggregateType": "Encounter",
     "aggregateId": "enc_01JF3ZB000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF3Z0000",
@@ -22875,7 +22875,7 @@ export const EVENT_EXAMPLES = {
     "type": "CARE_PLAN_ENDED",
     "aggregateType": "CarePlan",
     "aggregateId": "cp_01JF3ZP001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "carePlanId": "cp_01JF3ZP001",
@@ -22894,7 +22894,7 @@ export const EVENT_EXAMPLES = {
     "type": "ReferralIssued",
     "aggregateType": "Referral",
     "aggregateId": "ref_01JF3ZR001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "referralId": "ref_01JF3ZR001",
@@ -22915,7 +22915,7 @@ export const EVENT_EXAMPLES = {
     "type": "MedicationOrderShared",
     "aggregateType": "DoctorOrder",
     "aggregateId": "ord_01JF3ZO001",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "orderId": "ord_01JF3ZO001",
@@ -22937,7 +22937,7 @@ export const EVENT_EXAMPLES = {
     "type": "CommissionAdjusted",
     "aggregateType": "Appointment",
     "aggregateId": "apt_01JF3Z8Q0K",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "chargeId": "chg_01JF3Z9AAA",
@@ -23010,7 +23010,7 @@ export const EVENT_EXAMPLES = {
     "type": "ReferralLinkCreated",
     "aggregateType": "ProviderReferralLink",
     "aggregateId": "prl_01JF3ZE000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "linkCode": "7K2M9X4Q",
@@ -23028,7 +23028,7 @@ export const EVENT_EXAMPLES = {
     "type": "ReferralLinkRevoked",
     "aggregateType": "ProviderReferralLink",
     "aggregateId": "prl_01JF3ZE000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "linkCode": "7K2M9X4Q",
@@ -23366,7 +23366,7 @@ export const EVENT_EXAMPLES = {
     "type": "ProviderVerificationUpdateRequested",
     "aggregateType": "ProviderVerificationUpdate",
     "aggregateId": "pvu_01JF3ZM000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "requestRef": "pvu_01JF3ZM000",
@@ -23387,7 +23387,7 @@ export const EVENT_EXAMPLES = {
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "requestRef": "pvu_01JF3ZM000",
-      "kiorexRef": "kvr_01JF3ZM111",
+      "kiorlyRef": "kvr_01JF3ZM111",
       "orgRef": "ten_01JF3Z0000",
       "clinicId": "clinic_01JF3Z7ZZZ",
       "decision": "NEEDS_INFO",
@@ -23402,7 +23402,7 @@ export const EVENT_EXAMPLES = {
     "type": "WAITLIST_OFFER_CREATED",
     "aggregateType": "WaitlistOffer",
     "aggregateId": "wo_01JF3ZN000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "offerId": "wo_01JF3ZN000",
@@ -23420,7 +23420,7 @@ export const EVENT_EXAMPLES = {
     "type": "WAITLIST_OFFER_EXPIRED",
     "aggregateType": "WaitlistOffer",
     "aggregateId": "wo_01JF3ZN000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "offerId": "wo_01JF3ZN000",
@@ -23492,7 +23492,7 @@ export const EVENT_EXAMPLES = {
     "type": "ProviderCreditGranted",
     "aggregateType": "CreditWallet",
     "aggregateId": "cwl_01JF3ZR000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "walletRef": "cwl_01JF3ZR000",
@@ -23511,7 +23511,7 @@ export const EVENT_EXAMPLES = {
     "type": "ProviderCreditConsumed",
     "aggregateType": "CreditWallet",
     "aggregateId": "cwl_01JF3ZR000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "walletRef": "cwl_01JF3ZR000",
@@ -23530,7 +23530,7 @@ export const EVENT_EXAMPLES = {
     "type": "ProviderCreditExpired",
     "aggregateType": "CreditWallet",
     "aggregateId": "cwl_01JF3ZR000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "walletRef": "cwl_01JF3ZR000",
@@ -23549,7 +23549,7 @@ export const EVENT_EXAMPLES = {
     "type": "PROVIDER_PROMOTION_UPDATED",
     "aggregateType": "SponsoredPromotion",
     "aggregateId": "spr_01JF3ZS000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "promotionId": "spr_01JF3ZS000",
@@ -23601,7 +23601,7 @@ export const EVENT_EXAMPLES = {
     "type": "SponsoredDiscountReserved",
     "aggregateType": "SponsoredPromotion",
     "aggregateId": "spr_01JF3ZS000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "promotionId": "spr_01JF3ZS000",
@@ -23621,7 +23621,7 @@ export const EVENT_EXAMPLES = {
     "type": "SponsoredDiscountDebited",
     "aggregateType": "SponsoredPromotion",
     "aggregateId": "spr_01JF3ZS000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "promotionId": "spr_01JF3ZS000",
@@ -23641,7 +23641,7 @@ export const EVENT_EXAMPLES = {
     "type": "SponsoredDiscountReleased",
     "aggregateType": "SponsoredPromotion",
     "aggregateId": "spr_01JF3ZS000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "promotionId": "spr_01JF3ZS000",
@@ -23661,7 +23661,7 @@ export const EVENT_EXAMPLES = {
     "type": "SponsoredDiscountReversed",
     "aggregateType": "SponsoredPromotion",
     "aggregateId": "spr_01JF3ZS000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "promotionId": "spr_01JF3ZS000",
@@ -23712,7 +23712,7 @@ export const EVENT_EXAMPLES = {
     "type": "CorporateLeadReferred",
     "aggregateType": "ProviderB2BReferral",
     "aggregateId": "b2b_01JF3ZC222",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "referralId": "b2b_01JF3ZC222",
@@ -24023,7 +24023,7 @@ export const EVENT_EXAMPLES = {
     "type": "RadiologyReferralIssued",
     "aggregateType": "RadiologyReferral",
     "aggregateId": "rr_01JF5R0000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "referralId": "rr_01JF5R0000",
@@ -24045,7 +24045,7 @@ export const EVENT_EXAMPLES = {
     "type": "RadiologyReferralCancelled",
     "aggregateType": "RadiologyReferral",
     "aggregateId": "rr_01JF5R0000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "referralId": "rr_01JF5R0000",
@@ -24061,7 +24061,7 @@ export const EVENT_EXAMPLES = {
     "type": "RadiologyReferralSuperseded",
     "aggregateType": "RadiologyReferral",
     "aggregateId": "rr_01JF5R0000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "referralId": "rr_01JF5R0000",
@@ -24138,7 +24138,7 @@ export const EVENT_EXAMPLES = {
       "bookingId": "bk_01JF6B0000",
       "organizationId": "org_01JF5R2000",
       "branchId": "br_01JF5R2001",
-      "channel": "KIOREX",
+      "channel": "KIORLY",
       "patientKey": "pk_01JF6A0001"
     }
   },
@@ -24428,7 +24428,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientRegistrationStarted",
     "aggregateType": "PatientRegistration",
     "aggregateId": "reg_01JF6P1000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "registrationId": "reg_01JF6P1000",
@@ -24446,7 +24446,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientRegistrationCompleted",
     "aggregateType": "PatientRegistration",
     "aggregateId": "reg_01JF6P1000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "registrationId": "reg_01JF6P1000",
@@ -24465,7 +24465,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientRegistrationFailed",
     "aggregateType": "PatientRegistration",
     "aggregateId": "reg_01JF6P1000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "registrationId": "reg_01JF6P1000",
@@ -24482,7 +24482,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientIdentityCreated",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24499,7 +24499,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientIdentityVerified",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24517,7 +24517,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientIdentityMatched",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24536,7 +24536,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientIdentityConflictDetected",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24556,7 +24556,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientProfileUpdated",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24576,7 +24576,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientRecordLinked",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24594,7 +24594,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientIdentityMerged",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "survivorPatientId": "pat_01JF6P3000",
@@ -24612,7 +24612,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientConsentGranted",
     "aggregateType": "PatientConsent",
     "aggregateId": "cns_01JF6P6000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24631,7 +24631,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientConsentRevoked",
     "aggregateType": "PatientConsent",
     "aggregateId": "cns_01JF6P6000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24649,7 +24649,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientRelationshipCreated",
     "aggregateType": "PatientIdentity",
     "aggregateId": "pat_01JF6P3000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "patientId": "pat_01JF6P3000",
@@ -24667,7 +24667,7 @@ export const EVENT_EXAMPLES = {
     "type": "PatientMigrationCompleted",
     "aggregateType": "PatientMigration",
     "aggregateId": "mig_01JF6P7000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "migrationId": "mig_01JF6P7000",
@@ -24828,7 +24828,7 @@ export const EVENT_EXAMPLES = {
     "type": "telehealth.session.created",
     "aggregateType": "TelehealthSession",
     "aggregateId": "ths_01JF3ZT000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "sessionId": "ths_01JF3ZT000",
@@ -24852,7 +24852,7 @@ export const EVENT_EXAMPLES = {
     "type": "telehealth.session.started",
     "aggregateType": "TelehealthSession",
     "aggregateId": "ths_01JF3ZT000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "sessionId": "ths_01JF3ZT000",
@@ -24872,7 +24872,7 @@ export const EVENT_EXAMPLES = {
     "type": "telehealth.session.ended",
     "aggregateType": "TelehealthSession",
     "aggregateId": "ths_01JF3ZT000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "sessionId": "ths_01JF3ZT000",
@@ -24894,7 +24894,7 @@ export const EVENT_EXAMPLES = {
     "type": "telehealth.session.missed",
     "aggregateType": "TelehealthSession",
     "aggregateId": "ths_01JF3ZT000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "sessionId": "ths_01JF3ZT000",
@@ -24985,7 +24985,7 @@ export const EVENT_EXAMPLES = {
       "startsAt": "2027-03-04T09:00:00.000Z",
       "endsAt": "2027-03-04T09:30:00.000Z",
       "holdExpiresAt": "2027-03-03T21:10:00.000Z",
-      "channel": "KIOREX_APP",
+      "channel": "KIORLY_APP",
       "patientRef": "pt_01JG0A0003"
     }
   },
@@ -25080,7 +25080,7 @@ export const EVENT_EXAMPLES = {
     "type": "AssessmentScored",
     "aggregateType": "Assessment",
     "aggregateId": "as_01JG0E0000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "recordId": "as_01JG0E0000",
@@ -25212,7 +25212,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionCreated",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25231,7 +25231,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionUpdated",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25250,7 +25250,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionClinicalReviewCompleted",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25272,7 +25272,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionReadyForSignature",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25292,7 +25292,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionSignatureRequested",
     "aggregateType": "SigningSession",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25314,7 +25314,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionSignatureCompleted",
     "aggregateType": "SigningSession",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25337,7 +25337,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionSignatureFailed",
     "aggregateType": "SigningSession",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25359,7 +25359,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionShared",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25419,7 +25419,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionRevoked",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25440,7 +25440,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionExpired",
     "aggregateType": "Prescription",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25719,7 +25719,7 @@ export const EVENT_EXAMPLES = {
     "type": "MedicationReminderScheduled",
     "aggregateType": "Reminder",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25739,7 +25739,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionRefillRequested",
     "aggregateType": "Refill",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25759,7 +25759,7 @@ export const EVENT_EXAMPLES = {
     "type": "PrescriptionRefillAuthorized",
     "aggregateType": "Refill",
     "aggregateId": "rx_01JF3ZC000",
-    "target": "KIOREX",
+    "target": "KIORLY",
     "occurredAt": "2027-03-04T09:12:44.000Z",
     "data": {
       "tenantId": "ten_01JF3Z0001",
@@ -25997,7 +25997,7 @@ export const EVENT_META = {
   },
   "REVIEW_REPLY_POSTED": {
     "producer": "kiorly-clinic",
-    "aggregateType": "KiorexReview",
+    "aggregateType": "KiorlyReview",
     "status": "emitted",
     "schemaFile": "REVIEW_REPLY_POSTED.schema.json"
   },
@@ -26072,7 +26072,7 @@ export const EVENT_META = {
     "schemaFile": "PrescriptionClarificationAnswered.schema.json"
   },
   "PrescriptionPharmacyChosen": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "Prescription",
     "status": "v2-draft",
     "schemaFile": "PrescriptionPharmacyChosen.schema.json"
@@ -26174,13 +26174,13 @@ export const EVENT_META = {
     "schemaFile": "LabCriticalAcknowledged.schema.json"
   },
   "LabResultDeliveryHeld": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "LabResultDelivery",
     "status": "v2-draft",
     "schemaFile": "LabResultDeliveryHeld.schema.json"
   },
   "LabResultDeliveryResolved": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "LabResultDelivery",
     "status": "v2-draft",
     "schemaFile": "LabResultDeliveryResolved.schema.json"
@@ -26204,37 +26204,37 @@ export const EVENT_META = {
     "schemaFile": "LabPaymentRecorded.schema.json"
   },
   "subject.deleted": {
-    "producer": "kiorex-account",
+    "producer": "kiorly-account",
     "aggregateType": "Subject",
     "status": "v2-draft",
     "schemaFile": "subject.deleted.schema.json"
   },
   "session.revoked": {
-    "producer": "kiorex-account",
+    "producer": "kiorly-account",
     "aggregateType": "Session",
     "status": "v2-draft",
     "schemaFile": "session.revoked.schema.json"
   },
   "guardian.link.changed": {
-    "producer": "kiorex-account",
+    "producer": "kiorly-account",
     "aggregateType": "GuardianLink",
     "status": "v2-draft",
     "schemaFile": "guardian.link.changed.schema.json"
   },
   "membership.changed": {
-    "producer": "kiorex-account",
+    "producer": "kiorly-account",
     "aggregateType": "Membership",
     "status": "v2-draft",
     "schemaFile": "membership.changed.schema.json"
   },
   "account.merged": {
-    "producer": "kiorex-account",
+    "producer": "kiorly-account",
     "aggregateType": "Account",
     "status": "v2-draft",
     "schemaFile": "account.merged.schema.json"
   },
   "flag.changed": {
-    "producer": "kiorex-control-plane",
+    "producer": "kiorly-control-plane",
     "aggregateType": "Flag",
     "status": "v2-draft",
     "schemaFile": "flag.changed.schema.json"
@@ -26300,19 +26300,19 @@ export const EVENT_META = {
     "schemaFile": "CommissionAdjusted.schema.json"
   },
   "PatientConsentUpdated": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "PatientConsent",
     "status": "v2-draft",
     "schemaFile": "PatientConsentUpdated.schema.json"
   },
   "AttributionAssigned": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "BookingIntent",
     "status": "v2-draft",
     "schemaFile": "AttributionAssigned.schema.json"
   },
   "PatientAcquisitionRecorded": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "PatientProfile",
     "status": "v2-draft",
     "schemaFile": "PatientAcquisitionRecorded.schema.json"
@@ -26340,109 +26340,109 @@ export const EVENT_META = {
     "schemaFile": "ReferralLinkRevoked.schema.json"
   },
   "CampaignCreated": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthCampaign",
     "status": "v2-draft",
     "schemaFile": "CampaignCreated.schema.json"
   },
   "CampaignStatusChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthCampaign",
     "status": "v2-draft",
     "schemaFile": "CampaignStatusChanged.schema.json"
   },
   "CampaignBudgetThresholdReached": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthCampaign",
     "status": "v2-draft",
     "schemaFile": "CampaignBudgetThresholdReached.schema.json"
   },
   "CampaignApprovalDecided": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthCampaign",
     "status": "v2-draft",
     "schemaFile": "CampaignApprovalDecided.schema.json"
   },
   "ReferralCodeIssued": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ReferralCode",
     "status": "v2-draft",
     "schemaFile": "ReferralCodeIssued.schema.json"
   },
   "ReferralRelationshipCreated": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ReferralRelationship",
     "status": "v2-draft",
     "schemaFile": "ReferralRelationshipCreated.schema.json"
   },
   "ReferralQualified": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ReferralRelationship",
     "status": "v2-draft",
     "schemaFile": "ReferralQualified.schema.json"
   },
   "ReferralRejected": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ReferralRelationship",
     "status": "v2-draft",
     "schemaFile": "ReferralRejected.schema.json"
   },
   "RewardIssued": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RewardLot",
     "status": "v2-draft",
     "schemaFile": "RewardIssued.schema.json"
   },
   "RewardRedeemed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RewardLot",
     "status": "v2-draft",
     "schemaFile": "RewardRedeemed.schema.json"
   },
   "RewardReversed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RewardLot",
     "status": "v2-draft",
     "schemaFile": "RewardReversed.schema.json"
   },
   "RewardExpired": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RewardLot",
     "status": "v2-draft",
     "schemaFile": "RewardExpired.schema.json"
   },
   "RewardHeld": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RewardLot",
     "status": "v2-draft",
     "schemaFile": "RewardHeld.schema.json"
   },
   "AssistantConversationEscalated": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "AssistantSession",
     "status": "v2-draft",
     "schemaFile": "AssistantConversationEscalated.schema.json"
   },
   "AssistantBudgetBreakerTripped": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "AssistantUsageDaily",
     "status": "v2-draft",
     "schemaFile": "AssistantBudgetBreakerTripped.schema.json"
   },
   "LifecycleDecisionRecorded": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "LifecycleJourney",
     "status": "v2-draft",
     "schemaFile": "LifecycleDecisionRecorded.schema.json"
   },
   "IntegrationRunFailed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthIntegrationRun",
     "status": "v2-draft",
     "schemaFile": "IntegrationRunFailed.schema.json"
   },
   "ProductAcquisitionFact": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ProductAcquisition",
     "status": "v2-draft",
     "schemaFile": "ProductAcquisitionFact.schema.json"
@@ -26454,7 +26454,7 @@ export const EVENT_META = {
     "schemaFile": "ProviderVerificationUpdateRequested.schema.json"
   },
   "ProviderVerificationDecided": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ProviderVerificationUpdate",
     "status": "v2-draft",
     "schemaFile": "ProviderVerificationDecided.schema.json"
@@ -26472,19 +26472,19 @@ export const EVENT_META = {
     "schemaFile": "WAITLIST_OFFER_EXPIRED.schema.json"
   },
   "RefundDestinationChosen": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RefundDestinationChoice",
     "status": "v2-draft",
     "schemaFile": "RefundDestinationChosen.schema.json"
   },
   "RewardRestored": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "RewardLot",
     "status": "v2-draft",
     "schemaFile": "RewardRestored.schema.json"
   },
   "GoodwillGranted": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GoodwillGrant",
     "status": "v2-draft",
     "schemaFile": "GoodwillGranted.schema.json"
@@ -26514,7 +26514,7 @@ export const EVENT_META = {
     "schemaFile": "PROVIDER_PROMOTION_UPDATED.schema.json"
   },
   "PromotionReviewDecided": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "SponsoredPromotion",
     "status": "v2-draft",
     "schemaFile": "PromotionReviewDecided.schema.json"
@@ -26544,13 +26544,13 @@ export const EVENT_META = {
     "schemaFile": "SponsoredDiscountReversed.schema.json"
   },
   "CorporateAccountCreated": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "CorporateAccount",
     "status": "v2-draft",
     "schemaFile": "CorporateAccountCreated.schema.json"
   },
   "CorporateCodeRedeemed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "CorporateAccount",
     "status": "v2-draft",
     "schemaFile": "CorporateCodeRedeemed.schema.json"
@@ -26562,103 +26562,103 @@ export const EVENT_META = {
     "schemaFile": "CorporateLeadReferred.schema.json"
   },
   "ExperimentStarted": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthExperiment",
     "status": "v2-draft",
     "schemaFile": "ExperimentStarted.schema.json"
   },
   "ExperimentStopped": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthExperiment",
     "status": "v2-draft",
     "schemaFile": "ExperimentStopped.schema.json"
   },
   "ExperimentConcluded": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthExperiment",
     "status": "v2-draft",
     "schemaFile": "ExperimentConcluded.schema.json"
   },
   "ExperimentSrmDetected": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthExperiment",
     "status": "v2-draft",
     "schemaFile": "ExperimentSrmDetected.schema.json"
   },
   "ExperimentShipRequested": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthExperiment",
     "status": "v2-draft",
     "schemaFile": "ExperimentShipRequested.schema.json"
   },
   "FraudCaseOpened": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "FraudCase",
     "status": "v2-draft",
     "schemaFile": "FraudCaseOpened.schema.json"
   },
   "FraudCaseResolved": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "FraudCase",
     "status": "v2-draft",
     "schemaFile": "FraudCaseResolved.schema.json"
   },
   "GrowthRecommendationProposed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthRecommendation",
     "status": "v2-draft",
     "schemaFile": "GrowthRecommendationProposed.schema.json"
   },
   "GrowthRecommendationDecided": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthRecommendation",
     "status": "v2-draft",
     "schemaFile": "GrowthRecommendationDecided.schema.json"
   },
   "GrowthJourneyPublished": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthJourney",
     "status": "v2-draft",
     "schemaFile": "GrowthJourneyPublished.schema.json"
   },
   "GrowthJourneyKilled": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "GrowthJourney",
     "status": "v2-draft",
     "schemaFile": "GrowthJourneyKilled.schema.json"
   },
   "MarketOnboardingStateChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "MarketOnboarding",
     "status": "v2-draft",
     "schemaFile": "MarketOnboardingStateChanged.schema.json"
   },
   "SeoQualityGateFailed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "SeoPage",
     "status": "v2-draft",
     "schemaFile": "SeoQualityGateFailed.schema.json"
   },
   "SeoVitalBudgetBreached": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "SeoVital",
     "status": "v2-draft",
     "schemaFile": "SeoVitalBudgetBreached.schema.json"
   },
   "LoyaltyPointsAccrued": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "LoyaltyAccount",
     "status": "v2-draft",
     "schemaFile": "LoyaltyPointsAccrued.schema.json"
   },
   "LoyaltyPointsConverted": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "LoyaltyAccount",
     "status": "v2-draft",
     "schemaFile": "LoyaltyPointsConverted.schema.json"
   },
   "PartnershipCodeRedeemed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "PartnershipProgram",
     "status": "v2-draft",
     "schemaFile": "PartnershipCodeRedeemed.schema.json"
@@ -26931,7 +26931,7 @@ export const EVENT_META = {
     "schemaFile": "PatientMigrationCompleted.schema.json"
   },
   "HealthPassportRedeemed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "HealthPassport",
     "status": "v2-draft",
     "schemaFile": "HealthPassportRedeemed.schema.json"
@@ -26943,25 +26943,25 @@ export const EVENT_META = {
     "schemaFile": "CommunicationRequested.schema.json"
   },
   "CommunicationDelivered": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "Communication",
     "status": "v2-draft",
     "schemaFile": "CommunicationDelivered.schema.json"
   },
   "CommunicationRead": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "Communication",
     "status": "v2-draft",
     "schemaFile": "CommunicationRead.schema.json"
   },
   "CommunicationFailed": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "Communication",
     "status": "v2-draft",
     "schemaFile": "CommunicationFailed.schema.json"
   },
   "CommunicationOptOutRecorded": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "CommunicationPreference",
     "status": "v2-draft",
     "schemaFile": "CommunicationOptOutRecorded.schema.json"
@@ -26991,13 +26991,13 @@ export const EVENT_META = {
     "schemaFile": "telehealth.session.missed.schema.json"
   },
   "PaymentIntentStatusChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "PaymentIntent",
     "status": "v2-draft",
     "schemaFile": "PaymentIntentStatusChanged.schema.json"
   },
   "PaymentRefundStatusChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "PaymentRefund",
     "status": "v2-draft",
     "schemaFile": "PaymentRefundStatusChanged.schema.json"
@@ -27077,21 +27077,21 @@ export const EVENT_META = {
     "schemaFile": "AssessmentScored.schema.json"
   },
   "ProviderRatingUpdated": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ProviderRating",
     "status": "v2-draft",
     "schemaFile": "ProviderRatingUpdated.schema.json"
   },
   "ProviderApplicationStatusChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ProviderApplication",
     "status": "v2-draft",
     "schemaFile": "ProviderApplicationStatusChanged.schema.json"
   },
   "ProviderCredentialStatusChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "producers": [
-      "kiorex",
+      "kiorly",
       "kiorly-clinic",
       "kiorly-pharmacy",
       "kiorly-lab",
@@ -27103,7 +27103,7 @@ export const EVENT_META = {
     "schemaFile": "ProviderCredentialStatusChanged.schema.json"
   },
   "ProviderActivationChanged": {
-    "producer": "kiorex",
+    "producer": "kiorly",
     "aggregateType": "ProviderActivation",
     "status": "v2-draft",
     "schemaFile": "ProviderActivationChanged.schema.json"
@@ -27326,21 +27326,21 @@ export interface EventEnvelope<T extends string = string, D = Record<string, unk
   data: D;
 }
 
-export type AppointmentConfirmedData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CONFIRMED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AppointmentConfirmedData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CONFIRMED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type AppointmentConfirmedEvent = EventEnvelope<"APPOINTMENT_CONFIRMED", AppointmentConfirmedData>;
 export type AppointmentRescheduledData = { "appointmentId": string; "clinicId": string; "startsAt": string; "aggregateType"?: string; "aggregateId"?: string; "endsAt"?: string; "externalReference"?: string | null; [k: string]: unknown };
 export type AppointmentRescheduledEvent = EventEnvelope<"RESCHEDULED", AppointmentRescheduledData>;
-export type CancelledByClinicData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CANCELLED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "cancelledBy"?: "CLINIC" | "SYSTEM"; "cancellationReason"?: string | null; "depositRefundable"?: boolean | null; [k: string]: unknown };
+export type CancelledByClinicData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CANCELLED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "cancelledBy"?: "CLINIC" | "SYSTEM"; "cancellationReason"?: string | null; "depositRefundable"?: boolean | null; [k: string]: unknown };
 export type CancelledByClinicEvent = EventEnvelope<"CANCELLED_BY_CLINIC", CancelledByClinicData>;
-export type CancelledByPatientData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CANCELLED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "cancelledBy"?: "PATIENT"; "cancellationReason"?: string | null; "depositRefundable"?: boolean | null; [k: string]: unknown };
+export type CancelledByPatientData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CANCELLED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "cancelledBy"?: "PATIENT"; "cancellationReason"?: string | null; "depositRefundable"?: boolean | null; [k: string]: unknown };
 export type CancelledByPatientEvent = EventEnvelope<"CANCELLED_BY_PATIENT", CancelledByPatientData>;
-export type CheckedInData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CHECKED_IN"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "checkedInAt"?: string; [k: string]: unknown };
+export type CheckedInData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "CHECKED_IN"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "checkedInAt"?: string; [k: string]: unknown };
 export type CheckedInEvent = EventEnvelope<"CHECKED_IN", CheckedInData>;
-export type CheckInRevertedData = { "appointmentId": string; "clinicId": string; "previousStatus": "CHECKED_IN"; "nextStatus": "SCHEDULED" | "CONFIRMED" | "CANCELLED" | "NO_SHOW"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type CheckInRevertedData = { "appointmentId": string; "clinicId": string; "previousStatus": "CHECKED_IN"; "nextStatus": "SCHEDULED" | "CONFIRMED" | "CANCELLED" | "NO_SHOW"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type CheckInRevertedEvent = EventEnvelope<"CHECK_IN_REVERTED", CheckInRevertedData>;
-export type CompletedData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "COMPLETED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "checkedInAt"?: string; "completedAt"?: string; [k: string]: unknown };
+export type CompletedData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "COMPLETED"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; "checkedInAt"?: string; "completedAt"?: string; [k: string]: unknown };
 export type CompletedEvent = EventEnvelope<"COMPLETED", CompletedData>;
-export type NoShowData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "NO_SHOW"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type NoShowData = { "appointmentId": string; "clinicId": string; "previousStatus": "SCHEDULED" | "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED" | "NO_SHOW"; "nextStatus": "NO_SHOW"; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "externalReference"?: string | null; "source"?: string; "clinicianId"?: string; "startsAt"?: string; "endsAt"?: string; "isNewPatientAtBooking"?: boolean; "version"?: number; "acquisitionOrigin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type NoShowEvent = EventEnvelope<"NO_SHOW", NoShowData>;
 export type SlotsChangedData = { "clinicId": string; "clinicianId": string; "reason": string; "at": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type SlotsChangedEvent = EventEnvelope<"SLOTS_CHANGED", SlotsChangedData>;
@@ -27354,9 +27354,9 @@ export type CommissionChargeReversedData = { "chargeId": string; "appointmentId"
 export type CommissionChargeReversedEvent = EventEnvelope<"COMMISSION_CHARGE_REVERSED", CommissionChargeReversedData>;
 export type CommissionChargeStatusChangedData = { "chargeId": string; "appointmentId": string; "amount": string; "currency": string; "status": "PENDING" | "CONFIRMED" | "DISPUTED" | "REVERSED" | "WAIVED" | "BILLED"; "attendedAt": string; "decisionRef"?: string; "origin"?: "PROVIDER_LED" | "MARKETPLACE" | "UNATTRIBUTED"; "policyVersion"?: string; "feeBasisMinor"?: number; "sponsoredDiscountMinor"?: number; "basisPolicyVersion"?: string; "tenantId"?: string; "clinicId"?: string; "decisionAmount"?: string; "disputeDeadline"?: string; "disputeStatus"?: "OPEN" | "AUTO_APPROVED" | "APPROVED" | "REJECTED" | null; "confirmedAt"?: string | null; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type CommissionChargeStatusChangedEvent = EventEnvelope<"COMMISSION_CHARGE_STATUS_CHANGED", CommissionChargeStatusChangedData>;
-export type ReviewInvitationEligibleData = { "appointmentId": string; "clinicId": string; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIOREX_MARKETPLACE" | "KIOREX_WHATSAPP" | "INTEGRATION" | "IMPORT"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type ReviewInvitationEligibleData = { "appointmentId": string; "clinicId": string; "bookingSource": "FRONT_DESK" | "PHONE" | "WALK_IN" | "CLINIC_LINK" | "KIORLY_MARKETPLACE" | "KIORLY_WHATSAPP" | "INTEGRATION" | "IMPORT"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ReviewInvitationEligibleEvent = EventEnvelope<"REVIEW_INVITATION_ELIGIBLE", ReviewInvitationEligibleData>;
-export type ReviewReplyPostedData = { "kiorexReviewId": string; "clinicId": string; "replyText": string; "repliedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type ReviewReplyPostedData = { "kiorlyReviewId": string; "clinicId": string; "replyText": string; "repliedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ReviewReplyPostedEvent = EventEnvelope<"REVIEW_REPLY_POSTED", ReviewReplyPostedData>;
 export type MarketplaceBookingConfirmTimeoutData = { "appointmentId": string; "clinicId": string; "externalReference"?: string | null; "platformIntegrationClientId"?: string | null; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type MarketplaceBookingConfirmTimeoutEvent = EventEnvelope<"MARKETPLACE_BOOKING_CONFIRM_TIMEOUT", MarketplaceBookingConfirmTimeoutData>;
@@ -27394,25 +27394,25 @@ export type DispenseCompletedData = { "orderId": string; "pharmacyId": string; "
 export type DispenseCompletedEvent = EventEnvelope<"DispenseCompleted", DispenseCompletedData>;
 export type OrderRejectedData = { "orderId": string; "pharmacyId": string; "rejectedAt": string; "reason": string; "reasonCode"?: string; [k: string]: unknown };
 export type OrderRejectedEvent = EventEnvelope<"OrderRejected", OrderRejectedData>;
-export type LabResultReleasedData = { "reportId": string; "orderId": string; "labId": string; "patientRef": string; "reportVersion": number; "signedAt": string; "secureLink": string; "channels"?: Array<"PATIENT_LINK" | "KIOREX_VAULT" | "KIORLY_CLINIC" | "PRINTED">; "values"?: never; "results"?: never; [k: string]: unknown };
+export type LabResultReleasedData = { "reportId": string; "orderId": string; "labId": string; "patientRef": string; "reportVersion": number; "signedAt": string; "secureLink": string; "channels"?: Array<"PATIENT_LINK" | "KIORLY_VAULT" | "KIORLY_CLINIC" | "PRINTED">; "values"?: never; "results"?: never; [k: string]: unknown };
 export type LabResultReleasedEvent = EventEnvelope<"LabResultReleased", LabResultReleasedData>;
 export type LabReportRevokedData = { "reportId": string; "orderId": string; "labId": string; "patientRef": string; "reportVersion": number; "reasonCode"?: "WRONG_PATIENT" | "WRONG_DOCUMENT" | "CLERICAL_ERROR" | "OTHER"; "revokedAt": string; "values"?: never; "results"?: never; [k: string]: unknown };
 export type LabReportRevokedEvent = EventEnvelope<"LabReportRevoked", LabReportRevokedData>;
-export type LabOrderIssuedData = { "labOrderId": string; "issuerKind": "KIORLY_CLINIC" | "KIOREX_TELEMEDICINE" | "EXTERNAL_DOCTOR"; "encounterId"?: string; "clinicId": string; "patientRef": string; "version": number; "priority": "ROUTINE" | "URGENT" | "STAT"; "collectionType"?: "LAB_VISIT" | "HOME" | "EITHER"; "tests": Array<{ "code"?: string; "loincNum"?: string; "nameEn": string; "nameAr"?: string; "specimenType"?: string; "fasting"?: boolean; [k: string]: unknown }>; "clinicalInfo"?: string; "validUntil"?: string; "issuedAt": string; "digestSha256"?: string; "trustLevel"?: "PLATFORM_ATTESTED" | "PRACTITIONER_SIGNED" | "LEGALLY_SIGNED"; "prescriber"?: { "id"?: string; "name"?: string; "nameAr"?: string; "licenceNo"?: string; "licenceVerified"?: boolean; "profession"?: string; "specialty"?: string; "facility"?: { "id"?: string; "name"?: string; "nameAr"?: string; [k: string]: unknown }; [k: string]: unknown }; "consentToken": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type LabOrderIssuedData = { "labOrderId": string; "issuerKind": "KIORLY_CLINIC" | "KIORLY_TELEMEDICINE" | "EXTERNAL_DOCTOR"; "encounterId"?: string; "clinicId": string; "patientRef": string; "version": number; "priority": "ROUTINE" | "URGENT" | "STAT"; "collectionType"?: "LAB_VISIT" | "HOME" | "EITHER"; "tests": Array<{ "code"?: string; "loincNum"?: string; "nameEn": string; "nameAr"?: string; "specimenType"?: string; "fasting"?: boolean; [k: string]: unknown }>; "clinicalInfo"?: string; "validUntil"?: string; "issuedAt": string; "digestSha256"?: string; "trustLevel"?: "PLATFORM_ATTESTED" | "PRACTITIONER_SIGNED" | "LEGALLY_SIGNED"; "prescriber"?: { "id"?: string; "name"?: string; "nameAr"?: string; "licenceNo"?: string; "licenceVerified"?: boolean; "profession"?: string; "specialty"?: string; "facility"?: { "id"?: string; "name"?: string; "nameAr"?: string; [k: string]: unknown }; [k: string]: unknown }; "consentToken": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type LabOrderIssuedEvent = EventEnvelope<"LabOrderIssued", LabOrderIssuedData>;
 export type LabOrderCancelledData = { "labOrderId": string; "clinicId": string; "patientRef": string; "version": number; "reasonCode"?: "ISSUED_IN_ERROR" | "CLINICAL_CHANGE" | "PATIENT_REQUEST" | "DUPLICATE" | "OTHER"; "cancelledAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type LabOrderCancelledEvent = EventEnvelope<"LabOrderCancelled", LabOrderCancelledData>;
 export type LabOrderSupersededData = { "labOrderId": string; "supersededBy": string; "clinicId": string; "patientRef": string; "version": number; "supersededByVersion": number; "reasonCode"?: "AMENDED" | "TESTS_ADDED" | "TESTS_REMOVED" | "CORRECTED" | "OTHER"; "supersededAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type LabOrderSupersededEvent = EventEnvelope<"LabOrderSuperseded", LabOrderSupersededData>;
-export type LabStructuredResultsSharedData = { "reportId": string; "orderId": string; "reportVersion": number; "patientRef": string; "consentToken": string; "consentEvidence"?: { "capturedAt": string; "channel": "PRINTED" | "PATIENT_LINK_OTP" | "KIORLY_CLINIC_IMPORT" | "KIORLY_NURSE_IMPORT" | "KIOREX_VAULT"; "scope": Array<"KIOREX_VAULT" | "KIORLY_CLINIC_IMPORT" | "KIORLY_NURSE_IMPORT">; "expiresAt"?: string; "revoked"?: boolean; [k: string]: unknown }; "verifyRef"?: string; "performingLab": { "labId": string; "name": string; "branch"?: string; [k: string]: unknown }; "collectedAt"?: string; "releasedAt"?: string; "items": Array<{ "testCode"?: string; "loincNum"?: string; "analyteName": string; "valueType": "NUMERIC" | "TEXT" | "QUALITATIVE"; "value": unknown; "unit"?: string; "ucumUnit"?: string; "refLow"?: number | null; "refHigh"?: number | null; "refText"?: string; "flag"?: "NORMAL" | "LOW" | "HIGH" | "CRITICAL_LOW" | "CRITICAL_HIGH" | "ABNORMAL"; "method"?: string; [k: string]: unknown }>; [k: string]: unknown };
+export type LabStructuredResultsSharedData = { "reportId": string; "orderId": string; "reportVersion": number; "patientRef": string; "consentToken": string; "consentEvidence"?: { "capturedAt": string; "channel": "PRINTED" | "PATIENT_LINK_OTP" | "KIORLY_CLINIC_IMPORT" | "KIORLY_NURSE_IMPORT" | "KIORLY_VAULT"; "scope": Array<"KIORLY_VAULT" | "KIORLY_CLINIC_IMPORT" | "KIORLY_NURSE_IMPORT">; "expiresAt"?: string; "revoked"?: boolean; [k: string]: unknown }; "verifyRef"?: string; "performingLab": { "labId": string; "name": string; "branch"?: string; [k: string]: unknown }; "collectedAt"?: string; "releasedAt"?: string; "items": Array<{ "testCode"?: string; "loincNum"?: string; "analyteName": string; "valueType": "NUMERIC" | "TEXT" | "QUALITATIVE"; "value": unknown; "unit"?: string; "ucumUnit"?: string; "refLow"?: number | null; "refHigh"?: number | null; "refText"?: string; "flag"?: "NORMAL" | "LOW" | "HIGH" | "CRITICAL_LOW" | "CRITICAL_HIGH" | "ABNORMAL"; "method"?: string; [k: string]: unknown }>; [k: string]: unknown };
 export type LabStructuredResultsSharedEvent = EventEnvelope<"LabStructuredResultsShared", LabStructuredResultsSharedData>;
-export type LabOrderCreatedData = { "orderId": string; "orderNumber": string; "source": "KIOREX_BOOKING" | "KIORLY_CLINIC"; "originEdition"?: "NURSE"; "sourceRef"?: string | null; "labId": string; [k: string]: unknown };
+export type LabOrderCreatedData = { "orderId": string; "orderNumber": string; "source": "KIORLY_BOOKING" | "KIORLY_CLINIC"; "originEdition"?: "NURSE"; "sourceRef"?: string | null; "labId": string; [k: string]: unknown };
 export type LabOrderCreatedEvent = EventEnvelope<"LabOrderCreated", LabOrderCreatedData>;
-export type LabOrderStatusChangedData = { "orderId": string; "orderNumber": string; "source": "KIOREX_BOOKING" | "KIORLY_CLINIC"; "originEdition"?: "NURSE"; "sourceRef"?: string | null; "labOrderId"?: string; "previousStatus": "DRAFT" | "AWAITING_COLLECTION" | "COLLECTED" | "IN_LAB" | "PARTIALLY_RESULTED" | "AWAITING_VALIDATION" | "VALIDATED" | "RELEASED" | "CANCELLED"; "nextStatus": "DRAFT" | "AWAITING_COLLECTION" | "COLLECTED" | "IN_LAB" | "PARTIALLY_RESULTED" | "AWAITING_VALIDATION" | "VALIDATED" | "RELEASED" | "CANCELLED"; [k: string]: unknown };
+export type LabOrderStatusChangedData = { "orderId": string; "orderNumber": string; "source": "KIORLY_BOOKING" | "KIORLY_CLINIC"; "originEdition"?: "NURSE"; "sourceRef"?: string | null; "labOrderId"?: string; "previousStatus": "DRAFT" | "AWAITING_COLLECTION" | "COLLECTED" | "IN_LAB" | "PARTIALLY_RESULTED" | "AWAITING_VALIDATION" | "VALIDATED" | "RELEASED" | "CANCELLED"; "nextStatus": "DRAFT" | "AWAITING_COLLECTION" | "COLLECTED" | "IN_LAB" | "PARTIALLY_RESULTED" | "AWAITING_VALIDATION" | "VALIDATED" | "RELEASED" | "CANCELLED"; [k: string]: unknown };
 export type LabOrderStatusChangedEvent = EventEnvelope<"LabOrderStatusChanged", LabOrderStatusChangedData>;
 export type LabCriticalEscalatedData = { "alertId": string; "orderId"?: string | null; "level": number; "values"?: never; "results"?: never; [k: string]: unknown };
 export type LabCriticalEscalatedEvent = EventEnvelope<"LabCriticalEscalated", LabCriticalEscalatedData>;
-export type LabCriticalAcknowledgedData = { "alertId": string; "orderId"?: string | null; "labOrderId"?: string | null; "reportId"?: string | null; "clinicId": string; "acknowledgedBy": { "id": string; "role"?: "DOCTOR" | "NURSE" | "OTHER"; [k: string]: unknown }; "acknowledgedAt": string; "channel": "CLINIC_UI" | "PHONE" | "KIOREX_APP" | "OTHER"; "values"?: never; "results"?: never; [k: string]: unknown };
+export type LabCriticalAcknowledgedData = { "alertId": string; "orderId"?: string | null; "labOrderId"?: string | null; "reportId"?: string | null; "clinicId": string; "acknowledgedBy": { "id": string; "role"?: "DOCTOR" | "NURSE" | "OTHER"; [k: string]: unknown }; "acknowledgedAt": string; "channel": "CLINIC_UI" | "PHONE" | "KIORLY_APP" | "OTHER"; "values"?: never; "results"?: never; [k: string]: unknown };
 export type LabCriticalAcknowledgedEvent = EventEnvelope<"LabCriticalAcknowledged", LabCriticalAcknowledgedData>;
 export type LabResultDeliveryHeldData = { "holdId": string; "labId": string; "orderId": string; "reportId": string; "reportVersion": number; "reasonCode": "ACCOUNT_MISMATCH"; "mergeId"?: string; "heldAt": string; "patientRef"?: never; "values"?: never; "results"?: never; [k: string]: unknown };
 export type LabResultDeliveryHeldEvent = EventEnvelope<"LabResultDeliveryHeld", LabResultDeliveryHeldData>;
@@ -27434,7 +27434,7 @@ export type MembershipChangedData = { "orgId": string; "sub": string; "roleHint"
 export type MembershipChangedEvent = EventEnvelope<"membership.changed", MembershipChangedData>;
 export type AccountMergedData = { "linkId": string; "primarySub": string; "mergedSub": string; "change": "merged" | "reversed"; "reversible"?: boolean; "at": string; [k: string]: unknown };
 export type AccountMergedEvent = EventEnvelope<"account.merged", AccountMergedData>;
-export type FlagChangedData = { "product": "kiorly-clinic" | "kiorex" | "kiorex-account" | "kiorly-pharmacy" | "kiorly-lab"; "key": string; "scope": "global" | "market" | "org"; "scopeId"?: string | null; "previousValue"?: "ON" | "OFF" | "INHERIT"; "newValue": "ON" | "OFF" | "INHERIT"; "snapshotVersion": number; "changedAt": string; "reason"?: string; "actor"?: string; "expiresAt"?: string; [k: string]: unknown };
+export type FlagChangedData = { "product": "kiorly-clinic" | "kiorly" | "kiorly-account" | "kiorly-pharmacy" | "kiorly-lab"; "key": string; "scope": "global" | "market" | "org"; "scopeId"?: string | null; "previousValue"?: "ON" | "OFF" | "INHERIT"; "newValue": "ON" | "OFF" | "INHERIT"; "snapshotVersion": number; "changedAt": string; "reason"?: string; "actor"?: string; "expiresAt"?: string; [k: string]: unknown };
 export type FlagChangedEvent = EventEnvelope<"flag.changed", FlagChangedData>;
 export type HomeVisitAssignedData = { "appointmentId": string; "clinicId": string; "externalReference"?: string | null; "serviceLocation": "HOME"; "assignee": { "clinicianId": string; "displayName": string; "photoUrl"?: string | null; "badge"?: string | null; "profession"?: "PHYSICIAN" | "DENTIST" | "PHYSIOTHERAPIST" | "NURSE"; "phone"?: never; "mobile"?: never; "email"?: never; [k: string]: unknown }; "assignedAt": string; "visitAddress"?: never; "address"?: never; "line1"?: never; "lat"?: never; "lng"?: never; "latitude"?: never; "longitude"?: never; "geostamp"?: never; "phone"?: never; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type HomeVisitAssignedEvent = EventEnvelope<"HOME_VISIT_ASSIGNED", HomeVisitAssignedData>;
@@ -27442,7 +27442,7 @@ export type HomeVisitEnRouteData = { "appointmentId": string; "clinicId": string
 export type HomeVisitEnRouteEvent = EventEnvelope<"HOME_VISIT_EN_ROUTE", HomeVisitEnRouteData>;
 export type HomeVisitAbortedUnsafeData = { "appointmentId": string; "clinicId": string; "externalReference"?: string | null; "serviceLocation": "HOME"; "abortedAt": string; "reasonCategory": "THREAT_OR_VIOLENCE" | "UNSAFE_ENVIRONMENT" | "PATIENT_IMPAIRED_OR_AGGRESSIVE" | "OTHER"; "noShow": false; "depositAction": "HOLD_FOR_REVIEW"; "district"?: string; "reason"?: never; "visitAddress"?: never; "address"?: never; "line1"?: never; "lat"?: never; "lng"?: never; "latitude"?: never; "longitude"?: never; "geostamp"?: never; "phone"?: never; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type HomeVisitAbortedUnsafeEvent = EventEnvelope<"HOME_VISIT_ABORTED_UNSAFE", HomeVisitAbortedUnsafeData>;
-export type SafetyAlertRaisedData = { "alertId": string; "clinicId": string; "appointmentId"?: string; "externalReference"?: string | null; "kind": "TIMER_EXPIRED" | "SOS" | "UNSAFE_ABORT"; "raisedAt": string; "deliverTo": Array<"ORG_SAFETY_CONTACT" | "KIOREX_OPS">; "deliverWithinSeconds": 60; "district"?: string; "message"?: never; "visitAddress"?: never; "address"?: never; "line1"?: never; "lat"?: never; "lng"?: never; "latitude"?: never; "longitude"?: never; "geostamp"?: never; "phone"?: never; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type SafetyAlertRaisedData = { "alertId": string; "clinicId": string; "appointmentId"?: string; "externalReference"?: string | null; "kind": "TIMER_EXPIRED" | "SOS" | "UNSAFE_ABORT"; "raisedAt": string; "deliverTo": Array<"ORG_SAFETY_CONTACT" | "KIORLY_OPS">; "deliverWithinSeconds": 60; "district"?: string; "message"?: never; "visitAddress"?: never; "address"?: never; "line1"?: never; "lat"?: never; "lng"?: never; "latitude"?: never; "longitude"?: never; "geostamp"?: never; "phone"?: never; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type SafetyAlertRaisedEvent = EventEnvelope<"SAFETY_ALERT_RAISED", SafetyAlertRaisedData>;
 export type CarePlanConfirmedData = { "carePlanId": string; "clinicId": string; "requestRef"?: string | null; "edition"?: "NURSE"; "confirmedAt": string; "visits": Array<{ "appointmentId": string; "startsAt": string; "endsAt"?: string; "serviceLocation"?: "IN_CLINIC" | "HOME"; [k: string]: unknown }>; "visitAddress"?: never; "address"?: never; "line1"?: never; "lat"?: never; "lng"?: never; "latitude"?: never; "longitude"?: never; "geostamp"?: never; "phone"?: never; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type CarePlanConfirmedEvent = EventEnvelope<"CARE_PLAN_CONFIRMED", CarePlanConfirmedData>;
@@ -27504,7 +27504,7 @@ export type ProductAcquisitionFactData = { "factId": string; "product": "PHARMAC
 export type ProductAcquisitionFactEvent = EventEnvelope<"ProductAcquisitionFact", ProductAcquisitionFactData>;
 export type ProviderVerificationUpdateRequestedData = { "requestRef": string; "orgRef": string; "clinicId": string; "field": "LICENSE_NUMBER" | "SPECIALTY" | "ADDRESS" | "DISPLAY_NAME" | "PHOTO" | "DOCUMENT"; "evidenceCount"?: number; "requestedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ProviderVerificationUpdateRequestedEvent = EventEnvelope<"ProviderVerificationUpdateRequested", ProviderVerificationUpdateRequestedData>;
-export type ProviderVerificationDecidedData = { "requestRef": string; "kiorexRef"?: string; "orgRef": string; "clinicId": string; "decision": "APPROVED" | "REJECTED" | "NEEDS_INFO"; "note"?: string; "decidedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type ProviderVerificationDecidedData = { "requestRef": string; "kiorlyRef"?: string; "orgRef": string; "clinicId": string; "decision": "APPROVED" | "REJECTED" | "NEEDS_INFO"; "note"?: string; "decidedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ProviderVerificationDecidedEvent = EventEnvelope<"ProviderVerificationDecided", ProviderVerificationDecidedData>;
 export type WaitlistOfferCreatedData = { "offerId": string; "waitlistRef": string; "clinicId": string; "clinicianId": string; "startsAt": string; "expiresAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type WaitlistOfferCreatedEvent = EventEnvelope<"WAITLIST_OFFER_CREATED", WaitlistOfferCreatedData>;
@@ -27588,7 +27588,7 @@ export type RadiologyReferralCreatedData = { "referralId": string; "organization
 export type RadiologyReferralCreatedEvent = EventEnvelope<"RadiologyReferralCreated", RadiologyReferralCreatedData>;
 export type RadiologyReferralVerifiedData = { "referralId": string; "organizationId": string; "trust": "DIGITAL_ATTESTED" | "MANUALLY_CONFIRMED" | "UNVERIFIED_EXTERNAL"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type RadiologyReferralVerifiedEvent = EventEnvelope<"RadiologyReferralVerified", RadiologyReferralVerifiedData>;
-export type RadiologyAppointmentBookedData = { "bookingId": string; "organizationId": string; "branchId": string; "channel": "DIRECT" | "KIOREX"; "patientKey": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type RadiologyAppointmentBookedData = { "bookingId": string; "organizationId": string; "branchId": string; "channel": "DIRECT" | "KIORLY"; "patientKey": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type RadiologyAppointmentBookedEvent = EventEnvelope<"RadiologyAppointmentBooked", RadiologyAppointmentBookedData>;
 export type RadiologyPatientCheckedInData = { "bookingId": string; "organizationId": string; "branchId": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type RadiologyPatientCheckedInEvent = EventEnvelope<"RadiologyPatientCheckedIn", RadiologyPatientCheckedInData>;
@@ -27680,11 +27680,11 @@ export type TelehealthSessionEndedData = { "sessionId": string; "appointmentId":
 export type TelehealthSessionEndedEvent = EventEnvelope<"telehealth.session.ended", TelehealthSessionEndedData>;
 export type TelehealthSessionMissedData = { "sessionId": string; "appointmentId": string; "clinicId": string; "externalReference"?: string | null; "serviceLocation": "VIDEO"; "visitType": "TELEHEALTH"; "status": "MISSED"; "missedAt": string; "absentParty": "PATIENT" | "CLINICIAN"; "patientCharged": false; "needsStaffReview": boolean; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type TelehealthSessionMissedEvent = EventEnvelope<"telehealth.session.missed", TelehealthSessionMissedData>;
-export type PaymentIntentStatusChangedData = { "intentId": string; "status": "REQUIRES_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "CANCELED" | "FAILED" | "UNKNOWN"; "previousStatus"?: "REQUIRES_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "CANCELED" | "FAILED" | "UNKNOWN"; "captureMode": "AUTO" | "MANUAL"; "capturedMinor": number; "refundedMinor": number; "methodFamily"?: "card" | "wallet" | "cash_reference" | "bank_transfer" | "qr" | "pos" | "link" | "instalments" | "bnpl" | "offline_cash" | "corporate"; "failureClass"?: "DEFINITIVE" | "RETRYABLE" | "UNKNOWN" | "PENDING" | "CUSTOMER_CANCEL" | "AUTH_REQUIRED" | "PROVIDER_UNAVAILABLE" | "BUSINESS_REJECTION"; "merchantRef": { "product": "CLINIC" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL" | "NURSE" | "KIOREX"; "orgId": string; "merchantId"?: string; "branchId"?: string; [k: string]: unknown }; "subject": { "type": string; "id": string; [k: string]: unknown }; "amountMinor": number; "currency": string; "sequence": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PaymentIntentStatusChangedData = { "intentId": string; "status": "REQUIRES_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "CANCELED" | "FAILED" | "UNKNOWN"; "previousStatus"?: "REQUIRES_METHOD" | "REQUIRES_ACTION" | "PROCESSING" | "AUTHORIZED" | "SUCCEEDED" | "PARTIALLY_REFUNDED" | "REFUNDED" | "CANCELED" | "FAILED" | "UNKNOWN"; "captureMode": "AUTO" | "MANUAL"; "capturedMinor": number; "refundedMinor": number; "methodFamily"?: "card" | "wallet" | "cash_reference" | "bank_transfer" | "qr" | "pos" | "link" | "instalments" | "bnpl" | "offline_cash" | "corporate"; "failureClass"?: "DEFINITIVE" | "RETRYABLE" | "UNKNOWN" | "PENDING" | "CUSTOMER_CANCEL" | "AUTH_REQUIRED" | "PROVIDER_UNAVAILABLE" | "BUSINESS_REJECTION"; "merchantRef": { "product": "CLINIC" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL" | "NURSE" | "KIORLY"; "orgId": string; "merchantId"?: string; "branchId"?: string; [k: string]: unknown }; "subject": { "type": string; "id": string; [k: string]: unknown }; "amountMinor": number; "currency": string; "sequence": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type PaymentIntentStatusChangedEvent = EventEnvelope<"PaymentIntentStatusChanged", PaymentIntentStatusChangedData>;
-export type PaymentRefundStatusChangedData = { "refundId": string; "intentId": string; "status": "REQUESTED" | "SUBMITTED" | "PENDING" | "SUCCEEDED" | "FAILED" | "UNKNOWN"; "reason"?: "REQUESTED_BY_CUSTOMER" | "DUPLICATE" | "CANCELLED_SERVICE" | "PARTIAL_SERVICE" | "OTHER"; "failureClass"?: "DEFINITIVE" | "RETRYABLE" | "UNKNOWN" | "PENDING" | "CUSTOMER_CANCEL" | "AUTH_REQUIRED" | "PROVIDER_UNAVAILABLE" | "BUSINESS_REJECTION"; "merchantRef": { "product": "CLINIC" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL" | "NURSE" | "KIOREX"; "orgId": string; "merchantId"?: string; "branchId"?: string; [k: string]: unknown }; "subject": { "type": string; "id": string; [k: string]: unknown }; "amountMinor": number; "currency": string; "sequence": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PaymentRefundStatusChangedData = { "refundId": string; "intentId": string; "status": "REQUESTED" | "SUBMITTED" | "PENDING" | "SUCCEEDED" | "FAILED" | "UNKNOWN"; "reason"?: "REQUESTED_BY_CUSTOMER" | "DUPLICATE" | "CANCELLED_SERVICE" | "PARTIAL_SERVICE" | "OTHER"; "failureClass"?: "DEFINITIVE" | "RETRYABLE" | "UNKNOWN" | "PENDING" | "CUSTOMER_CANCEL" | "AUTH_REQUIRED" | "PROVIDER_UNAVAILABLE" | "BUSINESS_REJECTION"; "merchantRef": { "product": "CLINIC" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL" | "NURSE" | "KIORLY"; "orgId": string; "merchantId"?: string; "branchId"?: string; [k: string]: unknown }; "subject": { "type": string; "id": string; [k: string]: unknown }; "amountMinor": number; "currency": string; "sequence": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type PaymentRefundStatusChangedEvent = EventEnvelope<"PaymentRefundStatusChanged", PaymentRefundStatusChangedData>;
-export type VerticalBookingHeldData = { "holdId": string; "product": "DENTAL" | "RADIOLOGY" | "PHARMACY" | "NURSE" | "PHYSIO" | "CLINIC"; "orgRef": string; "serviceRef": string; "startsAt": string; "endsAt": string; "holdExpiresAt": string; "channel": "KIOREX_APP" | "WEB_WIDGET" | "STAFF"; "patientRef"?: string; "depositRequiredMinor"?: number; "currency"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type VerticalBookingHeldData = { "holdId": string; "product": "DENTAL" | "RADIOLOGY" | "PHARMACY" | "NURSE" | "PHYSIO" | "CLINIC"; "orgRef": string; "serviceRef": string; "startsAt": string; "endsAt": string; "holdExpiresAt": string; "channel": "KIORLY_APP" | "WEB_WIDGET" | "STAFF"; "patientRef"?: string; "depositRequiredMinor"?: number; "currency"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type VerticalBookingHeldEvent = EventEnvelope<"VerticalBookingHeld", VerticalBookingHeldData>;
 export type VerticalBookingHoldResolvedData = { "holdId": string; "product": "DENTAL" | "RADIOLOGY" | "PHARMACY" | "NURSE" | "PHYSIO" | "CLINIC"; "orgRef": string; "outcome": "CONFIRMED" | "EXPIRED" | "RELEASED"; "bookingRef"?: string; "resolvedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type VerticalBookingHoldResolvedEvent = EventEnvelope<"VerticalBookingHoldResolved", VerticalBookingHoldResolvedData>;
@@ -27702,7 +27702,7 @@ export type ProviderRatingUpdatedData = { "ratingId": string; "providerType": "C
 export type ProviderRatingUpdatedEvent = EventEnvelope<"ProviderRatingUpdated", ProviderRatingUpdatedData>;
 export type ProviderApplicationStatusChangedData = { "applicationId": string; "market": string; "verticals"?: Array<"CLINIC" | "NURSE" | "PHYSIO" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL">; "from"?: "DRAFT" | "AWAITING_SUBMISSION" | "SUBMITTED" | "AWAITING_DOCUMENTS" | "DOCUMENTS_PROCESSING" | "AWAITING_VERIFICATION" | "VERIFICATION_IN_PROGRESS" | "AWAITING_PROVIDER_ACTION" | "AWAITING_MANUAL_REVIEW" | "AWAITING_AGREEMENT" | "AWAITING_PAYMENT" | "PROVISIONING" | "CONFIGURATION_IN_PROGRESS" | "AWAITING_READINESS" | "READY_FOR_ACTIVATION" | "ACTIVATED" | "RESTRICTED" | "REJECTED" | "SUSPENDED" | "WITHDRAWN" | "EXPIRED"; "to": "DRAFT" | "AWAITING_SUBMISSION" | "SUBMITTED" | "AWAITING_DOCUMENTS" | "DOCUMENTS_PROCESSING" | "AWAITING_VERIFICATION" | "VERIFICATION_IN_PROGRESS" | "AWAITING_PROVIDER_ACTION" | "AWAITING_MANUAL_REVIEW" | "AWAITING_AGREEMENT" | "AWAITING_PAYMENT" | "PROVISIONING" | "CONFIGURATION_IN_PROGRESS" | "AWAITING_READINESS" | "READY_FOR_ACTIVATION" | "ACTIVATED" | "RESTRICTED" | "REJECTED" | "SUSPENDED" | "WITHDRAWN" | "EXPIRED"; "reasonCode"?: string; "verificationMode": "FIXTURE" | "SIMULATED" | "PRODUCTION"; "policyPackVersion"?: string; "parentApplicationId"?: string; "at": string; "eventVersion": 1; "correlationId": string; "causationId"?: string; "actor"?: { "type": "SYSTEM" | "OPS" | "PARTNER" | "PRODUCT"; "ref"?: string; [k: string]: unknown }; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ProviderApplicationStatusChangedEvent = EventEnvelope<"ProviderApplicationStatusChanged", ProviderApplicationStatusChangedData>;
-export type ProviderCredentialStatusChangedData = { "evidenceId": string; "subjectType": "PROFESSIONAL" | "FACILITY" | "LEGAL_ENTITY"; "subjectRef": string; "orgRef"?: string; "product"?: "CLINIC" | "NURSE" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL" | "KIOREX"; "credentialKind": "PROFESSIONAL_LICENCE" | "SYNDICATE_REGISTRATION" | "SPECIALTY_CERTIFICATE" | "RADIATION_SAFETY" | "FACILITY_LICENCE" | "COMMERCIAL_REGISTRATION" | "OTHER"; "status": "VERIFIED" | "EXPIRING" | "EXPIRED" | "REVOKED" | "REJECTED"; "validUntil"?: string; "verificationSource": "FIXTURE" | "SIMULATED" | "PRODUCTION" | "HUMAN"; "at": string; "eventVersion": 1; "correlationId": string; "causationId"?: string; "actor"?: { "type": "SYSTEM" | "OPS" | "PARTNER" | "PRODUCT"; "ref"?: string; [k: string]: unknown }; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type ProviderCredentialStatusChangedData = { "evidenceId": string; "subjectType": "PROFESSIONAL" | "FACILITY" | "LEGAL_ENTITY"; "subjectRef": string; "orgRef"?: string; "product"?: "CLINIC" | "NURSE" | "PHARMACY" | "LAB" | "RADIOLOGY" | "DENTAL" | "KIORLY"; "credentialKind": "PROFESSIONAL_LICENCE" | "SYNDICATE_REGISTRATION" | "SPECIALTY_CERTIFICATE" | "RADIATION_SAFETY" | "FACILITY_LICENCE" | "COMMERCIAL_REGISTRATION" | "OTHER"; "status": "VERIFIED" | "EXPIRING" | "EXPIRED" | "REVOKED" | "REJECTED"; "validUntil"?: string; "verificationSource": "FIXTURE" | "SIMULATED" | "PRODUCTION" | "HUMAN"; "at": string; "eventVersion": 1; "correlationId": string; "causationId"?: string; "actor"?: { "type": "SYSTEM" | "OPS" | "PARTNER" | "PRODUCT"; "ref"?: string; [k: string]: unknown }; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ProviderCredentialStatusChangedEvent = EventEnvelope<"ProviderCredentialStatusChanged", ProviderCredentialStatusChangedData>;
 export type ProviderActivationChangedData = { "applicationId": string; "scope": { "level": "ORGANISATION" | "FACILITY" | "SERVICE" | "PROFESSIONAL"; "ref": string; [k: string]: unknown }; "gate": "SOFTWARE_SUBSCRIPTION" | "MARKETPLACE_PARTICIPATION" | "PAYMENT_ACCEPTANCE" | "PAYOUT_ELIGIBILITY" | "REGULATED_CLINICAL"; "state": "ACTIVE" | "RESTRICTED" | "SUSPENDED" | "INACTIVE"; "reasonCodes"?: Array<string>; "approvedBy"?: Array<string>; "at": string; "eventVersion": 1; "correlationId": string; "causationId"?: string; "actor"?: { "type": "SYSTEM" | "OPS" | "PARTNER" | "PRODUCT"; "ref"?: string; [k: string]: unknown }; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type ProviderActivationChangedEvent = EventEnvelope<"ProviderActivationChanged", ProviderActivationChangedData>;

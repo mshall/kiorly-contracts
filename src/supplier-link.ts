@@ -1,5 +1,5 @@
 /**
- * Supplier order link (1.43.0, additive). A product (Kiorly Pharmacy first; Lab and Dental may reuse it) sends a supplier, through the Kiorex hub as
+ * Supplier order link (1.43.0, additive). A product (Kiorly Pharmacy first; Lab and Dental may reuse it) sends a supplier, through the Kiorly hub as
  * purpose SUPPLIER_ORDER (template variable `link`), a signed, expiring link to a read-only order page. The supplier can accept, decline with a
  * reason, or propose quantity and date changes; proposals go back to the buyer for approval. The page carries business data only: never a patient,
  * a prescription or anything that identifies one.
@@ -73,7 +73,7 @@ const PROPOSED_LINES = { type: "array", minItems: 1, maxItems: 500, items: { typ
 
 /** What the supplier's page shows: business data only (additionalProperties false everywhere, so nothing else can leak). */
 export const SUPPLIER_ORDER_VIEW_SCHEMA = {
-  $id: "https://contracts.kiorex.com/supplier-link/SupplierOrderView.json",
+  $id: "https://contracts.kiorly.com/supplier-link/SupplierOrderView.json",
   type: "object", additionalProperties: false,
   required: ["reference", "buyer", "linkStatus", "expiresAt", "lines"],
   properties: {
@@ -101,7 +101,7 @@ export const SUPPLIER_ORDER_VIEW_SCHEMA = {
 
 /** The supplier's one answer. DECLINE needs a reason; PROPOSE_CHANGES needs lines or a date; ACCEPT carries neither. */
 export const SUPPLIER_ORDER_RESPONSE_SCHEMA = {
-  $id: "https://contracts.kiorex.com/supplier-link/SupplierOrderResponse.json",
+  $id: "https://contracts.kiorly.com/supplier-link/SupplierOrderResponse.json",
   type: "object", additionalProperties: false,
   required: ["idempotencyKey", "action"],
   properties: {
@@ -119,7 +119,7 @@ export const SUPPLIER_ORDER_RESPONSE_SCHEMA = {
 } as const;
 
 export const SUPPLIER_ORDER_RESPONSE_RESULT_SCHEMA = {
-  $id: "https://contracts.kiorex.com/supplier-link/SupplierOrderResponseResult.json",
+  $id: "https://contracts.kiorly.com/supplier-link/SupplierOrderResponseResult.json",
   type: "object", additionalProperties: false, required: ["status", "response"],
   properties: { status: { enum: ["RECORDED", "DUPLICATE"] }, response: SUPPLIER_ORDER_VIEW_SCHEMA.$defs.responseView },
 } as const;

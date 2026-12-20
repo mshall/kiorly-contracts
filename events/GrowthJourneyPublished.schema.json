@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/GrowthJourneyPublished.schema.json",
+  "$id": "https://contracts.kiorly.com/events/GrowthJourneyPublished.schema.json",
   "title": "GrowthJourneyPublished",
-  "description": "INTERNAL (Kiorex outbox only). A custom automation journey was published (two-person rule). Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
-  "x-producer": "kiorex",
+  "description": "INTERNAL (Kiorly outbox only). A custom automation journey was published (two-person rule). Journey id, version and checksum only; never an audience list or message text. Any MARKETING send still needs growth.marketing_messaging. 1.13.0.",
+  "x-producer": "kiorly",
   "x-status": "v2-draft",
   "allOf": [
     {

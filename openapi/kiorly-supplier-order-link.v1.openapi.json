@@ -3,7 +3,7 @@
   "info": {
     "title": "Kiorly supplier order link",
     "version": "1.0.0",
-    "description": "Introduced in contracts 1.43.0 (additive). A buyer product (Kiorly Pharmacy; reusable by Lab and Dental) sends its supplier, through the Kiorex hub as purpose SUPPLIER_ORDER (template variable `link`), a signed, expiring, single-use link to this read-only order page. No authentication besides the token; no patient data at all. Expiry default 7 days, configurable 1 to 30. The supplier answers once (ACCEPT, DECLINE with a reason, or PROPOSE_CHANGES to quantities and date, which the buyer approves or rejects); the same idempotencyKey replays the first answer. The buyer can revoke or reissue the link (the old one then answers LINK_REVOKED). Every view, answer, revoke and reissue is audited by the buyer product. Behind the buyer's flag (pharmacy.supplier_order_link, OFF)."
+    "description": "Introduced in contracts 1.43.0 (additive). A buyer product (Kiorly Pharmacy; reusable by Lab and Dental) sends its supplier, through the Kiorly hub as purpose SUPPLIER_ORDER (template variable `link`), a signed, expiring, single-use link to this read-only order page. No authentication besides the token; no patient data at all. Expiry default 7 days, configurable 1 to 30. The supplier answers once (ACCEPT, DECLINE with a reason, or PROPOSE_CHANGES to quantities and date, which the buyer approves or rejects); the same idempotencyKey replays the first answer. The buyer can revoke or reissue the link (the old one then answers LINK_REVOKED). Every view, answer, revoke and reissue is audited by the buyer product. Behind the buyer's flag (pharmacy.supplier_order_link, OFF)."
   },
   "servers": [
     {

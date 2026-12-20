@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/subject.deleted.schema.json",
+  "$id": "https://contracts.kiorly.com/events/subject.deleted.schema.json",
   "title": "subject.deleted",
   "description": "Subject account deleted (KA07). Products must delete or anonymise non-legally-required data; legal records are retained.",
-  "x-producer": "kiorex-account",
+  "x-producer": "kiorly-account",
   "x-status": "v2-draft",
   "allOf": [
     {

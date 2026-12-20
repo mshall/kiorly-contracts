@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/InsuranceClaimStateChanged.schema.json",
+  "$id": "https://contracts.kiorly.com/events/InsuranceClaimStateChanged.schema.json",
   "title": "InsuranceClaimStateChanged",
   "description": "An insurance eligibility check, pre-authorisation or claim changed state (S06); payers are MANUAL or MOCK until a real payer adapter exists (no invented payer interface) (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
   "x-producer": "kiorly-dental",

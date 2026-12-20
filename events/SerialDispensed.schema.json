@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/SerialDispensed.schema.json",
+  "$id": "https://contracts.kiorly.com/events/SerialDispensed.schema.json",
   "title": "SerialDispensed",
   "description": "A serialised medicine pack (GS1 GTIN + serial) was dispensed (P01); national track-and-trace verification is MOCK or NOT_CHECKED until an adapter is verified (1.56.0, additive). No patient reference. Never names, contacts, answers, scores, findings, notes or free text.",
   "x-producer": "kiorly-pharmacy",

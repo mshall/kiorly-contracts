@@ -1,7 +1,7 @@
 /**
- * Reference catalogues feed (contracts 1.14.0, additive). The Kiorex platform holds the master national reference lists (medicines of the Egyptian Drug Authority, lab tests
+ * Reference catalogues feed (contracts 1.14.0, additive). The Kiorly platform holds the master national reference lists (medicines of the Egyptian Drug Authority, lab tests
  * based on LOINC) and publishes them as a signed, versioned, paged snapshot that Kiorly Pharmacy and Kiorly Lab PULL into read-only mirror tables. The feed carries NO tenant data
- * and no patient data; a product only ever reads it. See ADR-063 and kiorex-platform Docs/REFERENCE_CATALOGUES.md.
+ * and no patient data; a product only ever reads it. See ADR-063 and kiorly-platform Docs/REFERENCE_CATALOGUES.md.
  *
  * Nothing in this file is catalogue CONTENT: it holds the shapes, the licence notice that LOINC requires, the search normaliser shared by every producer and consumer, and the signing helpers.
  */
@@ -11,14 +11,14 @@ import { signSnapshot, verifySnapshot } from "./hmac.js";
 
 /**
  * 1.70.0 (additive): RAD_LOINC_PLAYBOOK, the LOINC/RSNA Radiology Playbook (imaging procedure codes: LOINC codes with their RadLex Playbook attributes), for Kiorly Radiology; and
- * DENTAL_PROCEDURE_CURATED, a Kiorex-curated dental procedure list for Kiorly Dental. No free dental procedure coding system fits Egypt (CDT is licensed by the ADA for a fee; SNOMED CT needs a
+ * DENTAL_PROCEDURE_CURATED, a Kiorly-curated dental procedure list for Kiorly Dental. No free dental procedure coding system fits Egypt (CDT is licensed by the ADA for a fee; SNOMED CT needs a
  * national or affiliate licence, and Egypt is not a SNOMED International member), so the dental kind carries codes the platform curates itself (prefix KXD-), with optional mappings to an
  * external system only where a licence is on file. Neither kind ships content: the import path is empty until the founder records the dataset file and its licence check.
  */
 export const REFERENCE_CATALOGUE_KINDS = ["DRUG_EG", "LAB_LOINC", "RAD_LOINC_PLAYBOOK", "DENTAL_PROCEDURE_CURATED"] as const;
 export type ReferenceCatalogueKind = (typeof REFERENCE_CATALOGUE_KINDS)[number];
 
-/** Path of the feed on the platform, below the global prefix. Signed like the flag snapshot (X-Kiorex-Product-Key, canonical request string; the secret is never sent). */
+/** Path of the feed on the platform, below the global prefix. Signed like the flag snapshot (X-Kiorly-Product-Key, canonical request string; the secret is never sent). */
 export const REFERENCE_FEED_PATH = "/api/v1/reference/v1";
 export const REFERENCE_FEED_MAX_PAGE = 5000;
 export const REFERENCE_FEED_DEFAULT_PAGE = 2000;
@@ -31,7 +31,7 @@ export const REFERENCE_LICENCE_CODES = [
   "SUPPLIER_OWN_DATA",
   "TEST_FIXTURE", // synthetic rows used by automated tests only; the platform refuses to approve an import with this licence outside a test run
   "LOINC_RADLEX_LICENCE", // 1.70.0: the Radiology Playbook file, under the LOINC licence (https://loinc.org/license/) AND the RadLex licence of RSNA for its Playbook attributes; both recorded
-  "KIOREX_CURATED", // 1.70.0: a list the platform authored itself (codes KXD-...); any external code inside it needs its own licence record
+  "KIORLY_CURATED", // 1.70.0: a list the platform authored itself (codes KXD-...); any external code inside it needs its own licence record
 ] as const;
 export type ReferenceLicenceCode = (typeof REFERENCE_LICENCE_CODES)[number];
 
@@ -182,7 +182,7 @@ export interface ReferenceCatalogueInfo {
 }
 
 export interface ReferenceFeedPage {
-  contract: "kiorex.reference-feed.v1";
+  contract: "kiorly.reference-feed.v1";
   kind: ReferenceCatalogueKind;
   catalogue: ReferenceCatalogueInfo;
   /** The `since` the caller asked for. Items with snapshotSeq greater than this are returned. */
@@ -197,12 +197,12 @@ export interface ReferenceFeedPage {
 }
 
 export const REFERENCE_FEED_SCHEMA = {
-  $id: "https://contracts.kiorex.com/reference-feed.v1.json",
+  $id: "https://contracts.kiorly.com/reference-feed.v1.json",
   type: "object",
   required: ["contract", "kind", "catalogue", "since", "snapshotSeq", "items", "nextAfter", "generatedAt"],
   additionalProperties: false,
   properties: {
-    contract: { const: "kiorex.reference-feed.v1" },
+    contract: { const: "kiorly.reference-feed.v1" },
     kind: { enum: [...REFERENCE_CATALOGUE_KINDS] },
     since: { type: "integer", minimum: 0 },
     snapshotSeq: { type: "integer", minimum: 0 },

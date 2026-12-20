@@ -15,7 +15,7 @@ const flagKeys = ["platform.i18n_fr", "platform.i18n_es"] as const;
 
 describe("1.91.0 flags platform.i18n_fr and platform.i18n_es", () => {
   it("version", () => {
-    expect(CONTRACTS_VERSION).toBe("1.91.1");
+    expect(CONTRACTS_VERSION).toBe("2.0.0");
     expect(NOTIFY_LAYER_VERSION).toBe("1.8.0");
   });
   it.each(flagKeys)("%s is catalogued, global/market/org, launch-locked with a gate, no dependencies", (key) => {
@@ -88,7 +88,7 @@ describe("wire widening is additive (a tolerant reader accepts fr and es, old ar
     expect(s).toContain('"preferredLocale":{"enum":["ar","en","fr","es"]}');
   });
   it("communications OpenAPI locale enums (request and recipient) are widened", () => {
-    const api = readJson("openapi/kiorex-communications.v1.openapi.json");
+    const api = readJson("openapi/kiorly-communications.v1.openapi.json");
     const text = JSON.stringify(api);
     expect(text.match(/"enum":\["ar","en","fr","es"\]/g)?.length).toBeGreaterThanOrEqual(2);
     expect(text).not.toMatch(/"locale":\{"enum":\["ar","en"\]/);

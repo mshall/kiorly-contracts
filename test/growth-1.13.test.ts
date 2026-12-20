@@ -9,8 +9,8 @@ const baseline = readJson("test/growth-baseline-1.12.0.json");
 
 describe("1.13.0 is an additive minor over 1.12.0 (additive proof)", () => {
   it("version, per-spec versions and packed fixtures", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^1\.(13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
-    expect(readJson("package.json").version).toMatch(/^1\.(13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$|^1\.(13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
+    expect(readJson("package.json").version).toMatch(/^2\.\d+\.\d+$|^1\.(13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93|94|95|96|97|98|99)\.\d+$/);
     expect(readJson("openapi/kiorly-marketplace.v1.openapi.json").info.version).toBe("1.7.0");
     expect(readJson("package.json").files).toEqual(expect.arrayContaining(["fixtures/growth-v1.13"]));
   });
@@ -76,7 +76,7 @@ describe("1.13.0 events", () => {
     const ex = readJson(`events/examples/${t}.example.json`);
     expect(validateEvent(t, ex).valid, t).toBe(true);
     expect(Object.keys(ex.data).join(" ")).not.toMatch(/\bname\b|phone|e-?mail|\bsub\b|patient|national|diagnos|device|ipHash/i);
-    expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorex");
+    expect(readJson(`events/${t}.schema.json`)["x-producer"]).toBe("kiorly");
   });
   it("PROVIDER_PROMOTION_UPDATED and PatientAcquisitionRecorded gain only optional fields", () => {
     const p = readJson("events/PROVIDER_PROMOTION_UPDATED.schema.json").properties.data;
@@ -159,7 +159,7 @@ describe("1.13.0 vocabulary, OpenAPI and vectors", () => {
     expect(m.components.schemas.StaffPhoneMatchResult.properties).toEqual({ match: { type: "boolean" } });
     expect(m.paths["/bookings"].post.responses["201"].content["application/json"].schema.properties.sponsoredDiscount.$ref).toContain("SponsoredDiscountAnswer");
   });
-  it("staff phone match hash vectors (the Clinic and Kiorex copies must produce these exact values)", () => {
+  it("staff phone match hash vectors (the Clinic and Kiorly copies must produce these exact values)", () => {
     const v = readJson("fixtures/growth-v1.13/staff-phone-match-vectors.json");
     for (const c of v.cases) expect(staffPhoneMatchHash(c.phone, v.secret), c.phone).toBe(c.hash);
     expect(v.cases[0].hash).toBe(v.cases[1].hash);
@@ -168,7 +168,7 @@ describe("1.13.0 vocabulary, OpenAPI and vectors", () => {
     expect(staffPhoneMatchHash("+201012345678", "another-secret")).not.toBe(v.cases[0].hash);
   });
 
-  it("the loyalty set (GRW-P4-D) is inside 1.13.0 and purely additive: new flag, kind and three Kiorex-internal events", () => {
+  it("the loyalty set (GRW-P4-D) is inside 1.13.0 and purely additive: new flag, kind and three Kiorly-internal events", () => {
     expect(FLAG_CATALOGUE.find((x) => x.key === "growth.loyalty")?.launchLocked).toBe(true);
     expect(GROWTH_CONFIG_KINDS).toContain("LOYALTY_RULES");
     for (const t of ["LoyaltyPointsAccrued", "LoyaltyPointsConverted", "PartnershipCodeRedeemed"]) expect(isEventType(t), t).toBe(true);

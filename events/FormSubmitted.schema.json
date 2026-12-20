@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://contracts.kiorex.com/events/FormSubmitted.schema.json",
+  "$id": "https://contracts.kiorly.com/events/FormSubmitted.schema.json",
   "title": "FormSubmitted",
   "description": "A patient or staff member submitted a digital intake, consent or questionnaire form (S03); only the sealed hash of the answers travels (1.56.0, additive). Patient appears only as an organisation-local opaque key. Never names, contacts, answers, scores, findings, notes or free text.",
   "x-producer": "kiorly-dental",
