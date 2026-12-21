@@ -33,6 +33,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Launch block (fail closed, V20 G19/G20)
+        run: node scripts/launch-block/launch-guard.mjs --target package-publish --repo kiorly-contracts --sha "$(git rev-parse HEAD 2>/dev/null || echo unknown)"
+
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
