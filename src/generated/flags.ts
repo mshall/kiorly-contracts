@@ -4979,11 +4979,11 @@ export const FLAG_CATALOGUE = [
       "market",
       "org"
     ],
-    "class": "Launch-locked",
+    "class": "Commercial",
     "whenOff": "Clinic Nest Migration Hub façade disabled (temporary alias during extraction)",
     "dependsOn": [],
-    "launchLocked": true,
-    "gate": "superseded_by_migration.hub.enabled",
+    "launchLocked": false,
+    "gate": null,
     "keyPattern": false
   },
   {
