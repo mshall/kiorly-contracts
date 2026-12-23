@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.0.2 (tooling and pins, no wire change)
+
+- Production dependencies pinned exactly to the versions the lockfile has always resolved: `ajv` 8.20.0, `ajv-formats` 3.0.1 (were `^8.17.1`, `^3.0.1`, so a consumer's install could resolve a different ajv than the one this package was tested with). `typescript` 5.9.3 and `tsup` 9.0.0 pinned exactly in devDependencies (decide the tarball bytes).
+- `scripts/repro-check.mjs` (`npm run repro`): build and pack twice, require byte-identical tarballs; `--expect <sha256>` proves a published tarball is rebuildable. Run in CI.
+- `.github/workflows/release.yml` (manual, main only): tag `v<version>` at the dispatched commit, sha256, CycloneDX SBOM, build-provenance attestation, GitHub release assets. It refuses an existing tag or release. `publish.yml` (GitHub Packages) is unchanged and still not executed.
+- `test/release-pins.test.ts` guards the pins and `CONTRACTS_VERSION`.
+- Audit note: 2.0.0 (commit `c2a96638`, sha256 `3bb5d623745c433b2deb7a30378d59bb01599156a21fbb31a379f97dfe712ec6`) and 2.0.1 (commit `43b86104`, sha256 `d4e3165456ca9b829e6d545ddda2df560fe0db52585b55151d8d6153027ae0cf`) were rebuilt byte for byte from those commits (MEASURED). Neither has a git tag yet; tags are back-filled only after the release workflow's dry-run evidence is reviewed, never moved afterwards. 2.0.1 carries `^` ranges for ajv, so it stays as published; consumers move to 2.0.2 by their own pin PR.
+
 ## 2.0.1
 
 - `clinic.migration_hub_v1` is ENABLED by default (founder decision, 21 Dec 2026): class Commercial, no launch lock, no gate. Scopes unchanged (global, market, org).

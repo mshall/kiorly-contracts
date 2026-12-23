@@ -48,6 +48,8 @@ jobs:
       - run: npm run build
       - name: Pack tarball (smoke)
         run: npm run pack:local
+      - name: Reproducible tarball (two builds, byte-identical; D-F)
+        run: npm run repro
       - name: Smoke-test ESM and CJS entry points
         run: |
           node -e "const c=require('./dist/index.cjs'); if(typeof c.evaluateFlag!=='function'||typeof c.validateEvent!=='function') process.exit(1)"
