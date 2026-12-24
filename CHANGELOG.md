@@ -14,6 +14,12 @@ Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, t
 
 This release takes the next free minor after the open flag PRs and rebases onto whatever merges first. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
 
+## 2.10.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.search` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/search` (KUXF-14). Default ON. Off means apps that adopted the shared helpers use their own existing search and results; no data changes. It is not a safety or readiness flag. Only an explicit `false` disables it (`isSearchEnabled`).
+- Contract test `test/flags-kuxf-search.test.ts`.
+
 ## 2.9.0 (minor, additive; one shared-capability kill switch)
 
 Registers `kuxf.barcode`, the kill switch of the shared `@kiorly/barcode` capability (KUXF CAP-01, product `all`, class `Module`). Default ON (founder order of 26 Dec 2026), not launch-locked, no gate. OFF only removes camera and hardware scanning (typing the code stays); QR images, GS1 parsing and routing keep working and no data is hidden.
