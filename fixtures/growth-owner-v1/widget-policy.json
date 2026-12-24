@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "publishedAt": "2027-03-01T00:00:00.000Z",
+  "scope": "MARKET",
+  "scopeId": "EG",
+  "versionId": "gcv_01JF3ZP000",
+  "policy": {
+    "maxOriginsPerOrg": 10,
+    "allowLocalhostOrigins": false,
+    "sessionTokenTtlSeconds": 900,
+    "maxActiveHoldsPerPhone": 3,
+    "maxActiveHoldsPerIpHash": 5,
+    "embedHost": "https://book.kiorly.example",
+    "sdkCacheSeconds": 31536000
+  }
+}

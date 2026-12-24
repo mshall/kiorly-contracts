@@ -1865,6 +1865,22 @@
       "producer": "kiorly-platform",
       "aggregateType": "NationalSubmission",
       "status": "v2-draft"
+    },
+    {
+      "type": "growth.slug.upserted.v1",
+      "aliases": [],
+      "file": "growth.slug.upserted.v1",
+      "producer": "kiorly",
+      "aggregateType": "GrowthSlug",
+      "status": "v2-draft"
+    },
+    {
+      "type": "growth.slug.removed.v1",
+      "aliases": [],
+      "file": "growth.slug.removed.v1",
+      "producer": "kiorly",
+      "aggregateType": "GrowthSlug",
+      "status": "v2-draft"
     }
   ]
 }

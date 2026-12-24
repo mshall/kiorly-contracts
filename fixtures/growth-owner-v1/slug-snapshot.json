@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "market": "EG", "entityType": "CLINIC", "slug": "sample-clinic", "entityId": "cln_01JF3ZS000", "version": 1798967564000 },
+    { "market": "EG", "entityType": "DOCTOR", "slug": "dr-sample", "entityId": "doc_01JF3ZS001", "version": 1798967565000 }
+  ],
+  "nextCursor": "MTc5ODk2NzU2NTAwMDpncnNfMDAy",
+  "asOf": "2027-03-04T09:12:44.000Z"
+}
