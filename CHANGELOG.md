@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.10.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.offline` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/offline` (KUXF-05). Default ON. Off means apps that adopted the package accept no new offline write, draft or read-cache entry; writes already stored on the device still replay and nothing is discarded. It is not a safety or readiness flag: the package refuses online-only operations (payments, dispensing, prescription sign or send, clinical orders, identity changes, result approval or release) regardless of this flag.
+- Contract test `test/flags-kuxf-offline.test.ts`.
+
+Versions 2.5.0 to 2.9.0 are reserved by other open PRs (#40, #42, #44, #45, #46); this release is rebased onto them as they merge and takes the next free minor.
+
 ## 2.7.0 (minor, additive; KUXF kill switch)
 
 ### Added

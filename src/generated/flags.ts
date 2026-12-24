@@ -5306,6 +5306,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.7.0 (additive). KUXF-09 kill switch for @kiorly/deep-links. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity, and links carry opaque ids only."
+  },
+  {
+    "key": "kuxf.offline",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Shared offline saving stops: apps that adopted @kiorly/offline accept no new offline write, draft or read-cache entry and show the online-only message; writes already stored on the device still replay when the connection returns and nothing is discarded; online behaviour is unchanged",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.10.0 (additive). KUXF-05 kill switch for @kiorly/offline. Default ON. Not a safety or readiness flag: the package itself refuses every online-only operation (payments, dispensing, prescription sign or send, clinical orders, identity changes, result approval or release) whatever this flag says."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5614,7 +5630,8 @@ export const FLAG_KEYS = [
   "aesthetics.preview.browser_compute",
   "aesthetics.outcome_prediction",
   "kuxf.network_adaptation",
-  "kuxf.deep_links"
+  "kuxf.deep_links",
+  "kuxf.offline"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5924,6 +5941,7 @@ export const FLAGS = {
   AESTHETICS_OUTCOME_PREDICTION: "aesthetics.outcome_prediction",
   KUXF_NETWORK_ADAPTATION: "kuxf.network_adaptation",
   KUXF_DEEP_LINKS: "kuxf.deep_links",
+  KUXF_OFFLINE: "kuxf.offline",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
