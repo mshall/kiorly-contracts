@@ -5354,6 +5354,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.10.0 (additive). KUXF-14 @kiorly/search. Kill switch for the shared Arabic-aware normalisation and ranking helpers; products keep their local search path. Default ON after validation; no central index, no cross-product data sharing, no PHI in telemetry."
+  },
+  {
+    "key": "kuxf.biometrics",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The app screen lock (local unlock after the grace period) is switched off and the server session timeout applies; server step-up requirements, sign-in, passkeys and every protected action are unchanged and still enforced by the server",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.11.0 (additive). KUXF-03 kill switch for @kiorly/biometrics. Default ON. Not a safety or readiness flag and not an authentication control: it only switches the local screen-lock layer, it never relaxes or replaces a server step-up or MFA requirement, and a local biometric result never satisfies step-up. No biometric data is stored or sent."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5665,7 +5681,8 @@ export const FLAG_KEYS = [
   "kuxf.deep_links",
   "kuxf.signature",
   "kuxf.barcode",
-  "kuxf.search"
+  "kuxf.search",
+  "kuxf.biometrics"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5978,6 +5995,7 @@ export const FLAGS = {
   KUXF_SIGNATURE: "kuxf.signature",
   KUXF_BARCODE: "kuxf.barcode",
   KUXF_SEARCH: "kuxf.search",
+  KUXF_BIOMETRICS: "kuxf.biometrics",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

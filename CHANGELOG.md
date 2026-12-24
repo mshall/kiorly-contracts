@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.11.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.biometrics` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for the screen-lock layer of `@kiorly/biometrics` (KUXF-03). Default ON. Off switches the local lock (unlock after the grace period) off and the server session timeout applies. It is not an authentication control and not a safety or readiness flag: it never relaxes or replaces a server step-up or MFA requirement (the client step-up module does not read it), a local biometric result never satisfies a step-up, and no biometric data is stored or sent.
+- Contract test `test/flags-kuxf-biometrics.test.ts`.
+
+This release takes the next free minor after the open flag PRs and rebases onto whatever merges first. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
+
 ## 2.10.0 (minor, additive; KUXF kill switch)
 
 ### Added
