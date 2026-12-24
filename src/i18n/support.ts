@@ -1,6 +1,6 @@
 import { DEFAULT_SUPPORT, type LocaleSupport } from "./registry.js";
 
-/** Flag keys that switch a language on (catalogue: `platform.i18n_fr`, `platform.i18n_es`; Launch-locked, default OFF; since 1.91.0). */
+/** Flag keys that switch a language on (catalogue: `platform.i18n_fr`, `platform.i18n_es`; Module, default ON since 2.5.0 (founder decision 24 Dec 2026); first added in 1.91.0). */
 export const I18N_LANGUAGE_FLAGS = Object.freeze({ fr: "platform.i18n_fr", es: "platform.i18n_es" } as const);
 
 export interface SupportFromFlagsOptions {

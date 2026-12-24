@@ -6,6 +6,22 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.5.0 (minor; four languages on by default)
+
+Founder decision of 24 Dec 2026: Arabic, English, French and Spanish are approved across the ecosystem. The two rollout switches stop being launch-locked.
+
+### Changed
+- `platform.i18n_fr` and `platform.i18n_es`: class `Launch-locked` -> `Module`, `launchLocked` false, `gate` null, `gateIds` removed. With no value row they resolve ON, in a snapshot and with no snapshot, at every scope; an explicit OFF at global, market or organisation scope still wins, so the founder can close and reopen each language in the Control Center. `FLAGS` constants and key names are unchanged.
+- Docs and the `src/i18n/support.ts` comment now describe the keys as default ON.
+
+### Not changed (the review rules stay in force)
+- `DOMAIN_POLICY`, `pickText` and `isEligible`: clinical, consent, financial and legal copy is served only from `NATIVE_CRITICAL_APPROVED` or `SOURCE_APPROVED` text, so a locale that is ON still degrades to the approved source for that copy until a native reviewer and the domain owner sign.
+- `localeSupportFromFlags` still fails closed to Arabic and English when the evaluator is down or answers anything but `true`; `messaging` and `indexable` stay separate explicit options, default false.
+- No other flag, event, enum value, path or field.
+
+### Consumers
+- A consumer that pins 2.5.0 resolves both keys ON everywhere, live included, unless an override row exists. Consumers must also mirror the class change (backend-components flag and gate catalogues, marketplace `FlagDefinition` rows, Clinic key mirror and baseline). Rollback: pin the previous version and run the reverse `UPDATE` (class `LAUNCH_LOCKED`, `launchLocked` true).
+
 ## 2.4.0 (minor, additive; new product flags)
 
 Registers the flag keys of one new module product (`kiorly-aesthetics`). Default state follows the founder order of 26 Dec 2026 (flags default ON); the single launch-locked key stays OFF until its gate is recorded.

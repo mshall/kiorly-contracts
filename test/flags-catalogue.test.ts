@@ -119,7 +119,7 @@ describe("flag catalogue (KX-08 §09)", () => {
       "migration.hub.enabled", "migration.router.enabled",
       "migration.execution.browser_files",
       "migration.execution.cloud_browser", "migration.execution.windows_agent",
-      // 1.91.0 four-language programme (KIORLY_I18N_FR_ES): French and Spanish rollout switches, default OFF
+      // 1.91.0 four-language programme (KIORLY_I18N_FR_ES): French and Spanish rollout switches (Module, default ON since 2.5.0)
       "platform.i18n_fr", "platform.i18n_es",
       // 1.91.1: Clinic keys the Clinic already enforces, catalogued so super-admin /flags lists them
       "clinic.enterprise_org", "clinic.passport_portal_v1", "clinic.passport_identity_v1",
@@ -214,8 +214,6 @@ describe("flag catalogue (KX-08 §09)", () => {
       "clinic.free_forever_v1",
       "migration.hub.enabled", "migration.router.enabled",
       "migration.execution.cloud_browser", "migration.execution.windows_agent",
-      // 1.91.0: four-language programme rollout switches (default OFF, founder-gated per environment)
-      "platform.i18n_fr", "platform.i18n_es",
       // 1.91.1: Clinic keys the Clinic already enforces, catalogued so super-admin /flags lists them
       "clinic.enterprise_org", "clinic.passport_portal_v1", "clinic.passport_identity_v1",
     ].sort());

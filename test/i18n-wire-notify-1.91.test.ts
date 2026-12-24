@@ -13,19 +13,19 @@ import { readJson } from "./helpers.js";
 
 const flagKeys = ["platform.i18n_fr", "platform.i18n_es"] as const;
 
-describe("1.91.0 flags platform.i18n_fr and platform.i18n_es", () => {
+describe("platform.i18n_fr and platform.i18n_es (1.91.0; Module, default ON since 2.5.0)", () => {
   it("version", () => {
     expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/);
     expect(NOTIFY_LAYER_VERSION).toBe("1.8.0");
   });
-  it.each(flagKeys)("%s is catalogued, global/market/org, launch-locked with a gate, no dependencies", (key) => {
+  it.each(flagKeys)("%s is catalogued, global/market/org, class Module, not launch-locked, no gate, no dependencies", (key) => {
     const f = FLAG_CATALOGUE.find((x) => x.key === key)!;
     expect(f).toBeTruthy();
     expect(f.product).toBe("all");
     expect(f.scopes).toEqual(["global", "market", "org"]);
-    expect(f.class).toBe("Launch-locked");
-    expect(f.launchLocked).toBe(true);
-    expect(f.gate).toMatch(/NEEDS_HUMAN/);
+    expect(f.class).toBe("Module");
+    expect(f.launchLocked).toBe(false);
+    expect(f.gate).toBeNull();
     expect(f.dependsOn).toEqual([]);
     expect(Object.values(FLAGS)).toContain(key);
   });
@@ -34,14 +34,14 @@ describe("1.91.0 flags platform.i18n_fr and platform.i18n_es", () => {
     expect(FLAGS.PLATFORM_I18N_ES).toBe("platform.i18n_es");
     expect(I18N_LANGUAGE_FLAGS).toEqual({ fr: "platform.i18n_fr", es: "platform.i18n_es" });
   });
-  it("default OFF with no snapshot, and with a snapshot that has no row; ON only after the gate is satisfied and a value set", () => {
+  it("default ON with no snapshot, and with a snapshot that has no row; an explicit OFF at any scope wins", () => {
     const empty: FlagSnapshotShape = { product: "kiorly-clinic", version: 1, generatedAt: "2027-01-01T00:00:00.000Z", flags: [] };
     for (const k of flagKeys) {
-      expect(evaluateFlag(empty, k, { market: "EG", orgId: "org_1" }).enabled).toBe(false);
-      const row: SnapshotFlag = { key: k, class: "Launch-locked", scopes: ["global", "market", "org"], dependsOn: [], launchLocked: true, gateSatisfied: false, values: {} };
-      expect(evaluateFlag({ ...empty, flags: [row] }, k, { market: "EG", orgId: "org_1" }).enabled).toBe(false);
-      expect(evaluateFlag({ ...empty, flags: [{ ...row, gateSatisfied: true }] }, k, { market: "EG", orgId: "org_1" }).enabled).toBe(true);
-      expect(evaluateFlag({ ...empty, flags: [{ ...row, gateSatisfied: true, values: { orgs: { org_1: "OFF" } } }] }, k, { market: "EG", orgId: "org_1" }).enabled).toBe(false);
+      expect(evaluateFlag(empty, k, { market: "EG", orgId: "org_1" }).enabled).toBe(true);
+      const row: SnapshotFlag = { key: k, class: "Module", scopes: ["global", "market", "org"], dependsOn: [], launchLocked: false, gateSatisfied: false, values: {} };
+      expect(evaluateFlag({ ...empty, flags: [row] }, k, { market: "EG", orgId: "org_1" }).enabled).toBe(true);
+      expect(evaluateFlag({ ...empty, flags: [{ ...row, values: { orgs: { org_1: "OFF" } } }] }, k, { market: "EG", orgId: "org_1" }).enabled).toBe(false);
+      expect(evaluateFlag({ ...empty, flags: [{ ...row, values: { global: "OFF" } }] }, k, { market: "EG", orgId: "org_1" }).enabled).toBe(false);
     }
   });
   it("no existing flag changed: the catalogue only grew by these two", () => {
