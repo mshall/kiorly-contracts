@@ -141,6 +141,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.biometrics",
       // 2.10.0: KUXF kill switch
       "kuxf.search",
+      // 2.13.0: KUXF kill switch
+      "kuxf.offline",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });
