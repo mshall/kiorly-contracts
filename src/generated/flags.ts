@@ -5370,6 +5370,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.11.0 (additive). KUXF-03 kill switch for @kiorly/biometrics. Default ON. Not a safety or readiness flag and not an authentication control: it only switches the local screen-lock layer, it never relaxes or replaces a server step-up or MFA requirement, and a local biometric result never satisfies step-up. No biometric data is stored or sent."
+  },
+  {
+    "key": "kuxf.printing",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "No new print jobs are created through the shared print queue: apps fall back to their existing product print paths; the business transaction itself (payment, queue ticket, dispensing record) is never blocked and its record stays available for reprint",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.12.0 (additive). KUXF-08 kill switch for @kiorly/printing. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5682,7 +5698,8 @@ export const FLAG_KEYS = [
   "kuxf.signature",
   "kuxf.barcode",
   "kuxf.search",
-  "kuxf.biometrics"
+  "kuxf.biometrics",
+  "kuxf.printing"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5996,6 +6013,7 @@ export const FLAGS = {
   KUXF_BARCODE: "kuxf.barcode",
   KUXF_SEARCH: "kuxf.search",
   KUXF_BIOMETRICS: "kuxf.biometrics",
+  KUXF_PRINTING: "kuxf.printing",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
