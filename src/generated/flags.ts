@@ -5340,6 +5340,22 @@ export const FLAG_CATALOGUE = [
     "note": "Contracts 2.9.0 (additive). Kill switch of the shared @kiorly/barcode capability (KUXF CAP-01). Default ON. Native scanning on a given platform is claimed only with device evidence."
   },
   {
+    "key": "kuxf.search",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Shared smart-search helpers are not used; each product keeps its own existing search and results; no data is changed or lost",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.10.0 (additive). KUXF-14 @kiorly/search. Kill switch for the shared Arabic-aware normalisation and ranking helpers; products keep their local search path. Default ON after validation; no central index, no cross-product data sharing, no PHI in telemetry."
+  },
+  {
     "key": "kuxf.printing",
     "product": "all",
     "scopes": [
@@ -5665,6 +5681,7 @@ export const FLAG_KEYS = [
   "kuxf.deep_links",
   "kuxf.signature",
   "kuxf.barcode",
+  "kuxf.search",
   "kuxf.printing"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
@@ -5977,6 +5994,7 @@ export const FLAGS = {
   KUXF_DEEP_LINKS: "kuxf.deep_links",
   KUXF_SIGNATURE: "kuxf.signature",
   KUXF_BARCODE: "kuxf.barcode",
+  KUXF_SEARCH: "kuxf.search",
   KUXF_PRINTING: "kuxf.printing",
 } as const;
 

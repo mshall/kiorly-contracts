@@ -12,7 +12,11 @@ Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, t
 - Flag key `kuxf.printing` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/printing` (KUXF-08). Default ON. Off means no new jobs through the shared print queue (apps use their existing product print paths); the business transaction is never blocked by it and its record stays available for reprint. It is not a safety or readiness flag.
 - Contract test `test/flags-kuxf-printing.test.ts`.
 
-Version 2.10.0 is reserved by other open PRs (W378 owns the renumbering queue); this release takes the next free minor and is renumbered by that queue if it merges after them.
+## 2.10.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.search` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/search` (KUXF-14). Default ON. Off means apps that adopted the shared helpers use their own existing search and results; no data changes. It is not a safety or readiness flag. Only an explicit `false` disables it (`isSearchEnabled`).
+- Contract test `test/flags-kuxf-search.test.ts`.
 
 ## 2.9.0 (minor, additive; one shared-capability kill switch)
 
