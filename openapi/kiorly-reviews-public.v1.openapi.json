@@ -1,0 +1,455 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kiorly reviews public reads",
+    "version": "1.0.0",
+    "description": "Introduced in contracts 2.2.0 (additive; provider handle-reads wave 2). `reviews.public-summary.v1`: the Marketplace owns the patient feedback (Review) rows; the Provider reads only their PUBLIC summary through two reads on the signed `service-handle-marketplace` port (handle `reviewsPublic`): `publicSummary` (per-provider count and rating sum, plus the newest public comments) for the practitioner profile, and `orgFeedback` (the newest public feedback rows of one product organisation) for the dental site. Service to service only, never public. Read only, repeatable. Returns what the public profile already shows: ratings, moderated comment text, a public author label and a clinic reply; never the reviewer's account, booking, appointment, moderation flags, report counts or organisation reference. The owner unreachable is a typed 503 and the consumer keeps its degraded answer (no reviews shown); nothing fails open."
+  },
+  "servers": [
+    {
+      "url": "https://{marketplaceHost}/api/v1/internal",
+      "variables": {
+        "marketplaceHost": {
+          "default": "marketplace.kiorly.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "signedServiceRequest": []
+    }
+  ],
+  "paths": {
+    "/reviews/public-summary": {
+      "get": {
+        "operationId": "reviewsPublicSummary",
+        "summary": "Public rating summary and newest public comments for a set of providers",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "reviewsPublic",
+          "method": "publicSummary",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "reviews.public-summary.v1",
+        "parameters": [
+          {
+            "name": "providerIds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "description": "Marketplace provider references (comma separated on the wire; the handle method takes an array)."
+          },
+          {
+            "name": "excludeSub",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Reviews written by this account never count (a practitioner is not rated by their own account). The caller already knows its own account; the answer never echoes it."
+          },
+          {
+            "name": "recentLimit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20,
+              "default": 20
+            },
+            "description": "Maximum rows in `recent`. 0 returns none."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Summary. Counts only reviews that count in the public rating (status not HIDDEN and countsInRating); `recent` is the newest VISIBLE reviews that have a text in a public state (no comment, published or masked), across the requested providers, newest first. A provider without a counted review is omitted from `items`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSummary"
+                },
+                "examples": {
+                  "summary": {
+                    "value": {
+                      "items": [
+                        {
+                          "providerId": "prv_01JF3ZS010",
+                          "count": 2,
+                          "ratingSum": 9,
+                          "average": 4.5
+                        },
+                        {
+                          "providerId": "prv_01JF3ZS011",
+                          "count": 1,
+                          "ratingSum": 3,
+                          "average": 3
+                        }
+                      ],
+                      "recent": [
+                        {
+                          "providerId": "prv_01JF3ZS010",
+                          "rating": 5,
+                          "text": "Clear explanation and no waiting.",
+                          "authorLabel": "Sara M.",
+                          "createdAt": "2027-03-01T10:00:00.000Z",
+                          "reply": null
+                        }
+                      ],
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed providerIds, excludeSub or recentLimit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed). The consumer shows no reviews rather than stale or invented ones.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviews/org-feedback": {
+      "get": {
+        "operationId": "reviewsOrgFeedback",
+        "summary": "Newest public feedback rows of one product organisation",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "reviewsPublic",
+          "method": "orgFeedback",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "reviews.public-summary.v1",
+        "parameters": [
+          {
+            "name": "providerType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ProviderType"
+            },
+            "description": "Product type of the organisation."
+          },
+          {
+            "name": "orgRef",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "The product organisation reference the feedback is attached to (a lookup key supplied by the caller; never returned)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "VISIBLE reviews of that organisation that came from a real booking, order or product invitation, newest first. `text` is the comment only when it is PUBLISHED, otherwise null (stars only).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgFeedback"
+                },
+                "examples": {
+                  "feedback": {
+                    "value": {
+                      "items": [
+                        {
+                          "feedbackId": "rev_01JF3ZS020",
+                          "rating": 5,
+                          "text": "Painless visit.",
+                          "authorLabel": "Omar K.",
+                          "createdAt": "2027-03-02T08:30:00.000Z"
+                        },
+                        {
+                          "feedbackId": "rev_01JF3ZS021",
+                          "rating": 4,
+                          "text": null,
+                          "authorLabel": null,
+                          "createdAt": "2027-03-01T08:30:00.000Z"
+                        }
+                      ],
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed providerType, orgRef or limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed). The consumer shows no reviews.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "signedServiceRequest": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Kiorly-Signature",
+        "description": "The platform's signed service request scheme (key id svc:<caller>, timestamp, nonce, body hash, HMAC-SHA256; see the service-port docs). Not a user token."
+      }
+    },
+    "schemas": {
+      "OwnerError": {
+        "type": "object",
+        "required": [
+          "statusCode",
+          "code"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ProviderType": {
+        "enum": [
+          "CLINIC_DOCTOR",
+          "NURSE",
+          "PHYSIO",
+          "PHARMACY",
+          "LAB",
+          "RADIOLOGY",
+          "DENTAL"
+        ]
+      },
+      "RatingSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "providerId",
+          "count",
+          "ratingSum",
+          "average"
+        ],
+        "properties": {
+          "providerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ratingSum": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Sum of the 1-5 ratings counted; lets a consumer merge several providers exactly (see mergeReviewSummaries)."
+          },
+          "average": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "ratingSum / count rounded to one decimal."
+          }
+        }
+      },
+      "RecentReview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "providerId",
+          "rating",
+          "text",
+          "authorLabel",
+          "createdAt",
+          "reply"
+        ],
+        "properties": {
+          "providerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "authorLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80,
+            "description": "First name and initial only, or null (shown as Verified patient)."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reply": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000,
+            "description": "The provider's public reply."
+          }
+        }
+      },
+      "PublicSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "recent",
+          "asOf"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/RatingSummary"
+            }
+          },
+          "recent": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/RecentReview"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "OrgFeedbackRow": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feedbackId",
+          "rating",
+          "text",
+          "authorLabel",
+          "createdAt"
+        ],
+        "properties": {
+          "feedbackId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque review id."
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000
+          },
+          "authorLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "OrgFeedback": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "asOf"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/OrgFeedbackRow"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

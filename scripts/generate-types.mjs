@@ -18,6 +18,7 @@ const specs = [
   ["openapi/kiorly-pay.v1.openapi.json", "kiorly-pay-api"],
   ["openapi/kiorly-provider-onboarding.v1.openapi.json", "provider-onboarding-api"],
   ["openapi/kiorly-growth-owner.v1.openapi.json", "growth-owner-api"],
+  ["openapi/kiorly-reviews-public.v1.openapi.json", "reviews-public-api"],
 ];
 for (const [file, name] of specs) {
   const ast = await openapiTS(pathToFileURL(join(root, file)));
