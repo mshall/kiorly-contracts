@@ -5274,6 +5274,22 @@ export const FLAG_CATALOGUE = [
     ],
     "keyPattern": false,
     "note": "Contracts 2.4.0 (additive). Stays OFF until its gate is recorded. Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+  },
+  {
+    "key": "kuxf.network_adaptation",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Network adaptation stops: apps use their fixed pre-adaptation transfer defaults (1 MiB chunks, 3 attempts, 500 ms base delay) and show no connection-quality notices; online and offline handling is unchanged",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.6.0 (additive). KUXF-07 kill switch for @kiorly/network-adaptation. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5580,7 +5596,8 @@ export const FLAG_KEYS = [
   "aesthetics.preview.render_assets",
   "aesthetics.preview.report",
   "aesthetics.preview.browser_compute",
-  "aesthetics.outcome_prediction"
+  "aesthetics.outcome_prediction",
+  "kuxf.network_adaptation"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5888,6 +5905,7 @@ export const FLAGS = {
   AESTHETICS_PREVIEW_REPORT: "aesthetics.preview.report",
   AESTHETICS_PREVIEW_BROWSER_COMPUTE: "aesthetics.preview.browser_compute",
   AESTHETICS_OUTCOME_PREDICTION: "aesthetics.outcome_prediction",
+  KUXF_NETWORK_ADAPTATION: "kuxf.network_adaptation",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

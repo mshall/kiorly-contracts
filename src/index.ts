@@ -19,7 +19,7 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.4.0";
+export const CONTRACTS_VERSION = "2.6.0";
 export * from "./reference-catalogue.js";
 export * from "./provider-onboarding.js";
 export type * as ProviderOnboardingApi from "./generated/provider-onboarding-api.js";
@@ -32,6 +32,7 @@ export type * as GrowthOwnerApi from "./generated/growth-owner-api.js";
 export * from "./reviews-public-summary.js";
 export type * as ReviewsPublicApi from "./generated/reviews-public-api.js";
 // 2.4.0 (additive): flag keys of one new module product (kiorly-aesthetics).
+// 2.6.0 (additive): KUXF kill switch flag kuxf.network_adaptation (product all).
 // 2.3.0 (additive): analytics aggregate read and recorded event for the Provider (analytics.event.v1).
 export * from "./analytics-event.js";
 export type * as AnalyticsEventApi from "./generated/analytics-event-api.js";
