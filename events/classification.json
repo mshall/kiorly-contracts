@@ -308,6 +308,10 @@
     "growth.slug.removed.v1": {
       "privacy": "NO_PATIENT_REFERENCE",
       "scope": "CROSS_PRODUCT"
+    },
+    "analytics.event.recorded.v1": {
+      "privacy": "NO_PATIENT_REFERENCE",
+      "scope": "CROSS_PRODUCT"
     }
   }
 }

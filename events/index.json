@@ -1881,6 +1881,14 @@
       "producer": "kiorly",
       "aggregateType": "GrowthSlug",
       "status": "v2-draft"
+    },
+    {
+      "type": "analytics.event.recorded.v1",
+      "aliases": [],
+      "file": "analytics.event.recorded.v1",
+      "producer": "kiorly-provider",
+      "aggregateType": "AnalyticsEvent",
+      "status": "v2-draft"
     }
   ]
 }

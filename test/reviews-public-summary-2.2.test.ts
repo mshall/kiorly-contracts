@@ -16,7 +16,7 @@ const sum = (providerId: string, ratings: number[]): ReviewRatingSummary => ({ p
 
 describe("2.2.0 reviews.public-summary.v1 (provider handle-reads wave 2)", () => {
   it("version and contract ids", () => {
-    expect(CONTRACTS_VERSION).toBe("2.2.0");
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/);
     expect(REVIEWS_PUBLIC_SUMMARY_CONTRACT).toEqual({ id: "reviews.public-summary.v1", version: "1.0.0", since: "2.2.0" });
     expect(REVIEWS_PUBLIC_HANDLE.read).toEqual(["publicSummary", "orgFeedback"]);
     expect(REVIEWS_PUBLIC_HANDLE.key).toBe("reviewsPublic");

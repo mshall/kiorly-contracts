@@ -1633,6 +1633,29 @@ export const EVENTS = [
     data: { properties: { market: MARKET, entityType: { enum: ["DOCTOR", "CLINIC", "PHARMACY", "LAB", "SPECIALTY", "CITY", "DISTRICT"] }, slug: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$" }, entityId: ID, version: { type: "integer", minimum: 1, description: "Monotonic per (market, entityType, entityId). The producer may use the epoch milliseconds of the row's last update." }, ...extra, ...AGG }, required: ["market", "entityType", "slug", "entityId", "version", "occurredAt"], additionalProperties: false },
     example: { aggregateId: "EG:CLINIC:cln_01JF3ZS000", data: { market: "EG", entityType: "CLINIC", slug: "sample-clinic", entityId: "cln_01JF3ZS000", version: 1798967564000, occurredAt: "2027-03-04T09:12:44.000Z", aggregateType: "GrowthSlug", aggregateId: "EG:CLINIC:cln_01JF3ZS000" } },
   })),
+  // ── 2.3.0 (provider handle-reads wave 3, additive): analytics.event.v1. The Marketplace owns the AnalyticsEvent table; the Provider emits this event instead of writing it. Closed name list, bounded tokens only (no free text, no patient or account reference), idempotent by `eventKey`.
+  {
+    type: "analytics.event.recorded.v1", producer: "kiorly-provider", aggregateType: "AnalyticsEvent", status: "v2-draft", group: "growth", privacy: "NO_PATIENT_REFERENCE", scope: "CROSS_PRODUCT",
+    description: "One tracked, anonymous product action (a search was viewed, a booking was confirmed, a visit was attended). The owner stores one row per `eventKey`; a repeated key is a duplicate and is ignored. `action` is a CLOSED list (an unknown name is rejected). Contract analytics.event.v1, additive 2.3.0. aggregateId is the `eventKey`.",
+    data: {
+      properties: {
+        eventKey: { type: "string", pattern: "^[A-Za-z0-9_.:-]{8,128}$", description: "Opaque idempotency key derived once per tracked action and reused on every retry." },
+        action: { enum: ["results_viewed", "slot_viewed", "booking_confirmed", "booking_failed", "visit_checked_in", "visit_attended", "no_show", "aborted_unsafe", "home_out_of_coverage", "emergency_guidance_shown", "home_visit_safety_alert"] },
+        market: MARKET,
+        occurredAt: TS,
+        specialtyCode: { type: "string", pattern: "^[A-Za-z0-9_.:-]{1,64}$" },
+        providerId: ID,
+        code: { type: "string", pattern: "^[A-Za-z0-9_.:-]{1,64}$", description: "Bounded reason or qualifier token (keyword, SLOT_TAKEN, a safety kind). Never free text." },
+        district: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{0,62}$", description: "District slug only; never an address." },
+        careType: { enum: ["DOCTORS", "PHYSIOTHERAPY", "HOME_NURSING"] },
+        serviceLocation: { enum: ["IN_CLINIC", "HOME"] },
+        ...AGG,
+      },
+      required: ["eventKey", "action", "market", "occurredAt"],
+      additionalProperties: false,
+    },
+    example: { aggregateId: "booking_confirmed:bki_01JF3ZS020", data: { eventKey: "booking_confirmed:bki_01JF3ZS020", action: "booking_confirmed", market: "EG", occurredAt: "2027-03-04T09:12:44.000Z", providerId: "prv_01JF3ZS010", careType: "DOCTORS", serviceLocation: "IN_CLINIC", aggregateType: "AnalyticsEvent", aggregateId: "booking_confirmed:bki_01JF3ZS020" } },
+  },
 ];
 
 export const ENVELOPE = {

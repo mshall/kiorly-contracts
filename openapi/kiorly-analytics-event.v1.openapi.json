@@ -1,0 +1,320 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kiorly analytics aggregate reads",
+    "version": "1.0.0",
+    "description": "Introduced in contracts 2.3.0 (additive; provider handle-reads wave 3). `analytics.event.v1`, read half: the Marketplace owns the AnalyticsEvent rows; the Provider reads only COUNTS through one read on the signed `service-handle-marketplace` port (handle `analyticsAggregate`, method `aggregate`) for the liquidity dashboard: a total per event name and a breakdown by care type and visit location. Service to service only, never public. Read only, repeatable, scoped by market (the tenant boundary) and optionally by provider. Returns counts only: never a row, an event key, a patient or account reference, a district or free text. The write half is the event `analytics.event.recorded.v1` (see docs/ANALYTICS_EVENT.md). The owner unreachable is a typed 503 and the consumer keeps its degraded answer; nothing fails open."
+  },
+  "servers": [
+    {
+      "url": "https://{marketplaceHost}/api/v1/internal",
+      "variables": {
+        "marketplaceHost": {
+          "default": "marketplace.kiorly.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "signedServiceRequest": []
+    }
+  ],
+  "paths": {
+    "/analytics/aggregate": {
+      "get": {
+        "operationId": "analyticsAggregate",
+        "summary": "Event counts per name and per care type / visit location over a time window",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "analyticsAggregate",
+          "method": "aggregate",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "analytics.event.v1",
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Window start, inclusive."
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Window end, exclusive. Default: now. The window may not exceed 366 days."
+          },
+          {
+            "name": "markets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "description": "Markets to count (comma separated on the wire; the handle method takes an array). Omitted: all markets. A consumer whose caller has no market sends no request and shows zeros."
+          },
+          {
+            "name": "providerIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "description": "Narrow to events of these Marketplace provider references."
+          },
+          {
+            "name": "names",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EventName"
+              },
+              "minItems": 1,
+              "maxItems": 11,
+              "uniqueItems": true
+            },
+            "description": "Event names to count. Default: results_viewed, booking_confirmed, visit_attended, no_show, aborted_unsafe, home_visit_safety_alert."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Counts. `totals` has one entry per requested name that has at least one event in the window (a missing name means zero; use the analyticsTotal helper). `groups` is the same events split by care type and visit location (null when the event carries none). Both are computed from one consistent read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aggregate"
+                },
+                "examples": {
+                  "aggregate": {
+                    "value": {
+                      "totals": [
+                        {
+                          "name": "results_viewed",
+                          "count": 120
+                        },
+                        {
+                          "name": "booking_confirmed",
+                          "count": 18
+                        },
+                        {
+                          "name": "visit_attended",
+                          "count": 14
+                        },
+                        {
+                          "name": "no_show",
+                          "count": 2
+                        }
+                      ],
+                      "groups": [
+                        {
+                          "name": "results_viewed",
+                          "careType": "DOCTORS",
+                          "serviceLocation": "IN_CLINIC",
+                          "count": 90
+                        },
+                        {
+                          "name": "results_viewed",
+                          "careType": "HOME_NURSING",
+                          "serviceLocation": "HOME",
+                          "count": 30
+                        },
+                        {
+                          "name": "booking_confirmed",
+                          "careType": null,
+                          "serviceLocation": null,
+                          "count": 18
+                        },
+                        {
+                          "name": "visit_attended",
+                          "careType": "DOCTORS",
+                          "serviceLocation": "IN_CLINIC",
+                          "count": 14
+                        },
+                        {
+                          "name": "no_show",
+                          "careType": "DOCTORS",
+                          "serviceLocation": "IN_CLINIC",
+                          "count": 2
+                        }
+                      ],
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed since, until, markets, providerIds or names, or a window above 366 days",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed). The consumer shows no aggregate rather than stale or invented counts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "signedServiceRequest": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Kiorly-Signature",
+        "description": "The platform's signed service request scheme (key id svc:<caller>, timestamp, nonce, body hash, HMAC-SHA256; see the service-port docs). Not a user token."
+      }
+    },
+    "schemas": {
+      "OwnerError": {
+        "type": "object",
+        "required": [
+          "statusCode",
+          "code"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "EventName": {
+        "enum": [
+          "results_viewed",
+          "slot_viewed",
+          "booking_confirmed",
+          "booking_failed",
+          "visit_checked_in",
+          "visit_attended",
+          "no_show",
+          "aborted_unsafe",
+          "home_out_of_coverage",
+          "emergency_guidance_shown",
+          "home_visit_safety_alert"
+        ]
+      },
+      "NameTotal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "count"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/EventName"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "GroupCount": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "careType",
+          "serviceLocation",
+          "count"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/EventName"
+          },
+          "careType": {
+            "enum": [
+              "DOCTORS",
+              "PHYSIOTHERAPY",
+              "HOME_NURSING",
+              null
+            ]
+          },
+          "serviceLocation": {
+            "enum": [
+              "IN_CLINIC",
+              "HOME",
+              null
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "Aggregate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "totals",
+          "groups",
+          "asOf"
+        ],
+        "properties": {
+          "totals": {
+            "type": "array",
+            "maxItems": 11,
+            "items": {
+              "$ref": "#/components/schemas/NameTotal"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/GroupCount"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

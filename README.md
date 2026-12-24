@@ -107,6 +107,7 @@ flowchart TD
 | `openapi/kiorly-growth.v1.openapi.json` | Growth engine public surface: touch, canonical events, evidence read, market bootstrap (consent-gated, PHI-free) | draft 1.0.0 (contracts 1.10.0) |
 | `openapi/kiorly-growth-owner.v1.openapi.json` | Marketplace-owned reads for the Provider: slug snapshot (`growth.slug-projection.v1`) and ACTIVE widget policy (`growth.widget-policy.v1`); service to service, signed, no patient data | 1.0.0 (contracts 2.1.0); see `docs/GROWTH_OWNER_READS.md` |
 | `openapi/kiorly-reviews-public.v1.openapi.json` | Marketplace-owned public review reads for the Provider: rating summary with newest public comments (`reviews.public-summary.v1`) and one organisation's public feedback; service to service, signed, no personal data | 1.0.0 (contracts 2.2.0); see `docs/REVIEWS_PUBLIC_SUMMARY.md` |
+| `openapi/kiorly-analytics-event.v1.openapi.json` | Marketplace-owned analytics aggregate read for the Provider (`analytics.event.v1`, counts per event name and care type / visit location; the write half is the event `analytics.event.recorded.v1`); service to service, signed, counts only | 1.0.0 (contracts 2.3.0); see `docs/ANALYTICS_EVENT.md` |
 | `openapi/kiorly-lab.v1.openapi.json` | Kiorly marketplace to Lab machine API (incl. nurse sample custody) | :construction: draft 0.3.0 |
 | `events/*.schema.json` + `examples/` | Envelope plus one schema per event | :white_check_mark: |
 | `flags/catalogue.json`, `flags/safety-never-flags.json` | KX-08 flag catalogue; ADR-025 never-a-flag list | :white_check_mark: |

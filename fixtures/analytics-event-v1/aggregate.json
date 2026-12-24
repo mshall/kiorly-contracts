@@ -1,0 +1,16 @@
+{
+  "totals": [
+    { "name": "results_viewed", "count": 120 },
+    { "name": "booking_confirmed", "count": 18 },
+    { "name": "visit_attended", "count": 14 },
+    { "name": "no_show", "count": 2 }
+  ],
+  "groups": [
+    { "name": "results_viewed", "careType": "DOCTORS", "serviceLocation": "IN_CLINIC", "count": 90 },
+    { "name": "results_viewed", "careType": "HOME_NURSING", "serviceLocation": "HOME", "count": 30 },
+    { "name": "booking_confirmed", "careType": null, "serviceLocation": null, "count": 18 },
+    { "name": "visit_attended", "careType": "DOCTORS", "serviceLocation": "IN_CLINIC", "count": 14 },
+    { "name": "no_show", "careType": "DOCTORS", "serviceLocation": "IN_CLINIC", "count": 2 }
+  ],
+  "asOf": "2027-03-04T09:12:44.000Z"
+}
