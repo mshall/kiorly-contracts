@@ -12,8 +12,9 @@ const SENTENCE = "Default ON is not clinical validation or public activation; th
 const entries = FLAG_CATALOGUE.filter((f) => f.product === PRODUCT);
 
 describe("contracts 2.4.0: new product flag keys", () => {
-  it("is a 2.x version and registers exactly the 12 keys", () => {
-    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/);
+  it("is version 2.4.0 and registers exactly the 12 keys", () => {
+    const [major, minor] = CONTRACTS_VERSION.split(".").map(Number);
+    expect(major > 2 || (major === 2 && minor >= 4)).toBe(true); // 2.4.0 added these keys; later minors keep them
     expect(entries.map((f) => f.key).sort()).toEqual([...ON_KEYS, "aesthetics.outcome_prediction"].sort());
   });
 

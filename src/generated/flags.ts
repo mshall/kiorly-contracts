@@ -5276,6 +5276,38 @@ export const FLAG_CATALOGUE = [
     "note": "Contracts 2.4.0 (additive). Stays OFF until its gate is recorded. Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
   },
   {
+    "key": "kuxf.network_adaptation",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Network adaptation stops: apps use their fixed pre-adaptation transfer defaults (1 MiB chunks, 3 attempts, 500 ms base delay) and show no connection-quality notices; online and offline handling is unchanged",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.6.0 (additive). KUXF-07 kill switch for @kiorly/network-adaptation. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
+  },
+  {
+    "key": "kuxf.deep_links",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Shared deep-link resolution stops: apps that adopted @kiorly/deep-links open Home for every incoming link (the sign-in redirect keeps its own handling); in-app navigation and notification taps are unchanged",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.7.0 (additive). KUXF-09 kill switch for @kiorly/deep-links. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity, and links carry opaque ids only."
+  },
+  {
     "key": "kuxf.barcode",
     "product": "all",
     "scopes": [
@@ -5289,7 +5321,7 @@ export const FLAG_CATALOGUE = [
     "launchLocked": false,
     "gate": null,
     "keyPattern": false,
-    "note": "Contracts 2.6.0 (additive). Kill switch of the shared @kiorly/barcode capability (KUXF CAP-01). Default ON. Native scanning on a given platform is claimed only with device evidence."
+    "note": "Contracts 2.8.0 (additive). Kill switch of the shared @kiorly/barcode capability (KUXF CAP-01). Default ON. Native scanning on a given platform is claimed only with device evidence."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5597,6 +5629,8 @@ export const FLAG_KEYS = [
   "aesthetics.preview.report",
   "aesthetics.preview.browser_compute",
   "aesthetics.outcome_prediction",
+  "kuxf.network_adaptation",
+  "kuxf.deep_links",
   "kuxf.barcode"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
@@ -5905,6 +5939,8 @@ export const FLAGS = {
   AESTHETICS_PREVIEW_REPORT: "aesthetics.preview.report",
   AESTHETICS_PREVIEW_BROWSER_COMPUTE: "aesthetics.preview.browser_compute",
   AESTHETICS_OUTCOME_PREDICTION: "aesthetics.outcome_prediction",
+  KUXF_NETWORK_ADAPTATION: "kuxf.network_adaptation",
+  KUXF_DEEP_LINKS: "kuxf.deep_links",
   KUXF_BARCODE: "kuxf.barcode",
 } as const;
 
