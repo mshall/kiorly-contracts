@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/growth.slug.upserted.v1.schema.json",
+  "title": "growth.slug.upserted.v1",
+  "description": "A public slug now belongs to an entity (created or renamed). The projection keeps ONE row per (market, entityType, entityId): a higher `version` replaces the row (the old slug stops resolving here; the Marketplace keeps answering 301 from its own history). Same (market, entityType, entityId, version) is a duplicate and is ignored. Contract growth.slug-projection.v1, additive 2.1.0. Public slug and opaque entity id only; idempotent by (market, entityType, entityId, version). aggregateId is \"<market>:<entityType>:<entityId>\".",
+  "x-producer": "kiorly",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "growth.slug.upserted.v1"
+    },
+    "aggregateType": {
+      "const": "GrowthSlug"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "market": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "entityType": {
+          "enum": [
+            "DOCTOR",
+            "CLINIC",
+            "PHARMACY",
+            "LAB",
+            "SPECIALTY",
+            "CITY",
+            "DISTRICT"
+          ]
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$"
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Monotonic per (market, entityType, entityId). The producer may use the epoch milliseconds of the row's last update."
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "market",
+        "entityType",
+        "slug",
+        "entityId",
+        "version",
+        "occurredAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}

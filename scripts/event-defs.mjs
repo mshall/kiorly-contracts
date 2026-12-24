@@ -1623,6 +1623,16 @@ export const EVENTS = [
   })(),
   ...PROVIDER_ONBOARDING_EVENTS,
   ...ERX_TRUST_EVENTS,
+  // ── 2.1.0 (V21 P2 wave 1, additive): growth.slug-projection.v1. The Marketplace owns the SEO slug; the Provider keeps a read-only projection (market, entityType, slug) -> entityId fed by these events plus the cursor snapshot of openapi/kiorly-growth-owner.v1.openapi.json. Public URL slugs only (lowercase ASCII, ARCH 4.1): no patient reference, no name, no contact.
+  ...[
+    ["growth.slug.upserted.v1", "A public slug now belongs to an entity (created or renamed). The projection keeps ONE row per (market, entityType, entityId): a higher `version` replaces the row (the old slug stops resolving here; the Marketplace keeps answering 301 from its own history). Same (market, entityType, entityId, version) is a duplicate and is ignored.", { occurredAt: TS }],
+    ["growth.slug.removed.v1", "The slug of an entity was withdrawn (the entity no longer exists or is no longer public). The projection deletes the row when `version` is at least the stored one; an older version is ignored.", { occurredAt: TS }],
+  ].map(([t, d, extra]) => ({
+    type: t, producer: "kiorly", aggregateType: "GrowthSlug", status: "v2-draft", group: "growth", privacy: "NO_PATIENT_REFERENCE", scope: "CROSS_PRODUCT",
+    description: `${d} Contract growth.slug-projection.v1, additive 2.1.0. Public slug and opaque entity id only; idempotent by (market, entityType, entityId, version). aggregateId is "<market>:<entityType>:<entityId>".`,
+    data: { properties: { market: MARKET, entityType: { enum: ["DOCTOR", "CLINIC", "PHARMACY", "LAB", "SPECIALTY", "CITY", "DISTRICT"] }, slug: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$" }, entityId: ID, version: { type: "integer", minimum: 1, description: "Monotonic per (market, entityType, entityId). The producer may use the epoch milliseconds of the row's last update." }, ...extra, ...AGG }, required: ["market", "entityType", "slug", "entityId", "version", "occurredAt"], additionalProperties: false },
+    example: { aggregateId: "EG:CLINIC:cln_01JF3ZS000", data: { market: "EG", entityType: "CLINIC", slug: "sample-clinic", entityId: "cln_01JF3ZS000", version: 1798967564000, occurredAt: "2027-03-04T09:12:44.000Z", aggregateType: "GrowthSlug", aggregateId: "EG:CLINIC:cln_01JF3ZS000" } },
+  })),
 ];
 
 export const ENVELOPE = {

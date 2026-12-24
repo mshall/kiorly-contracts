@@ -1,0 +1,453 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kiorly growth owner reads",
+    "version": "1.0.0",
+    "description": "Introduced in contracts 2.1.0 (additive; V21 P2 wave 1). Two read contracts the Marketplace (owner of the SEO slugs and the versioned growth config) serves to the Provider so the Provider stops reading those tables: `growth.slug-projection.v1` (cursor snapshot here; the change feed is the events `growth.slug.upserted.v1` and `growth.slug.removed.v1`) and `growth.widget-policy.v1`. Service to service only: served on the signed Marketplace service-handle port (`x-kiorly-port`), never public. Read only, repeatable, no patient data (public slugs, opaque entity ids and widget policy numbers). The owner unreachable is a typed 503 and the consumer keeps its existing degraded answer (last projection, in-process default policy); nothing here ever fails open."
+  },
+  "servers": [
+    {
+      "url": "https://{marketplaceHost}/api/v1/internal",
+      "variables": {
+        "marketplaceHost": {
+          "default": "marketplace.kiorly.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "signedServiceRequest": []
+    }
+  ],
+  "paths": {
+    "/growth/slugs": {
+      "get": {
+        "operationId": "growthSlugSnapshot",
+        "summary": "Cursor snapshot of public slugs (backfill and repair of the provider projection)",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "growthOwner",
+          "method": "slugSnapshot",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "growth.slug-projection.v1",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "description": "Opaque cursor from the previous page's nextCursor. Absent = from the start."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 200
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "entityType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SlugEntityType"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$"
+            },
+            "description": "Exact match (with entityType this is the single-slug lookup used before the first backfill completes)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page. Order is stable (last update, then id) so a consumer that stores nextCursor never skips a row. A row may repeat across pages when it changes meanwhile; applying rows by version is idempotent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlugSnapshot"
+                },
+                "examples": {
+                  "page": {
+                    "value": {
+                      "items": [
+                        {
+                          "market": "EG",
+                          "entityType": "CLINIC",
+                          "slug": "sample-clinic",
+                          "entityId": "cln_01JF3ZS000",
+                          "version": 1798967564000
+                        }
+                      ],
+                      "nextCursor": null,
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed cursor, limit, market, entityType or slug",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed). Consumers keep the last projection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/growth/widget-policy": {
+      "get": {
+        "operationId": "growthWidgetPolicy",
+        "summary": "The ACTIVE widget policy (market scope first, then global)",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "growthOwner",
+          "method": "widgetPolicy",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "growth.widget-policy.v1",
+        "parameters": [
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "description": "Absent = the owner's default market."
+          },
+          {
+            "name": "entityType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": "Reserved. v1 ignores it: the policy is market or global scoped, not per entity."
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Reserved. v1 ignores it."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The effective ACTIVE version. Cache-Control: max-age=60; consumers must not cache longer. `policy` is a complete WIDGET_POLICY document validated by the owner; consumers still merge it over their own defaults.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "examples": [
+                    "max-age=60"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetPolicyAnswer"
+                },
+                "examples": {
+                  "market": {
+                    "value": {
+                      "version": 3,
+                      "publishedAt": "2027-03-01T00:00:00.000Z",
+                      "scope": "MARKET",
+                      "scopeId": "EG",
+                      "versionId": "gcv_01JF3ZP000",
+                      "policy": {
+                        "maxOriginsPerOrg": 10,
+                        "allowLocalhostOrigins": false,
+                        "sessionTokenTtlSeconds": 900,
+                        "maxActiveHoldsPerPhone": 3,
+                        "maxActiveHoldsPerIpHash": 5,
+                        "embedHost": "https://book.kiorly.example",
+                        "sdkCacheSeconds": 31536000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed market",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No ACTIVE WIDGET_POLICY version is published for the market or globally (code WIDGET_POLICY_NOT_PUBLISHED). The consumer uses its in-process default.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed). The consumer keeps its in-process default.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "signedServiceRequest": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Kiorly-Signature",
+        "description": "The platform's signed service request scheme (key id svc:<caller>, timestamp, nonce, body hash, HMAC-SHA256; see the service-port docs). Not a user token."
+      }
+    },
+    "schemas": {
+      "OwnerError": {
+        "type": "object",
+        "required": [
+          "statusCode",
+          "code"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "SlugEntityType": {
+        "enum": [
+          "DOCTOR",
+          "CLINIC",
+          "PHARMACY",
+          "LAB",
+          "SPECIALTY",
+          "CITY",
+          "DISTRICT"
+        ]
+      },
+      "SlugRow": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "market",
+          "entityType",
+          "slug",
+          "entityId",
+          "version"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "entityType": {
+            "$ref": "#/components/schemas/SlugEntityType"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$"
+          },
+          "entityId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Monotonic per (market, entityType, entityId); equals the version of the last growth.slug.* event for the row."
+          }
+        }
+      },
+      "SlugSnapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "nextCursor",
+          "asOf"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/SlugRow"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opaque. null = complete."
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "WidgetPolicy": {
+        "title": "Growth config: WIDGET_POLICY",
+        "description": "Embed and SDK policy (ARCH section 11, ADR-044). Every default is PROPOSED_DEFAULT until the founder ratifies it (ARCH section 6.3 / 16). Unknown keys are rejected; secrets are never stored here, only secretRef names.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "maxOriginsPerOrg": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Exact https origins a provider may allow. PROPOSED_DEFAULT 10."
+          },
+          "allowLocalhostOrigins": {
+            "type": "boolean",
+            "description": "Allow http://localhost origins (non-production only; always false in production). PROPOSED_DEFAULT False."
+          },
+          "sessionTokenTtlSeconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 3600,
+            "description": "Widget session token lifetime. PROPOSED_DEFAULT 900."
+          },
+          "maxActiveHoldsPerPhone": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Slot hoarding limit per phone. PROPOSED_DEFAULT 3."
+          },
+          "maxActiveHoldsPerIpHash": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Slot hoarding limit per rotating IP hash. PROPOSED_DEFAULT 5."
+          },
+          "embedHost": {
+            "type": "string",
+            "pattern": "^https://[a-z0-9.-]+$",
+            "description": "Widget origin, e.g. https://book.kiorly.com (NEEDS_HUMAN)."
+          },
+          "sdkCacheSeconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 31536000,
+            "description": "Cache lifetime of the immutable versioned sdk.js path. PROPOSED_DEFAULT 31536000."
+          }
+        },
+        "required": [
+          "maxOriginsPerOrg",
+          "allowLocalhostOrigins",
+          "sessionTokenTtlSeconds",
+          "maxActiveHoldsPerPhone",
+          "maxActiveHoldsPerIpHash",
+          "embedHost",
+          "sdkCacheSeconds"
+        ]
+      },
+      "WidgetPolicyAnswer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "publishedAt",
+          "scope",
+          "scopeId",
+          "versionId",
+          "policy"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "effectiveFrom of the ACTIVE version."
+          },
+          "scope": {
+            "enum": [
+              "MARKET",
+              "GLOBAL"
+            ]
+          },
+          "scopeId": {
+            "type": "string",
+            "description": "Market code for MARKET scope, empty string for GLOBAL."
+          },
+          "versionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policy": {
+            "$ref": "#/components/schemas/WidgetPolicy"
+          }
+        }
+      }
+    }
+  }
+}
