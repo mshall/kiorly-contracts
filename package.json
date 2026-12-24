@@ -81,8 +81,8 @@
     "url": "git+https://github.com/mshall/kiorly-contracts.git"
   },
   "scripts": {
-    "generate": "node scripts/generate-provider-onboarding.mjs && node scripts/generate-events.mjs && node scripts/generate-flags.mjs && node scripts/generate-growth.mjs && node scripts/generate-comms.mjs && node scripts/generate-types.mjs",
-    "build": "npm run generate && tsup",
+    "generate": "node scripts/generate-provider-onboarding.mjs && node scripts/generate-events.mjs && node scripts/generate-flags.mjs && node scripts/generate-growth.mjs && node scripts/generate-comms.mjs && node --import ./scripts/ts-js-api-register.mjs scripts/generate-types.mjs",
+    "build": "npm run generate && tsup && node scripts/build-dts.mjs",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "pack:local": "npm run build && mkdir -p dist-pack && npm pack --pack-destination dist-pack",
@@ -97,7 +97,8 @@
     "@types/node": "^26.6.12",
     "openapi-typescript": "^7.13.0",
     "tsup": "9.0.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
+    "typescript-js-api": "npm:typescript@6.0.3",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
