@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.8.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.search` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/search` (KUXF-14). Default ON. Off means apps that adopted the shared helpers use their own existing search and results; no data changes. It is not a safety or readiness flag. Only an explicit `false` disables it (`isSearchEnabled`).
+- Contract test `test/flags-kuxf-search.test.ts`.
+
+Versions 2.5.0 to 2.7.0 are reserved by other open PRs; this release is rebased onto them when they merge first and takes the next free minor.
+
 ## 2.4.0 (minor, additive; new product flags)
 
 Registers the flag keys of one new module product (`kiorly-aesthetics`). Default state follows the founder order of 26 Dec 2026 (flags default ON); the single launch-locked key stays OFF until its gate is recorded.

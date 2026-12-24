@@ -5274,6 +5274,22 @@ export const FLAG_CATALOGUE = [
     ],
     "keyPattern": false,
     "note": "Contracts 2.4.0 (additive). Stays OFF until its gate is recorded. Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+  },
+  {
+    "key": "kuxf.search",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Shared smart-search helpers are not used; each product keeps its own existing search and results; no data is changed or lost",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.8.0 (additive). KUXF-14 @kiorly/search. Kill switch for the shared Arabic-aware normalisation and ranking helpers; products keep their local search path. Default ON after validation; no central index, no cross-product data sharing, no PHI in telemetry."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5580,7 +5596,8 @@ export const FLAG_KEYS = [
   "aesthetics.preview.render_assets",
   "aesthetics.preview.report",
   "aesthetics.preview.browser_compute",
-  "aesthetics.outcome_prediction"
+  "aesthetics.outcome_prediction",
+  "kuxf.search"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5888,6 +5905,7 @@ export const FLAGS = {
   AESTHETICS_PREVIEW_REPORT: "aesthetics.preview.report",
   AESTHETICS_PREVIEW_BROWSER_COMPUTE: "aesthetics.preview.browser_compute",
   AESTHETICS_OUTCOME_PREDICTION: "aesthetics.outcome_prediction",
+  KUXF_SEARCH: "kuxf.search",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
