@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "feedbackId": "rev_01JF3ZS020",
+      "rating": 5,
+      "text": "Painless visit.",
+      "authorLabel": "Omar K.",
+      "createdAt": "2027-03-02T08:30:00.000Z"
+    },
+    {
+      "feedbackId": "rev_01JF3ZS021",
+      "rating": 4,
+      "text": null,
+      "authorLabel": null,
+      "createdAt": "2027-03-01T08:30:00.000Z"
+    }
+  ],
+  "asOf": "2027-03-04T09:12:44.000Z"
+}

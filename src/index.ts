@@ -19,7 +19,7 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.1.0";
+export const CONTRACTS_VERSION = "2.2.0";
 export * from "./reference-catalogue.js";
 export * from "./provider-onboarding.js";
 export type * as ProviderOnboardingApi from "./generated/provider-onboarding-api.js";
@@ -28,6 +28,9 @@ export * from "./supplier-link.js";
 // 2.1.0 (additive): growth owner reads for the Provider (growth.slug-projection.v1, growth.widget-policy.v1).
 export * from "./growth-owner.js";
 export type * as GrowthOwnerApi from "./generated/growth-owner-api.js";
+// 2.2.0 (additive): reviews public reads for the Provider (reviews.public-summary.v1).
+export * from "./reviews-public-summary.js";
+export type * as ReviewsPublicApi from "./generated/reviews-public-api.js";
 export * from "./survey-token.js";
 export type * as CommunicationsApi from "./generated/communications-api.js";
 export type * as ReferenceCatalogueApi from "./generated/reference-catalogue.js";

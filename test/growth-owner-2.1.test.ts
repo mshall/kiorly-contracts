@@ -22,7 +22,7 @@ const row = (o: Partial<GrowthSlugRow> = {}): GrowthSlugRow => ({ market: "EG", 
 
 describe("2.1.0 growth.slug-projection.v1 and growth.widget-policy.v1 (V21 P2 wave 1)", () => {
   it("version and contract ids", () => {
-    expect(CONTRACTS_VERSION).toBe("2.1.0");
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/); // not pinned: later minors must not break this test
     expect(GROWTH_SLUG_PROJECTION_CONTRACT.id).toBe("growth.slug-projection.v1");
     expect(GROWTH_WIDGET_POLICY_CONTRACT.id).toBe("growth.widget-policy.v1");
     expect(GROWTH_OWNER_HANDLE.read).toEqual(["slugSnapshot", "widgetPolicy"]);

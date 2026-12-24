@@ -6,6 +6,19 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.2.0 (minor, additive; provider handle-reads wave 2)
+
+One read contract the Marketplace owner serves to the Provider so the Provider stops reading the Marketplace-owned Review table. Narrative, semantics and consumer steps: `docs/REVIEWS_PUBLIC_SUMMARY.md`.
+
+### Added
+- `reviews.public-summary.v1` (1.0.0): versioned reads `publicSummary` (per-provider `count`, `ratingSum`, `average` plus the newest public comments, for the practitioner profile) and `orgFeedback` (the newest public feedback rows of one product organisation, for the dental site). Pure helpers `mergeReviewSummaries` and `roundReviewAverage` so the roll-up rule is written once.
+- `openapi/kiorly-reviews-public.v1.openapi.json` (1.0.0, two GET operations mapped to the signed `service-handle-marketplace` port, handle `reviewsPublic`), generated types `ReviewsPublicApi`, fixtures `fixtures/reviews-public-summary-v1/`, `src/reviews-public-summary.ts` exports (`REVIEWS_PUBLIC_HANDLE`, contract id, limits, types).
+- Contract tests `test/reviews-public-summary-2.2.test.ts`.
+- Packaging: `fixtures/growth-owner-v1` and `fixtures/reviews-public-summary-v1` are now in the published `files` (the fixtures consumers convert against).
+
+### Not changed
+- No existing path, event, flag, enum value or field. No event added (a pure read contract), so no event registry or classification entry changes. No flag added.
+
 ## 2.1.0 (minor, additive; V21 P2 wave 1)
 
 Two read contracts the Marketplace owner serves to the Provider so the Provider stops reading Marketplace-owned tables. Narrative, semantics and consumer steps: `docs/GROWTH_OWNER_READS.md`.
