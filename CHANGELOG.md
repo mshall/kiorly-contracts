@@ -12,7 +12,17 @@ Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, t
 - Flag key `kuxf.signature` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for the drawn-signature capture of `@kiorly/signature` (KUXF-12). Default ON. Off hides the drawn mark and apps offer the plain tap acknowledgement; receipts, withdrawal and existing records are unchanged, and withdrawal is never gated by this flag. It is not a safety or readiness flag and makes no legal-equivalence claim.
 - Contract test `test/flags-kuxf-signature.test.ts`.
 
-Versions 2.5.0 (#40), 2.6.0 (#41, merged, and #42) and 2.7.0 (#43) are taken or reserved by other PRs; this release rebases onto whatever merges first and takes the next free minor. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.## 2.6.0 (minor, additive; KUXF kill switch)
+Versions 2.5.0 (#40) and 2.6.0 (#42) are reserved by other open PRs; 2.6.0 (#41) and 2.7.0 (#43) are merged. This release rebases onto whatever merges first and takes the next free minor. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
+
+## 2.7.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.deep_links` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/deep-links` (KUXF-09). Default ON. Off means apps that adopted the shared resolver open Home for every incoming link; the sign-in redirect keeps its own handling and in-app navigation is unchanged. It is not a safety or readiness flag.
+- Contract test `test/flags-kuxf-deep-links.test.ts`.
+
+Versions 2.5.0 (open i18n PR) and 2.6.0 (open `kuxf.network_adaptation` PR) are reserved by other PRs; this release is rebased onto them when they merge first and takes the next free minor.
+
+## 2.6.0 (minor, additive; KUXF kill switch)
 
 ### Added
 - Flag key `kuxf.network_adaptation` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/network-adaptation` (KUXF-07). Default ON. Off means apps use their fixed pre-adaptation transfer defaults; online and offline handling is unchanged. It is not a safety or readiness flag.

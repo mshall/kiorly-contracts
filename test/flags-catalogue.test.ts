@@ -127,6 +127,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "aesthetics.enabled", "aesthetics.capture_guidance", "aesthetics.simulation_illustrative", "aesthetics.procedure.rhinoplasty", "aesthetics.procedure.chin_augmentation",
       "aesthetics.premium_models", "aesthetics.consent_media", "aesthetics.preview.live_face_canvas", "aesthetics.preview.render_assets", "aesthetics.preview.report",
       "aesthetics.preview.browser_compute", "aesthetics.outcome_prediction",
+      // 2.7.0: KUXF kill switch (see test/flags-kuxf-deep-links.test.ts)
+      "kuxf.deep_links",
       // 2.6.0: KUXF kill switch (see test/flags-kuxf-2.6.test.ts)
       "kuxf.network_adaptation",
       // 2.8.0: KUXF kill switch (see test/flags-kuxf-signature.test.ts)

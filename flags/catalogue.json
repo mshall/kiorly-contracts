@@ -5269,6 +5269,22 @@
       "note": "Contracts 2.6.0 (additive). KUXF-07 kill switch for @kiorly/network-adaptation. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
     },
     {
+      "key": "kuxf.deep_links",
+      "product": "all",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Shared deep-link resolution stops: apps that adopted @kiorly/deep-links open Home for every incoming link (the sign-in redirect keeps its own handling); in-app navigation and notification taps are unchanged",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.7.0 (additive). KUXF-09 kill switch for @kiorly/deep-links. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity, and links carry opaque ids only."
+    },
+    {
       "key": "kuxf.signature",
       "product": "all",
       "scopes": [

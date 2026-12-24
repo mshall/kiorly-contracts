@@ -21,6 +21,7 @@ export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
 export const CONTRACTS_VERSION = "2.8.0";
 // 2.8.0 (additive): KUXF kill switch flag kuxf.signature (product all).
+// 2.7.0 (additive): KUXF kill switch flag kuxf.deep_links (product all).
 export * from "./reference-catalogue.js";
 export * from "./provider-onboarding.js";
 export type * as ProviderOnboardingApi from "./generated/provider-onboarding-api.js";
