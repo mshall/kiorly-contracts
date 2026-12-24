@@ -33,6 +33,7 @@ export type * as GrowthOwnerApi from "./generated/growth-owner-api.js";
 export * from "./reviews-public-summary.js";
 export type * as ReviewsPublicApi from "./generated/reviews-public-api.js";
 // 2.4.0 (additive): flag keys of one new module product (kiorly-aesthetics).
+// 2.6.0 (additive): KUXF kill switch flag kuxf.network_adaptation (product all).
 // 2.3.0 (additive): analytics aggregate read and recorded event for the Provider (analytics.event.v1).
 export * from "./analytics-event.js";
 export type * as AnalyticsEventApi from "./generated/analytics-event-api.js";
