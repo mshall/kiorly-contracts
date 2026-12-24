@@ -147,6 +147,9 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.sync",
       // 2.15.0: KUXF kill switch
       "kuxf.secure_sharing",
+      // 2.16.0: KUXF kill switches
+      "kuxf.accessibility",
+      "kuxf.adaptive_layout",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

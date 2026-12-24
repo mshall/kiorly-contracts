@@ -6,6 +6,13 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.16.0 (minor, additive; KUXF kill switches)
+
+### Added
+- Flag key `kuxf.accessibility` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/accessibility` (KUXF CAP-14). Default ON. Off means apps keep their existing accessibility behaviour; labels, roles and text alternatives already set are never removed and clinical images are never altered either way.
+- Flag key `kuxf.adaptive_layout` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/adaptive-layout` (KUXF CAP-15). Default ON. Off means apps keep their existing single-column phone layout; nothing is hidden and navigation stays reachable.
+- Contract test `test/flags-kuxf-accessibility-adaptive-layout.test.ts`.
+
 ## 2.15.0 (minor, additive; KUXF kill switch)
 
 ### Added
