@@ -6,6 +6,18 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.3.0 (minor, additive; provider handle-reads wave 3)
+
+One read and one event the Provider uses so it stops reading and writing the Marketplace-owned AnalyticsEvent table. Narrative, semantics and consumer steps: `docs/ANALYTICS_EVENT.md`.
+
+### Added
+- `analytics.event.v1` (1.0.0): the versioned read `aggregate` on the handle `analyticsAggregate` (a total per event name plus a breakdown by care type and visit location, scoped by market and optionally by provider; counts only) and the event `analytics.event.recorded.v1` (one tracked anonymous action, idempotent by `eventKey`, CLOSED list of 11 event names, bounded tokens only). Helpers `analyticsTotal`, `analyticsEventKey`, `isAnalyticsEventKey`, `recordAnalyticsEventOnce`.
+- `openapi/kiorly-analytics-event.v1.openapi.json` (1.0.0, one GET operation mapped to the signed `service-handle-marketplace` port), generated types `AnalyticsEventApi`, event schema, example and `fixtures/events-v2.4` fixture for `analytics.event.recorded.v1` (producer `kiorly-provider`, privacy `NO_PATIENT_REFERENCE`, scope `CROSS_PRODUCT`), fixtures `fixtures/analytics-event-v1/`, `src/analytics-event.ts` exports.
+- Contract tests `test/analytics-event-2.3.test.ts`. `fixtures/analytics-event-v1` is in the published `files`.
+
+### Not changed
+- No existing path, event, flag, enum value or field. No flag added.
+
 ## 2.2.0 (minor, additive; provider handle-reads wave 2)
 
 One read contract the Marketplace owner serves to the Provider so the Provider stops reading the Marketplace-owned Review table. Narrative, semantics and consumer steps: `docs/REVIEWS_PUBLIC_SUMMARY.md`.

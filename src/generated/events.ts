@@ -21870,6 +21870,112 @@ export const EVENT_SCHEMAS = {
       "aggregateType",
       "data"
     ]
+  },
+  "analytics.event.recorded.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/analytics.event.recorded.v1.schema.json",
+    "title": "analytics.event.recorded.v1",
+    "description": "One tracked, anonymous product action (a search was viewed, a booking was confirmed, a visit was attended). The owner stores one row per `eventKey`; a repeated key is a duplicate and is ignored. `action` is a CLOSED list (an unknown name is rejected). Contract analytics.event.v1, additive 2.3.0. aggregateId is the `eventKey`.",
+    "x-producer": "kiorly-provider",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "analytics.event.recorded.v1"
+      },
+      "aggregateType": {
+        "const": "AnalyticsEvent"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventKey": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{8,128}$",
+            "description": "Opaque idempotency key derived once per tracked action and reused on every retry."
+          },
+          "action": {
+            "enum": [
+              "results_viewed",
+              "slot_viewed",
+              "booking_confirmed",
+              "booking_failed",
+              "visit_checked_in",
+              "visit_attended",
+              "no_show",
+              "aborted_unsafe",
+              "home_out_of_coverage",
+              "emergency_guidance_shown",
+              "home_visit_safety_alert"
+            ]
+          },
+          "market": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "specialtyCode": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+            "description": "Bounded reason or qualifier token (keyword, SLOT_TAKEN, a safety kind). Never free text."
+          },
+          "district": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+            "description": "District slug only; never an address."
+          },
+          "careType": {
+            "enum": [
+              "DOCTORS",
+              "PHYSIOTHERAPY",
+              "HOME_NURSING"
+            ]
+          },
+          "serviceLocation": {
+            "enum": [
+              "IN_CLINIC",
+              "HOME"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventKey",
+          "action",
+          "market",
+          "occurredAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
   }
 } as const;
 
@@ -26088,6 +26194,24 @@ export const EVENT_EXAMPLES = {
       "aggregateType": "GrowthSlug",
       "aggregateId": "EG:CLINIC:cln_01JF3ZS000"
     }
+  },
+  "analytics.event.recorded.v1": {
+    "eventId": "01JF3ZEVTANALYTIC",
+    "type": "analytics.event.recorded.v1",
+    "aggregateType": "AnalyticsEvent",
+    "aggregateId": "booking_confirmed:bki_01JF3ZS020",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "eventKey": "booking_confirmed:bki_01JF3ZS020",
+      "action": "booking_confirmed",
+      "market": "EG",
+      "occurredAt": "2027-03-04T09:12:44.000Z",
+      "providerId": "prv_01JF3ZS010",
+      "careType": "DOCTORS",
+      "serviceLocation": "IN_CLINIC",
+      "aggregateType": "AnalyticsEvent",
+      "aggregateId": "booking_confirmed:bki_01JF3ZS020"
+    }
   }
 } as const;
 
@@ -27519,10 +27643,16 @@ export const EVENT_META = {
     "aggregateType": "GrowthSlug",
     "status": "v2-draft",
     "schemaFile": "growth.slug.removed.v1.schema.json"
+  },
+  "analytics.event.recorded.v1": {
+    "producer": "kiorly-provider",
+    "aggregateType": "AnalyticsEvent",
+    "status": "v2-draft",
+    "schemaFile": "analytics.event.recorded.v1.schema.json"
   }
 } as const;
 
-export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "growth.slug.upserted.v1" | "growth.slug.removed.v1";
+export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
 
 export interface EventEnvelope<T extends string = string, D = Record<string, unknown>> {
   eventId: string;
@@ -27986,6 +28116,8 @@ export type GrowthSlugUpsertedV1Data = { "market": string; "entityType": "DOCTOR
 export type GrowthSlugUpsertedV1Event = EventEnvelope<"growth.slug.upserted.v1", GrowthSlugUpsertedV1Data>;
 export type GrowthSlugRemovedV1Data = { "market": string; "entityType": "DOCTOR" | "CLINIC" | "PHARMACY" | "LAB" | "SPECIALTY" | "CITY" | "DISTRICT"; "slug": string; "entityId": string; "version": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type GrowthSlugRemovedV1Event = EventEnvelope<"growth.slug.removed.v1", GrowthSlugRemovedV1Data>;
+export type AnalyticsEventRecordedV1Data = { "eventKey": string; "action": "results_viewed" | "slot_viewed" | "booking_confirmed" | "booking_failed" | "visit_checked_in" | "visit_attended" | "no_show" | "aborted_unsafe" | "home_out_of_coverage" | "emergency_guidance_shown" | "home_visit_safety_alert"; "market": string; "occurredAt": string; "specialtyCode"?: string; "providerId"?: string; "code"?: string; "district"?: string; "careType"?: "DOCTORS" | "PHYSIOTHERAPY" | "HOME_NURSING"; "serviceLocation"?: "IN_CLINIC" | "HOME"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AnalyticsEventRecordedV1Event = EventEnvelope<"analytics.event.recorded.v1", AnalyticsEventRecordedV1Data>;
 
 export interface EventMap {
   "APPOINTMENT_CONFIRMED": AppointmentConfirmedEvent;
@@ -28214,4 +28346,5 @@ export interface EventMap {
   "NationalPrescriptionRejected": NationalPrescriptionRejectedEvent;
   "growth.slug.upserted.v1": GrowthSlugUpsertedV1Event;
   "growth.slug.removed.v1": GrowthSlugRemovedV1Event;
+  "analytics.event.recorded.v1": AnalyticsEventRecordedV1Event;
 }

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/analytics.event.recorded.v1.schema.json",
+  "title": "analytics.event.recorded.v1",
+  "description": "One tracked, anonymous product action (a search was viewed, a booking was confirmed, a visit was attended). The owner stores one row per `eventKey`; a repeated key is a duplicate and is ignored. `action` is a CLOSED list (an unknown name is rejected). Contract analytics.event.v1, additive 2.3.0. aggregateId is the `eventKey`.",
+  "x-producer": "kiorly-provider",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "analytics.event.recorded.v1"
+    },
+    "aggregateType": {
+      "const": "AnalyticsEvent"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{8,128}$",
+          "description": "Opaque idempotency key derived once per tracked action and reused on every retry."
+        },
+        "action": {
+          "enum": [
+            "results_viewed",
+            "slot_viewed",
+            "booking_confirmed",
+            "booking_failed",
+            "visit_checked_in",
+            "visit_attended",
+            "no_show",
+            "aborted_unsafe",
+            "home_out_of_coverage",
+            "emergency_guidance_shown",
+            "home_visit_safety_alert"
+          ]
+        },
+        "market": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "specialtyCode": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+        },
+        "providerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+          "description": "Bounded reason or qualifier token (keyword, SLOT_TAKEN, a safety kind). Never free text."
+        },
+        "district": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "description": "District slug only; never an address."
+        },
+        "careType": {
+          "enum": [
+            "DOCTORS",
+            "PHYSIOTHERAPY",
+            "HOME_NURSING"
+          ]
+        },
+        "serviceLocation": {
+          "enum": [
+            "IN_CLINIC",
+            "HOME"
+          ]
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventKey",
+        "action",
+        "market",
+        "occurredAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}
