@@ -5356,6 +5356,22 @@ export const FLAG_CATALOGUE = [
     "note": "Contracts 2.10.0 (additive). KUXF-14 @kiorly/search. Kill switch for the shared Arabic-aware normalisation and ranking helpers; products keep their local search path. Default ON after validation; no central index, no cross-product data sharing, no PHI in telemetry."
   },
   {
+    "key": "kuxf.biometrics",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The app screen lock (local unlock after the grace period) is switched off and the server session timeout applies; server step-up requirements, sign-in, passkeys and every protected action are unchanged and still enforced by the server",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.11.0 (additive). KUXF-03 kill switch for @kiorly/biometrics. Default ON. Not a safety or readiness flag and not an authentication control: it only switches the local screen-lock layer, it never relaxes or replaces a server step-up or MFA requirement, and a local biometric result never satisfies step-up. No biometric data is stored or sent."
+  },
+  {
     "key": "kuxf.printing",
     "product": "all",
     "scopes": [
@@ -5369,7 +5385,7 @@ export const FLAG_CATALOGUE = [
     "launchLocked": false,
     "gate": null,
     "keyPattern": false,
-    "note": "Contracts 2.11.0 (additive). KUXF-08 kill switch for @kiorly/printing. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
+    "note": "Contracts 2.12.0 (additive). KUXF-08 kill switch for @kiorly/printing. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5682,6 +5698,7 @@ export const FLAG_KEYS = [
   "kuxf.signature",
   "kuxf.barcode",
   "kuxf.search",
+  "kuxf.biometrics",
   "kuxf.printing"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
@@ -5995,6 +6012,7 @@ export const FLAGS = {
   KUXF_SIGNATURE: "kuxf.signature",
   KUXF_BARCODE: "kuxf.barcode",
   KUXF_SEARCH: "kuxf.search",
+  KUXF_BIOMETRICS: "kuxf.biometrics",
   KUXF_PRINTING: "kuxf.printing",
 } as const;
 

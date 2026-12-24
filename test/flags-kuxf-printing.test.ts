@@ -3,7 +3,7 @@ import { FLAG_CATALOGUE, SAFETY_NEVER_FLAGS } from "../src/index.js";
 
 const f = FLAG_CATALOGUE.find((e) => e.key === "kuxf.printing");
 
-describe("contracts 2.11.0: KUXF printing kill switch", () => {
+describe("contracts 2.12.0: KUXF printing kill switch", () => {
   it("is registered once, as a default-ON module flag with no launch lock and no gate", () => {
     expect(FLAG_CATALOGUE.filter((e) => e.key === "kuxf.printing")).toHaveLength(1);
     expect(f).toBeDefined();
