@@ -143,6 +143,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.search",
       // 2.13.0: KUXF kill switch
       "kuxf.offline",
+      // 2.14.0: KUXF kill switch
+      "kuxf.sync",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

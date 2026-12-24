@@ -5402,6 +5402,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.13.0 (additive). KUXF-05 kill switch for @kiorly/offline. Default ON. Not a safety or readiness flag: the package itself refuses every online-only operation (payments, dispensing, prescription sign or send, clinical orders, identity changes, result approval or release) whatever this flag says."
+  },
+  {
+    "key": "kuxf.sync",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Shared background sync stops: apps that adopted @kiorly/sync replay nothing through the engine and the OS background task is unregistered; operations stored on the device stay exactly as they are and nothing is discarded; apps keep their existing manual send path; online behaviour is unchanged",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.14.0 (additive). KUXF-06 kill switch for @kiorly/sync. Default ON. Not a safety or readiness flag: the engine itself never sends an online-only operation (payments, dispensing, prescription sign or send, clinical orders, identity changes, result approval or release) and parks every conflict for a person whatever this flag says."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5716,7 +5732,8 @@ export const FLAG_KEYS = [
   "kuxf.search",
   "kuxf.biometrics",
   "kuxf.printing",
-  "kuxf.offline"
+  "kuxf.offline",
+  "kuxf.sync"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6032,6 +6049,7 @@ export const FLAGS = {
   KUXF_BIOMETRICS: "kuxf.biometrics",
   KUXF_PRINTING: "kuxf.printing",
   KUXF_OFFLINE: "kuxf.offline",
+  KUXF_SYNC: "kuxf.sync",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

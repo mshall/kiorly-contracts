@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/contracts",
-  "version": "2.13.0",
+  "version": "2.14.0",
   "description": "Kiorly integration contracts: OpenAPI specs, event JSON Schemas, feature-flag catalogue, HMAC helpers, flag evaluator (KX-09) and the shared notification layer (@kiorly/contracts/notify).",
   "license": "UNLICENSED",
   "private": false,
