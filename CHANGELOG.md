@@ -14,6 +14,14 @@ Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, t
 
 Versions 2.5.0 (open i18n PR) and 2.6.0 (open `kuxf.network_adaptation` PR) are reserved by other PRs; this release is rebased onto them when they merge first and takes the next free minor.
 
+## 2.6.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.network_adaptation` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/network-adaptation` (KUXF-07). Default ON. Off means apps use their fixed pre-adaptation transfer defaults; online and offline handling is unchanged. It is not a safety or readiness flag.
+- Contract test `test/flags-kuxf-2.6.test.ts`.
+
+Version 2.5.0 is reserved for the open i18n PR (#40); this release is rebased onto it when it merges first.
+
 ## 2.4.0 (minor, additive; new product flags)
 
 Registers the flag keys of one new module product (`kiorly-aesthetics`). Default state follows the founder order of 26 Dec 2026 (flags default ON); the single launch-locked key stays OFF until its gate is recorded.

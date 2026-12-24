@@ -129,6 +129,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "aesthetics.preview.browser_compute", "aesthetics.outcome_prediction",
       // 2.7.0: KUXF kill switch (see test/flags-kuxf-deep-links.test.ts)
       "kuxf.deep_links",
+      // 2.6.0: KUXF kill switch (see test/flags-kuxf-2.6.test.ts)
+      "kuxf.network_adaptation",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });
