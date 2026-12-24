@@ -111,5 +111,10 @@
         "./dist/i18n.d.ts"
       ]
     }
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }
