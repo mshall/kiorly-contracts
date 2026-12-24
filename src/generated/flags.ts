@@ -5434,6 +5434,38 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.15.0 (additive). KUXF-10 kill switch for @kiorly/secure-sharing and the platform share-token entry. Default ON. Not a safety or readiness flag in the sense of ADR-025 (it can only close access, never open it): when it is off the link and the access code fail closed, recipient verification for clinical content is never bypassed, and revoke keeps working whatever this flag says."
+  },
+  {
+    "key": "kuxf.accessibility",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared accessibility helpers stop adapting: preference adaptation, status announcement queueing and focus restore helpers are bypassed and apps keep their existing accessibility behaviour; labels, roles and text alternatives that apps already set are never removed; clinical images are never altered whether the flag is on or off",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.16.0 (additive). KUXF-15 kill switch for @kiorly/accessibility (CAP-14). Default ON. Not a safety or readiness flag: it only switches shared helper behaviour, it never hides content and never enables anything clinical."
+  },
+  {
+    "key": "kuxf.adaptive_layout",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Adaptive layout stops: apps use their existing single-column phone layout on every screen size; no content is hidden or removed and navigation stays reachable; right-to-left and clinical left/right rules do not change",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.16.0 (additive). KUXF-15 kill switch for @kiorly/adaptive-layout (CAP-15). Default ON. Not a safety or readiness flag: it only changes how existing content is arranged."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5750,7 +5782,9 @@ export const FLAG_KEYS = [
   "kuxf.printing",
   "kuxf.offline",
   "kuxf.sync",
-  "kuxf.secure_sharing"
+  "kuxf.secure_sharing",
+  "kuxf.accessibility",
+  "kuxf.adaptive_layout"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6068,6 +6102,8 @@ export const FLAGS = {
   KUXF_OFFLINE: "kuxf.offline",
   KUXF_SYNC: "kuxf.sync",
   KUXF_SECURE_SHARING: "kuxf.secure_sharing",
+  KUXF_ACCESSIBILITY: "kuxf.accessibility",
+  KUXF_ADAPTIVE_LAYOUT: "kuxf.adaptive_layout",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
