@@ -5322,6 +5322,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.8.0 (additive). KUXF-12 kill switch for @kiorly/signature. Default ON. Not a safety or readiness flag: it never gates withdrawal, clinical data, payments or identity. It makes no legal-equivalence claim; receipts are recorded acknowledgements."
+  },
+  {
+    "key": "kuxf.barcode",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Camera and hardware scanning is unavailable and the scan control falls back to typing the code; QR images, GS1 parsing and code routing keep working; no data is hidden or removed",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.9.0 (additive). Kill switch of the shared @kiorly/barcode capability (KUXF CAP-01). Default ON. Native scanning on a given platform is claimed only with device evidence."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5631,7 +5647,8 @@ export const FLAG_KEYS = [
   "aesthetics.outcome_prediction",
   "kuxf.network_adaptation",
   "kuxf.deep_links",
-  "kuxf.signature"
+  "kuxf.signature",
+  "kuxf.barcode"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5942,6 +5959,7 @@ export const FLAGS = {
   KUXF_NETWORK_ADAPTATION: "kuxf.network_adaptation",
   KUXF_DEEP_LINKS: "kuxf.deep_links",
   KUXF_SIGNATURE: "kuxf.signature",
+  KUXF_BARCODE: "kuxf.barcode",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

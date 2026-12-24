@@ -133,6 +133,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.network_adaptation",
       // 2.8.0: KUXF kill switch (see test/flags-kuxf-signature.test.ts)
       "kuxf.signature",
+      // 2.9.0: KUXF kill switch
+      "kuxf.barcode",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

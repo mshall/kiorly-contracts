@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.9.0 (minor, additive; one shared-capability kill switch)
+
+Registers `kuxf.barcode`, the kill switch of the shared `@kiorly/barcode` capability (KUXF CAP-01, product `all`, class `Module`). Default ON (founder order of 26 Dec 2026), not launch-locked, no gate. OFF only removes camera and hardware scanning (typing the code stays); QR images, GS1 parsing and routing keep working and no data is hidden.
+
+### Added
+- Flag key `kuxf.barcode` (scopes global, market, org).
+- Contract test `test/flags-kuxf-barcode-2.6.test.ts`.
+
 ## 2.8.0 (minor, additive; KUXF kill switch)
 
 ### Added
