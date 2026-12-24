@@ -5283,6 +5283,22 @@
       "gate": null,
       "keyPattern": false,
       "note": "Contracts 2.7.0 (additive). KUXF-09 kill switch for @kiorly/deep-links. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity, and links carry opaque ids only."
+    },
+    {
+      "key": "kuxf.printing",
+      "product": "all",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "No new print jobs are created through the shared print queue: apps fall back to their existing product print paths; the business transaction itself (payment, queue ticket, dispensing record) is never blocked and its record stays available for reprint",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.9.0 (additive). KUXF-08 kill switch for @kiorly/printing. Default ON. Not a safety or readiness flag: it never gates clinical data, payments or identity."
     }
   ]
 }
