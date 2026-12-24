@@ -5009,14 +5009,13 @@ export const FLAG_CATALOGUE = [
       "market",
       "org"
     ],
-    "class": "Launch-locked",
+    "class": "Module",
     "whenOff": "French is not offered anywhere: not in language switchers, not accepted from a URL, a saved preference or Accept-Language, and no outbound message is rendered in it; Arabic and English behave exactly as today",
     "dependsOn": [],
-    "launchLocked": true,
-    "gate": "Founder enables per environment (TEST first); French text is MACHINE_DRAFT until a native reviewer approves it, and clinical, consent, financial and legal copy stays on the English or Arabic source until native critical approval (NEEDS_HUMAN)",
-    "gateIds": [],
+    "launchLocked": false,
+    "gate": null,
     "keyPattern": false,
-    "note": "Programme KIORLY_I18N_FR_ES, contracts 1.91.0. Default OFF. Derive LocaleSupport with localeSupportFromFlags; the flag never enables messaging or indexing by itself. Catalogued as Launch-locked (the PLAN says Module) because the catalogue invariant derives a default-OFF code default only from launchLocked."
+    "note": "Programme KIORLY_I18N_FR_ES. Contracts 2.5.0: class Module, default ON (founder decision 24 Dec 2026: ar, en, fr, es approved everywhere). French text stays MACHINE_DRAFT until a native reviewer approves it; clinical, consent, financial and legal copy is served only from NATIVE_CRITICAL_APPROVED or SOURCE_APPROVED text (DOMAIN_POLICY, pickText), never from the draft. Derive LocaleSupport with localeSupportFromFlags; the flag never enables messaging or indexing by itself (separate switches, default OFF). The founder can still close it per scope in the Control Center."
   },
   {
     "key": "platform.i18n_es",
@@ -5026,14 +5025,13 @@ export const FLAG_CATALOGUE = [
       "market",
       "org"
     ],
-    "class": "Launch-locked",
+    "class": "Module",
     "whenOff": "Spanish is not offered anywhere: not in language switchers, not accepted from a URL, a saved preference or Accept-Language, and no outbound message is rendered in it; Arabic and English behave exactly as today",
     "dependsOn": [],
-    "launchLocked": true,
-    "gate": "Founder enables per environment (TEST first); Spanish text is MACHINE_DRAFT until a native reviewer approves it, and clinical, consent, financial and legal copy stays on the English or Arabic source until native critical approval (NEEDS_HUMAN)",
-    "gateIds": [],
+    "launchLocked": false,
+    "gate": null,
     "keyPattern": false,
-    "note": "Programme KIORLY_I18N_FR_ES, contracts 1.91.0. Default OFF. Derive LocaleSupport with localeSupportFromFlags; the flag never enables messaging or indexing by itself. Catalogued as Launch-locked (the PLAN says Module) because the catalogue invariant derives a default-OFF code default only from launchLocked."
+    "note": "Programme KIORLY_I18N_FR_ES. Contracts 2.5.0: class Module, default ON (founder decision 24 Dec 2026: ar, en, fr, es approved everywhere). Spanish text stays MACHINE_DRAFT until a native reviewer approves it; clinical, consent, financial and legal copy is served only from NATIVE_CRITICAL_APPROVED or SOURCE_APPROVED text (DOMAIN_POLICY, pickText), never from the draft. Derive LocaleSupport with localeSupportFromFlags; the flag never enables messaging or indexing by itself (separate switches, default OFF). The founder can still close it per scope in the Control Center."
   },
   {
     "key": "clinic.enterprise_org",
