@@ -6,6 +6,12 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.15.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.secure_sharing` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/secure-sharing` and the platform `share-token` entry (KUXF-10). Default ON. Off means no new share or access code, links and codes open nothing, no new grant; revoke keeps working and nothing is deleted. It only closes access (never opens it); recipient verification for clinical content is never bypassed.
+- Contract test `test/flags-kuxf-secure-sharing.test.ts`.
+
 ## 2.13.0 (minor, additive; KUXF kill switch)
 
 ### Added

@@ -5402,6 +5402,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.13.0 (additive). KUXF-05 kill switch for @kiorly/offline. Default ON. Not a safety or readiness flag: the package itself refuses every online-only operation (payments, dispensing, prescription sign or send, clinical orders, identity changes, result approval or release) whatever this flag says."
+  },
+  {
+    "key": "kuxf.secure_sharing",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Secure sharing stops: no new share link or access code is created, shared links and access codes stop opening anything, and no new access grant is issued; shares already revoked stay revoked and revoking a share keeps working; content that was shared stays where it is and nothing is deleted; apps keep their existing direct paths",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.15.0 (additive). KUXF-10 kill switch for @kiorly/secure-sharing and the platform share-token entry. Default ON. Not a safety or readiness flag in the sense of ADR-025 (it can only close access, never open it): when it is off the link and the access code fail closed, recipient verification for clinical content is never bypassed, and revoke keeps working whatever this flag says."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5716,7 +5732,8 @@ export const FLAG_KEYS = [
   "kuxf.search",
   "kuxf.biometrics",
   "kuxf.printing",
-  "kuxf.offline"
+  "kuxf.offline",
+  "kuxf.secure_sharing"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6032,6 +6049,7 @@ export const FLAGS = {
   KUXF_BIOMETRICS: "kuxf.biometrics",
   KUXF_PRINTING: "kuxf.printing",
   KUXF_OFFLINE: "kuxf.offline",
+  KUXF_SECURE_SHARING: "kuxf.secure_sharing",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
