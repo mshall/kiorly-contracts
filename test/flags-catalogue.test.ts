@@ -131,7 +131,11 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.deep_links",
       // 2.6.0: KUXF kill switch (see test/flags-kuxf-2.6.test.ts)
       "kuxf.network_adaptation",
-      // 2.9.0: KUXF kill switch (see test/flags-kuxf-printing.test.ts)
+      // 2.8.0: KUXF kill switch (see test/flags-kuxf-signature.test.ts)
+      "kuxf.signature",
+      // 2.9.0: KUXF kill switch
+      "kuxf.barcode",
+      // 2.11.0: KUXF kill switch (see test/flags-kuxf-printing.test.ts)
       "kuxf.printing",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
