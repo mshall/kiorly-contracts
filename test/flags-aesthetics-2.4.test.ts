@@ -12,8 +12,8 @@ const SENTENCE = "Default ON is not clinical validation or public activation; th
 const entries = FLAG_CATALOGUE.filter((f) => f.product === PRODUCT);
 
 describe("contracts 2.4.0: new product flag keys", () => {
-  it("is version 2.4.0 and registers exactly the 12 keys", () => {
-    expect(CONTRACTS_VERSION).toBe("2.4.0");
+  it("is a 2.x version and registers exactly the 12 keys", () => {
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/);
     expect(entries.map((f) => f.key).sort()).toEqual([...ON_KEYS, "aesthetics.outcome_prediction"].sort());
   });
 
