@@ -6,6 +6,21 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.4.0 (minor, additive; new product flags)
+
+Registers the flag keys of one new module product (`kiorly-aesthetics`). Default state follows the founder order of 26 Dec 2026 (flags default ON); the single launch-locked key stays OFF until its gate is recorded.
+
+### Added
+- Product value `kiorly-aesthetics` in the generated `FlagProduct` union.
+- 11 flag keys `aesthetics.*` (class `Module`, except `aesthetics.premium_models` which is `Commercial`), no launch lock, no gate, scopes global, market, org.
+- 1 launch-locked key `aesthetics.outcome_prediction` (class `Launch-locked`, gate id `aesthetics-outcome-prediction-validation`), OFF until a human records the gate.
+- Contract test `test/flags-aesthetics-2.4.test.ts`.
+
+Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled.
+
+### Not changed
+- No existing key, class, scope, gate, event, path or field. Safety, kill-switch and readiness controls are not catalogue flags (ADR-025); they stay in the product manifest under its exempt classes.
+
 ## 2.3.0 (minor, additive; provider handle-reads wave 3)
 
 One read and one event the Provider uses so it stops reading and writing the Marketplace-owned AnalyticsEvent table. Narrative, semantics and consumer steps: `docs/ANALYTICS_EVENT.md`.

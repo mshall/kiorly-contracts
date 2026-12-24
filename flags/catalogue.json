@@ -5056,6 +5056,201 @@
       "launchLocked": true,
       "gate": "Founder: PASSPORT_SCALE_01 identity (claim of an existing profile, two-person review, dispute/freeze/unlink, account recovery); OFF until enabled per organisation through the super-admin gate with MFA step-up",
       "keyPattern": false
+    },
+    {
+      "key": "aesthetics.enabled",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Aesthetics screens hidden for new use; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.capture_guidance",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Capture guidance hidden; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.simulation_illustrative",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Illustrative simulation hidden; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.procedure.rhinoplasty",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "This procedure is hidden from new use; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.procedure.chin_augmentation",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "This procedure is hidden from new use; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.premium_models",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Commercial",
+      "whenOff": "Premium model options hidden; standard options and existing records are unaffected",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.consent_media",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Media consent screens hidden for new use; recorded consents stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.preview.live_face_canvas",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Preview surface hidden; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.preview.render_assets",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Preview surface hidden; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.preview.report",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Preview report hidden; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.preview.browser_compute",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "Preview computation falls back to the server path; existing records stay readable",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
+    },
+    {
+      "key": "aesthetics.outcome_prediction",
+      "product": "kiorly-aesthetics",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Outcome prediction stays hidden; nothing else is affected",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Outcome-prediction validation record on file and founder approval (NEEDS_HUMAN)",
+      "gateIds": [
+        "aesthetics-outcome-prediction-validation"
+      ],
+      "keyPattern": false,
+      "note": "Contracts 2.4.0 (additive). Stays OFF until its gate is recorded. Default ON is not clinical validation or public activation; the disclosure gate still blocks PRODUCTION surfaces; outcome prediction stays disabled."
     }
   ]
 }
