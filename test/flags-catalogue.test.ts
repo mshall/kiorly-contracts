@@ -123,6 +123,10 @@ describe("flag catalogue (KX-08 §09)", () => {
       "platform.i18n_fr", "platform.i18n_es",
       // 1.91.1: Clinic keys the Clinic already enforces, catalogued so super-admin /flags lists them
       "clinic.enterprise_org", "clinic.passport_portal_v1", "clinic.passport_identity_v1",
+      // 2.4.0: flag keys of one new module product (see test/flags-aesthetics-2.4.test.ts)
+      "aesthetics.enabled", "aesthetics.capture_guidance", "aesthetics.simulation_illustrative", "aesthetics.procedure.rhinoplasty", "aesthetics.procedure.chin_augmentation",
+      "aesthetics.premium_models", "aesthetics.consent_media", "aesthetics.preview.live_face_canvas", "aesthetics.preview.render_assets", "aesthetics.preview.report",
+      "aesthetics.preview.browser_compute", "aesthetics.outcome_prediction",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });
@@ -189,6 +193,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 1.70.1: every AI-class flag is launch-locked OFF (founder rule: clinical AI OFF; verification report 4 Dec 2026)
       "ai_assistant", "clinic.ai_scribe", "clinic.no_show_risk", "pharmacy.forecasting", "patients.voice_draft", "patients.id_ocr_draft", "kiorly.review_ai_moderation",
       "clinic.pay_collections",
+      // 2.4.0: stays OFF until its gate is recorded
+      "aesthetics.outcome_prediction",
       // 1.20.0 Kiorly Dental
       "dental.enabled", "dental.marketplace", "dental.imaging", "dental.messaging", "dental.erx_handoff", "dental.patient_app", "dental.ai",
       // 1.56.0 wave 0: human gates, clinical AI, integration validation, and the general-clinic side of clinic-affecting rows (founder list)
