@@ -13,7 +13,8 @@ const entries = FLAG_CATALOGUE.filter((f) => f.product === PRODUCT);
 
 describe("contracts 2.4.0: new product flag keys", () => {
   it("is version 2.4.0 and registers exactly the 12 keys", () => {
-    expect(CONTRACTS_VERSION).toBe("2.4.0");
+    const [major, minor] = CONTRACTS_VERSION.split(".").map(Number);
+    expect(major > 2 || (major === 2 && minor >= 4)).toBe(true); // 2.4.0 added these keys; later minors keep them
     expect(entries.map((f) => f.key).sort()).toEqual([...ON_KEYS, "aesthetics.outcome_prediction"].sort());
   });
 
