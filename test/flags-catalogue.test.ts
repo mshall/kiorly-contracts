@@ -127,12 +127,22 @@ describe("flag catalogue (KX-08 §09)", () => {
       "aesthetics.enabled", "aesthetics.capture_guidance", "aesthetics.simulation_illustrative", "aesthetics.procedure.rhinoplasty", "aesthetics.procedure.chin_augmentation",
       "aesthetics.premium_models", "aesthetics.consent_media", "aesthetics.preview.live_face_canvas", "aesthetics.preview.render_assets", "aesthetics.preview.report",
       "aesthetics.preview.browser_compute", "aesthetics.outcome_prediction",
-      // 2.10.0: KUXF kill switch (see test/flags-kuxf-offline.test.ts)
-      "kuxf.offline",
       // 2.7.0: KUXF kill switch (see test/flags-kuxf-deep-links.test.ts)
       "kuxf.deep_links",
       // 2.6.0: KUXF kill switch (see test/flags-kuxf-2.6.test.ts)
       "kuxf.network_adaptation",
+      // 2.8.0: KUXF kill switch (see test/flags-kuxf-signature.test.ts)
+      "kuxf.signature",
+      // 2.9.0: KUXF kill switch
+      "kuxf.barcode",
+      // 2.12.0: KUXF kill switch (see test/flags-kuxf-printing.test.ts)
+      "kuxf.printing",
+      // 2.11.0: KUXF kill switch (see test/flags-kuxf-biometrics.test.ts)
+      "kuxf.biometrics",
+      // 2.10.0: KUXF kill switch
+      "kuxf.search",
+      // 2.13.0: KUXF kill switch
+      "kuxf.offline",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

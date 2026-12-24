@@ -6,13 +6,47 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
-## 2.10.0 (minor, additive; KUXF kill switch)
+## 2.13.0 (minor, additive; KUXF kill switch)
 
 ### Added
 - Flag key `kuxf.offline` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/offline` (KUXF-05). Default ON. Off means apps that adopted the package accept no new offline write, draft or read-cache entry; writes already stored on the device still replay and nothing is discarded. It is not a safety or readiness flag: the package refuses online-only operations (payments, dispensing, prescription sign or send, clinical orders, identity changes, result approval or release) regardless of this flag.
 - Contract test `test/flags-kuxf-offline.test.ts`.
 
-Versions 2.5.0 to 2.9.0 are reserved by other open PRs (#40, #42, #44, #45, #46); this release is rebased onto them as they merge and takes the next free minor.
+## 2.12.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.printing` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/printing` (KUXF-08). Default ON. Off means no new jobs through the shared print queue (apps use their existing product print paths); the business transaction is never blocked by it and its record stays available for reprint. It is not a safety or readiness flag.
+- Contract test `test/flags-kuxf-printing.test.ts`.
+
+## 2.11.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.biometrics` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for the screen-lock layer of `@kiorly/biometrics` (KUXF-03). Default ON. Off switches the local lock (unlock after the grace period) off and the server session timeout applies. It is not an authentication control and not a safety or readiness flag: it never relaxes or replaces a server step-up or MFA requirement (the client step-up module does not read it), a local biometric result never satisfies a step-up, and no biometric data is stored or sent.
+- Contract test `test/flags-kuxf-biometrics.test.ts`.
+
+This release takes the next free minor after the open flag PRs and rebases onto whatever merges first. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
+
+## 2.10.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.search` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/search` (KUXF-14). Default ON. Off means apps that adopted the shared helpers use their own existing search and results; no data changes. It is not a safety or readiness flag. Only an explicit `false` disables it (`isSearchEnabled`).
+- Contract test `test/flags-kuxf-search.test.ts`.
+
+## 2.9.0 (minor, additive; one shared-capability kill switch)
+
+Registers `kuxf.barcode`, the kill switch of the shared `@kiorly/barcode` capability (KUXF CAP-01, product `all`, class `Module`). Default ON (founder order of 26 Dec 2026), not launch-locked, no gate. OFF only removes camera and hardware scanning (typing the code stays); QR images, GS1 parsing and routing keep working and no data is hidden.
+
+### Added
+- Flag key `kuxf.barcode` (scopes global, market, org).
+- Contract test `test/flags-kuxf-barcode-2.6.test.ts`.
+
+## 2.8.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.signature` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for the drawn-signature capture of `@kiorly/signature` (KUXF-12). Default ON. Off hides the drawn mark and apps offer the plain tap acknowledgement; receipts, withdrawal and existing records are unchanged, and withdrawal is never gated by this flag. It is not a safety or readiness flag and makes no legal-equivalence claim.
+- Contract test `test/flags-kuxf-signature.test.ts`.
+
+Versions 2.5.0 (#40) and 2.6.0 (#42) are reserved by other open PRs; 2.6.0 (#41) and 2.7.0 (#43) are merged. This release rebases onto whatever merges first and takes the next free minor. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
 
 ## 2.7.0 (minor, additive; KUXF kill switch)
 
