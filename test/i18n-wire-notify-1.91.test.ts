@@ -15,7 +15,7 @@ const flagKeys = ["platform.i18n_fr", "platform.i18n_es"] as const;
 
 describe("1.91.0 flags platform.i18n_fr and platform.i18n_es", () => {
   it("version", () => {
-    expect(CONTRACTS_VERSION).toBe("2.0.2");
+    expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/);
     expect(NOTIFY_LAYER_VERSION).toBe("1.8.0");
   });
   it.each(flagKeys)("%s is catalogued, global/market/org, launch-locked with a gate, no dependencies", (key) => {

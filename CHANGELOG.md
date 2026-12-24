@@ -6,7 +6,20 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
-## 2.0.2 (tooling and pins, no wire change)
+## 2.1.0 (minor, additive; V21 P2 wave 1)
+
+Two read contracts the Marketplace owner serves to the Provider so the Provider stops reading Marketplace-owned tables. Narrative, semantics and consumer steps: `docs/GROWTH_OWNER_READS.md`.
+
+### Added
+- `growth.slug-projection.v1` (1.0.0): events `growth.slug.upserted.v1` and `growth.slug.removed.v1` (producer `kiorly`, aggregate `GrowthSlug`, NO_PATIENT_REFERENCE, CROSS_PRODUCT, v2-draft) plus the cursor snapshot read `slugSnapshot`. Pure reducer and lookup `applyGrowthSlugChange`, `resolveGrowthSlug`, `growthSlugKey` so consumers do not rewrite the version rules.
+- `growth.widget-policy.v1` (1.0.0): versioned read `widgetPolicy` returning the ACTIVE WIDGET_POLICY (`version`, `publishedAt`, `scope`, `scopeId`, `versionId`, `policy`); 404 `WIDGET_POLICY_NOT_PUBLISHED`; cacheable 60 s.
+- `openapi/kiorly-growth-owner.v1.openapi.json` (1.0.0, two GET operations mapped to the signed `service-handle-marketplace` port, handle `growthOwner`), generated types `GrowthOwnerApi`, fixtures `fixtures/growth-owner-v1/`, event examples, `src/growth-owner.ts` exports (`GROWTH_OWNER_HANDLE`, contract ids, types).
+- Contract tests `test/growth-owner-2.1.test.ts` (schemas, examples, fixtures, drift against `WIDGET_POLICY`, reducer rules).
+
+### Not changed
+- No existing path, event, flag, enum value or field. No flag added (the owner implementation is gated by the existing separation port flags).
+
+## Tooling and pins (W48 / D-F, no wire change; ships with the next release after 2.1.0)
 
 - Production dependencies pinned exactly to the versions the lockfile has always resolved: `ajv` 8.20.0, `ajv-formats` 3.0.1 (were `^8.17.1`, `^3.0.1`, so a consumer's install could resolve a different ajv than the one this package was tested with). `typescript` 5.9.3 and `tsup` 9.0.0 pinned exactly in devDependencies (decide the tarball bytes).
 - `scripts/repro-check.mjs` (`npm run repro`): build and pack twice, require byte-identical tarballs; `--expect <sha256>` proves a published tarball is rebuildable. Run in CI.
