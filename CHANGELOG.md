@@ -6,13 +6,43 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
-## 2.8.0 (minor, additive; KUXF kill switch)
+## 2.10.0 (minor, additive; KUXF kill switch)
 
 ### Added
 - Flag key `kuxf.search` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/search` (KUXF-14). Default ON. Off means apps that adopted the shared helpers use their own existing search and results; no data changes. It is not a safety or readiness flag. Only an explicit `false` disables it (`isSearchEnabled`).
 - Contract test `test/flags-kuxf-search.test.ts`.
 
-Versions 2.5.0 to 2.7.0 are reserved by other open PRs; this release is rebased onto them when they merge first and takes the next free minor.
+## 2.9.0 (minor, additive; one shared-capability kill switch)
+
+Registers `kuxf.barcode`, the kill switch of the shared `@kiorly/barcode` capability (KUXF CAP-01, product `all`, class `Module`). Default ON (founder order of 26 Dec 2026), not launch-locked, no gate. OFF only removes camera and hardware scanning (typing the code stays); QR images, GS1 parsing and routing keep working and no data is hidden.
+
+### Added
+- Flag key `kuxf.barcode` (scopes global, market, org).
+- Contract test `test/flags-kuxf-barcode-2.6.test.ts`.
+
+## 2.8.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.signature` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for the drawn-signature capture of `@kiorly/signature` (KUXF-12). Default ON. Off hides the drawn mark and apps offer the plain tap acknowledgement; receipts, withdrawal and existing records are unchanged, and withdrawal is never gated by this flag. It is not a safety or readiness flag and makes no legal-equivalence claim.
+- Contract test `test/flags-kuxf-signature.test.ts`.
+
+Versions 2.5.0 (#40) and 2.6.0 (#42) are reserved by other open PRs; 2.6.0 (#41) and 2.7.0 (#43) are merged. This release rebases onto whatever merges first and takes the next free minor. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
+
+## 2.7.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.deep_links` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/deep-links` (KUXF-09). Default ON. Off means apps that adopted the shared resolver open Home for every incoming link; the sign-in redirect keeps its own handling and in-app navigation is unchanged. It is not a safety or readiness flag.
+- Contract test `test/flags-kuxf-deep-links.test.ts`.
+
+Versions 2.5.0 (open i18n PR) and 2.6.0 (open `kuxf.network_adaptation` PR) are reserved by other PRs; this release is rebased onto them when they merge first and takes the next free minor.
+
+## 2.6.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.network_adaptation` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/network-adaptation` (KUXF-07). Default ON. Off means apps use their fixed pre-adaptation transfer defaults; online and offline handling is unchanged. It is not a safety or readiness flag.
+- Contract test `test/flags-kuxf-2.6.test.ts`.
+
+Version 2.5.0 is reserved for the open i18n PR (#40); this release is rebased onto it when it merges first.
 
 ## 2.4.0 (minor, additive; new product flags)
 
