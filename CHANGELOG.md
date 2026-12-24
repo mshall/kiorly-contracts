@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.8.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.signature` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for the drawn-signature capture of `@kiorly/signature` (KUXF-12). Default ON. Off hides the drawn mark and apps offer the plain tap acknowledgement; receipts, withdrawal and existing records are unchanged, and withdrawal is never gated by this flag. It is not a safety or readiness flag and makes no legal-equivalence claim.
+- Contract test `test/flags-kuxf-signature.test.ts`.
+
+Versions 2.5.0 to 2.7.0 are reserved by other open PRs (#40, #41, #42, #43); this release rebases onto whatever merges first and takes the next free minor. The shared flag list and the generated flags file are unioned and regenerated, never hand-merged.
+
 ## 2.4.0 (minor, additive; new product flags)
 
 Registers the flag keys of one new module product (`kiorly-aesthetics`). Default state follows the founder order of 26 Dec 2026 (flags default ON); the single launch-locked key stays OFF until its gate is recorded.
