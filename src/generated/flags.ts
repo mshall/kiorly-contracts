@@ -5338,6 +5338,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.9.0 (additive). Kill switch of the shared @kiorly/barcode capability (KUXF CAP-01). Default ON. Native scanning on a given platform is claimed only with device evidence."
+  },
+  {
+    "key": "kuxf.biometrics",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The app screen lock (local unlock after the grace period) is switched off and the server session timeout applies; server step-up requirements, sign-in, passkeys and every protected action are unchanged and still enforced by the server",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.11.0 (additive). KUXF-03 kill switch for @kiorly/biometrics. Default ON. Not a safety or readiness flag and not an authentication control: it only switches the local screen-lock layer, it never relaxes or replaces a server step-up or MFA requirement, and a local biometric result never satisfies step-up. No biometric data is stored or sent."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5648,7 +5664,8 @@ export const FLAG_KEYS = [
   "kuxf.network_adaptation",
   "kuxf.deep_links",
   "kuxf.signature",
-  "kuxf.barcode"
+  "kuxf.barcode",
+  "kuxf.biometrics"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -5960,6 +5977,7 @@ export const FLAGS = {
   KUXF_DEEP_LINKS: "kuxf.deep_links",
   KUXF_SIGNATURE: "kuxf.signature",
   KUXF_BARCODE: "kuxf.barcode",
+  KUXF_BIOMETRICS: "kuxf.biometrics",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
