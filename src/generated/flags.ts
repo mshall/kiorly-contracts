@@ -5686,6 +5686,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.24.0 (additive). D-FIN-PERIOD-CLOSE-1 reopen workflow: maker-checker, scope, time-boxed window, mandatory re-close. Default ON. Not an MFA-gated or launch-locked flag: the fresh step-up check inside the approval is a runtime requirement of the workflow, not a catalogue gate, and the flag cannot lift or weaken it. OFF is the safe direction."
+  },
+  {
+    "key": "kuxf.queue",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The patient live-position helpers stop watching or updating lock-screen queue surfaces and the patient screen shows a static ask-the-front-desk state; nothing on the server queue or waiting-room display is changed or deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.26.0 (additive). KUXF-20 CAP-25 kill switch for @kiorly/queue. Default ON, no gate named. Not a safety or readiness flag: server queue and clinic.queue_display_v2 stay untouched, patient and lock-screen content is ticket label and position and state only, and the client never creates queue entries (check-in stays online class E)."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -6017,7 +6033,8 @@ export const FLAG_KEYS = [
   "accounting.period_engine_v1",
   "accounting.period_guard_shadow",
   "accounting.period_guard_enforce",
-  "accounting.reopen_workflow_v1"
+  "accounting.reopen_workflow_v1",
+  "kuxf.queue"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6350,6 +6367,7 @@ export const FLAGS = {
   ACCOUNTING_PERIOD_GUARD_SHADOW: "accounting.period_guard_shadow",
   ACCOUNTING_PERIOD_GUARD_ENFORCE: "accounting.period_guard_enforce",
   ACCOUNTING_REOPEN_WORKFLOW_V1: "accounting.reopen_workflow_v1",
+  KUXF_QUEUE: "kuxf.queue",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

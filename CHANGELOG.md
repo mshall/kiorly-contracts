@@ -6,6 +6,12 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.26.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.queue` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/queue` (CAP-25). Default ON. Off means the patient screen shows a static ask-the-front-desk state; nothing on the server queue or waiting-room display is changed or deleted.
+- Contract test `test/flags-kuxf-queue.test.ts`.
+
 ## 2.24.0 (minor, additive; Accounting Period Engine, D-FIN-PERIOD-CLOSE-1 U6)
 
 ### Added
