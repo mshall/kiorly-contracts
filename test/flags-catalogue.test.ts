@@ -150,6 +150,9 @@ describe("flag catalogue (KX-08 §09)", () => {
       // 2.16.0: KUXF kill switches
       "kuxf.accessibility",
       "kuxf.adaptive_layout",
+      // 2.17.0: KUXF kill switches
+      "kuxf.wallet",
+      "kuxf.nfc",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

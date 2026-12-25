@@ -5466,6 +5466,38 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.16.0 (additive). KUXF-15 kill switch for @kiorly/adaptive-layout (CAP-15). Default ON. Not a safety or readiness flag: it only changes how existing content is arranged."
+  },
+  {
+    "key": "kuxf.wallet",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared wallet pass helpers stop: no pass is issued or added to a device wallet and apps show the in-app code they already have; passes already in a wallet are not touched and nothing is deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.17.0 (additive). KUXF-17 kill switch for @kiorly/wallet (CAP-17). Default ON. Not a safety or readiness flag: passes carry only an opaque handle and times (no health detail), signing is a server-side port and no paid signing service is approved or used."
+  },
+  {
+    "key": "kuxf.nfc",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared NFC helpers stop: no tag is read or written through the package and apps keep their existing scan and manual entry paths; nothing is deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.17.0 (additive). KUXF-17 kill switch for @kiorly/nfc (CAP-19). Default ON. Not a safety or readiness flag: tag payloads are never logged or sent by the package and clinical identity tags are resolved only through the shared identity ports."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5784,7 +5816,9 @@ export const FLAG_KEYS = [
   "kuxf.sync",
   "kuxf.secure_sharing",
   "kuxf.accessibility",
-  "kuxf.adaptive_layout"
+  "kuxf.adaptive_layout",
+  "kuxf.wallet",
+  "kuxf.nfc"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6104,6 +6138,8 @@ export const FLAGS = {
   KUXF_SECURE_SHARING: "kuxf.secure_sharing",
   KUXF_ACCESSIBILITY: "kuxf.accessibility",
   KUXF_ADAPTIVE_LAYOUT: "kuxf.adaptive_layout",
+  KUXF_WALLET: "kuxf.wallet",
+  KUXF_NFC: "kuxf.nfc",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
