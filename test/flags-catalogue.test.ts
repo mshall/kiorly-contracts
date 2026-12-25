@@ -165,6 +165,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.wallet_apple",
       "kuxf.wallet_google",
       "kuxf.wallet_huawei",
+      // 2.24.0: Accounting Period Engine (D-FIN-PERIOD-CLOSE-1)
+      "accounting.period_engine_v1", "accounting.period_guard_shadow", "accounting.period_guard_enforce", "accounting.reopen_workflow_v1",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

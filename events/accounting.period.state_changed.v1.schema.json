@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/accounting.period.state_changed.v1.schema.json",
+  "title": "accounting.period.state_changed.v1",
+  "description": "A period moved between states of the seven-state machine. `fromState` is absent when the period is opened. Every transition carries the optimistic `version`. The closed figures' fingerprint is present once the period is closed. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+  "x-producer": "kiorly-platform",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "accounting.period.state_changed.v1"
+    },
+    "aggregateType": {
+      "const": "AccountingPeriod"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+        },
+        "orgId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+        },
+        "ledgerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+        },
+        "branchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Branch scope; absent for an entity-level period."
+        },
+        "sourceProduct": {
+          "enum": [
+            "clinic",
+            "pharmacy",
+            "lab",
+            "radiology",
+            "dental",
+            "nurse",
+            "physio",
+            "pay",
+            "marketplace"
+          ],
+          "description": "Product adapter that emitted the event."
+        },
+        "periodKind": {
+          "enum": [
+            "DAILY_OPERATIONAL",
+            "MONTH",
+            "QUARTER",
+            "FISCAL_YEAR",
+            "CUSTOM"
+          ]
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Carries one business transaction across services and traces."
+        },
+        "actorRole": {
+          "enum": [
+            "OWNER",
+            "FINANCE_MANAGER",
+            "ACCOUNTANT",
+            "BRANCH_MANAGER",
+            "SYSTEM",
+            "SUPPORT",
+            "ADMIN"
+          ],
+          "description": "Closed actor role class; never a name."
+        },
+        "actorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the acting user or system job; never a name."
+        },
+        "periodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque period id."
+        },
+        "fromState": {
+          "enum": [
+            "OPEN",
+            "SOFT_CLOSED",
+            "UNDER_REVIEW",
+            "HARD_CLOSED",
+            "REOPEN_REQUESTED",
+            "REOPENED",
+            "RECLOSED"
+          ]
+        },
+        "toState": {
+          "enum": [
+            "OPEN",
+            "SOFT_CLOSED",
+            "UNDER_REVIEW",
+            "HARD_CLOSED",
+            "REOPEN_REQUESTED",
+            "REOPENED",
+            "RECLOSED"
+          ]
+        },
+        "transitionEvent": {
+          "enum": [
+            "SOFT_CLOSE",
+            "REVERT_SOFT_CLOSE",
+            "SUBMIT_FOR_REVIEW",
+            "REQUEST_CHANGES",
+            "APPROVE_CLOSE",
+            "REQUEST_REOPEN",
+            "REJECT_REOPEN",
+            "WITHDRAW_REOPEN",
+            "EXPIRE_REQUEST",
+            "APPROVE_REOPEN",
+            "EXPIRE_WINDOW"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reopenCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex of the closed figures (daily-close fingerprint function generalised)."
+        },
+        "reasonCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "changedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventVersion",
+        "tenantId",
+        "ledgerId",
+        "periodKind",
+        "correlationId",
+        "periodId",
+        "toState",
+        "transitionEvent",
+        "version",
+        "reopenCount",
+        "changedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}

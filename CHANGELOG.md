@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.24.0 (minor, additive; Accounting Period Engine, D-FIN-PERIOD-CLOSE-1 U6)
+
+### Added
+- Eight events in group `accounting-period` (`NO_PATIENT_REFERENCE`, `CROSS_PRODUCT`, producer `kiorly-platform`, aggregate `AccountingPeriod`): `accounting.period.state_changed.v1`, `.close_requested.v1`, `.close_approved.v1`, `.reopen_requested.v1`, `.reopen_approved.v1`, `.readiness_evaluated.v1`, `accounting.adjustment.posted.v1`, `accounting.guard.decision_audited.v1`. Scope fields `tenantId`, `ledgerId`, optional `branchId` and `orgId`; opaque ids, closed codes, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value.
+- Flag keys `accounting.period_engine_v1`, `accounting.period_guard_shadow`, `accounting.period_guard_enforce`, `accounting.reopen_workflow_v1` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate, no MFA gate): default ON kill switches. The closed-period guard ships in shadow mode first: `resolveAccountingGuardMode` returns ENFORCE only when the engine flag, the enforce flag and an explicit tenant `guardMode` of ENFORCE agree, so existing products behave exactly as before until a tenant is enforced.
+- `src/accounting-period.ts`: state, kind, refusal-code, flag-key and event-type constants and the pure guard-mode resolver. No I/O, no money, no country value.
+- Contract test `test/accounting-period-2.24.test.ts`. The `country_policy_gate` of the design is not a flag: it is always enforced and country parameters start EMPTY and UNVALIDATED.
+
 ## 2.23.0 (minor, additive; KUXF wallet issuance vocabulary)
 
 ### Added

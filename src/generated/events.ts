@@ -22027,6 +22027,1430 @@ export const EVENT_SCHEMAS = {
       "data"
     ]
   },
+  "accounting.period.state_changed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.period.state_changed.v1.schema.json",
+    "title": "accounting.period.state_changed.v1",
+    "description": "A period moved between states of the seven-state machine. `fromState` is absent when the period is opened. Every transition carries the optimistic `version`. The closed figures' fingerprint is present once the period is closed. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.period.state_changed.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "fromState": {
+            "enum": [
+              "OPEN",
+              "SOFT_CLOSED",
+              "UNDER_REVIEW",
+              "HARD_CLOSED",
+              "REOPEN_REQUESTED",
+              "REOPENED",
+              "RECLOSED"
+            ]
+          },
+          "toState": {
+            "enum": [
+              "OPEN",
+              "SOFT_CLOSED",
+              "UNDER_REVIEW",
+              "HARD_CLOSED",
+              "REOPEN_REQUESTED",
+              "REOPENED",
+              "RECLOSED"
+            ]
+          },
+          "transitionEvent": {
+            "enum": [
+              "SOFT_CLOSE",
+              "REVERT_SOFT_CLOSE",
+              "SUBMIT_FOR_REVIEW",
+              "REQUEST_CHANGES",
+              "APPROVE_CLOSE",
+              "REQUEST_REOPEN",
+              "REJECT_REOPEN",
+              "WITHDRAW_REOPEN",
+              "EXPIRE_REQUEST",
+              "APPROVE_REOPEN",
+              "EXPIRE_WINDOW"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reopenCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hex of the closed figures (daily-close fingerprint function generalised)."
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "changedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "toState",
+          "transitionEvent",
+          "version",
+          "reopenCount",
+          "changedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.period.close_requested.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.period.close_requested.v1.schema.json",
+    "title": "accounting.period.close_requested.v1",
+    "description": "A preparer submitted a period for review (SUBMIT_FOR_REVIEW) with a stored, fingerprinted readiness run. Counts only; the blockers stay in the owning product. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.period.close_requested.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "closeRunId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "readinessFingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hex of the closed figures (daily-close fingerprint function generalised)."
+          },
+          "canFinalise": {
+            "type": "boolean"
+          },
+          "blockerCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "exceptionCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "closeRunId",
+          "readinessFingerprint",
+          "canFinalise",
+          "blockerCount",
+          "exceptionCount",
+          "requestedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.period.close_approved.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.period.close_approved.v1.schema.json",
+    "title": "accounting.period.close_approved.v1",
+    "description": "An approver other than the preparer approved the close (maker-checker). Carries the closed figures' fingerprint and per-currency totals. `reopenCount` above zero means the result is RECLOSED. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.period.close_approved.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "closeRunId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "resultingState": {
+            "enum": [
+              "HARD_CLOSED",
+              "RECLOSED"
+            ]
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hex of the closed figures (daily-close fingerprint function generalised)."
+          },
+          "totalsByCurrency": {
+            "type": "array",
+            "maxItems": 12,
+            "description": "Per-currency net totals in integer minor units. Currencies are never mixed or converted.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "netMinor": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency",
+                "netMinor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "exceptionCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reopenCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "closeRunId",
+          "resultingState",
+          "fingerprint",
+          "totalsByCurrency",
+          "exceptionCount",
+          "reopenCount",
+          "approvedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.period.reopen_requested.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.period.reopen_requested.v1.schema.json",
+    "title": "accounting.period.reopen_requested.v1",
+    "description": "A reopen of a locked period was requested. A structured reason code only: the free-text reason stays in the owning product. The scope is a closed kind, never a list of entries. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.period.reopen_requested.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "reopenRequestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "scopeKind": {
+            "enum": [
+              "ENTRY_REFS",
+              "ADJUSTMENT_TYPES",
+              "ACCOUNTS",
+              "WHOLE_PERIOD"
+            ]
+          },
+          "windowStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "windowEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "reopenRequestId",
+          "reasonCode",
+          "scopeKind",
+          "windowStart",
+          "windowEnd",
+          "requestedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.period.reopen_approved.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.period.reopen_approved.v1.schema.json",
+    "title": "accounting.period.reopen_approved.v1",
+    "description": "A reopen was approved by someone other than the requester, with fresh step-up verified. Postings are allowed only inside the stored scope and window. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.period.reopen_approved.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "reopenRequestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "approvalCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stepUpVerified": {
+            "const": true
+          },
+          "windowStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "windowEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "reopenRequestId",
+          "approvalCount",
+          "stepUpVerified",
+          "windowStart",
+          "windowEnd",
+          "approvedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.adjustment.posted.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.adjustment.posted.v1.schema.json",
+    "title": "accounting.adjustment.posted.v1",
+    "description": "A compensating, reversal or adjustment entry was posted in an OPEN period that references an entry of a locked period. Ids, kind and one signed per-currency amount; the original entry's detail never travels. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.adjustment.posted.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "adjustmentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "adjustmentKind": {
+            "enum": [
+              "CORRECTION",
+              "REVERSAL",
+              "REFUND",
+              "FEE_CHANGE",
+              "WRITE_OFF",
+              "OTHER"
+            ]
+          },
+          "originalPeriodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "postedPeriodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "signedMinor": {
+            "type": "integer",
+            "description": "Signed integer minor units in `currency`; never converted."
+          },
+          "postedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "adjustmentId",
+          "adjustmentKind",
+          "originalPeriodId",
+          "postedPeriodId",
+          "currency",
+          "signedMinor",
+          "postedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.period.readiness_evaluated.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.period.readiness_evaluated.v1.schema.json",
+    "title": "accounting.period.readiness_evaluated.v1",
+    "description": "A readiness run finished for a period. One summary line per check (id, severity, materiality, count); the discrepant rows stay in the owning product. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.period.readiness_evaluated.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "periodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque period id."
+          },
+          "closeRunId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "inputFingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hex of the closed figures (daily-close fingerprint function generalised)."
+          },
+          "canFinalise": {
+            "type": "boolean"
+          },
+          "checks": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "checkId": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+                },
+                "severity": {
+                  "enum": [
+                    "BLOCKER",
+                    "WARN",
+                    "INFO"
+                  ]
+                },
+                "material": {
+                  "type": "boolean"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "checkId",
+                "severity",
+                "material",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "totalsByCurrency": {
+            "type": "array",
+            "maxItems": 12,
+            "description": "Per-currency net totals in integer minor units. Currencies are never mixed or converted.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "netMinor": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency",
+                "netMinor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "periodId",
+          "closeRunId",
+          "inputFingerprint",
+          "canFinalise",
+          "checks",
+          "totalsByCurrency",
+          "evaluatedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "accounting.guard.decision_audited.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/accounting.guard.decision_audited.v1.schema.json",
+    "title": "accounting.guard.decision_audited.v1",
+    "description": "Closed-period guard decisions aggregated over a window (counters only, never a row id, entry, actor or amount). SHADOW counts would-refuse decisions that changed nothing; ENFORCE counts real refusals. This is how a missed write site is found before anything is blocked. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "accounting.guard.decision_audited.v1"
+      },
+      "aggregateType": {
+        "const": "AccountingPeriod"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+          },
+          "orgId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+          },
+          "ledgerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Branch scope; absent for an entity-level period."
+          },
+          "sourceProduct": {
+            "enum": [
+              "clinic",
+              "pharmacy",
+              "lab",
+              "radiology",
+              "dental",
+              "nurse",
+              "physio",
+              "pay",
+              "marketplace"
+            ],
+            "description": "Product adapter that emitted the event."
+          },
+          "periodKind": {
+            "enum": [
+              "DAILY_OPERATIONAL",
+              "MONTH",
+              "QUARTER",
+              "FISCAL_YEAR",
+              "CUSTOM"
+            ]
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "OWNER",
+              "FINANCE_MANAGER",
+              "ACCOUNTANT",
+              "BRANCH_MANAGER",
+              "SYSTEM",
+              "SUPPORT",
+              "ADMIN"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system job; never a name."
+          },
+          "mode": {
+            "enum": [
+              "SHADOW",
+              "ENFORCE"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "WOULD_REFUSE",
+              "REFUSED"
+            ]
+          },
+          "refusalCode": {
+            "enum": [
+              "POSTING_PERIOD_CLOSED",
+              "PERIOD_UNDER_REVIEW",
+              "PERIOD_NOT_DEFINED",
+              "OUTSIDE_REOPEN_SCOPE"
+            ]
+          },
+          "writeSite": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.:-]{0,95}$",
+            "description": "Reviewed write-site id from the write-site inventory (for example `revenue.amend`); never a table row."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "windowStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "windowEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "ledgerId",
+          "periodKind",
+          "correlationId",
+          "mode",
+          "decision",
+          "refusalCode",
+          "writeSite",
+          "count",
+          "windowStart",
+          "windowEnd"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
   "growth.slug.upserted.v1": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://contracts.kiorly.com/events/growth.slug.upserted.v1.schema.json",
@@ -26526,6 +27950,240 @@ export const EVENT_EXAMPLES = {
       "aggregateId": "kq2_01JF3ZW000"
     }
   },
+  "accounting.period.state_changed.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.period.state_changed.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "ACCOUNTANT",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "fromState": "OPEN",
+      "toState": "SOFT_CLOSED",
+      "transitionEvent": "SOFT_CLOSE",
+      "version": 2,
+      "reopenCount": 0,
+      "changedAt": "2027-04-01T06:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.period.close_requested.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.period.close_requested.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "ACCOUNTANT",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "closeRunId": "run_01JF3ZP006",
+      "readinessFingerprint": "0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "canFinalise": true,
+      "blockerCount": 0,
+      "exceptionCount": 0,
+      "requestedAt": "2027-04-02T08:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.period.close_approved.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.period.close_approved.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "FINANCE_MANAGER",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "closeRunId": "run_01JF3ZP006",
+      "resultingState": "HARD_CLOSED",
+      "fingerprint": "0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "totalsByCurrency": [
+        {
+          "currency": "EGP",
+          "netMinor": 1250000
+        }
+      ],
+      "exceptionCount": 0,
+      "reopenCount": 0,
+      "approvedAt": "2027-04-03T09:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.period.reopen_requested.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.period.reopen_requested.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "ACCOUNTANT",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "reopenRequestId": "rop_01JF3ZP007",
+      "reasonCode": "LATE_SUPPLIER_INVOICE",
+      "scopeKind": "ADJUSTMENT_TYPES",
+      "windowStart": "2027-04-10T08:00:00.000Z",
+      "windowEnd": "2027-04-11T08:00:00.000Z",
+      "requestedAt": "2027-04-09T10:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.period.reopen_approved.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.period.reopen_approved.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "OWNER",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "reopenRequestId": "rop_01JF3ZP007",
+      "approvalCount": 1,
+      "stepUpVerified": true,
+      "windowStart": "2027-04-10T08:00:00.000Z",
+      "windowEnd": "2027-04-11T08:00:00.000Z",
+      "approvedAt": "2027-04-09T12:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.adjustment.posted.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.adjustment.posted.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "ACCOUNTANT",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "adjustmentId": "adj_01JF3ZP008",
+      "adjustmentKind": "CORRECTION",
+      "originalPeriodId": "per_01JF3ZP005",
+      "postedPeriodId": "per_01JF3ZP009",
+      "currency": "EGP",
+      "signedMinor": -15000,
+      "postedAt": "2027-05-02T09:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.period.readiness_evaluated.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.period.readiness_evaluated.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "ACCOUNTANT",
+      "actorRef": "usr_01JF3ZP004",
+      "periodId": "per_01JF3ZP005",
+      "closeRunId": "run_01JF3ZP006",
+      "inputFingerprint": "0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+      "canFinalise": false,
+      "checks": [
+        {
+          "checkId": "UNRECONCILED_PAYMENTS",
+          "severity": "BLOCKER",
+          "material": true,
+          "count": 2
+        }
+      ],
+      "totalsByCurrency": [
+        {
+          "currency": "EGP",
+          "netMinor": 1250000
+        }
+      ],
+      "evaluatedAt": "2027-04-02T07:55:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
+  "accounting.guard.decision_audited.v1": {
+    "eventId": "01JF3ZEVTACCOUNTI",
+    "type": "accounting.guard.decision_audited.v1",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "ledgerId": "led_01JF3ZP001",
+      "branchId": "brn_01JF3ZP002",
+      "sourceProduct": "clinic",
+      "periodKind": "MONTH",
+      "correlationId": "cor_01JF3ZP003",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "mode": "SHADOW",
+      "decision": "WOULD_REFUSE",
+      "refusalCode": "POSTING_PERIOD_CLOSED",
+      "writeSite": "revenue.amend",
+      "count": 3,
+      "windowStart": "2027-04-03T00:00:00.000Z",
+      "windowEnd": "2027-04-03T01:00:00.000Z",
+      "aggregateType": "AccountingPeriod",
+      "aggregateId": "per_01JF3ZP005"
+    }
+  },
   "growth.slug.upserted.v1": {
     "eventId": "01JF3ZEVTGROWTHSL",
     "type": "growth.slug.upserted.v1",
@@ -28009,6 +29667,54 @@ export const EVENT_META = {
     "status": "v2-draft",
     "schemaFile": "WalletPassRevoked.schema.json"
   },
+  "accounting.period.state_changed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.period.state_changed.v1.schema.json"
+  },
+  "accounting.period.close_requested.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.period.close_requested.v1.schema.json"
+  },
+  "accounting.period.close_approved.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.period.close_approved.v1.schema.json"
+  },
+  "accounting.period.reopen_requested.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.period.reopen_requested.v1.schema.json"
+  },
+  "accounting.period.reopen_approved.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.period.reopen_approved.v1.schema.json"
+  },
+  "accounting.adjustment.posted.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.adjustment.posted.v1.schema.json"
+  },
+  "accounting.period.readiness_evaluated.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.period.readiness_evaluated.v1.schema.json"
+  },
+  "accounting.guard.decision_audited.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "AccountingPeriod",
+    "status": "v2-draft",
+    "schemaFile": "accounting.guard.decision_audited.v1.schema.json"
+  },
   "growth.slug.upserted.v1": {
     "producer": "kiorly",
     "aggregateType": "GrowthSlug",
@@ -28029,7 +29735,7 @@ export const EVENT_META = {
   }
 } as const;
 
-export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "WalletPassStateChanged" | "WalletPassRevoked" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
+export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "WalletPassStateChanged" | "WalletPassRevoked" | "accounting.period.state_changed.v1" | "accounting.period.close_requested.v1" | "accounting.period.close_approved.v1" | "accounting.period.reopen_requested.v1" | "accounting.period.reopen_approved.v1" | "accounting.adjustment.posted.v1" | "accounting.period.readiness_evaluated.v1" | "accounting.guard.decision_audited.v1" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
 
 export interface EventEnvelope<T extends string = string, D = Record<string, unknown>> {
   eventId: string;
@@ -28493,6 +30199,22 @@ export type WalletPassStateChangedData = { "eventVersion": number; "tenantId": s
 export type WalletPassStateChangedEvent = EventEnvelope<"WalletPassStateChanged", WalletPassStateChangedData>;
 export type WalletPassRevokedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PATIENT" | "STAFF" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER"; "actorRef"?: string; "passRef": string; "templateId": "patient_identity_ref" | "passport_ref" | "appointment" | "membership" | "loyalty" | "provider_identification" | "facility_access" | "event_service" | "queue_ticket"; "templateVersion": number; "provider": "apple" | "google" | "huawei" | "fake"; "revokedAt": string; "reasonCode": string; "providerVoid": "PENDING" | "DONE" | "UNSUPPORTED" | "FAILED"; "replacedByRef"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type WalletPassRevokedEvent = EventEnvelope<"WalletPassRevoked", WalletPassRevokedData>;
+export type AccountingPeriodStateChangedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "fromState"?: "OPEN" | "SOFT_CLOSED" | "UNDER_REVIEW" | "HARD_CLOSED" | "REOPEN_REQUESTED" | "REOPENED" | "RECLOSED"; "toState": "OPEN" | "SOFT_CLOSED" | "UNDER_REVIEW" | "HARD_CLOSED" | "REOPEN_REQUESTED" | "REOPENED" | "RECLOSED"; "transitionEvent": "SOFT_CLOSE" | "REVERT_SOFT_CLOSE" | "SUBMIT_FOR_REVIEW" | "REQUEST_CHANGES" | "APPROVE_CLOSE" | "REQUEST_REOPEN" | "REJECT_REOPEN" | "WITHDRAW_REOPEN" | "EXPIRE_REQUEST" | "APPROVE_REOPEN" | "EXPIRE_WINDOW"; "version": number; "reopenCount": number; "fingerprint"?: string; "reasonCode"?: string; "changedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingPeriodStateChangedV1Event = EventEnvelope<"accounting.period.state_changed.v1", AccountingPeriodStateChangedV1Data>;
+export type AccountingPeriodCloseRequestedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "closeRunId": string; "readinessFingerprint": string; "canFinalise": boolean; "blockerCount": number; "exceptionCount": number; "requestedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingPeriodCloseRequestedV1Event = EventEnvelope<"accounting.period.close_requested.v1", AccountingPeriodCloseRequestedV1Data>;
+export type AccountingPeriodCloseApprovedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "closeRunId": string; "resultingState": "HARD_CLOSED" | "RECLOSED"; "fingerprint": string; "totalsByCurrency": Array<{ "currency": string; "netMinor": number; [k: string]: unknown }>; "exceptionCount": number; "reopenCount": number; "approvedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingPeriodCloseApprovedV1Event = EventEnvelope<"accounting.period.close_approved.v1", AccountingPeriodCloseApprovedV1Data>;
+export type AccountingPeriodReopenRequestedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "reopenRequestId": string; "reasonCode": string; "scopeKind": "ENTRY_REFS" | "ADJUSTMENT_TYPES" | "ACCOUNTS" | "WHOLE_PERIOD"; "windowStart": string; "windowEnd": string; "requestedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingPeriodReopenRequestedV1Event = EventEnvelope<"accounting.period.reopen_requested.v1", AccountingPeriodReopenRequestedV1Data>;
+export type AccountingPeriodReopenApprovedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "reopenRequestId": string; "approvalCount": number; "stepUpVerified": true; "windowStart": string; "windowEnd": string; "approvedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingPeriodReopenApprovedV1Event = EventEnvelope<"accounting.period.reopen_approved.v1", AccountingPeriodReopenApprovedV1Data>;
+export type AccountingAdjustmentPostedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "adjustmentId": string; "adjustmentKind": "CORRECTION" | "REVERSAL" | "REFUND" | "FEE_CHANGE" | "WRITE_OFF" | "OTHER"; "originalPeriodId": string; "postedPeriodId": string; "currency": string; "signedMinor": number; "postedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingAdjustmentPostedV1Event = EventEnvelope<"accounting.adjustment.posted.v1", AccountingAdjustmentPostedV1Data>;
+export type AccountingPeriodReadinessEvaluatedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "closeRunId": string; "inputFingerprint": string; "canFinalise": boolean; "checks": Array<{ "checkId": string; "severity": "BLOCKER" | "WARN" | "INFO"; "material": boolean; "count": number; [k: string]: unknown }>; "totalsByCurrency": Array<{ "currency": string; "netMinor": number; [k: string]: unknown }>; "evaluatedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingPeriodReadinessEvaluatedV1Event = EventEnvelope<"accounting.period.readiness_evaluated.v1", AccountingPeriodReadinessEvaluatedV1Data>;
+export type AccountingGuardDecisionAuditedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "mode": "SHADOW" | "ENFORCE"; "decision": "WOULD_REFUSE" | "REFUSED"; "refusalCode": "POSTING_PERIOD_CLOSED" | "PERIOD_UNDER_REVIEW" | "PERIOD_NOT_DEFINED" | "OUTSIDE_REOPEN_SCOPE"; "writeSite": string; "count": number; "windowStart": string; "windowEnd": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type AccountingGuardDecisionAuditedV1Event = EventEnvelope<"accounting.guard.decision_audited.v1", AccountingGuardDecisionAuditedV1Data>;
 export type GrowthSlugUpsertedV1Data = { "market": string; "entityType": "DOCTOR" | "CLINIC" | "PHARMACY" | "LAB" | "SPECIALTY" | "CITY" | "DISTRICT"; "slug": string; "entityId": string; "version": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type GrowthSlugUpsertedV1Event = EventEnvelope<"growth.slug.upserted.v1", GrowthSlugUpsertedV1Data>;
 export type GrowthSlugRemovedV1Data = { "market": string; "entityType": "DOCTOR" | "CLINIC" | "PHARMACY" | "LAB" | "SPECIALTY" | "CITY" | "DISTRICT"; "slug": string; "entityId": string; "version": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
@@ -28727,6 +30449,14 @@ export interface EventMap {
   "NationalPrescriptionRejected": NationalPrescriptionRejectedEvent;
   "WalletPassStateChanged": WalletPassStateChangedEvent;
   "WalletPassRevoked": WalletPassRevokedEvent;
+  "accounting.period.state_changed.v1": AccountingPeriodStateChangedV1Event;
+  "accounting.period.close_requested.v1": AccountingPeriodCloseRequestedV1Event;
+  "accounting.period.close_approved.v1": AccountingPeriodCloseApprovedV1Event;
+  "accounting.period.reopen_requested.v1": AccountingPeriodReopenRequestedV1Event;
+  "accounting.period.reopen_approved.v1": AccountingPeriodReopenApprovedV1Event;
+  "accounting.adjustment.posted.v1": AccountingAdjustmentPostedV1Event;
+  "accounting.period.readiness_evaluated.v1": AccountingPeriodReadinessEvaluatedV1Event;
+  "accounting.guard.decision_audited.v1": AccountingGuardDecisionAuditedV1Event;
   "growth.slug.upserted.v1": GrowthSlugUpsertedV1Event;
   "growth.slug.removed.v1": GrowthSlugRemovedV1Event;
   "analytics.event.recorded.v1": AnalyticsEventRecordedV1Event;

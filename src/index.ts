@@ -19,7 +19,8 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.23.0";
+export const CONTRACTS_VERSION = "2.24.0";
+// 2.24.0 (additive): Accounting Period Engine events (accounting.*), kill-switch flags accounting.period_* and accounting.reopen_workflow_v1, vocabulary and resolveAccountingGuardMode.
 // 2.23.0 (additive): wallet pass issuance vocabulary, per-provider kill switches kuxf.wallet_apple/google/huawei, events WalletPassStateChanged and WalletPassRevoked.
 // 2.22.0 (additive): KUXF kill switch flag kuxf.notification_actions (product all).
 // 2.21.0 (additive): KUXF kill switch flag kuxf.device_capabilities (product all).
@@ -58,6 +59,7 @@ export * from "./consent-revoked-scope.js";
 export type * as ConsentScopeApi from "./generated/consent-scope-api.js";
 export * from "./records-metadata.js";
 export * from "./wallet-issuance.js";
+export * from "./accounting-period.js";
 export type * as RecordsMetadataApi from "./generated/records-metadata-api.js";
 export * from "./survey-token.js";
 export type * as CommunicationsApi from "./generated/communications-api.js";

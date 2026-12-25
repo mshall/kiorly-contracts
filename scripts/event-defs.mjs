@@ -270,6 +270,7 @@ const RAD_DENTAL_EVENTS = [
 // ---- 1.28.0 single communication layer (ADR-101, additive). Opaque ids, closed codes and times only: no address, no name, no text, no rendered body. ----
 import { ERX_TRUST_EVENTS } from "./erx-trust-defs.mjs";
 import { WALLET_ISSUANCE_EVENTS } from "./wallet-issuance-defs.mjs";
+import { ACCOUNTING_PERIOD_EVENTS } from "./accounting-period-defs.mjs";
 import { COMMS_CHANNELS, COMMS_PURPOSES, COMMS_FAILURE_CODES, COMMS_RECIPIENT_KINDS, COMMS_CONSENT_BASES, COMMS_DEEP_LINK_KINDS, COMMS_OPT_OUT_SOURCES, COMMS_OPT_OUT_SCOPES } from "./comms-defs.mjs";
 const CM_ID = { type: "string", minLength: 1, maxLength: 128 };
 const CM_IDEM = { type: "string", minLength: 8, maxLength: 128, pattern: "^[A-Za-z0-9._:-]+$" };
@@ -1625,6 +1626,7 @@ export const EVENTS = [
   ...PROVIDER_ONBOARDING_EVENTS,
   ...ERX_TRUST_EVENTS,
   ...WALLET_ISSUANCE_EVENTS,
+  ...ACCOUNTING_PERIOD_EVENTS,
   // ── 2.1.0 (V21 P2 wave 1, additive): growth.slug-projection.v1. The Marketplace owns the SEO slug; the Provider keeps a read-only projection (market, entityType, slug) -> entityId fed by these events plus the cursor snapshot of openapi/kiorly-growth-owner.v1.openapi.json. Public URL slugs only (lowercase ASCII, ARCH 4.1): no patient reference, no name, no contact.
   ...[
     ["growth.slug.upserted.v1", "A public slug now belongs to an entity (created or renamed). The projection keeps ONE row per (market, entityType, entityId): a higher `version` replaces the row (the old slug stops resolving here; the Marketplace keeps answering 301 from its own history). Same (market, entityType, entityId, version) is a duplicate and is ignored.", { occurredAt: TS }],

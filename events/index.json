@@ -1883,6 +1883,70 @@
       "status": "v2-draft"
     },
     {
+      "type": "accounting.period.state_changed.v1",
+      "aliases": [],
+      "file": "accounting.period.state_changed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.period.close_requested.v1",
+      "aliases": [],
+      "file": "accounting.period.close_requested.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.period.close_approved.v1",
+      "aliases": [],
+      "file": "accounting.period.close_approved.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.period.reopen_requested.v1",
+      "aliases": [],
+      "file": "accounting.period.reopen_requested.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.period.reopen_approved.v1",
+      "aliases": [],
+      "file": "accounting.period.reopen_approved.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.adjustment.posted.v1",
+      "aliases": [],
+      "file": "accounting.adjustment.posted.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.period.readiness_evaluated.v1",
+      "aliases": [],
+      "file": "accounting.period.readiness_evaluated.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
+      "type": "accounting.guard.decision_audited.v1",
+      "aliases": [],
+      "file": "accounting.guard.decision_audited.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "AccountingPeriod",
+      "status": "v2-draft"
+    },
+    {
       "type": "growth.slug.upserted.v1",
       "aliases": [],
       "file": "growth.slug.upserted.v1",
