@@ -5523,6 +5523,60 @@
       "gate": null,
       "keyPattern": false,
       "note": "Contracts 2.21.0 (additive). KUXF-16 kill switch for @kiorly/device-capabilities (CAP-16 and CAP-29 first slice). Default ON. Not a safety or readiness flag: clipboard read stays restricted to an explicit user-paste gesture token, clipboard content is never logged or placed in errors, and probes report explicit UNKNOWN when unprobed or absent."
+    },
+    {
+      "key": "kuxf.wallet_apple",
+      "product": "all",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "The Apple Wallet issuer adapter stops issuing and updating passes and answers UNSUPPORTED, so apps show the in-app code they already have; revocation, the revocation list and provider void or expire calls keep running, and passes already in a wallet are not touched or deleted",
+      "dependsOn": [
+        "kuxf.wallet"
+      ],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.23.0 (additive). KUXF-WALLET-SIGN-1 per-provider kill switch under kuxf.wallet. Default ON. Not a safety or readiness flag: with no issuer account, certificate or key configured the adapter returns NOT_CONFIGURED or UNSUPPORTED, so ON changes no behaviour until a verified issuer exists. Turning it OFF never stops revocation."
+    },
+    {
+      "key": "kuxf.wallet_google",
+      "product": "all",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "The Google Wallet issuer adapter stops issuing and updating passes and answers UNSUPPORTED, so apps show the in-app code they already have; revocation, the revocation list and provider void or expire calls keep running, and passes already in a wallet are not touched or deleted",
+      "dependsOn": [
+        "kuxf.wallet"
+      ],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.23.0 (additive). KUXF-WALLET-SIGN-1 per-provider kill switch under kuxf.wallet. Default ON. Not a safety or readiness flag: with no issuer account, certificate or key configured the adapter returns NOT_CONFIGURED or UNSUPPORTED, so ON changes no behaviour until a verified issuer exists. Turning it OFF never stops revocation."
+    },
+    {
+      "key": "kuxf.wallet_huawei",
+      "product": "all",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Module",
+      "whenOff": "The Huawei Wallet issuer adapter stops issuing and updating passes and answers UNSUPPORTED, so apps show the in-app code they already have; revocation, the revocation list and provider void or expire calls keep running, and passes already in a wallet are not touched or deleted",
+      "dependsOn": [
+        "kuxf.wallet"
+      ],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false,
+      "note": "Contracts 2.23.0 (additive). KUXF-WALLET-SIGN-1 per-provider kill switch under kuxf.wallet. Default ON. Not a safety or readiness flag: with no issuer account, certificate or key configured the adapter returns NOT_CONFIGURED or UNSUPPORTED, so ON changes no behaviour until a verified issuer exists. Turning it OFF never stops revocation."
     }
   ]
 }

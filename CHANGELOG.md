@@ -6,6 +6,14 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.23.0 (minor, additive; KUXF wallet issuance vocabulary)
+
+### Added
+- `src/wallet-issuance.ts`: closed pass lifecycle states (11), template ids (9), provider ids, adapter error codes, never-eligible kinds, evidence ladder and the lifecycle transition table with `canWalletTransition` and `isWalletTerminalState`. Pure constants, no signing, no keys, no issuer (KUXF-WALLET-SIGN-1, design `WALLET_AND_NATIVE_PLATFORM_DESIGN.md` sections 3 to 5).
+- Flag keys `kuxf.wallet_apple`, `kuxf.wallet_google`, `kuxf.wallet_huawei` (class `Module`, product `all`, scopes global, market, org, depends on `kuxf.wallet`, no launch lock, no gate): per-provider kill switches, default ON. OFF makes that issuer adapter answer UNSUPPORTED (apps keep the in-app code); revocation and provider void calls keep running and nothing already in a wallet is touched.
+- Events `WalletPassStateChanged` and `WalletPassRevoked` (producer `kiorly-platform`, `NO_PATIENT_REFERENCE`, `CROSS_PRODUCT`): opaque pass reference, closed codes, template ids and times only.
+- Contract test `test/wallet-issuance-2.23.test.ts`.
+
 ## 2.21.0 (minor, additive; KUXF kill switch)
 
 ### Added

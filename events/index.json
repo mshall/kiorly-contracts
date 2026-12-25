@@ -1867,6 +1867,22 @@
       "status": "v2-draft"
     },
     {
+      "type": "WalletPassStateChanged",
+      "aliases": [],
+      "file": "WalletPassStateChanged",
+      "producer": "kiorly-platform",
+      "aggregateType": "WalletPass",
+      "status": "v2-draft"
+    },
+    {
+      "type": "WalletPassRevoked",
+      "aliases": [],
+      "file": "WalletPassRevoked",
+      "producer": "kiorly-platform",
+      "aggregateType": "WalletPass",
+      "status": "v2-draft"
+    },
+    {
       "type": "growth.slug.upserted.v1",
       "aliases": [],
       "file": "growth.slug.upserted.v1",
