@@ -19,7 +19,8 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.26.0";
+export const CONTRACTS_VERSION = "2.27.0";
+// 2.27.0 (additive): Kiorly Pay refund recovery and payout holds U10 stubs: 24 pay.* events, kill-switch flags pay.recovery_* / pay.holds_* / pay.provider_balance_views_v1, vocabulary, payKillSwitchFor, OpenAPI route and DTO stubs (PayRecoveryApi).
 // 2.26.0 (additive): KUXF kill switch flag kuxf.queue (product all).
 // 2.24.0 (additive): Accounting Period Engine events (accounting.*), kill-switch flags accounting.period_* and accounting.reopen_workflow_v1, vocabulary and resolveAccountingGuardMode.
 // 2.23.0 (additive): wallet pass issuance vocabulary, per-provider kill switches kuxf.wallet_apple/google/huawei, events WalletPassStateChanged and WalletPassRevoked.
@@ -61,6 +62,8 @@ export type * as ConsentScopeApi from "./generated/consent-scope-api.js";
 export * from "./records-metadata.js";
 export * from "./wallet-issuance.js";
 export * from "./accounting-period.js";
+export * from "./pay-recovery.js";
+export type * as PayRecoveryApi from "./generated/kiorly-pay-recovery-api.js";
 export type * as RecordsMetadataApi from "./generated/records-metadata-api.js";
 export * from "./survey-token.js";
 export type * as CommunicationsApi from "./generated/communications-api.js";

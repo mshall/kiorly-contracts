@@ -23451,6 +23451,3822 @@ export const EVENT_SCHEMAS = {
       "data"
     ]
   },
+  "pay.recovery.refund_after_payout_requested.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.refund_after_payout_requested.v1.schema.json",
+    "title": "pay.recovery.refund_after_payout_requested.v1",
+    "description": "A refund after the provider was already paid was requested and a claim opened (EVALUATING). Reports the gate status so a product knows whether the operation is active for the provider's country. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.refund_after_payout_requested.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "refundId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Pay refund id this claim covers."
+          },
+          "requestedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Refund amount requested. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "gateStatus": {
+            "enum": [
+              "ACTIVE",
+              "INACTIVE_UNVALIDATED",
+              "NOT_OFFERED"
+            ]
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "refundId",
+          "requestedMinor",
+          "currency",
+          "gateStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.recovery.refund_after_payout_approved.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.refund_after_payout_approved.v1.schema.json",
+    "title": "pay.recovery.refund_after_payout_approved.v1",
+    "description": "A refund after payout was approved (ELIGIBLE and liability attributed) by a decision that passed the legal parameter gate, with maker-checker where required. Carries the attributed split, never a parameter value. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.refund_after_payout_approved.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "refundId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "approvedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Customer refund approved. Integer minor units of `currency`, greater than zero."
+          },
+          "providerAttributedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Portion debited to the provider receivable. Integer minor units of `currency`."
+          },
+          "platformAttributedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Portion carried by the platform. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque approval record (maker-checker)."
+          },
+          "approverCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "refundId",
+          "approvedMinor",
+          "providerAttributedMinor",
+          "platformAttributedMinor",
+          "currency",
+          "approvalId",
+          "approverCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.recovery.refund_after_payout_executed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.refund_after_payout_executed.v1.schema.json",
+    "title": "pay.recovery.refund_after_payout_executed.v1",
+    "description": "The refund was funded through the Pay refund path and the compensating entries posted (design 4.2 step 2). A failed PSP refund is a `pay.recovery.failed.v1`, never this event. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.refund_after_payout_executed.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "refundId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fundedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Customer refund funded. Integer minor units of `currency`, greater than zero."
+          },
+          "providerAttributedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Debited to the provider receivable. Integer minor units of `currency`."
+          },
+          "platformAttributedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Carried by the platform. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "ledgerTxId",
+          "refundId",
+          "fundedMinor",
+          "providerAttributedMinor",
+          "platformAttributedMinor",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.recovery.planned.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.planned.v1.schema.json",
+    "title": "pay.recovery.planned.v1",
+    "description": "A recovery plan was set for the provider receivable: how it will be allocated and when the first allocation is due. Instalment amounts and caps come from the validated policy and are not in the event. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.planned.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "outstandingMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Receivable still owed. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "allocationKind": {
+            "enum": [
+              "FROM_AVAILABLE_BALANCE",
+              "OFFSET_FUTURE_PAYOUT",
+              "FROM_RESERVE",
+              "MANUAL_COLLECTION",
+              "FROM_HOLD"
+            ]
+          },
+          "instalmentCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200
+          },
+          "firstDueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "outstandingMinor",
+          "currency",
+          "allocationKind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.recovery.executed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.executed.v1.schema.json",
+    "title": "pay.recovery.executed.v1",
+    "description": "One allocation against the provider receivable posted (from available balance, a payout offset, a reserve, a hold or a manual collection receipt). Never takes the payable below zero; the offset inside a payout runs after commission netting. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.executed.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "allocationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "allocationKind": {
+            "enum": [
+              "FROM_AVAILABLE_BALANCE",
+              "OFFSET_FUTURE_PAYOUT",
+              "FROM_RESERVE",
+              "MANUAL_COLLECTION",
+              "FROM_HOLD"
+            ]
+          },
+          "allocatedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount allocated in this step. Integer minor units of `currency`, greater than zero."
+          },
+          "outstandingAfterMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Receivable still owed after this step. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "payoutId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Payout the offset ran inside, when the kind is OFFSET_FUTURE_PAYOUT."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "ledgerTxId",
+          "allocationId",
+          "allocationKind",
+          "allocatedMinor",
+          "outstandingAfterMinor",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.recovery.failed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.failed.v1.schema.json",
+    "title": "pay.recovery.failed.v1",
+    "description": "A recovery step did not post (closed failure code). Nothing moved. A closed gate or an OFF kill switch is a normal, recorded outcome, not a defect. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.failed.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "failureCode": {
+            "enum": [
+              "GATE_INACTIVE",
+              "KILL_SWITCH_OFF",
+              "PAYABLE_INSUFFICIENT",
+              "CAP_REACHED",
+              "PAYOUT_IN_FLIGHT",
+              "CONCURRENT_MODIFICATION",
+              "LEDGER_REJECTED",
+              "PSP_REFUND_FAILED"
+            ]
+          },
+          "allocationKind": {
+            "enum": [
+              "FROM_AVAILABLE_BALANCE",
+              "OFFSET_FUTURE_PAYOUT",
+              "FROM_RESERVE",
+              "MANUAL_COLLECTION",
+              "FROM_HOLD"
+            ]
+          },
+          "attemptedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount the step tried to allocate. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "failureCode",
+          "retryable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.recovery.closed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.recovery.closed.v1.schema.json",
+    "title": "pay.recovery.closed.v1",
+    "description": "A claim reached a terminal state (recovered, written off, cancelled or ineligible). A write-off carries maker-checker and the legal gate; the receivable is never silently deleted. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.recovery.closed.v1"
+      },
+      "aggregateType": {
+        "const": "PayRecoveryClaim"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Recovery claim (one child under the payment's recovery root)."
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+          },
+          "sourceKind": {
+            "enum": [
+              "REFUND",
+              "DISPUTE",
+              "CHARGEBACK"
+            ]
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the original payment (no card or customer data)."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "finalState": {
+            "enum": [
+              "INELIGIBLE",
+              "RECOVERED",
+              "WRITTEN_OFF",
+              "CANCELLED"
+            ]
+          },
+          "recoveredMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total recovered over the life of the claim. Integer minor units of `currency`."
+          },
+          "writtenOffMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total written off. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "sourceKind",
+          "paymentId",
+          "policyVersionIds",
+          "finalState"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.balance.negative_opened.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.balance.negative_opened.v1.schema.json",
+    "title": "pay.balance.negative_opened.v1",
+    "description": "A provider now owes the platform (a debit-normal receivable, never a negative payable). Drives the provider's negative bucket and the exposure report. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.balance.negative_opened.v1"
+      },
+      "aggregateType": {
+        "const": "PayProviderBalance"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "recoveryRootId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "receivableMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Receivable now open for this provider and currency. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "claimId",
+          "recoveryRootId",
+          "receivableMinor",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.balance.negative_closed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.balance.negative_closed.v1.schema.json",
+    "title": "pay.balance.negative_closed.v1",
+    "description": "The provider's receivable for a currency returned to zero (recovered or written off). (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.balance.negative_closed.v1"
+      },
+      "aggregateType": {
+        "const": "PayProviderBalance"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "closedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Receivable closed by this event. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "closeKind": {
+            "enum": [
+              "RECOVERED",
+              "WRITTEN_OFF"
+            ]
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "closedMinor",
+          "currency",
+          "closeKind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.reserve.created.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.reserve.created.v1.schema.json",
+    "title": "pay.reserve.created.v1",
+    "description": "Provider money was deliberately retained as a rolling or risk reserve (still owed to the provider). Percent, floor and release schedule come from the validated policy. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.reserve.created.v1"
+      },
+      "aggregateType": {
+        "const": "PayReserve"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "reserveRuleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "reserveKind": {
+            "enum": [
+              "ROLLING",
+              "RISK"
+            ]
+          },
+          "reservedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount moved into the reserve. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "reserveRuleId",
+          "reserveKind",
+          "reservedMinor",
+          "currency",
+          "policyVersionIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.reserve.released.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.reserve.released.v1.schema.json",
+    "title": "pay.reserve.released.v1",
+    "description": "Reserved money was released back to the provider's payable or applied to a receivable. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.reserve.released.v1"
+      },
+      "aggregateType": {
+        "const": "PayReserve"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "reserveRuleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "releasedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount released from the reserve. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "releaseKind": {
+            "enum": [
+              "SCHEDULE",
+              "APPLIED_TO_RECEIVABLE",
+              "MANUAL"
+            ]
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "reserveRuleId",
+          "releasedMinor",
+          "currency",
+          "releaseKind",
+          "policyVersionIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.requested.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.requested.v1.schema.json",
+    "title": "pay.hold.requested.v1",
+    "description": "A payout hold was proposed (PROPOSED). A human set the review date; there is no default. Placing is protective and reversible and keeps the money owed to the provider. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.requested.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "placer": {
+            "enum": [
+              "OPS",
+              "RISK",
+              "COMPLIANCE",
+              "LEGAL",
+              "CHECKER",
+              "SYSTEM"
+            ]
+          },
+          "automated": {
+            "type": "boolean"
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "reviewDueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requestedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount for a partial or disputed-amount scope; absent for a full or transaction scope. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "placer",
+          "automated",
+          "reasonCode",
+          "reviewDueAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.activated.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.activated.v1.schema.json",
+    "title": "pay.hold.activated.v1",
+    "description": "A hold became ACTIVE (checker approved, or an automated rule where policy allows). Amounts moved from the payable into the hold account. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.activated.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "activation": {
+            "enum": [
+              "CHECKER",
+              "AUTOMATED_RULE"
+            ]
+          },
+          "heldMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount now held. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "reviewDueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "activation",
+          "heldMinor",
+          "currency",
+          "reviewDueAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.review_due.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.review_due.v1.schema.json",
+    "title": "pay.hold.review_due.v1",
+    "description": "The review date passed. Expiry never auto-releases and never forfeits: it only forces a review and escalation. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.review_due.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "reviewDueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "escalated": {
+            "type": "boolean"
+          },
+          "remainingMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Amount still held. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "reviewDueAt",
+          "escalated"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.extended.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.extended.v1.schema.json",
+    "title": "pay.hold.extended.v1",
+    "description": "A review kept the hold and set a new review date. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.extended.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "reviewDueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "previousReviewDueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "extensionCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "reviewDueAt",
+          "previousReviewDueAt",
+          "extensionCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.partially_released.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.partially_released.v1.schema.json",
+    "title": "pay.hold.partially_released.v1",
+    "description": "Part of a hold was released back to the provider's payable (undisputed funds, controlled release). Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.partially_released.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "releasedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount released in this step. Integer minor units of `currency`, greater than zero."
+          },
+          "remainingMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount still held. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "disputeWon": {
+            "type": "boolean"
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "ledgerTxId",
+          "releasedMinor",
+          "remainingMinor",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.released.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.released.v1.schema.json",
+    "title": "pay.hold.released.v1",
+    "description": "A hold was fully released to the provider's payable. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.released.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "ledgerTxId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Ledger transaction that carries the postings of this step (links every statement line)."
+          },
+          "releasedMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount released. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "ledgerTxId",
+          "releasedMinor",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.legally_restricted.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.legally_restricted.v1.schema.json",
+    "title": "pay.hold.legally_restricted.v1",
+    "description": "A regulatory or judicial order was registered against a hold (ORDER_PENDING). Carries a legal reference id only, never the order text or any legal value. The order is honoured only through the inactive-until-validated legal disposition path. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.legally_restricted.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "legalReferenceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the legal reference recorded for this case."
+          },
+          "orderRegistrationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "heldMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Amount held under the order. Integer minor units of `currency`, greater than zero."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "legalReferenceId",
+          "heldMinor",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.hold.resolved.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.hold.resolved.v1.schema.json",
+    "title": "pay.hold.resolved.v1",
+    "description": "A hold reached a terminal state with a zero remainder. No forfeiture path exists: the resolution is a release, a conversion to an approved recovery claim, a recorded legal disposition, or a close at zero. Not for a provider: the hold class is internal; a provider only ever sees the provider-safe view (ProviderHoldView), neutral unless a validated template discloses it. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.hold.resolved.v1"
+      },
+      "aggregateType": {
+        "const": "PayHold"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdClass": {
+            "enum": [
+              "LICENCE_EXPIRY",
+              "ADMIN_SUSPENSION",
+              "SUSPECTED_FRAUD",
+              "CONFIRMED_FRAUD",
+              "FINANCIAL_DISPUTE",
+              "COMPLIANCE_INVESTIGATION",
+              "REGULATORY_OR_JUDICIAL_ORDER",
+              "PERMANENT_TERMINATION"
+            ]
+          },
+          "scopeKind": {
+            "enum": [
+              "PROVIDER_FULL",
+              "PROVIDER_PARTIAL",
+              "TRANSACTION",
+              "DISPUTED_AMOUNT"
+            ]
+          },
+          "resolution": {
+            "enum": [
+              "RELEASED",
+              "CONVERTED_TO_RECOVERY",
+              "LEGAL_DISPOSITION",
+              "CLOSED_ZERO_REMAINDER"
+            ]
+          },
+          "destination": {
+            "enum": [
+              "PAYABLE",
+              "PROVIDER_RECEIVABLE",
+              "LEGAL_DISPOSITION"
+            ]
+          },
+          "resolvedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total amount moved at resolution. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "holdId",
+          "holdClass",
+          "scopeKind",
+          "resolution"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.appeal.submitted.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.appeal.submitted.v1.schema.json",
+    "title": "pay.appeal.submitted.v1",
+    "description": "A provider appealed a hold. Ids and class only; the provider's text stays in the Pay appeal record, never in the event. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.appeal.submitted.v1"
+      },
+      "aggregateType": {
+        "const": "PayAppeal"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "appealId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "submittedBy": {
+            "enum": [
+              "PROVIDER"
+            ]
+          },
+          "withinAppealWindow": {
+            "type": "boolean",
+            "description": "Whether the validated appeal window (if any) covered the submission; absent when no window is validated."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "appealId",
+          "holdId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.appeal.decided.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.appeal.decided.v1.schema.json",
+    "title": "pay.appeal.decided.v1",
+    "description": "An appeal was decided with a written reason held in the Pay record. The hold stays unless a release was approved. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.appeal.decided.v1"
+      },
+      "aggregateType": {
+        "const": "PayAppeal"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "appealId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "decision": {
+            "enum": [
+              "HOLD_KEPT",
+              "HOLD_RELEASED",
+              "HOLD_PARTIALLY_RELEASED"
+            ]
+          },
+          "decisionReasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "releasedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Amount released by the decision. Integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "appealId",
+          "holdId",
+          "decision",
+          "decisionReasonCode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.policy.version_state_changed.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.policy.version_state_changed.v1.schema.json",
+    "title": "pay.policy.version_state_changed.v1",
+    "description": "A policy version moved between lifecycle states. Only ACTIVE (within effective dates) is operational; an entered value is not operational by itself. States and ids only: a parameter value never travels. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.policy.version_state_changed.v1"
+      },
+      "aggregateType": {
+        "const": "PayPolicyVersion"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ]
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "policyVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fromState": {
+            "enum": [
+              "DRAFT",
+              "PENDING_VALIDATION",
+              "VALIDATED",
+              "APPROVED",
+              "SCHEDULED",
+              "ACTIVE",
+              "SUSPENDED",
+              "EXPIRED",
+              "SUPERSEDED"
+            ]
+          },
+          "toState": {
+            "enum": [
+              "DRAFT",
+              "PENDING_VALIDATION",
+              "VALIDATED",
+              "APPROVED",
+              "SCHEDULED",
+              "ACTIVE",
+              "SUSPENDED",
+              "EXPIRED",
+              "SUPERSEDED"
+            ]
+          },
+          "providerClass": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider class the overlay targets, when narrower than the country."
+          },
+          "scopeProviderId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "policyVersionId",
+          "toState"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.reconciliation.exception_raised.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.reconciliation.exception_raised.v1.schema.json",
+    "title": "pay.reconciliation.exception_raised.v1",
+    "description": "A recovery or hold reconciliation check found a difference (design invariants I4 to I9). Counters and a signed difference in one currency; the rows stay in Pay. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.reconciliation.exception_raised.v1"
+      },
+      "aggregateType": {
+        "const": "PayReconciliation"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "exceptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "exceptionKind": {
+            "enum": [
+              "RECEIVABLE_VS_CLAIMS",
+              "HOLD_ACCOUNT_VS_HOLDS",
+              "RECOVERED_PLUS_OUTSTANDING_EXCEEDS_PAID",
+              "PAYOUT_COMPONENTS_MISMATCH",
+              "STATEMENT_VS_LEDGER",
+              "CURRENCY_OR_PROVIDER_CROSSING"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "WARN",
+              "BLOCKER"
+            ]
+          },
+          "differenceMinor": {
+            "type": "integer",
+            "description": "Signed difference in integer minor units of `currency`."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "exceptionId",
+          "exceptionKind",
+          "severity",
+          "differenceMinor",
+          "currency",
+          "checkedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "pay.gate.inactive_blocked.v1": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/pay.gate.inactive_blocked.v1.schema.json",
+    "title": "pay.gate.inactive_blocked.v1",
+    "description": "A money-moving operation was blocked because its legal parameters are not VALIDATED for the provider's country (INACTIVE_UNVALIDATED). Lists the missing parameter KEYS, never a value. This is a recorded, intended state and not a defect. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "pay.gate.inactive_blocked.v1"
+      },
+      "aggregateType": {
+        "const": "PayGate"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+          },
+          "actorClass": {
+            "enum": [
+              "SYSTEM",
+              "PSP",
+              "SCHEDULER",
+              "REVIEWER",
+              "CHECKER",
+              "PROVIDER"
+            ],
+            "description": "Closed actor class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or job; never a name."
+          },
+          "operation": {
+            "enum": [
+              "FUND_REFUND_AFTER_PAYOUT",
+              "OFFSET_FUTURE_PAYOUT",
+              "APPLY_RESERVE",
+              "WRITE_OFF",
+              "TERMINATION_TREATMENT",
+              "AUTO_PLACE_HOLD",
+              "AUTO_EXPIRE_HOLD",
+              "PARTIAL_RELEASE_HOLD",
+              "CONVERT_HOLD_TO_RECOVERY",
+              "NOTIFY_HOLD_REASON",
+              "HONOUR_ORDER",
+              "AUTOMATIC_BANK_DEBIT"
+            ]
+          },
+          "missingKeys": {
+            "type": "array",
+            "maxItems": 24,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "recovery.eligibilityWindow",
+                "recovery.liabilityRule",
+                "recovery.commissionOnRefund",
+                "recovery.pspFeeBearer",
+                "recovery.offsetCapPerRun",
+                "recovery.offsetCapPerPeriod",
+                "recovery.instalmentSchedule",
+                "recovery.priorityOrder",
+                "recovery.collectionsStartAfter",
+                "recovery.writeOffRule",
+                "recovery.terminationTreatment",
+                "recovery.providerDisputeWindow",
+                "reserve.rolling.percent",
+                "reserve.rolling.releaseAfter",
+                "reserve.risk.classes",
+                "hold.reviewIntervalMax",
+                "hold.autoPlaceClasses",
+                "hold.partialReleaseRule",
+                "hold.notificationByClass",
+                "hold.appealWindow",
+                "hold.escalationAfter",
+                "hold.orderRequiredFields",
+                "approval.thresholds",
+                "offsetAuthorisation.contractClause"
+              ]
+            }
+          },
+          "surface": {
+            "enum": [
+              "API",
+              "ADMIN",
+              "SCHEDULER",
+              "PAYOUT_RUN"
+            ]
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "holdId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "policyVersionIds": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "idempotencyKey",
+          "providerId",
+          "operation",
+          "missingKeys",
+          "surface"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
   "growth.slug.upserted.v1": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://contracts.kiorly.com/events/growth.slug.upserted.v1.schema.json",
@@ -28184,6 +32000,667 @@ export const EVENT_EXAMPLES = {
       "aggregateId": "per_01JF3ZP005"
     }
   },
+  "pay.recovery.refund_after_payout_requested.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.refund_after_payout_requested.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SYSTEM",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "refundId": "rfd_01JF3ZR011",
+      "requestedMinor": 25000,
+      "currency": "EGP",
+      "gateStatus": "INACTIVE_UNVALIDATED",
+      "idempotencyKey": "recovery:01JF3ZR005:step:0",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.recovery.refund_after_payout_approved.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.refund_after_payout_approved.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "refundId": "rfd_01JF3ZR011",
+      "approvedMinor": 25000,
+      "providerAttributedMinor": 25000,
+      "platformAttributedMinor": 0,
+      "currency": "EGP",
+      "approvalId": "apr_01JF3ZR012",
+      "approverCount": 1,
+      "idempotencyKey": "recovery:01JF3ZR005:step:1",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.recovery.refund_after_payout_executed.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.refund_after_payout_executed.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "PSP",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "refundId": "rfd_01JF3ZR011",
+      "fundedMinor": 25000,
+      "providerAttributedMinor": 25000,
+      "platformAttributedMinor": 0,
+      "currency": "EGP",
+      "idempotencyKey": "recovery:01JF3ZR005:step:2",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.recovery.planned.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.planned.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "outstandingMinor": 25000,
+      "currency": "EGP",
+      "allocationKind": "OFFSET_FUTURE_PAYOUT",
+      "instalmentCount": 3,
+      "firstDueAt": "2027-02-01T00:00:00.000Z",
+      "idempotencyKey": "recovery:01JF3ZR005:step:3",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.recovery.executed.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.executed.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SCHEDULER",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "allocationId": "alc_01JF3ZR013",
+      "allocationKind": "OFFSET_FUTURE_PAYOUT",
+      "allocatedMinor": 8000,
+      "outstandingAfterMinor": 17000,
+      "currency": "EGP",
+      "payoutId": "pot_01JF3ZR014",
+      "idempotencyKey": "offset:pot_01JF3ZR014:clm_01JF3ZR005",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.recovery.failed.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.failed.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SCHEDULER",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "failureCode": "GATE_INACTIVE",
+      "allocationKind": "OFFSET_FUTURE_PAYOUT",
+      "attemptedMinor": 8000,
+      "currency": "EGP",
+      "retryable": true,
+      "idempotencyKey": "recovery:01JF3ZR005:step:4",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.recovery.closed.v1": {
+    "eventId": "01JF3ZEVTPAYRECOV",
+    "type": "pay.recovery.closed.v1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SYSTEM",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "sourceKind": "REFUND",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "finalState": "RECOVERED",
+      "recoveredMinor": 25000,
+      "writtenOffMinor": 0,
+      "currency": "EGP",
+      "idempotencyKey": "recovery:01JF3ZR005:step:5",
+      "aggregateType": "PayRecoveryClaim",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.balance.negative_opened.v1": {
+    "eventId": "01JF3ZEVTPAYBALAN",
+    "type": "pay.balance.negative_opened.v1",
+    "aggregateType": "PayProviderBalance",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SYSTEM",
+      "actorRef": "usr_01JF3ZR004",
+      "claimId": "clm_01JF3ZR005",
+      "recoveryRootId": "rrt_01JF3ZR006",
+      "receivableMinor": 25000,
+      "currency": "EGP",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "idempotencyKey": "recovery:01JF3ZR005:step:6",
+      "aggregateType": "PayProviderBalance",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.balance.negative_closed.v1": {
+    "eventId": "01JF3ZEVTPAYBALAN",
+    "type": "pay.balance.negative_closed.v1",
+    "aggregateType": "PayProviderBalance",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SYSTEM",
+      "actorRef": "usr_01JF3ZR004",
+      "closedMinor": 25000,
+      "currency": "EGP",
+      "closeKind": "RECOVERED",
+      "claimId": "clm_01JF3ZR005",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "idempotencyKey": "recovery:01JF3ZR005:step:7",
+      "aggregateType": "PayProviderBalance",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.reserve.created.v1": {
+    "eventId": "01JF3ZEVTPAYRESER",
+    "type": "pay.reserve.created.v1",
+    "aggregateType": "PayReserve",
+    "aggregateId": "rsv_01JF3ZR015",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SYSTEM",
+      "actorRef": "usr_01JF3ZR004",
+      "reserveRuleId": "rsv_01JF3ZR015",
+      "reserveKind": "ROLLING",
+      "reservedMinor": 5000,
+      "currency": "EGP",
+      "paymentId": "pay_01JF3ZR007",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "idempotencyKey": "reserve:rsv_01JF3ZR015:pay_01JF3ZR007",
+      "aggregateType": "PayReserve",
+      "aggregateId": "rsv_01JF3ZR015"
+    }
+  },
+  "pay.reserve.released.v1": {
+    "eventId": "01JF3ZEVTPAYRESER",
+    "type": "pay.reserve.released.v1",
+    "aggregateType": "PayReserve",
+    "aggregateId": "rsv_01JF3ZR015",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SCHEDULER",
+      "actorRef": "usr_01JF3ZR004",
+      "reserveRuleId": "rsv_01JF3ZR015",
+      "releasedMinor": 5000,
+      "currency": "EGP",
+      "releaseKind": "SCHEDULE",
+      "policyVersionIds": [
+        "plv_01JF3ZR008"
+      ],
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "idempotencyKey": "reserve:rsv_01JF3ZR015:release",
+      "aggregateType": "PayReserve",
+      "aggregateId": "rsv_01JF3ZR015"
+    }
+  },
+  "pay.hold.requested.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDR",
+    "type": "pay.hold.requested.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "REVIEWER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "placer": "OPS",
+      "automated": false,
+      "reasonCode": "OPS_DECISION",
+      "reviewDueAt": "2027-04-01T09:00:00.000Z",
+      "idempotencyKey": "hold:hld_01JF3ZR009:requested:0",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.activated.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDA",
+    "type": "pay.hold.activated.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "activation": "CHECKER",
+      "heldMinor": 120000,
+      "currency": "EGP",
+      "reviewDueAt": "2027-04-01T09:00:00.000Z",
+      "idempotencyKey": "hold:hld_01JF3ZR009:activated:0",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.review_due.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDR",
+    "type": "pay.hold.review_due.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SCHEDULER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "reviewDueAt": "2027-04-01T09:00:00.000Z",
+      "escalated": true,
+      "remainingMinor": 120000,
+      "currency": "EGP",
+      "idempotencyKey": "hold:hld_01JF3ZR009:review_due:0",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.extended.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDE",
+    "type": "pay.hold.extended.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "REVIEWER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "reviewDueAt": "2027-05-01T09:00:00.000Z",
+      "previousReviewDueAt": "2027-04-01T09:00:00.000Z",
+      "extensionCount": 1,
+      "idempotencyKey": "hold:hld_01JF3ZR009:extended:1",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.partially_released.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDP",
+    "type": "pay.hold.partially_released.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "releasedMinor": 70000,
+      "remainingMinor": 50000,
+      "currency": "EGP",
+      "approvalId": "apr_01JF3ZR016",
+      "idempotencyKey": "hold:hld_01JF3ZR009:partially_released:1",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.released.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDR",
+    "type": "pay.hold.released.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "ledgerTxId": "ltx_01JF3ZR010",
+      "releasedMinor": 50000,
+      "currency": "EGP",
+      "approvalId": "apr_01JF3ZR017",
+      "idempotencyKey": "hold:hld_01JF3ZR009:released:2",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.legally_restricted.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDL",
+    "type": "pay.hold.legally_restricted.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "REVIEWER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "REGULATORY_OR_JUDICIAL_ORDER",
+      "scopeKind": "PROVIDER_FULL",
+      "legalReferenceId": "lgr_01JF3ZR018",
+      "orderRegistrationId": "ord_01JF3ZR019",
+      "heldMinor": 120000,
+      "currency": "EGP",
+      "idempotencyKey": "hold:hld_01JF3ZR009:legally_restricted:0",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.hold.resolved.v1": {
+    "eventId": "01JF3ZEVTPAYHOLDR",
+    "type": "pay.hold.resolved.v1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "holdId": "hld_01JF3ZR009",
+      "holdClass": "ADMIN_SUSPENSION",
+      "scopeKind": "PROVIDER_FULL",
+      "resolution": "RELEASED",
+      "destination": "PAYABLE",
+      "resolvedMinor": 50000,
+      "currency": "EGP",
+      "idempotencyKey": "hold:hld_01JF3ZR009:resolved:3",
+      "aggregateType": "PayHold",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.appeal.submitted.v1": {
+    "eventId": "01JF3ZEVTPAYAPPEA",
+    "type": "pay.appeal.submitted.v1",
+    "aggregateType": "PayAppeal",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "PROVIDER",
+      "actorRef": "usr_01JF3ZR004",
+      "appealId": "apl_01JF3ZR020",
+      "holdId": "hld_01JF3ZR009",
+      "submittedBy": "PROVIDER",
+      "withinAppealWindow": true,
+      "idempotencyKey": "appeal:apl_01JF3ZR020:submitted:0",
+      "aggregateType": "PayAppeal",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.appeal.decided.v1": {
+    "eventId": "01JF3ZEVTPAYAPPEA",
+    "type": "pay.appeal.decided.v1",
+    "aggregateType": "PayAppeal",
+    "aggregateId": "hld_01JF3ZR009",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "appealId": "apl_01JF3ZR020",
+      "holdId": "hld_01JF3ZR009",
+      "decision": "HOLD_KEPT",
+      "decisionReasonCode": "REVIEW_CONFIRMED",
+      "releasedMinor": 0,
+      "currency": "EGP",
+      "approvalId": "apr_01JF3ZR021",
+      "idempotencyKey": "appeal:apl_01JF3ZR020:decided:0",
+      "aggregateType": "PayAppeal",
+      "aggregateId": "hld_01JF3ZR009"
+    }
+  },
+  "pay.policy.version_state_changed.v1": {
+    "eventId": "01JF3ZEVTPAYPOLIC",
+    "type": "pay.policy.version_state_changed.v1",
+    "aggregateType": "PayPolicyVersion",
+    "aggregateId": "plv_01JF3ZR008",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "CHECKER",
+      "actorRef": "usr_01JF3ZR004",
+      "policyVersionId": "plv_01JF3ZR008",
+      "fromState": "VALIDATED",
+      "toState": "APPROVED",
+      "effectiveFrom": "2027-02-01T00:00:00.000Z",
+      "approvalId": "apr_01JF3ZR022",
+      "idempotencyKey": "policy:plv_01JF3ZR008:approved:0",
+      "aggregateType": "PayPolicyVersion",
+      "aggregateId": "plv_01JF3ZR008"
+    }
+  },
+  "pay.reconciliation.exception_raised.v1": {
+    "eventId": "01JF3ZEVTPAYRECON",
+    "type": "pay.reconciliation.exception_raised.v1",
+    "aggregateType": "PayReconciliation",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SCHEDULER",
+      "actorRef": "usr_01JF3ZR004",
+      "exceptionId": "exc_01JF3ZR023",
+      "exceptionKind": "RECEIVABLE_VS_CLAIMS",
+      "severity": "BLOCKER",
+      "differenceMinor": -500,
+      "currency": "EGP",
+      "claimId": "clm_01JF3ZR005",
+      "checkedAt": "2027-03-04T09:00:00.000Z",
+      "idempotencyKey": "recon:exc_01JF3ZR023:raised:0",
+      "aggregateType": "PayReconciliation",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
+  "pay.gate.inactive_blocked.v1": {
+    "eventId": "01JF3ZEVTPAYGATEI",
+    "type": "pay.gate.inactive_blocked.v1",
+    "aggregateType": "PayGate",
+    "aggregateId": "clm_01JF3ZR005",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3ZR001",
+      "providerId": "org_01JF3ZR002",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZR003",
+      "eventVersion": 1,
+      "actorClass": "SCHEDULER",
+      "actorRef": "usr_01JF3ZR004",
+      "operation": "OFFSET_FUTURE_PAYOUT",
+      "missingKeys": [
+        "recovery.offsetCapPerRun",
+        "recovery.offsetCapPerPeriod"
+      ],
+      "surface": "PAYOUT_RUN",
+      "claimId": "clm_01JF3ZR005",
+      "policyVersionIds": [],
+      "idempotencyKey": "gate:clm_01JF3ZR005:blocked:0",
+      "aggregateType": "PayGate",
+      "aggregateId": "clm_01JF3ZR005"
+    }
+  },
   "growth.slug.upserted.v1": {
     "eventId": "01JF3ZEVTGROWTHSL",
     "type": "growth.slug.upserted.v1",
@@ -29715,6 +34192,150 @@ export const EVENT_META = {
     "status": "v2-draft",
     "schemaFile": "accounting.guard.decision_audited.v1.schema.json"
   },
+  "pay.recovery.refund_after_payout_requested.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.refund_after_payout_requested.v1.schema.json"
+  },
+  "pay.recovery.refund_after_payout_approved.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.refund_after_payout_approved.v1.schema.json"
+  },
+  "pay.recovery.refund_after_payout_executed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.refund_after_payout_executed.v1.schema.json"
+  },
+  "pay.recovery.planned.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.planned.v1.schema.json"
+  },
+  "pay.recovery.executed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.executed.v1.schema.json"
+  },
+  "pay.recovery.failed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.failed.v1.schema.json"
+  },
+  "pay.recovery.closed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayRecoveryClaim",
+    "status": "v2-draft",
+    "schemaFile": "pay.recovery.closed.v1.schema.json"
+  },
+  "pay.balance.negative_opened.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayProviderBalance",
+    "status": "v2-draft",
+    "schemaFile": "pay.balance.negative_opened.v1.schema.json"
+  },
+  "pay.balance.negative_closed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayProviderBalance",
+    "status": "v2-draft",
+    "schemaFile": "pay.balance.negative_closed.v1.schema.json"
+  },
+  "pay.reserve.created.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayReserve",
+    "status": "v2-draft",
+    "schemaFile": "pay.reserve.created.v1.schema.json"
+  },
+  "pay.reserve.released.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayReserve",
+    "status": "v2-draft",
+    "schemaFile": "pay.reserve.released.v1.schema.json"
+  },
+  "pay.hold.requested.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.requested.v1.schema.json"
+  },
+  "pay.hold.activated.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.activated.v1.schema.json"
+  },
+  "pay.hold.review_due.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.review_due.v1.schema.json"
+  },
+  "pay.hold.extended.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.extended.v1.schema.json"
+  },
+  "pay.hold.partially_released.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.partially_released.v1.schema.json"
+  },
+  "pay.hold.released.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.released.v1.schema.json"
+  },
+  "pay.hold.legally_restricted.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.legally_restricted.v1.schema.json"
+  },
+  "pay.hold.resolved.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayHold",
+    "status": "v2-draft",
+    "schemaFile": "pay.hold.resolved.v1.schema.json"
+  },
+  "pay.appeal.submitted.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayAppeal",
+    "status": "v2-draft",
+    "schemaFile": "pay.appeal.submitted.v1.schema.json"
+  },
+  "pay.appeal.decided.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayAppeal",
+    "status": "v2-draft",
+    "schemaFile": "pay.appeal.decided.v1.schema.json"
+  },
+  "pay.policy.version_state_changed.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayPolicyVersion",
+    "status": "v2-draft",
+    "schemaFile": "pay.policy.version_state_changed.v1.schema.json"
+  },
+  "pay.reconciliation.exception_raised.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayReconciliation",
+    "status": "v2-draft",
+    "schemaFile": "pay.reconciliation.exception_raised.v1.schema.json"
+  },
+  "pay.gate.inactive_blocked.v1": {
+    "producer": "kiorly-platform",
+    "aggregateType": "PayGate",
+    "status": "v2-draft",
+    "schemaFile": "pay.gate.inactive_blocked.v1.schema.json"
+  },
   "growth.slug.upserted.v1": {
     "producer": "kiorly",
     "aggregateType": "GrowthSlug",
@@ -29735,7 +34356,7 @@ export const EVENT_META = {
   }
 } as const;
 
-export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "WalletPassStateChanged" | "WalletPassRevoked" | "accounting.period.state_changed.v1" | "accounting.period.close_requested.v1" | "accounting.period.close_approved.v1" | "accounting.period.reopen_requested.v1" | "accounting.period.reopen_approved.v1" | "accounting.adjustment.posted.v1" | "accounting.period.readiness_evaluated.v1" | "accounting.guard.decision_audited.v1" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
+export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "WalletPassStateChanged" | "WalletPassRevoked" | "accounting.period.state_changed.v1" | "accounting.period.close_requested.v1" | "accounting.period.close_approved.v1" | "accounting.period.reopen_requested.v1" | "accounting.period.reopen_approved.v1" | "accounting.adjustment.posted.v1" | "accounting.period.readiness_evaluated.v1" | "accounting.guard.decision_audited.v1" | "pay.recovery.refund_after_payout_requested.v1" | "pay.recovery.refund_after_payout_approved.v1" | "pay.recovery.refund_after_payout_executed.v1" | "pay.recovery.planned.v1" | "pay.recovery.executed.v1" | "pay.recovery.failed.v1" | "pay.recovery.closed.v1" | "pay.balance.negative_opened.v1" | "pay.balance.negative_closed.v1" | "pay.reserve.created.v1" | "pay.reserve.released.v1" | "pay.hold.requested.v1" | "pay.hold.activated.v1" | "pay.hold.review_due.v1" | "pay.hold.extended.v1" | "pay.hold.partially_released.v1" | "pay.hold.released.v1" | "pay.hold.legally_restricted.v1" | "pay.hold.resolved.v1" | "pay.appeal.submitted.v1" | "pay.appeal.decided.v1" | "pay.policy.version_state_changed.v1" | "pay.reconciliation.exception_raised.v1" | "pay.gate.inactive_blocked.v1" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
 
 export interface EventEnvelope<T extends string = string, D = Record<string, unknown>> {
   eventId: string;
@@ -30215,6 +34836,54 @@ export type AccountingPeriodReadinessEvaluatedV1Data = { "eventVersion": number;
 export type AccountingPeriodReadinessEvaluatedV1Event = EventEnvelope<"accounting.period.readiness_evaluated.v1", AccountingPeriodReadinessEvaluatedV1Data>;
 export type AccountingGuardDecisionAuditedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "mode": "SHADOW" | "ENFORCE"; "decision": "WOULD_REFUSE" | "REFUSED"; "refusalCode": "POSTING_PERIOD_CLOSED" | "PERIOD_UNDER_REVIEW" | "PERIOD_NOT_DEFINED" | "OUTSIDE_REOPEN_SCOPE"; "writeSite": string; "count": number; "windowStart": string; "windowEnd": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type AccountingGuardDecisionAuditedV1Event = EventEnvelope<"accounting.guard.decision_audited.v1", AccountingGuardDecisionAuditedV1Data>;
+export type PayRecoveryRefundAfterPayoutRequestedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "refundId": string; "requestedMinor": number; "currency": string; "gateStatus": "ACTIVE" | "INACTIVE_UNVALIDATED" | "NOT_OFFERED"; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryRefundAfterPayoutRequestedV1Event = EventEnvelope<"pay.recovery.refund_after_payout_requested.v1", PayRecoveryRefundAfterPayoutRequestedV1Data>;
+export type PayRecoveryRefundAfterPayoutApprovedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "refundId": string; "approvedMinor": number; "providerAttributedMinor": number; "platformAttributedMinor": number; "currency": string; "approvalId": string; "approverCount": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryRefundAfterPayoutApprovedV1Event = EventEnvelope<"pay.recovery.refund_after_payout_approved.v1", PayRecoveryRefundAfterPayoutApprovedV1Data>;
+export type PayRecoveryRefundAfterPayoutExecutedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "ledgerTxId": string; "refundId": string; "fundedMinor": number; "providerAttributedMinor": number; "platformAttributedMinor": number; "currency": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryRefundAfterPayoutExecutedV1Event = EventEnvelope<"pay.recovery.refund_after_payout_executed.v1", PayRecoveryRefundAfterPayoutExecutedV1Data>;
+export type PayRecoveryPlannedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "outstandingMinor": number; "currency": string; "allocationKind": "FROM_AVAILABLE_BALANCE" | "OFFSET_FUTURE_PAYOUT" | "FROM_RESERVE" | "MANUAL_COLLECTION" | "FROM_HOLD"; "instalmentCount"?: number; "firstDueAt"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryPlannedV1Event = EventEnvelope<"pay.recovery.planned.v1", PayRecoveryPlannedV1Data>;
+export type PayRecoveryExecutedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "ledgerTxId": string; "allocationId": string; "allocationKind": "FROM_AVAILABLE_BALANCE" | "OFFSET_FUTURE_PAYOUT" | "FROM_RESERVE" | "MANUAL_COLLECTION" | "FROM_HOLD"; "allocatedMinor": number; "outstandingAfterMinor": number; "currency": string; "payoutId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryExecutedV1Event = EventEnvelope<"pay.recovery.executed.v1", PayRecoveryExecutedV1Data>;
+export type PayRecoveryFailedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "failureCode": "GATE_INACTIVE" | "KILL_SWITCH_OFF" | "PAYABLE_INSUFFICIENT" | "CAP_REACHED" | "PAYOUT_IN_FLIGHT" | "CONCURRENT_MODIFICATION" | "LEDGER_REJECTED" | "PSP_REFUND_FAILED"; "allocationKind"?: "FROM_AVAILABLE_BALANCE" | "OFFSET_FUTURE_PAYOUT" | "FROM_RESERVE" | "MANUAL_COLLECTION" | "FROM_HOLD"; "attemptedMinor"?: number; "currency"?: string; "retryable": boolean; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryFailedV1Event = EventEnvelope<"pay.recovery.failed.v1", PayRecoveryFailedV1Data>;
+export type PayRecoveryClosedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "sourceKind": "REFUND" | "DISPUTE" | "CHARGEBACK"; "paymentId": string; "policyVersionIds": Array<string>; "finalState": "INELIGIBLE" | "RECOVERED" | "WRITTEN_OFF" | "CANCELLED"; "recoveredMinor"?: number; "writtenOffMinor"?: number; "currency"?: string; "approvalId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayRecoveryClosedV1Event = EventEnvelope<"pay.recovery.closed.v1", PayRecoveryClosedV1Data>;
+export type PayBalanceNegativeOpenedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "claimId": string; "recoveryRootId": string; "receivableMinor": number; "currency": string; "policyVersionIds"?: Array<string>; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayBalanceNegativeOpenedV1Event = EventEnvelope<"pay.balance.negative_opened.v1", PayBalanceNegativeOpenedV1Data>;
+export type PayBalanceNegativeClosedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "closedMinor": number; "currency": string; "closeKind": "RECOVERED" | "WRITTEN_OFF"; "claimId"?: string; "policyVersionIds"?: Array<string>; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayBalanceNegativeClosedV1Event = EventEnvelope<"pay.balance.negative_closed.v1", PayBalanceNegativeClosedV1Data>;
+export type PayReserveCreatedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "reserveRuleId": string; "reserveKind": "ROLLING" | "RISK"; "reservedMinor": number; "currency": string; "paymentId"?: string; "policyVersionIds": Array<string>; "ledgerTxId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayReserveCreatedV1Event = EventEnvelope<"pay.reserve.created.v1", PayReserveCreatedV1Data>;
+export type PayReserveReleasedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "reserveRuleId": string; "releasedMinor": number; "currency": string; "releaseKind": "SCHEDULE" | "APPLIED_TO_RECEIVABLE" | "MANUAL"; "policyVersionIds": Array<string>; "ledgerTxId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayReserveReleasedV1Event = EventEnvelope<"pay.reserve.released.v1", PayReserveReleasedV1Data>;
+export type PayHoldRequestedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "placer": "OPS" | "RISK" | "COMPLIANCE" | "LEGAL" | "CHECKER" | "SYSTEM"; "automated": boolean; "reasonCode": string; "reviewDueAt": string; "requestedMinor"?: number; "currency"?: string; "policyVersionIds"?: Array<string>; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldRequestedV1Event = EventEnvelope<"pay.hold.requested.v1", PayHoldRequestedV1Data>;
+export type PayHoldActivatedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "ledgerTxId"?: string; "activation": "CHECKER" | "AUTOMATED_RULE"; "heldMinor": number; "currency": string; "reviewDueAt": string; "policyVersionIds"?: Array<string>; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldActivatedV1Event = EventEnvelope<"pay.hold.activated.v1", PayHoldActivatedV1Data>;
+export type PayHoldReviewDueV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "reviewDueAt": string; "escalated": boolean; "remainingMinor"?: number; "currency"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldReviewDueV1Event = EventEnvelope<"pay.hold.review_due.v1", PayHoldReviewDueV1Data>;
+export type PayHoldExtendedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "reviewDueAt": string; "previousReviewDueAt": string; "extensionCount": number; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldExtendedV1Event = EventEnvelope<"pay.hold.extended.v1", PayHoldExtendedV1Data>;
+export type PayHoldPartiallyReleasedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "ledgerTxId": string; "releasedMinor": number; "remainingMinor": number; "currency": string; "disputeWon"?: boolean; "approvalId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldPartiallyReleasedV1Event = EventEnvelope<"pay.hold.partially_released.v1", PayHoldPartiallyReleasedV1Data>;
+export type PayHoldReleasedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "ledgerTxId": string; "releasedMinor": number; "currency": string; "approvalId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldReleasedV1Event = EventEnvelope<"pay.hold.released.v1", PayHoldReleasedV1Data>;
+export type PayHoldLegallyRestrictedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "legalReferenceId": string; "orderRegistrationId"?: string; "heldMinor": number; "currency": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldLegallyRestrictedV1Event = EventEnvelope<"pay.hold.legally_restricted.v1", PayHoldLegallyRestrictedV1Data>;
+export type PayHoldResolvedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "holdId": string; "holdClass": "LICENCE_EXPIRY" | "ADMIN_SUSPENSION" | "SUSPECTED_FRAUD" | "CONFIRMED_FRAUD" | "FINANCIAL_DISPUTE" | "COMPLIANCE_INVESTIGATION" | "REGULATORY_OR_JUDICIAL_ORDER" | "PERMANENT_TERMINATION"; "scopeKind": "PROVIDER_FULL" | "PROVIDER_PARTIAL" | "TRANSACTION" | "DISPUTED_AMOUNT"; "resolution": "RELEASED" | "CONVERTED_TO_RECOVERY" | "LEGAL_DISPOSITION" | "CLOSED_ZERO_REMAINDER"; "destination"?: "PAYABLE" | "PROVIDER_RECEIVABLE" | "LEGAL_DISPOSITION"; "resolvedMinor"?: number; "currency"?: string; "claimId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayHoldResolvedV1Event = EventEnvelope<"pay.hold.resolved.v1", PayHoldResolvedV1Data>;
+export type PayAppealSubmittedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "appealId": string; "holdId": string; "submittedBy"?: "PROVIDER"; "withinAppealWindow"?: boolean; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayAppealSubmittedV1Event = EventEnvelope<"pay.appeal.submitted.v1", PayAppealSubmittedV1Data>;
+export type PayAppealDecidedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "appealId": string; "holdId": string; "decision": "HOLD_KEPT" | "HOLD_RELEASED" | "HOLD_PARTIALLY_RELEASED"; "decisionReasonCode": string; "releasedMinor"?: number; "currency"?: string; "approvalId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayAppealDecidedV1Event = EventEnvelope<"pay.appeal.decided.v1", PayAppealDecidedV1Data>;
+export type PayPolicyVersionStateChangedV1Data = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "policyVersionId": string; "fromState"?: "DRAFT" | "PENDING_VALIDATION" | "VALIDATED" | "APPROVED" | "SCHEDULED" | "ACTIVE" | "SUSPENDED" | "EXPIRED" | "SUPERSEDED"; "toState": "DRAFT" | "PENDING_VALIDATION" | "VALIDATED" | "APPROVED" | "SCHEDULED" | "ACTIVE" | "SUSPENDED" | "EXPIRED" | "SUPERSEDED"; "providerClass"?: string; "scopeProviderId"?: string; "effectiveFrom"?: string; "approvalId"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayPolicyVersionStateChangedV1Event = EventEnvelope<"pay.policy.version_state_changed.v1", PayPolicyVersionStateChangedV1Data>;
+export type PayReconciliationExceptionRaisedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "exceptionId": string; "exceptionKind": "RECEIVABLE_VS_CLAIMS" | "HOLD_ACCOUNT_VS_HOLDS" | "RECOVERED_PLUS_OUTSTANDING_EXCEEDS_PAID" | "PAYOUT_COMPONENTS_MISMATCH" | "STATEMENT_VS_LEDGER" | "CURRENCY_OR_PROVIDER_CROSSING"; "severity": "WARN" | "BLOCKER"; "differenceMinor": number; "currency": string; "claimId"?: string; "holdId"?: string; "checkedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayReconciliationExceptionRaisedV1Event = EventEnvelope<"pay.reconciliation.exception_raised.v1", PayReconciliationExceptionRaisedV1Data>;
+export type PayGateInactiveBlockedV1Data = { "eventVersion": number; "tenantId": string; "providerId": string; "country": string; "correlationId": string; "idempotencyKey": string; "actorClass"?: "SYSTEM" | "PSP" | "SCHEDULER" | "REVIEWER" | "CHECKER" | "PROVIDER"; "actorRef"?: string; "operation": "FUND_REFUND_AFTER_PAYOUT" | "OFFSET_FUTURE_PAYOUT" | "APPLY_RESERVE" | "WRITE_OFF" | "TERMINATION_TREATMENT" | "AUTO_PLACE_HOLD" | "AUTO_EXPIRE_HOLD" | "PARTIAL_RELEASE_HOLD" | "CONVERT_HOLD_TO_RECOVERY" | "NOTIFY_HOLD_REASON" | "HONOUR_ORDER" | "AUTOMATIC_BANK_DEBIT"; "missingKeys": Array<"recovery.eligibilityWindow" | "recovery.liabilityRule" | "recovery.commissionOnRefund" | "recovery.pspFeeBearer" | "recovery.offsetCapPerRun" | "recovery.offsetCapPerPeriod" | "recovery.instalmentSchedule" | "recovery.priorityOrder" | "recovery.collectionsStartAfter" | "recovery.writeOffRule" | "recovery.terminationTreatment" | "recovery.providerDisputeWindow" | "reserve.rolling.percent" | "reserve.rolling.releaseAfter" | "reserve.risk.classes" | "hold.reviewIntervalMax" | "hold.autoPlaceClasses" | "hold.partialReleaseRule" | "hold.notificationByClass" | "hold.appealWindow" | "hold.escalationAfter" | "hold.orderRequiredFields" | "approval.thresholds" | "offsetAuthorisation.contractClause">; "surface": "API" | "ADMIN" | "SCHEDULER" | "PAYOUT_RUN"; "claimId"?: string; "holdId"?: string; "policyVersionIds"?: Array<string>; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type PayGateInactiveBlockedV1Event = EventEnvelope<"pay.gate.inactive_blocked.v1", PayGateInactiveBlockedV1Data>;
 export type GrowthSlugUpsertedV1Data = { "market": string; "entityType": "DOCTOR" | "CLINIC" | "PHARMACY" | "LAB" | "SPECIALTY" | "CITY" | "DISTRICT"; "slug": string; "entityId": string; "version": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type GrowthSlugUpsertedV1Event = EventEnvelope<"growth.slug.upserted.v1", GrowthSlugUpsertedV1Data>;
 export type GrowthSlugRemovedV1Data = { "market": string; "entityType": "DOCTOR" | "CLINIC" | "PHARMACY" | "LAB" | "SPECIALTY" | "CITY" | "DISTRICT"; "slug": string; "entityId": string; "version": number; "occurredAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
@@ -30457,6 +35126,30 @@ export interface EventMap {
   "accounting.adjustment.posted.v1": AccountingAdjustmentPostedV1Event;
   "accounting.period.readiness_evaluated.v1": AccountingPeriodReadinessEvaluatedV1Event;
   "accounting.guard.decision_audited.v1": AccountingGuardDecisionAuditedV1Event;
+  "pay.recovery.refund_after_payout_requested.v1": PayRecoveryRefundAfterPayoutRequestedV1Event;
+  "pay.recovery.refund_after_payout_approved.v1": PayRecoveryRefundAfterPayoutApprovedV1Event;
+  "pay.recovery.refund_after_payout_executed.v1": PayRecoveryRefundAfterPayoutExecutedV1Event;
+  "pay.recovery.planned.v1": PayRecoveryPlannedV1Event;
+  "pay.recovery.executed.v1": PayRecoveryExecutedV1Event;
+  "pay.recovery.failed.v1": PayRecoveryFailedV1Event;
+  "pay.recovery.closed.v1": PayRecoveryClosedV1Event;
+  "pay.balance.negative_opened.v1": PayBalanceNegativeOpenedV1Event;
+  "pay.balance.negative_closed.v1": PayBalanceNegativeClosedV1Event;
+  "pay.reserve.created.v1": PayReserveCreatedV1Event;
+  "pay.reserve.released.v1": PayReserveReleasedV1Event;
+  "pay.hold.requested.v1": PayHoldRequestedV1Event;
+  "pay.hold.activated.v1": PayHoldActivatedV1Event;
+  "pay.hold.review_due.v1": PayHoldReviewDueV1Event;
+  "pay.hold.extended.v1": PayHoldExtendedV1Event;
+  "pay.hold.partially_released.v1": PayHoldPartiallyReleasedV1Event;
+  "pay.hold.released.v1": PayHoldReleasedV1Event;
+  "pay.hold.legally_restricted.v1": PayHoldLegallyRestrictedV1Event;
+  "pay.hold.resolved.v1": PayHoldResolvedV1Event;
+  "pay.appeal.submitted.v1": PayAppealSubmittedV1Event;
+  "pay.appeal.decided.v1": PayAppealDecidedV1Event;
+  "pay.policy.version_state_changed.v1": PayPolicyVersionStateChangedV1Event;
+  "pay.reconciliation.exception_raised.v1": PayReconciliationExceptionRaisedV1Event;
+  "pay.gate.inactive_blocked.v1": PayGateInactiveBlockedV1Event;
   "growth.slug.upserted.v1": GrowthSlugUpsertedV1Event;
   "growth.slug.removed.v1": GrowthSlugRemovedV1Event;
   "analytics.event.recorded.v1": AnalyticsEventRecordedV1Event;

@@ -1,0 +1,25 @@
+{
+  "eventId": "01JF3ZEVTPAYHOLDE",
+  "type": "pay.hold.extended.v1",
+  "aggregateType": "PayHold",
+  "aggregateId": "hld_01JF3ZR009",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3ZR001",
+    "providerId": "org_01JF3ZR002",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZR003",
+    "eventVersion": 1,
+    "actorClass": "REVIEWER",
+    "actorRef": "usr_01JF3ZR004",
+    "holdId": "hld_01JF3ZR009",
+    "holdClass": "ADMIN_SUSPENSION",
+    "scopeKind": "PROVIDER_FULL",
+    "reviewDueAt": "2027-05-01T09:00:00.000Z",
+    "previousReviewDueAt": "2027-04-01T09:00:00.000Z",
+    "extensionCount": 1,
+    "idempotencyKey": "hold:hld_01JF3ZR009:extended:1",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009"
+  }
+}

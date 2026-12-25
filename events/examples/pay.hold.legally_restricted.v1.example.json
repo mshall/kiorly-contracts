@@ -1,0 +1,26 @@
+{
+  "eventId": "01JF3ZEVTPAYHOLDL",
+  "type": "pay.hold.legally_restricted.v1",
+  "aggregateType": "PayHold",
+  "aggregateId": "hld_01JF3ZR009",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3ZR001",
+    "providerId": "org_01JF3ZR002",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZR003",
+    "eventVersion": 1,
+    "actorClass": "REVIEWER",
+    "actorRef": "usr_01JF3ZR004",
+    "holdId": "hld_01JF3ZR009",
+    "holdClass": "REGULATORY_OR_JUDICIAL_ORDER",
+    "scopeKind": "PROVIDER_FULL",
+    "legalReferenceId": "lgr_01JF3ZR018",
+    "orderRegistrationId": "ord_01JF3ZR019",
+    "heldMinor": 120000,
+    "currency": "EGP",
+    "idempotencyKey": "hold:hld_01JF3ZR009:legally_restricted:0",
+    "aggregateType": "PayHold",
+    "aggregateId": "hld_01JF3ZR009"
+  }
+}

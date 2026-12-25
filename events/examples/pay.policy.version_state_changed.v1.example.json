@@ -1,0 +1,23 @@
+{
+  "eventId": "01JF3ZEVTPAYPOLIC",
+  "type": "pay.policy.version_state_changed.v1",
+  "aggregateType": "PayPolicyVersion",
+  "aggregateId": "plv_01JF3ZR008",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3ZR001",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZR003",
+    "eventVersion": 1,
+    "actorClass": "CHECKER",
+    "actorRef": "usr_01JF3ZR004",
+    "policyVersionId": "plv_01JF3ZR008",
+    "fromState": "VALIDATED",
+    "toState": "APPROVED",
+    "effectiveFrom": "2027-02-01T00:00:00.000Z",
+    "approvalId": "apr_01JF3ZR022",
+    "idempotencyKey": "policy:plv_01JF3ZR008:approved:0",
+    "aggregateType": "PayPolicyVersion",
+    "aggregateId": "plv_01JF3ZR008"
+  }
+}

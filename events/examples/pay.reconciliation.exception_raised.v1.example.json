@@ -1,0 +1,26 @@
+{
+  "eventId": "01JF3ZEVTPAYRECON",
+  "type": "pay.reconciliation.exception_raised.v1",
+  "aggregateType": "PayReconciliation",
+  "aggregateId": "clm_01JF3ZR005",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3ZR001",
+    "providerId": "org_01JF3ZR002",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZR003",
+    "eventVersion": 1,
+    "actorClass": "SCHEDULER",
+    "actorRef": "usr_01JF3ZR004",
+    "exceptionId": "exc_01JF3ZR023",
+    "exceptionKind": "RECEIVABLE_VS_CLAIMS",
+    "severity": "BLOCKER",
+    "differenceMinor": -500,
+    "currency": "EGP",
+    "claimId": "clm_01JF3ZR005",
+    "checkedAt": "2027-03-04T09:00:00.000Z",
+    "idempotencyKey": "recon:exc_01JF3ZR023:raised:0",
+    "aggregateType": "PayReconciliation",
+    "aggregateId": "clm_01JF3ZR005"
+  }
+}

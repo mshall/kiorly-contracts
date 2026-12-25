@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/pay.recovery.failed.v1.schema.json",
+  "title": "pay.recovery.failed.v1",
+  "description": "A recovery step did not post (closed failure code). Nothing moved. A closed gate or an OFF kill switch is a normal, recorded outcome, not a defect. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+  "x-producer": "kiorly-platform",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "pay.recovery.failed.v1"
+    },
+    "aggregateType": {
+      "const": "PayRecoveryClaim"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+        },
+        "providerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Carries one business transaction across services and traces."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+        },
+        "actorClass": {
+          "enum": [
+            "SYSTEM",
+            "PSP",
+            "SCHEDULER",
+            "REVIEWER",
+            "CHECKER",
+            "PROVIDER"
+          ],
+          "description": "Closed actor class; never a name."
+        },
+        "actorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the acting user or job; never a name."
+        },
+        "claimId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Recovery claim (one child under the payment's recovery root)."
+        },
+        "recoveryRootId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "One recovery root per original payment: refund, dispute and chargeback never double recover."
+        },
+        "sourceKind": {
+          "enum": [
+            "REFUND",
+            "DISPUTE",
+            "CHARGEBACK"
+          ]
+        },
+        "paymentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the original payment (no card or customer data)."
+        },
+        "policyVersionIds": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": "Policy version ids whose values this decision used, so the decision is reproducible after any later policy change."
+        },
+        "failureCode": {
+          "enum": [
+            "GATE_INACTIVE",
+            "KILL_SWITCH_OFF",
+            "PAYABLE_INSUFFICIENT",
+            "CAP_REACHED",
+            "PAYOUT_IN_FLIGHT",
+            "CONCURRENT_MODIFICATION",
+            "LEDGER_REJECTED",
+            "PSP_REFUND_FAILED"
+          ]
+        },
+        "allocationKind": {
+          "enum": [
+            "FROM_AVAILABLE_BALANCE",
+            "OFFSET_FUTURE_PAYOUT",
+            "FROM_RESERVE",
+            "MANUAL_COLLECTION",
+            "FROM_HOLD"
+          ]
+        },
+        "attemptedMinor": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Amount the step tried to allocate. Integer minor units of `currency`, greater than zero."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventVersion",
+        "tenantId",
+        "country",
+        "correlationId",
+        "idempotencyKey",
+        "providerId",
+        "claimId",
+        "recoveryRootId",
+        "sourceKind",
+        "paymentId",
+        "policyVersionIds",
+        "failureCode",
+        "retryable"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}

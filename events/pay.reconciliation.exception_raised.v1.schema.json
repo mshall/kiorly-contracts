@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/pay.reconciliation.exception_raised.v1.schema.json",
+  "title": "pay.reconciliation.exception_raised.v1",
+  "description": "A recovery or hold reconciliation check found a difference (design invariants I4 to I9). Counters and a signed difference in one currency; the rows stay in Pay. (2.27.0, additive; Kiorly Pay recovery and holds U10). Opaque ids, closed codes, policy version ids, times and integer minor units in one currency only: no patient reference, no card or bank data, no names, no free text, no parameter or legal value. Idempotent on eventId and idempotencyKey.",
+  "x-producer": "kiorly-platform",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "pay.reconciliation.exception_raised.v1"
+    },
+    "aggregateType": {
+      "const": "PayReconciliation"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Tenant that owns the provider organisation (the Pay operator tenant for platform-level events)."
+        },
+        "providerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Provider organisation id (the same reference `PAYABLE:<p>` uses). Providers never cross."
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166 country of the provider; selects the policy overlay. A country without an overlay is INACTIVE for gated operations (no fallback)."
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Carries one business transaction across services and traces."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "Idempotency key of the posting or transition (design 4.6: `recovery:<claimId>:<step>:<n>`, `hold:<holdId>:<event>:<n>`, `offset:<payoutId>:<claimId>`, `reserve:<ruleId>:<paymentId>`). A replay carries the same key."
+        },
+        "actorClass": {
+          "enum": [
+            "SYSTEM",
+            "PSP",
+            "SCHEDULER",
+            "REVIEWER",
+            "CHECKER",
+            "PROVIDER"
+          ],
+          "description": "Closed actor class; never a name."
+        },
+        "actorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the acting user or job; never a name."
+        },
+        "exceptionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "exceptionKind": {
+          "enum": [
+            "RECEIVABLE_VS_CLAIMS",
+            "HOLD_ACCOUNT_VS_HOLDS",
+            "RECOVERED_PLUS_OUTSTANDING_EXCEEDS_PAID",
+            "PAYOUT_COMPONENTS_MISMATCH",
+            "STATEMENT_VS_LEDGER",
+            "CURRENCY_OR_PROVIDER_CROSSING"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "WARN",
+            "BLOCKER"
+          ]
+        },
+        "differenceMinor": {
+          "type": "integer",
+          "description": "Signed difference in integer minor units of `currency`."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217. One currency per event; amounts are never converted or mixed."
+        },
+        "claimId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "holdId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventVersion",
+        "tenantId",
+        "country",
+        "correlationId",
+        "idempotencyKey",
+        "providerId",
+        "exceptionId",
+        "exceptionKind",
+        "severity",
+        "differenceMinor",
+        "currency",
+        "checkedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "eventId": "01JF3ZEVTPAYRECOV",
+  "type": "pay.recovery.refund_after_payout_approved.v1",
+  "aggregateType": "PayRecoveryClaim",
+  "aggregateId": "clm_01JF3ZR005",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3ZR001",
+    "providerId": "org_01JF3ZR002",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZR003",
+    "eventVersion": 1,
+    "actorClass": "CHECKER",
+    "actorRef": "usr_01JF3ZR004",
+    "claimId": "clm_01JF3ZR005",
+    "recoveryRootId": "rrt_01JF3ZR006",
+    "sourceKind": "REFUND",
+    "paymentId": "pay_01JF3ZR007",
+    "policyVersionIds": [
+      "plv_01JF3ZR008"
+    ],
+    "refundId": "rfd_01JF3ZR011",
+    "approvedMinor": 25000,
+    "providerAttributedMinor": 25000,
+    "platformAttributedMinor": 0,
+    "currency": "EGP",
+    "approvalId": "apr_01JF3ZR012",
+    "approverCount": 1,
+    "idempotencyKey": "recovery:01JF3ZR005:step:1",
+    "aggregateType": "PayRecoveryClaim",
+    "aggregateId": "clm_01JF3ZR005"
+  }
+}

@@ -16,6 +16,7 @@ const specs = [
   ["openapi/kiorly-communications.v1.openapi.json", "communications-api"],
   ["openapi/kiorly-supplier-order-link.v1.openapi.json", "supplier-order-link-api"],
   ["openapi/kiorly-pay.v1.openapi.json", "kiorly-pay-api"],
+  ["openapi/kiorly-pay-recovery.v1.openapi.json", "kiorly-pay-recovery-api"],
   ["openapi/kiorly-provider-onboarding.v1.openapi.json", "provider-onboarding-api"],
   ["openapi/kiorly-growth-owner.v1.openapi.json", "growth-owner-api"],
   ["openapi/kiorly-reviews-public.v1.openapi.json", "reviews-public-api"],
