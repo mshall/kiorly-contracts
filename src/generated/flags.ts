@@ -5498,6 +5498,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.17.0 (additive). KUXF-17 kill switch for @kiorly/nfc (CAP-19). Default ON. Not a safety or readiness flag: tag payloads are never logged or sent by the package and clinical identity tags are resolved only through the shared identity ports."
+  },
+  {
+    "key": "kuxf.media_optimization",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared photo optimisation helpers stop: no photo is resized, recompressed or stripped of metadata by the package and apps keep their existing upload path; nothing already uploaded is touched and nothing is deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.18.0 (additive). KUXF-04 kill switch for @kiorly/media-optimization (CAP-06). Default ON. Not a safety or readiness flag: clinical originals and unknown classes are never transformed by the package, and no encoder or paid service is added."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5818,7 +5834,8 @@ export const FLAG_KEYS = [
   "kuxf.accessibility",
   "kuxf.adaptive_layout",
   "kuxf.wallet",
-  "kuxf.nfc"
+  "kuxf.nfc",
+  "kuxf.media_optimization"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6140,6 +6157,7 @@ export const FLAGS = {
   KUXF_ADAPTIVE_LAYOUT: "kuxf.adaptive_layout",
   KUXF_WALLET: "kuxf.wallet",
   KUXF_NFC: "kuxf.nfc",
+  KUXF_MEDIA_OPTIMIZATION: "kuxf.media_optimization",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

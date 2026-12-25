@@ -6,6 +6,12 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.18.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.media_optimization` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/media-optimization` (KUXF CAP-06). Default ON. Off means no photo is resized, recompressed or stripped of metadata by the package and apps keep their existing upload path; nothing already uploaded is touched.
+- Contract test `test/flags-kuxf-media-optimization.test.ts`.
+
 ## 2.17.0 (minor, additive; KUXF kill switches)
 
 ### Added
