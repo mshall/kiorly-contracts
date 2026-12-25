@@ -21709,6 +21709,324 @@ export const EVENT_SCHEMAS = {
       "data"
     ]
   },
+  "WalletPassStateChanged": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/WalletPassStateChanged.schema.json",
+    "title": "WalletPassStateChanged",
+    "description": "A wallet pass moved between lifecycle states. `fromState` is absent when the pass is created. A client report of installation is a claim, not proof: INSTALL_REPORTED stays distinct from ACTIVE. (2.23.0, additive; KUXF-WALLET-SIGN-1). Opaque reference, closed codes, template ids and times only: no patient reference, no names, no free text, no barcode value, no tokens, keys or provider messages. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "WalletPassStateChanged"
+      },
+      "aggregateType": {
+        "const": "WalletPass"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the pass."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the issuing context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PATIENT",
+              "STAFF",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "passRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque, revocable pass reference. Never a medical record number, name, phone or national id; resolves server side after authorization."
+          },
+          "templateId": {
+            "enum": [
+              "patient_identity_ref",
+              "passport_ref",
+              "appointment",
+              "membership",
+              "loyalty",
+              "provider_identification",
+              "facility_access",
+              "event_service",
+              "queue_ticket"
+            ],
+            "description": "Closed pass template id (design section 3)."
+          },
+          "templateVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "provider": {
+            "enum": [
+              "apple",
+              "google",
+              "huawei",
+              "fake"
+            ],
+            "description": "Issuer adapter that handled the pass. `fake` only exists in tests and TEST."
+          },
+          "fromState": {
+            "enum": [
+              "DRAFTED",
+              "AUTHORIZED",
+              "SIGNED",
+              "DISTRIBUTED",
+              "INSTALL_REPORTED",
+              "ACTIVE",
+              "UPDATED",
+              "EXPIRED",
+              "REVOKED",
+              "REPLACED",
+              "FAILED"
+            ]
+          },
+          "toState": {
+            "enum": [
+              "DRAFTED",
+              "AUTHORIZED",
+              "SIGNED",
+              "DISTRIBUTED",
+              "INSTALL_REPORTED",
+              "ACTIVE",
+              "UPDATED",
+              "EXPIRED",
+              "REVOKED",
+              "REPLACED",
+              "FAILED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Pass revision; increases with every update."
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "changedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "passRef",
+          "templateId",
+          "templateVersion",
+          "provider",
+          "toState",
+          "revision",
+          "changedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
+  "WalletPassRevoked": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.kiorly.com/events/WalletPassRevoked.schema.json",
+    "title": "WalletPassRevoked",
+    "description": "A wallet pass was revoked: the opaque reference joined the authoritative revocation list first, then the provider void was attempted. Redemption checks the server, so a stale pass on a phone is useless. (2.23.0, additive; KUXF-WALLET-SIGN-1). Opaque reference, closed codes, template ids and times only: no patient reference, no names, no free text, no barcode value, no tokens, keys or provider messages. Idempotent on eventId.",
+    "x-producer": "kiorly-platform",
+    "x-status": "v2-draft",
+    "allOf": [
+      {
+        "$ref": "envelope.schema.json"
+      }
+    ],
+    "type": "object",
+    "properties": {
+      "type": {
+        "const": "WalletPassRevoked"
+      },
+      "aggregateType": {
+        "const": "WalletPass"
+      },
+      "data": {
+        "type": "object",
+        "properties": {
+          "eventVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+          },
+          "tenantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Organisation (tenant) that owns the pass."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country of the issuing context."
+          },
+          "correlationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Carries one business transaction across services and traces."
+          },
+          "actorRole": {
+            "enum": [
+              "PATIENT",
+              "STAFF",
+              "SYSTEM",
+              "OPS",
+              "ADMIN",
+              "PROVIDER"
+            ],
+            "description": "Closed actor role class; never a name."
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque id of the acting user or system; never a name."
+          },
+          "passRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque, revocable pass reference. Never a medical record number, name, phone or national id; resolves server side after authorization."
+          },
+          "templateId": {
+            "enum": [
+              "patient_identity_ref",
+              "passport_ref",
+              "appointment",
+              "membership",
+              "loyalty",
+              "provider_identification",
+              "facility_access",
+              "event_service",
+              "queue_ticket"
+            ],
+            "description": "Closed pass template id (design section 3)."
+          },
+          "templateVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "provider": {
+            "enum": [
+              "apple",
+              "google",
+              "huawei",
+              "fake"
+            ],
+            "description": "Issuer adapter that handled the pass. `fake` only exists in tests and TEST."
+          },
+          "revokedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reasonCode": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "providerVoid": {
+            "enum": [
+              "PENDING",
+              "DONE",
+              "UNSUPPORTED",
+              "FAILED"
+            ],
+            "description": "Outcome of the provider-side void or expire call. UNSUPPORTED is explicit, never silent success."
+          },
+          "replacedByRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque reference of the replacement pass, when the revocation is part of a replace."
+          },
+          "aggregateType": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          },
+          "aggregateId": {
+            "type": "string",
+            "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+          }
+        },
+        "required": [
+          "eventVersion",
+          "tenantId",
+          "country",
+          "correlationId",
+          "passRef",
+          "templateId",
+          "templateVersion",
+          "provider",
+          "revokedAt",
+          "reasonCode",
+          "providerVoid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "type",
+      "aggregateType",
+      "data"
+    ]
+  },
   "accounting.period.state_changed.v1": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://contracts.kiorly.com/events/accounting.period.state_changed.v1.schema.json",
@@ -27585,6 +27903,53 @@ export const EVENT_EXAMPLES = {
       "aggregateId": "rx_01JF3ZC000"
     }
   },
+  "WalletPassStateChanged": {
+    "eventId": "01JF3ZEVTWALLETPA",
+    "type": "WalletPassStateChanged",
+    "aggregateType": "WalletPass",
+    "aggregateId": "kq2_01JF3ZW000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZW001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "passRef": "kq2_01JF3ZW000",
+      "templateId": "appointment",
+      "templateVersion": 1,
+      "provider": "fake",
+      "fromState": "AUTHORIZED",
+      "toState": "SIGNED",
+      "revision": 1,
+      "changedAt": "2027-03-04T09:00:00.000Z",
+      "aggregateType": "WalletPass",
+      "aggregateId": "kq2_01JF3ZW000"
+    }
+  },
+  "WalletPassRevoked": {
+    "eventId": "01JF3ZEVTWALLETPA",
+    "type": "WalletPassRevoked",
+    "aggregateType": "WalletPass",
+    "aggregateId": "kq2_01JF3ZW000",
+    "occurredAt": "2027-03-04T09:12:44.000Z",
+    "data": {
+      "tenantId": "ten_01JF3Z0001",
+      "country": "EG",
+      "correlationId": "cor_01JF3ZW001",
+      "eventVersion": 1,
+      "actorRole": "SYSTEM",
+      "passRef": "kq2_01JF3ZW000",
+      "templateId": "appointment",
+      "templateVersion": 1,
+      "provider": "fake",
+      "revokedAt": "2027-03-04T09:05:00.000Z",
+      "reasonCode": "CONSENT_WITHDRAWN",
+      "providerVoid": "PENDING",
+      "aggregateType": "WalletPass",
+      "aggregateId": "kq2_01JF3ZW000"
+    }
+  },
   "accounting.period.state_changed.v1": {
     "eventId": "01JF3ZEVTACCOUNTI",
     "type": "accounting.period.state_changed.v1",
@@ -29290,6 +29655,18 @@ export const EVENT_META = {
     "status": "v2-draft",
     "schemaFile": "NationalPrescriptionRejected.schema.json"
   },
+  "WalletPassStateChanged": {
+    "producer": "kiorly-platform",
+    "aggregateType": "WalletPass",
+    "status": "v2-draft",
+    "schemaFile": "WalletPassStateChanged.schema.json"
+  },
+  "WalletPassRevoked": {
+    "producer": "kiorly-platform",
+    "aggregateType": "WalletPass",
+    "status": "v2-draft",
+    "schemaFile": "WalletPassRevoked.schema.json"
+  },
   "accounting.period.state_changed.v1": {
     "producer": "kiorly-platform",
     "aggregateType": "AccountingPeriod",
@@ -29358,7 +29735,7 @@ export const EVENT_META = {
   }
 } as const;
 
-export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "accounting.period.state_changed.v1" | "accounting.period.close_requested.v1" | "accounting.period.close_approved.v1" | "accounting.period.reopen_requested.v1" | "accounting.period.reopen_approved.v1" | "accounting.adjustment.posted.v1" | "accounting.period.readiness_evaluated.v1" | "accounting.guard.decision_audited.v1" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
+export type EventType = "APPOINTMENT_CONFIRMED" | "RESCHEDULED" | "CANCELLED_BY_CLINIC" | "CANCELLED_BY_PATIENT" | "CHECKED_IN" | "CHECK_IN_REVERTED" | "COMPLETED" | "NO_SHOW" | "SLOTS_CHANGED" | "PROVIDER_PROFILE_UPDATED" | "LISTING_STATUS_CHANGED" | "COMMISSION_CHARGE_CREATED" | "COMMISSION_CHARGE_REVERSED" | "COMMISSION_CHARGE_STATUS_CHANGED" | "REVIEW_INVITATION_ELIGIBLE" | "REVIEW_REPLY_POSTED" | "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT" | "VISIT_SUMMARY_SHARED" | "PRESCRIPTION_SHARED" | "RECORD_SHARE_REVOKED" | "WAITLIST_OFFER" | "PrescriptionIssued" | "PrescriptionCancelled" | "ResultReviewed" | "RecallInstructionIssued" | "PrescriptionClarificationRequested" | "PrescriptionClarificationAnswered" | "PrescriptionPharmacyChosen" | "PrescriptionSuperseded" | "LabOrderPlaced" | "OrderReady" | "OrderOutForDelivery" | "DispenseCompleted" | "OrderRejected" | "LabResultReleased" | "LabReportRevoked" | "LabOrderIssued" | "LabOrderCancelled" | "LabOrderSuperseded" | "LabStructuredResultsShared" | "LabOrderCreated" | "LabOrderStatusChanged" | "LabCriticalEscalated" | "LabCriticalAcknowledged" | "LabResultDeliveryHeld" | "LabResultDeliveryResolved" | "LabReportCorrected" | "LabInvoiceIssued" | "LabPaymentRecorded" | "subject.deleted" | "session.revoked" | "guardian.link.changed" | "membership.changed" | "account.merged" | "flag.changed" | "HOME_VISIT_ASSIGNED" | "HOME_VISIT_EN_ROUTE" | "HOME_VISIT_ABORTED_UNSAFE" | "SAFETY_ALERT_RAISED" | "CARE_PLAN_CONFIRMED" | "CARE_PLAN_SUGGESTED" | "CARE_PLAN_ENDED" | "ReferralIssued" | "MedicationOrderShared" | "CommissionAdjusted" | "PatientConsentUpdated" | "AttributionAssigned" | "PatientAcquisitionRecorded" | "ReferralLinkCreated" | "ReferralLinkRevoked" | "CampaignCreated" | "CampaignStatusChanged" | "CampaignBudgetThresholdReached" | "CampaignApprovalDecided" | "ReferralCodeIssued" | "ReferralRelationshipCreated" | "ReferralQualified" | "ReferralRejected" | "RewardIssued" | "RewardRedeemed" | "RewardReversed" | "RewardExpired" | "RewardHeld" | "AssistantConversationEscalated" | "AssistantBudgetBreakerTripped" | "LifecycleDecisionRecorded" | "IntegrationRunFailed" | "ProductAcquisitionFact" | "ProviderVerificationUpdateRequested" | "ProviderVerificationDecided" | "WAITLIST_OFFER_CREATED" | "WAITLIST_OFFER_EXPIRED" | "RefundDestinationChosen" | "RewardRestored" | "GoodwillGranted" | "ProviderCreditGranted" | "ProviderCreditConsumed" | "ProviderCreditExpired" | "PROVIDER_PROMOTION_UPDATED" | "PromotionReviewDecided" | "SponsoredDiscountReserved" | "SponsoredDiscountDebited" | "SponsoredDiscountReleased" | "SponsoredDiscountReversed" | "CorporateAccountCreated" | "CorporateCodeRedeemed" | "CorporateLeadReferred" | "ExperimentStarted" | "ExperimentStopped" | "ExperimentConcluded" | "ExperimentSrmDetected" | "ExperimentShipRequested" | "FraudCaseOpened" | "FraudCaseResolved" | "GrowthRecommendationProposed" | "GrowthRecommendationDecided" | "GrowthJourneyPublished" | "GrowthJourneyKilled" | "MarketOnboardingStateChanged" | "SeoQualityGateFailed" | "SeoVitalBudgetBreached" | "LoyaltyPointsAccrued" | "LoyaltyPointsConverted" | "PartnershipCodeRedeemed" | "RadiologyReferralIssued" | "RadiologyReferralCancelled" | "RadiologyReferralSuperseded" | "RadiologyReportReleased" | "RadiologyCriticalFindingEscalated" | "RadiologyReferralCreated" | "RadiologyReferralVerified" | "RadiologyAppointmentBooked" | "RadiologyPatientCheckedIn" | "RadiologyExaminationStarted" | "RadiologyExaminationCompleted" | "ImagingStudyReceived" | "ImagingQualityCheckCompleted" | "RadiologyReportSigned" | "RadiologyReportAmended" | "RadiologyChargeCaptured" | "RadiologyReportShared" | "CriticalFindingAcknowledged" | "DentalExamSigned" | "DentalTreatmentPlanAccepted" | "DentalTreatmentItemCompleted" | "DentalWorkOrderStateChanged" | "DentalSterilizationRecallRaised" | "DentalImagingRequested" | "DentalAppointmentStateChanged" | "DentalConsentSigned" | "DentalInvoiceIssued" | "DentalPaymentRecorded" | "DentalPrescriptionIssued" | "PatientRegistrationStarted" | "PatientRegistrationCompleted" | "PatientRegistrationFailed" | "PatientIdentityCreated" | "PatientIdentityVerified" | "PatientIdentityMatched" | "PatientIdentityConflictDetected" | "PatientProfileUpdated" | "PatientRecordLinked" | "PatientIdentityMerged" | "PatientConsentGranted" | "PatientConsentRevoked" | "PatientRelationshipCreated" | "PatientMigrationCompleted" | "HealthPassportRedeemed" | "CommunicationRequested" | "CommunicationDelivered" | "CommunicationRead" | "CommunicationFailed" | "CommunicationOptOutRecorded" | "telehealth.session.created" | "telehealth.session.started" | "telehealth.session.ended" | "telehealth.session.missed" | "PaymentIntentStatusChanged" | "PaymentRefundStatusChanged" | "VerticalBookingHeld" | "VerticalBookingHoldResolved" | "VerticalVisitOutcome" | "FormSubmitted" | "InsuranceClaimStateChanged" | "SerialDispensed" | "AssessmentScored" | "ProviderRatingUpdated" | "ProviderApplicationStatusChanged" | "ProviderCredentialStatusChanged" | "ProviderActivationChanged" | "PrescriptionCreated" | "PrescriptionUpdated" | "PrescriptionClinicalReviewCompleted" | "PrescriptionReadyForSignature" | "PrescriptionSignatureRequested" | "PrescriptionSignatureCompleted" | "PrescriptionSignatureFailed" | "PrescriptionShared" | "PrescriptionVerified" | "PrescriptionVerificationFailed" | "PrescriptionRevoked" | "PrescriptionExpired" | "PharmacyPrescriptionAccepted" | "PharmacyPrescriptionRejected" | "PharmacistClarificationRequested" | "MedicationAvailabilityConfirmed" | "MedicationReserved" | "MedicationReservationExpired" | "MedicationSubstitutionApproved" | "MedicationDispensingAuthorized" | "MedicationPartiallyDispensed" | "MedicationFullyDispensed" | "MedicationDispensingCorrected" | "MedicationPickupCompleted" | "MedicationDeliveryCompleted" | "MedicationReminderScheduled" | "PrescriptionRefillRequested" | "PrescriptionRefillAuthorized" | "DigitalCertificateExpiring" | "DigitalCertificateRevoked" | "SigningProviderUnavailable" | "NationalPrescriptionSubmissionRequested" | "NationalPrescriptionAcknowledged" | "NationalPrescriptionRejected" | "WalletPassStateChanged" | "WalletPassRevoked" | "accounting.period.state_changed.v1" | "accounting.period.close_requested.v1" | "accounting.period.close_approved.v1" | "accounting.period.reopen_requested.v1" | "accounting.period.reopen_approved.v1" | "accounting.adjustment.posted.v1" | "accounting.period.readiness_evaluated.v1" | "accounting.guard.decision_audited.v1" | "growth.slug.upserted.v1" | "growth.slug.removed.v1" | "analytics.event.recorded.v1";
 
 export interface EventEnvelope<T extends string = string, D = Record<string, unknown>> {
   eventId: string;
@@ -29818,6 +30195,10 @@ export type NationalPrescriptionAcknowledgedData = { "eventVersion": number; "te
 export type NationalPrescriptionAcknowledgedEvent = EventEnvelope<"NationalPrescriptionAcknowledged", NationalPrescriptionAcknowledgedData>;
 export type NationalPrescriptionRejectedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PRESCRIBER" | "PHARMACIST" | "PATIENT" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER" | "NATIONAL_GATEWAY"; "actorRef"?: string; "policyVersion"?: string; "evidenceRef"?: string; "prescriptionId": string; "submissionId": string; "gatewayId": string; "reasonCode": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type NationalPrescriptionRejectedEvent = EventEnvelope<"NationalPrescriptionRejected", NationalPrescriptionRejectedData>;
+export type WalletPassStateChangedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PATIENT" | "STAFF" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER"; "actorRef"?: string; "passRef": string; "templateId": "patient_identity_ref" | "passport_ref" | "appointment" | "membership" | "loyalty" | "provider_identification" | "facility_access" | "event_service" | "queue_ticket"; "templateVersion": number; "provider": "apple" | "google" | "huawei" | "fake"; "fromState"?: "DRAFTED" | "AUTHORIZED" | "SIGNED" | "DISTRIBUTED" | "INSTALL_REPORTED" | "ACTIVE" | "UPDATED" | "EXPIRED" | "REVOKED" | "REPLACED" | "FAILED"; "toState": "DRAFTED" | "AUTHORIZED" | "SIGNED" | "DISTRIBUTED" | "INSTALL_REPORTED" | "ACTIVE" | "UPDATED" | "EXPIRED" | "REVOKED" | "REPLACED" | "FAILED"; "revision": number; "reasonCode"?: string; "changedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type WalletPassStateChangedEvent = EventEnvelope<"WalletPassStateChanged", WalletPassStateChangedData>;
+export type WalletPassRevokedData = { "eventVersion": number; "tenantId": string; "country": string; "correlationId": string; "actorRole"?: "PATIENT" | "STAFF" | "SYSTEM" | "OPS" | "ADMIN" | "PROVIDER"; "actorRef"?: string; "passRef": string; "templateId": "patient_identity_ref" | "passport_ref" | "appointment" | "membership" | "loyalty" | "provider_identification" | "facility_access" | "event_service" | "queue_ticket"; "templateVersion": number; "provider": "apple" | "google" | "huawei" | "fake"; "revokedAt": string; "reasonCode": string; "providerVoid": "PENDING" | "DONE" | "UNSUPPORTED" | "FAILED"; "replacedByRef"?: string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
+export type WalletPassRevokedEvent = EventEnvelope<"WalletPassRevoked", WalletPassRevokedData>;
 export type AccountingPeriodStateChangedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "fromState"?: "OPEN" | "SOFT_CLOSED" | "UNDER_REVIEW" | "HARD_CLOSED" | "REOPEN_REQUESTED" | "REOPENED" | "RECLOSED"; "toState": "OPEN" | "SOFT_CLOSED" | "UNDER_REVIEW" | "HARD_CLOSED" | "REOPEN_REQUESTED" | "REOPENED" | "RECLOSED"; "transitionEvent": "SOFT_CLOSE" | "REVERT_SOFT_CLOSE" | "SUBMIT_FOR_REVIEW" | "REQUEST_CHANGES" | "APPROVE_CLOSE" | "REQUEST_REOPEN" | "REJECT_REOPEN" | "WITHDRAW_REOPEN" | "EXPIRE_REQUEST" | "APPROVE_REOPEN" | "EXPIRE_WINDOW"; "version": number; "reopenCount": number; "fingerprint"?: string; "reasonCode"?: string; "changedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
 export type AccountingPeriodStateChangedV1Event = EventEnvelope<"accounting.period.state_changed.v1", AccountingPeriodStateChangedV1Data>;
 export type AccountingPeriodCloseRequestedV1Data = { "eventVersion": number; "tenantId": string; "orgId"?: string; "ledgerId": string; "branchId"?: string; "sourceProduct"?: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "physio" | "pay" | "marketplace"; "periodKind": "DAILY_OPERATIONAL" | "MONTH" | "QUARTER" | "FISCAL_YEAR" | "CUSTOM"; "correlationId": string; "actorRole"?: "OWNER" | "FINANCE_MANAGER" | "ACCOUNTANT" | "BRANCH_MANAGER" | "SYSTEM" | "SUPPORT" | "ADMIN"; "actorRef"?: string; "periodId": string; "closeRunId": string; "readinessFingerprint": string; "canFinalise": boolean; "blockerCount": number; "exceptionCount": number; "requestedAt": string; "aggregateType"?: string; "aggregateId"?: string; [k: string]: unknown };
@@ -30066,6 +30447,8 @@ export interface EventMap {
   "NationalPrescriptionSubmissionRequested": NationalPrescriptionSubmissionRequestedEvent;
   "NationalPrescriptionAcknowledged": NationalPrescriptionAcknowledgedEvent;
   "NationalPrescriptionRejected": NationalPrescriptionRejectedEvent;
+  "WalletPassStateChanged": WalletPassStateChangedEvent;
+  "WalletPassRevoked": WalletPassRevokedEvent;
   "accounting.period.state_changed.v1": AccountingPeriodStateChangedV1Event;
   "accounting.period.close_requested.v1": AccountingPeriodCloseRequestedV1Event;
   "accounting.period.close_approved.v1": AccountingPeriodCloseApprovedV1Event;

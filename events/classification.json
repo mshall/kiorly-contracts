@@ -301,6 +301,14 @@
       "privacy": "NO_PATIENT_REFERENCE",
       "scope": "CROSS_PRODUCT"
     },
+    "WalletPassStateChanged": {
+      "privacy": "NO_PATIENT_REFERENCE",
+      "scope": "CROSS_PRODUCT"
+    },
+    "WalletPassRevoked": {
+      "privacy": "NO_PATIENT_REFERENCE",
+      "scope": "CROSS_PRODUCT"
+    },
     "accounting.period.state_changed.v1": {
       "privacy": "NO_PATIENT_REFERENCE",
       "scope": "CROSS_PRODUCT"

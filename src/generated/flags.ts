@@ -5564,6 +5564,60 @@ export const FLAG_CATALOGUE = [
     "note": "Contracts 2.22.0 (additive). KUXF-18 kill switch for @kiorly/notification-actions (CAP-18). Default ON. Not a safety or readiness flag: quiet payloads carry only static category strings and opaque references with links built only by deep-links build(), unknown actions are refused, and class B acknowledgements stay replay-safe by idempotency key."
   },
   {
+    "key": "kuxf.wallet_apple",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The Apple Wallet issuer adapter stops issuing and updating passes and answers UNSUPPORTED, so apps show the in-app code they already have; revocation, the revocation list and provider void or expire calls keep running, and passes already in a wallet are not touched or deleted",
+    "dependsOn": [
+      "kuxf.wallet"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.23.0 (additive). KUXF-WALLET-SIGN-1 per-provider kill switch under kuxf.wallet. Default ON. Not a safety or readiness flag: with no issuer account, certificate or key configured the adapter returns NOT_CONFIGURED or UNSUPPORTED, so ON changes no behaviour until a verified issuer exists. Turning it OFF never stops revocation."
+  },
+  {
+    "key": "kuxf.wallet_google",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The Google Wallet issuer adapter stops issuing and updating passes and answers UNSUPPORTED, so apps show the in-app code they already have; revocation, the revocation list and provider void or expire calls keep running, and passes already in a wallet are not touched or deleted",
+    "dependsOn": [
+      "kuxf.wallet"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.23.0 (additive). KUXF-WALLET-SIGN-1 per-provider kill switch under kuxf.wallet. Default ON. Not a safety or readiness flag: with no issuer account, certificate or key configured the adapter returns NOT_CONFIGURED or UNSUPPORTED, so ON changes no behaviour until a verified issuer exists. Turning it OFF never stops revocation."
+  },
+  {
+    "key": "kuxf.wallet_huawei",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The Huawei Wallet issuer adapter stops issuing and updating passes and answers UNSUPPORTED, so apps show the in-app code they already have; revocation, the revocation list and provider void or expire calls keep running, and passes already in a wallet are not touched or deleted",
+    "dependsOn": [
+      "kuxf.wallet"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.23.0 (additive). KUXF-WALLET-SIGN-1 per-provider kill switch under kuxf.wallet. Default ON. Not a safety or readiness flag: with no issuer account, certificate or key configured the adapter returns NOT_CONFIGURED or UNSUPPORTED, so ON changes no behaviour until a verified issuer exists. Turning it OFF never stops revocation."
+  },
+  {
     "key": "accounting.period_engine_v1",
     "product": "all",
     "scopes": [
@@ -5957,6 +6011,9 @@ export const FLAG_KEYS = [
   "kuxf.smart_forms",
   "kuxf.device_capabilities",
   "kuxf.notification_actions",
+  "kuxf.wallet_apple",
+  "kuxf.wallet_google",
+  "kuxf.wallet_huawei",
   "accounting.period_engine_v1",
   "accounting.period_guard_shadow",
   "accounting.period_guard_enforce",
@@ -6286,6 +6343,9 @@ export const FLAGS = {
   KUXF_SMART_FORMS: "kuxf.smart_forms",
   KUXF_DEVICE_CAPABILITIES: "kuxf.device_capabilities",
   KUXF_NOTIFICATION_ACTIONS: "kuxf.notification_actions",
+  KUXF_WALLET_APPLE: "kuxf.wallet_apple",
+  KUXF_WALLET_GOOGLE: "kuxf.wallet_google",
+  KUXF_WALLET_HUAWEI: "kuxf.wallet_huawei",
   ACCOUNTING_PERIOD_ENGINE_V1: "accounting.period_engine_v1",
   ACCOUNTING_PERIOD_GUARD_SHADOW: "accounting.period_guard_shadow",
   ACCOUNTING_PERIOD_GUARD_ENFORCE: "accounting.period_guard_enforce",

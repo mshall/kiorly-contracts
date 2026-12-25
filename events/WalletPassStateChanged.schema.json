@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/WalletPassStateChanged.schema.json",
+  "title": "WalletPassStateChanged",
+  "description": "A wallet pass moved between lifecycle states. `fromState` is absent when the pass is created. A client report of installation is a claim, not proof: INSTALL_REPORTED stays distinct from ACTIVE. (2.23.0, additive; KUXF-WALLET-SIGN-1). Opaque reference, closed codes, template ids and times only: no patient reference, no names, no free text, no barcode value, no tokens, keys or provider messages. Idempotent on eventId.",
+  "x-producer": "kiorly-platform",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "WalletPassStateChanged"
+    },
+    "aggregateType": {
+      "const": "WalletPass"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Organisation (tenant) that owns the pass."
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country of the issuing context."
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Carries one business transaction across services and traces."
+        },
+        "actorRole": {
+          "enum": [
+            "PATIENT",
+            "STAFF",
+            "SYSTEM",
+            "OPS",
+            "ADMIN",
+            "PROVIDER"
+          ],
+          "description": "Closed actor role class; never a name."
+        },
+        "actorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the acting user or system; never a name."
+        },
+        "passRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque, revocable pass reference. Never a medical record number, name, phone or national id; resolves server side after authorization."
+        },
+        "templateId": {
+          "enum": [
+            "patient_identity_ref",
+            "passport_ref",
+            "appointment",
+            "membership",
+            "loyalty",
+            "provider_identification",
+            "facility_access",
+            "event_service",
+            "queue_ticket"
+          ],
+          "description": "Closed pass template id (design section 3)."
+        },
+        "templateVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provider": {
+          "enum": [
+            "apple",
+            "google",
+            "huawei",
+            "fake"
+          ],
+          "description": "Issuer adapter that handled the pass. `fake` only exists in tests and TEST."
+        },
+        "fromState": {
+          "enum": [
+            "DRAFTED",
+            "AUTHORIZED",
+            "SIGNED",
+            "DISTRIBUTED",
+            "INSTALL_REPORTED",
+            "ACTIVE",
+            "UPDATED",
+            "EXPIRED",
+            "REVOKED",
+            "REPLACED",
+            "FAILED"
+          ]
+        },
+        "toState": {
+          "enum": [
+            "DRAFTED",
+            "AUTHORIZED",
+            "SIGNED",
+            "DISTRIBUTED",
+            "INSTALL_REPORTED",
+            "ACTIVE",
+            "UPDATED",
+            "EXPIRED",
+            "REVOKED",
+            "REPLACED",
+            "FAILED"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Pass revision; increases with every update."
+        },
+        "reasonCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "changedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventVersion",
+        "tenantId",
+        "country",
+        "correlationId",
+        "passRef",
+        "templateId",
+        "templateVersion",
+        "provider",
+        "toState",
+        "revision",
+        "changedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}

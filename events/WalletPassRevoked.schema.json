@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/WalletPassRevoked.schema.json",
+  "title": "WalletPassRevoked",
+  "description": "A wallet pass was revoked: the opaque reference joined the authoritative revocation list first, then the provider void was attempted. Redemption checks the server, so a stale pass on a phone is useless. (2.23.0, additive; KUXF-WALLET-SIGN-1). Opaque reference, closed codes, template ids and times only: no patient reference, no names, no free text, no barcode value, no tokens, keys or provider messages. Idempotent on eventId.",
+  "x-producer": "kiorly-platform",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "WalletPassRevoked"
+    },
+    "aggregateType": {
+      "const": "WalletPass"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Organisation (tenant) that owns the pass."
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country of the issuing context."
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Carries one business transaction across services and traces."
+        },
+        "actorRole": {
+          "enum": [
+            "PATIENT",
+            "STAFF",
+            "SYSTEM",
+            "OPS",
+            "ADMIN",
+            "PROVIDER"
+          ],
+          "description": "Closed actor role class; never a name."
+        },
+        "actorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the acting user or system; never a name."
+        },
+        "passRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque, revocable pass reference. Never a medical record number, name, phone or national id; resolves server side after authorization."
+        },
+        "templateId": {
+          "enum": [
+            "patient_identity_ref",
+            "passport_ref",
+            "appointment",
+            "membership",
+            "loyalty",
+            "provider_identification",
+            "facility_access",
+            "event_service",
+            "queue_ticket"
+          ],
+          "description": "Closed pass template id (design section 3)."
+        },
+        "templateVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provider": {
+          "enum": [
+            "apple",
+            "google",
+            "huawei",
+            "fake"
+          ],
+          "description": "Issuer adapter that handled the pass. `fake` only exists in tests and TEST."
+        },
+        "revokedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reasonCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+        },
+        "providerVoid": {
+          "enum": [
+            "PENDING",
+            "DONE",
+            "UNSUPPORTED",
+            "FAILED"
+          ],
+          "description": "Outcome of the provider-side void or expire call. UNSUPPORTED is explicit, never silent success."
+        },
+        "replacedByRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque reference of the replacement pass, when the revocation is part of a replace."
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventVersion",
+        "tenantId",
+        "country",
+        "correlationId",
+        "passRef",
+        "templateId",
+        "templateVersion",
+        "provider",
+        "revokedAt",
+        "reasonCode",
+        "providerVoid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}
