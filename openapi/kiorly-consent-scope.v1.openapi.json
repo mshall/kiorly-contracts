@@ -1,0 +1,167 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kiorly consent revoked-scope read",
+    "version": "1.0.0",
+    "description": "Introduced in contracts 2.19.0 (additive; provider handle-reads wave 5). `consent.revoked-scope.v1`: the Marketplace owns the patient record-sharing consent; the Provider asks ONE question through the signed `service-handle-marketplace` port (handle `consentScope`, method `isRevoked`): has any of these linked accounts explicitly withdrawn this sharing scope? The answer is a single boolean, never rows or counts. FAIL CLOSED: when the owner cannot answer (503, timeout, malformed answer) the consumer MUST treat the scope as revoked and block the sharing; it never allows on silence (`isSharingBlockedByConsent`). Service to service only, never public. Read only, repeatable."
+  },
+  "servers": [
+    {
+      "url": "https://{marketplaceHost}/api/v1/internal",
+      "variables": {
+        "marketplaceHost": {
+          "default": "marketplace.kiorly.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "signedServiceRequest": []
+    }
+  ],
+  "paths": {
+    "/consent/revoked-scope": {
+      "get": {
+        "operationId": "consentRevokedScope",
+        "summary": "Whether any of the given accounts has revoked a sharing scope",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "consentScope",
+          "method": "isRevoked",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "consent.revoked-scope.v1",
+        "parameters": [
+          {
+            "name": "subs",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "minItems": 1,
+              "maxItems": 10
+            },
+            "description": "The linked patient accounts to check (comma separated on the wire; the handle method takes an array). At most 10: more is a 400, never truncated."
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "VISIT_SUMMARY",
+                "PRESCRIPTIONS",
+                "LAB_RESULTS",
+                "SHARE_WITH_OTHER_CLINICS"
+              ]
+            },
+            "description": "The sharing scope in question."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`revoked` is true when at least one of the accounts has an explicit consent row for the scope with granted = false (an account that never decided is NOT revoked). Booleans only.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentRevokedScope"
+                },
+                "examples": {
+                  "revoked": {
+                    "value": {
+                      "revoked": true,
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed subs (empty or more than 10) or an unknown scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable. The consumer MUST treat the scope as revoked and block the sharing (fail closed).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "signedServiceRequest": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Kiorly-Signature",
+        "description": "The platform's signed service request scheme (key id svc:<caller>, timestamp, nonce, body hash, HMAC-SHA256; see the service-port docs). Not a user token."
+      }
+    },
+    "schemas": {
+      "OwnerError": {
+        "type": "object",
+        "required": [
+          "statusCode",
+          "code"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ConsentScope": {
+        "type": "string",
+        "enum": [
+          "VISIT_SUMMARY",
+          "PRESCRIPTIONS",
+          "LAB_RESULTS",
+          "SHARE_WITH_OTHER_CLINICS"
+        ]
+      },
+      "ConsentRevokedScope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revoked",
+          "asOf"
+        ],
+        "properties": {
+          "revoked": {
+            "type": "boolean"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

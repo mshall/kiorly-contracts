@@ -1,0 +1,694 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kiorly records metadata reads",
+    "version": "1.0.0",
+    "description": "Introduced in contracts 2.19.0 (additive; provider handle-reads wave 5). `records.metadata.v1`: the Marketplace owns the patient vault (SharedRecord); the Provider reads only METADATA through four reads on the signed `service-handle-marketplace` port (handle `recordsMetadata`): `describe`, `labReports`, `releasedDocuments`, `resolveLabResult`. VAULT METADATA ONLY: never the encrypted clinical payload, the storage key, the patient or clinic references, the revocation reason or any verification reference. Every read is scoped by the patient account (`sub`, input only) and a record of another account answers exactly like a missing one (no cross-patient oracle). The owner unreachable is a typed 503 and the consumer degrades or denies; nothing fails open. Service to service only, never public. Read only, repeatable."
+  },
+  "servers": [
+    {
+      "url": "https://{marketplaceHost}/api/v1/internal",
+      "variables": {
+        "marketplaceHost": {
+          "default": "marketplace.kiorly.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "signedServiceRequest": []
+    }
+  ],
+  "paths": {
+    "/records/describe": {
+      "get": {
+        "operationId": "recordsDescribe",
+        "summary": "File metadata of one active vault record of the patient",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "recordsMetadata",
+          "method": "describe",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "records.metadata.v1",
+        "parameters": [
+          {
+            "name": "sub",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "The patient account the read is scoped to. Input only, never returned. A record that belongs to any other account is indistinguishable from a missing one."
+          },
+          {
+            "name": "recordId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "The vault record id."
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "VISIT_SUMMARY",
+                "PRESCRIPTION",
+                "LAB_RESULT",
+                "UPLOAD"
+              ]
+            },
+            "description": "When given, the record must be of this kind (the lab site asks for UPLOAD)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record is ACTIVE, belongs to `sub` and (when given) is of `kind`. Minimum file metadata only.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordDescription"
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "recordId": "kx_rec_0001",
+                      "kind": "UPLOAD",
+                      "title": "Blood test",
+                      "fileName": "report.pdf",
+                      "mimeType": "application/pdf",
+                      "sizeBytes": 48211,
+                      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed sub, recordId or kind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RECORD_NOT_FOUND: no such active record for this account (missing, another account, revoked, or a different kind all answer the same)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records/lab-reports": {
+      "get": {
+        "operationId": "recordsLabReports",
+        "summary": "The patient's lab-result vault records that belong to the given orders",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "recordsMetadata",
+          "method": "labReports",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "records.metadata.v1",
+        "parameters": [
+          {
+            "name": "sub",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "The patient account the read is scoped to. Input only, never returned. A record that belongs to any other account is indistinguishable from a missing one."
+          },
+          {
+            "name": "orderRefs",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "description": "Order references the caller already holds (comma separated on the wire). The owner matches them against the records; the caller never receives the payload to match itself."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The newest LAB_RESULT records of `sub` that belong to one of the orders, newest first, at most 100. A record that matches no order is omitted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabReports"
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "items": [
+                        {
+                          "recordId": "kx_rec_0002",
+                          "orderRef": "ord_01",
+                          "sourceRef": "rep_01",
+                          "reportVersion": 2,
+                          "verifyStatus": "VERIFIED",
+                          "status": "ACTIVE",
+                          "signedAt": "2027-03-01T10:00:00.000Z"
+                        }
+                      ],
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed sub or orderRefs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records/released-documents": {
+      "get": {
+        "operationId": "recordsReleasedDocuments",
+        "summary": "Active documents a clinic released to the patient in a window",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "recordsMetadata",
+          "method": "releasedDocuments",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "records.metadata.v1",
+        "parameters": [
+          {
+            "name": "sub",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "The patient account the read is scoped to. Input only, never returned. A record that belongs to any other account is indistinguishable from a missing one."
+          },
+          {
+            "name": "clinicId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "The releasing clinic. Lookup key supplied by the caller, never returned."
+          },
+          {
+            "name": "kinds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "VISIT_SUMMARY",
+                  "PRESCRIPTION",
+                  "LAB_RESULT"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "description": "Record kinds to list."
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Signed at or after."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Signed at or before."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20
+            },
+            "description": "Maximum rows."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ACTIVE records of `sub` released by the clinic in the window, newest first, at most `limit`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleasedDocuments"
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "items": [
+                        {
+                          "recordId": "kx_rec_0003",
+                          "kind": "VISIT_SUMMARY",
+                          "title": "Visit summary",
+                          "signedAt": "2027-03-02T09:00:00.000Z"
+                        }
+                      ],
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed parameters or from after to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/records/lab-result": {
+      "get": {
+        "operationId": "recordsResolveLabResult",
+        "summary": "The vault record id of one lab report of the patient",
+        "x-kiorly-port": {
+          "port": "service-handle-marketplace",
+          "key": "recordsMetadata",
+          "method": "resolveLabResult",
+          "kind": "read"
+        },
+        "x-kiorly-contract": "records.metadata.v1",
+        "parameters": [
+          {
+            "name": "sub",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "The patient account the read is scoped to. Input only, never returned. A record that belongs to any other account is indistinguishable from a missing one."
+          },
+          {
+            "name": "reportId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "The lab report id (the record's source reference)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`recordId` is the id of the LAB_RESULT record of `sub` for that report, or null when none exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabResultRef"
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "recordId": "kx_rec_0002",
+                      "asOf": "2027-03-04T09:12:44.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed sub or reportId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Owner unavailable (fail closed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "signedServiceRequest": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Kiorly-Signature",
+        "description": "The platform's signed service request scheme (key id svc:<caller>, timestamp, nonce, body hash, HMAC-SHA256; see the service-port docs). Not a user token."
+      }
+    },
+    "schemas": {
+      "OwnerError": {
+        "type": "object",
+        "required": [
+          "statusCode",
+          "code"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "VaultKind": {
+        "type": "string",
+        "enum": [
+          "VISIT_SUMMARY",
+          "PRESCRIPTION",
+          "LAB_RESULT",
+          "UPLOAD"
+        ]
+      },
+      "RecordDescription": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recordId",
+          "kind",
+          "title",
+          "fileName",
+          "mimeType",
+          "sizeBytes",
+          "sha256"
+        ],
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "kind": {
+            "$ref": "#/components/schemas/VaultKind"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sizeBytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "LabReportItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recordId",
+          "orderRef",
+          "sourceRef",
+          "reportVersion",
+          "verifyStatus",
+          "status",
+          "signedAt"
+        ],
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "orderRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "sourceRef": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reportVersion": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "verifyStatus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "VERIFIED",
+              "UNVERIFIED",
+              "WITHDRAWN",
+              null
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "REVOKED"
+            ]
+          },
+          "signedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "LabReports": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "asOf"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/LabReportItem"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ReleasedDocumentItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recordId",
+          "kind",
+          "title",
+          "signedAt"
+        ],
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "VISIT_SUMMARY",
+              "PRESCRIPTION",
+              "LAB_RESULT"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "ReleasedDocuments": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "asOf"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/ReleasedDocumentItem"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LabResultRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recordId",
+          "asOf"
+        ],
+        "properties": {
+          "recordId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}
