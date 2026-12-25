@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/contracts",
-  "version": "2.19.0",
+  "version": "2.20.0",
   "description": "Kiorly integration contracts: OpenAPI specs, event JSON Schemas, feature-flag catalogue, HMAC helpers, flag evaluator (KX-09) and the shared notification layer (@kiorly/contracts/notify).",
   "license": "UNLICENSED",
   "private": false,
@@ -68,6 +68,8 @@
     "fixtures/growth-owner-v1",
     "fixtures/reviews-public-summary-v1",
     "fixtures/analytics-event-v1",
+    "fixtures/consent-revoked-scope-v1",
+    "fixtures/records-metadata-v1",
     "scripts/i18n-tools.mjs",
     "README.md",
     "CHANGELOG.md",
