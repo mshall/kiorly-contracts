@@ -19,7 +19,8 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.19.0";
+export const CONTRACTS_VERSION = "2.20.0";
+// 2.20.0 (additive): KUXF kill switch flag kuxf.device_capabilities (product all).
 // 2.19.0 (additive): KUXF kill switch flag kuxf.smart_forms (product all).
 // 2.18.0 (additive): KUXF kill switch flag kuxf.media_optimization (product all).
 // 2.17.0 (additive): KUXF kill switch flags kuxf.wallet and kuxf.nfc (product all).
