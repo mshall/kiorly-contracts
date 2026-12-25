@@ -6,6 +6,13 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.17.0 (minor, additive; KUXF kill switches)
+
+### Added
+- Flag key `kuxf.wallet` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/wallet` (KUXF CAP-17). Default ON. Off means no pass is issued or added and apps show the in-app code; nothing already in a wallet is touched.
+- Flag key `kuxf.nfc` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/nfc` (KUXF CAP-19). Default ON. Off means no tag is read or written through the package and apps keep their existing scan and manual entry paths.
+- Contract test `test/flags-kuxf-wallet-nfc.test.ts`.
+
 ## 2.16.0 (minor, additive; KUXF kill switches)
 
 ### Added
