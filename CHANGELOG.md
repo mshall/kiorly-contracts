@@ -14,6 +14,12 @@ Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, t
 - Events `WalletPassStateChanged` and `WalletPassRevoked` (producer `kiorly-platform`, `NO_PATIENT_REFERENCE`, `CROSS_PRODUCT`): opaque pass reference, closed codes, template ids and times only.
 - Contract test `test/wallet-issuance-2.23.test.ts`.
 
+## 2.22.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.notification_actions` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/notification-actions` (KUXF CAP-18). Default ON. Off means no payload build, tap routing or acknowledgement dispatch runs through the package; nothing already delivered to a device is deleted or recalled and no acknowledgement is sent.
+- Contract test `test/flags-kuxf-notification-actions.test.ts`.
+
 ## 2.21.0 (minor, additive; KUXF kill switch)
 
 ### Added
