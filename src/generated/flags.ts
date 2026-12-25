@@ -5715,6 +5715,126 @@ export const FLAG_CATALOGUE = [
     "launchLocked": false,
     "gate": null,
     "keyPattern": false
+  },
+  {
+    "key": "pay.recovery_v1",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Kiorly Pay refund recovery is inert: refunds after payout are refused exactly as before (ALREADY_RELEASED), no claim, receivable, offset or reserve is created and the recovery screens and routes are hidden; claims, receivables and ledger history already recorded stay and nothing is deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). D-FIN-PAYOUT-REVERSAL-1 module switch for refund recovery after payout (central claim engine in Kiorly Pay; products never keep their own). Default ON means evaluation, recording and screens run; it is not a safety or readiness flag and not a launch lock, and it adds no step-up requirement. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "pay.recovery_funding",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Funding a refund after payout, applying reserves, write-offs and termination treatment do not run for any provider: claims stay evaluated and recorded, no funding or write-off posting is made, and refunds after payout are refused as before",
+    "dependsOn": [
+      "pay.recovery_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). Kill switch (PayKillSwitch target recovery.funding) for the posting side of recovery: funding a refund from platform funds, reserve application, write-off and termination treatment. Default ON; evaluation and read-only views are not affected. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "pay.recovery_offsets",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Future payouts are no longer reduced by recovery offsets: payouts run as before, commission netting is unchanged, and open receivables simply wait; allocations already posted stay",
+    "dependsOn": [
+      "pay.recovery_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). Kill switch (PayKillSwitch target recovery.offsets) for netting recovery against future payouts, always after commission netting and never below zero payable. Default ON. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "pay.holds_v1",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The payout hold module is inert: no hold is proposed, activated or released through it, the hold screens and routes are hidden and payouts run without the hold gate exactly as before; holds already recorded stay and nothing is deleted. Protective hold placement through the existing review hold keeps working",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). D-FIN-SUSPENDED-PAYOUT-1 module switch for payout holds (suspension never implies forfeiture; no forfeit account exists). Default ON. Protective placement by a person with a human-set review date is reversible and is not treated as an automatic action. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "pay.holds_autoplace",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Automated hold placement and automatic review escalation stop: only a person can propose a hold, and review dates still force a manual review when a person set one",
+    "dependsOn": [
+      "pay.holds_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). Kill switch (PayKillSwitch target holds.autoplace) for automated placement and automatic expiry handling of holds. Default ON. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "pay.holds_release",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Partial release, conversion to recovery and order honouring through the hold module stop: held funds stay held and owed to the provider until the switch is back ON, and a lawful release can still be made through the existing manual path",
+    "dependsOn": [
+      "pay.holds_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). Kill switch (PayKillSwitch target holds.release) for releasing, converting or disposing held funds under approval. Default ON; the two-person approval and the legal gate still apply. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "pay.provider_balance_views_v1",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "Business providers no longer see the recovery schedule, hold status, deductions, statements, dispute and appeal forms or the extra balance buckets; the existing payout views stay and no data is deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.27.0 (additive). Provider transparency views (balances: available, pending, reserved, held, negative, in transit; recovery schedule; neutral hold status; statements; disputes; appeals), read-only on the ledger. Default ON. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -6048,7 +6168,14 @@ export const FLAG_KEYS = [
   "accounting.period_guard_enforce",
   "accounting.reopen_workflow_v1",
   "kuxf.queue",
-  "provider.market_availability_policy"
+  "provider.market_availability_policy",
+  "pay.recovery_v1",
+  "pay.recovery_funding",
+  "pay.recovery_offsets",
+  "pay.holds_v1",
+  "pay.holds_autoplace",
+  "pay.holds_release",
+  "pay.provider_balance_views_v1"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6383,6 +6510,13 @@ export const FLAGS = {
   ACCOUNTING_REOPEN_WORKFLOW_V1: "accounting.reopen_workflow_v1",
   KUXF_QUEUE: "kuxf.queue",
   PROVIDER_MARKET_AVAILABILITY_POLICY: "provider.market_availability_policy",
+  PAY_RECOVERY_V1: "pay.recovery_v1",
+  PAY_RECOVERY_FUNDING: "pay.recovery_funding",
+  PAY_RECOVERY_OFFSETS: "pay.recovery_offsets",
+  PAY_HOLDS_V1: "pay.holds_v1",
+  PAY_HOLDS_AUTOPLACE: "pay.holds_autoplace",
+  PAY_HOLDS_RELEASE: "pay.holds_release",
+  PAY_PROVIDER_BALANCE_VIEWS_V1: "pay.provider_balance_views_v1",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

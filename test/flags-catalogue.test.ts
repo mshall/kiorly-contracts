@@ -169,6 +169,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.wallet_huawei",
       // 2.24.0: Accounting Period Engine (D-FIN-PERIOD-CLOSE-1)
       "accounting.period_engine_v1", "accounting.period_guard_shadow", "accounting.period_guard_enforce", "accounting.reopen_workflow_v1",
+      // 2.27.0: Kiorly Pay refund recovery and payout holds (U10)
+      "pay.recovery_v1", "pay.recovery_funding", "pay.recovery_offsets", "pay.holds_v1", "pay.holds_autoplace", "pay.holds_release", "pay.provider_balance_views_v1",
       // 2.25.0: D-AR Provider Market Availability
       "provider.market_availability_policy",
 

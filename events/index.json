@@ -1947,6 +1947,198 @@
       "status": "v2-draft"
     },
     {
+      "type": "pay.recovery.refund_after_payout_requested.v1",
+      "aliases": [],
+      "file": "pay.recovery.refund_after_payout_requested.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.recovery.refund_after_payout_approved.v1",
+      "aliases": [],
+      "file": "pay.recovery.refund_after_payout_approved.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.recovery.refund_after_payout_executed.v1",
+      "aliases": [],
+      "file": "pay.recovery.refund_after_payout_executed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.recovery.planned.v1",
+      "aliases": [],
+      "file": "pay.recovery.planned.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.recovery.executed.v1",
+      "aliases": [],
+      "file": "pay.recovery.executed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.recovery.failed.v1",
+      "aliases": [],
+      "file": "pay.recovery.failed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.recovery.closed.v1",
+      "aliases": [],
+      "file": "pay.recovery.closed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayRecoveryClaim",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.balance.negative_opened.v1",
+      "aliases": [],
+      "file": "pay.balance.negative_opened.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayProviderBalance",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.balance.negative_closed.v1",
+      "aliases": [],
+      "file": "pay.balance.negative_closed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayProviderBalance",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.reserve.created.v1",
+      "aliases": [],
+      "file": "pay.reserve.created.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayReserve",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.reserve.released.v1",
+      "aliases": [],
+      "file": "pay.reserve.released.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayReserve",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.requested.v1",
+      "aliases": [],
+      "file": "pay.hold.requested.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.activated.v1",
+      "aliases": [],
+      "file": "pay.hold.activated.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.review_due.v1",
+      "aliases": [],
+      "file": "pay.hold.review_due.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.extended.v1",
+      "aliases": [],
+      "file": "pay.hold.extended.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.partially_released.v1",
+      "aliases": [],
+      "file": "pay.hold.partially_released.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.released.v1",
+      "aliases": [],
+      "file": "pay.hold.released.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.legally_restricted.v1",
+      "aliases": [],
+      "file": "pay.hold.legally_restricted.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.hold.resolved.v1",
+      "aliases": [],
+      "file": "pay.hold.resolved.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayHold",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.appeal.submitted.v1",
+      "aliases": [],
+      "file": "pay.appeal.submitted.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayAppeal",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.appeal.decided.v1",
+      "aliases": [],
+      "file": "pay.appeal.decided.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayAppeal",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.policy.version_state_changed.v1",
+      "aliases": [],
+      "file": "pay.policy.version_state_changed.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayPolicyVersion",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.reconciliation.exception_raised.v1",
+      "aliases": [],
+      "file": "pay.reconciliation.exception_raised.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayReconciliation",
+      "status": "v2-draft"
+    },
+    {
+      "type": "pay.gate.inactive_blocked.v1",
+      "aliases": [],
+      "file": "pay.gate.inactive_blocked.v1",
+      "producer": "kiorly-platform",
+      "aggregateType": "PayGate",
+      "status": "v2-draft"
+    },
+    {
       "type": "growth.slug.upserted.v1",
       "aliases": [],
       "file": "growth.slug.upserted.v1",

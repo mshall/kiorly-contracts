@@ -6,6 +6,15 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.27.0 (minor, additive; Kiorly Pay refund recovery and payout holds, unit U10 contract stubs)
+
+### Added
+- 24 events in group `pay-recovery` (`NO_PATIENT_REFERENCE`, `CROSS_PRODUCT`, producer `kiorly-platform`): refund after payout `pay.recovery.refund_after_payout_requested|approved|executed.v1`; recovery `pay.recovery.planned|executed|failed|closed.v1`; negative balance `pay.balance.negative_opened|negative_closed.v1`; reserves `pay.reserve.created|released.v1`; holds `pay.hold.requested|activated|review_due|extended|partially_released|released|legally_restricted|resolved.v1`; appeals `pay.appeal.submitted|decided.v1`; `pay.policy.version_state_changed.v1`; `pay.reconciliation.exception_raised.v1`; `pay.gate.inactive_blocked.v1`. Tenant, provider, country, `idempotencyKey`, policy version ids, integer minor units in one currency; no patient reference, card or bank data, name, free text, parameter value, legal value or order text (a legal order is a `legalReferenceId` only).
+- Seven kill-switch flags (class `Module`, product `all`, scopes global, market, org, default ON, no launch lock, no gate, no MFA): `pay.recovery_v1`, `pay.recovery_funding`, `pay.recovery_offsets`, `pay.holds_v1`, `pay.holds_autoplace`, `pay.holds_release`, `pay.provider_balance_views_v1`. The legal parameter gate (D-FIN-LEGAL-VALIDATION-1) is the money lock, not a flag: an operation whose parameters are not VALIDATED stays INACTIVE whatever a switch says.
+- `src/pay-recovery.ts`: vocabulary mirroring `@kiorly/pay-contract` 2.3.0 (states, hold classes, scopes, policy states, 24 parameter KEYS, 12 operations, gate reasons, refund and hold reason codes, provider-safe hold statuses and reason codes, statement line kinds, reconciliation exception kinds) and `payKillSwitchFor(operation)`. No value of any kind.
+- `openapi/kiorly-pay-recovery.v1.openapi.json` (generator `scripts/kiorly-pay-recovery-openapi.mjs`, types `PayRecoveryApi`): route and DTO stubs for three audiences. PRODUCT (evaluate, request after payout, payment recovery), PROVIDER (`/providers/me/*`: balance with available, pending, reserved, held, negative and in-transit buckets, upcoming payouts, deductions, recovery schedule, neutral hold view, statements, financial dispute, appeal), ADMIN (`/admin/*`: policies and parameter validation, claims, holds, appeals, exposure and aging reports, approval inbox, kill switches). `GateResult` is a typed union; a hold view is neutral unless a validated template discloses the class.
+- Contract test `test/pay-recovery-2.27.test.ts` (vocabulary pinned, flags, events, OpenAPI drift and DTO behaviour).
+
 ## 2.26.0 (minor, additive; KUXF kill switch)
 
 ### Added
