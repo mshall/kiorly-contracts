@@ -22,6 +22,13 @@ Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, t
 - Events `WalletPassStateChanged` and `WalletPassRevoked` (producer `kiorly-platform`, `NO_PATIENT_REFERENCE`, `CROSS_PRODUCT`): opaque pass reference, closed codes, template ids and times only.
 - Contract test `test/wallet-issuance-2.23.test.ts`.
 
+## 2.25.0 (minor, additive; D-AR Provider Market Availability contracts)
+
+### Added
+- `src/provider-availability/**`: Provider Market Availability (PMA) contracts — `ProviderAvailabilityPolicy`, `ProviderAvailabilitySnapshot`, `EffectiveAvailability`, the `provider.availability.changed.v1` event, the product catalogue, operating modes, operation classes, policy dimensions/levels/effects and the 15 reason codes; JSON schemas and fixtures under `src/provider-availability/schemas|fixtures`.
+- Flag `provider.market_availability_policy` (class Module, default ON, NOT launch-locked; =false restores AH-C3 slice 1).
+- Contract test `test/provider-availability-2.23.test.ts`. No `market.*` key added; the Marketplace launch flag is not read or stored here.
+
 ## 2.22.0 (minor, additive; KUXF kill switch)
 
 ### Added
