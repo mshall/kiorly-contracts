@@ -19,7 +19,8 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.22.0";
+export const CONTRACTS_VERSION = "2.23.0";
+// 2.23.0 (additive): wallet pass issuance vocabulary, per-provider kill switches kuxf.wallet_apple/google/huawei, events WalletPassStateChanged and WalletPassRevoked.
 // 2.22.0 (additive): KUXF kill switch flag kuxf.notification_actions (product all).
 // 2.21.0 (additive): KUXF kill switch flag kuxf.device_capabilities (product all).
 // 2.20.0 (additive): consent.revoked-scope.v1 and records.metadata.v1 reads (see below).
@@ -56,6 +57,7 @@ export type * as AnalyticsEventApi from "./generated/analytics-event-api.js";
 export * from "./consent-revoked-scope.js";
 export type * as ConsentScopeApi from "./generated/consent-scope-api.js";
 export * from "./records-metadata.js";
+export * from "./wallet-issuance.js";
 export type * as RecordsMetadataApi from "./generated/records-metadata-api.js";
 export * from "./survey-token.js";
 export type * as CommunicationsApi from "./generated/communications-api.js";

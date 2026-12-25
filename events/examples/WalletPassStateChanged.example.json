@@ -1,0 +1,24 @@
+{
+  "eventId": "01JF3ZEVTWALLETPA",
+  "type": "WalletPassStateChanged",
+  "aggregateType": "WalletPass",
+  "aggregateId": "kq2_01JF3ZW000",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3Z0001",
+    "country": "EG",
+    "correlationId": "cor_01JF3ZW001",
+    "eventVersion": 1,
+    "actorRole": "SYSTEM",
+    "passRef": "kq2_01JF3ZW000",
+    "templateId": "appointment",
+    "templateVersion": 1,
+    "provider": "fake",
+    "fromState": "AUTHORIZED",
+    "toState": "SIGNED",
+    "revision": 1,
+    "changedAt": "2027-03-04T09:00:00.000Z",
+    "aggregateType": "WalletPass",
+    "aggregateId": "kq2_01JF3ZW000"
+  }
+}
