@@ -6,12 +6,18 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
-## 2.19.0 (minor, additive; provider handle-reads wave 5)
+## 2.20.0 (minor, additive; provider handle-reads wave 5)
 
 ### Added
 - Contract `consent.revoked-scope.v1` (1.0.0): OpenAPI `kiorly-consent-scope.v1` (types `ConsentScopeApi`), handle `consentScope` method `isRevoked` on `service-handle-marketplace`, fixtures `fixtures/consent-revoked-scope-v1`, helpers `isSharingBlockedByConsent` and `readConsentRevokedFailClosed` (fail closed: owner down, malformed or too many accounts block), constants `CONSENT_SCOPES`, `CONSENT_SCOPE_LIMITS`. Doc `docs/CONSENT_REVOKED_SCOPE.md`.
 - Contract `records.metadata.v1` (1.0.0): OpenAPI `kiorly-records-metadata.v1` (types `RecordsMetadataApi`), handle `recordsMetadata` methods `describe`, `labReports`, `releasedDocuments`, `resolveLabResult`, fixtures `fixtures/records-metadata-v1`. Vault metadata only: no encrypted payload, storage key, account, patient or clinic reference; a record of another account answers 404 like a missing one. Doc `docs/RECORDS_METADATA.md`.
-- Contract test `test/consent-records-2.19.test.ts`. No event, no flag, no launch gate.
+- Contract test `test/consent-records-2.20.test.ts`. No event, no flag, no launch gate.
+
+## 2.19.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.smart_forms` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/smart-forms` (KUXF CAP-07). Default ON. Off means no new local form draft is autosaved through the package and apps use their existing form path; nothing already saved is touched or deleted and no draft is submitted automatically.
+- Contract test `test/flags-kuxf-smart-forms.test.ts`.
 
 ## 2.18.0 (minor, additive; KUXF kill switch)
 

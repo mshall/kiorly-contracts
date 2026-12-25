@@ -19,10 +19,10 @@ const R = mk("openapi/kiorly-records-metadata.v1.openapi.json", "records-metadat
 const opsOf = (api: any) => Object.values<any>(api.paths).flatMap((p) => Object.entries<any>(p));
 const FORBIDDEN = ["payloadEnc", "payload", "storageKey", "sub", "kiorlyPatientId", "dependantId", "clinicId", "revokedReason", "verifyRef", "sourceEventId", "rxState"];
 
-describe("2.19.0 consent.revoked-scope.v1 (provider handle-reads wave 5)", () => {
+describe("2.20.0 consent.revoked-scope.v1 (provider handle-reads wave 5)", () => {
   it("version, contract id and handle", () => {
     expect(CONTRACTS_VERSION).toMatch(/^2\.\d+\.\d+$/);
-    expect(CONSENT_REVOKED_SCOPE_CONTRACT).toEqual({ id: "consent.revoked-scope.v1", version: "1.0.0", since: "2.19.0" });
+    expect(CONSENT_REVOKED_SCOPE_CONTRACT).toEqual({ id: "consent.revoked-scope.v1", version: "1.0.0", since: "2.20.0" });
     expect(CONSENT_SCOPE_HANDLE).toEqual({ port: "service-handle-marketplace", key: "consentScope", read: ["isRevoked"] });
     expect([...CONSENT_SCOPES]).toEqual(["VISIT_SUMMARY", "PRESCRIPTIONS", "LAB_RESULTS", "SHARE_WITH_OTHER_CLINICS"]);
   });
@@ -71,9 +71,9 @@ describe("2.19.0 consent.revoked-scope.v1 (provider handle-reads wave 5)", () =>
   });
 });
 
-describe("2.19.0 records.metadata.v1 (provider handle-reads wave 5)", () => {
+describe("2.20.0 records.metadata.v1 (provider handle-reads wave 5)", () => {
   it("version, contract id, handle and closed sets", () => {
-    expect(RECORDS_METADATA_CONTRACT).toEqual({ id: "records.metadata.v1", version: "1.0.0", since: "2.19.0" });
+    expect(RECORDS_METADATA_CONTRACT).toEqual({ id: "records.metadata.v1", version: "1.0.0", since: "2.20.0" });
     expect(RECORDS_METADATA_HANDLE).toEqual({ port: "service-handle-marketplace", key: "recordsMetadata", read: ["describe", "labReports", "releasedDocuments", "resolveLabResult"] });
     expect([...RECORDS_VAULT_KINDS]).toEqual(["VISIT_SUMMARY", "PRESCRIPTION", "LAB_RESULT", "UPLOAD"]);
     expect([...RECORDS_RELEASED_KINDS]).toEqual(["VISIT_SUMMARY", "PRESCRIPTION", "LAB_RESULT"]);

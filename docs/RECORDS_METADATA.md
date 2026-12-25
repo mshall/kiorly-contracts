@@ -1,4 +1,4 @@
-# Records metadata reads: `records.metadata.v1` (contracts 2.19.0)
+# Records metadata reads: `records.metadata.v1` (contracts 2.20.0)
 
 Status: additive minor, provider handle-reads wave 5. Replaces six direct reads the Provider makes of the Marketplace-owned patient vault (`SharedRecord`). Public repo: no data, no ids, no findings.
 
@@ -42,7 +42,7 @@ Every response carries `asOf`. Owner unreachable is a typed 503 and the consumer
 
 ## Consumer steps (Provider)
 
-1. Pin `@kiorly/contracts` at 2.19.0 or later and `@kiorly/platform` at the release that carries the `recordsMetadata` handle.
+1. Pin `@kiorly/contracts` at 2.20.0 or later and `@kiorly/platform` at the release that carries the `recordsMetadata` handle.
 2. Convert the six call sites to the four methods; the lab site drops its decrypt-and-match step in favour of `labReports`.
 3. Fixture tests: owner denied (503), record of another account (404), no payload field reachable.
 4. Human clinical and privacy review (G-07, G-08) precedes the change; the owner side should audit vault-metadata reads (clinical review decides the detail).

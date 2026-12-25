@@ -1,4 +1,4 @@
-# Consent revoked-scope read: `consent.revoked-scope.v1` (contracts 2.19.0)
+# Consent revoked-scope read: `consent.revoked-scope.v1` (contracts 2.20.0)
 
 Status: additive minor, provider handle-reads wave 5. Replaces one direct read the Provider makes of the Marketplace-owned record-sharing consent. Public repo: no data, no ids, no findings.
 
@@ -33,7 +33,7 @@ This read guards a sharing action, so silence must never mean "allowed".
 
 ## Consumer steps (Provider)
 
-1. Pin `@kiorly/contracts` at 2.19.0 or later and `@kiorly/platform` at the release that carries the `consentScope` handle (see the mailbox pins message).
+1. Pin `@kiorly/contracts` at 2.20.0 or later and `@kiorly/platform` at the release that carries the `consentScope` handle (see the mailbox pins message).
 2. Replace the direct count with `readConsentRevokedFailClosed(consentScope.isRevoked, { subs: linkedSubs, scope: "LAB_RESULTS" })` and block the relay when it returns true.
 3. Fixture test with the owner denied (503): the relay is blocked.
 4. Human clinical and privacy review (G-07, G-08) precedes the change; this contract does not replace it.

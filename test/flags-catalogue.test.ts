@@ -155,6 +155,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.nfc",
       // 2.18.0: KUXF kill switch
       "kuxf.media_optimization",
+      // 2.19.0: KUXF kill switch
+      "kuxf.smart_forms",
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
   });

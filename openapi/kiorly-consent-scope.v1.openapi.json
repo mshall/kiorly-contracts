@@ -3,7 +3,7 @@
   "info": {
     "title": "Kiorly consent revoked-scope read",
     "version": "1.0.0",
-    "description": "Introduced in contracts 2.19.0 (additive; provider handle-reads wave 5). `consent.revoked-scope.v1`: the Marketplace owns the patient record-sharing consent; the Provider asks ONE question through the signed `service-handle-marketplace` port (handle `consentScope`, method `isRevoked`): has any of these linked accounts explicitly withdrawn this sharing scope? The answer is a single boolean, never rows or counts. FAIL CLOSED: when the owner cannot answer (503, timeout, malformed answer) the consumer MUST treat the scope as revoked and block the sharing; it never allows on silence (`isSharingBlockedByConsent`). Service to service only, never public. Read only, repeatable."
+    "description": "Introduced in contracts 2.20.0 (additive; provider handle-reads wave 5). `consent.revoked-scope.v1`: the Marketplace owns the patient record-sharing consent; the Provider asks ONE question through the signed `service-handle-marketplace` port (handle `consentScope`, method `isRevoked`): has any of these linked accounts explicitly withdrawn this sharing scope? The answer is a single boolean, never rows or counts. FAIL CLOSED: when the owner cannot answer (503, timeout, malformed answer) the consumer MUST treat the scope as revoked and block the sharing; it never allows on silence (`isSharingBlockedByConsent`). Service to service only, never public. Read only, repeatable."
   },
   "servers": [
     {

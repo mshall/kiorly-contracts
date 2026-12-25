@@ -1,9 +1,9 @@
-// Consent revoked-scope read (contracts 2.19.0, additive; provider handle-reads wave 5). The Marketplace OWNS the patient record-sharing consent (RecordShareConsent); the Provider must not read that table.
+// Consent revoked-scope read (contracts 2.20.0, additive; provider handle-reads wave 5). The Marketplace OWNS the patient record-sharing consent (RecordShareConsent); the Provider must not read that table.
 //   consent.revoked-scope.v1  one versioned read `isRevoked`: has any of these linked patient accounts explicitly withdrawn this sharing scope? Answer: ONE boolean (no rows, no counts).
 // Served by the Marketplace over the signed `service-handle-marketplace` port (handle key `consentScope`). FAIL CLOSED: an owner that cannot answer means the scope is treated as revoked and the sharing is BLOCKED.
 // Wire shape: openapi/kiorly-consent-scope.v1.openapi.json. Narrative and consumer steps: docs/CONSENT_REVOKED_SCOPE.md.
 
-export const CONSENT_REVOKED_SCOPE_CONTRACT = { id: "consent.revoked-scope.v1", version: "1.0.0", since: "2.19.0" } as const;
+export const CONSENT_REVOKED_SCOPE_CONTRACT = { id: "consent.revoked-scope.v1", version: "1.0.0", since: "2.20.0" } as const;
 
 /** The owner-side handle the read is exposed on (signed Marketplace service-handle port). */
 export const CONSENT_SCOPE_HANDLE = { port: "service-handle-marketplace", key: "consentScope", read: ["isRevoked"] } as const;

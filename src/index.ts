@@ -19,8 +19,9 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.19.0";
-// 2.19.0 (additive): consent.revoked-scope.v1 and records.metadata.v1 reads (see below).
+export const CONTRACTS_VERSION = "2.20.0";
+// 2.20.0 (additive): consent.revoked-scope.v1 and records.metadata.v1 reads (see below).
+// 2.19.0 (additive): KUXF kill switch flag kuxf.smart_forms (product all).
 // 2.18.0 (additive): KUXF kill switch flag kuxf.media_optimization (product all).
 // 2.17.0 (additive): KUXF kill switch flags kuxf.wallet and kuxf.nfc (product all).
 // 2.16.0 (additive): KUXF kill switch flags kuxf.accessibility and kuxf.adaptive_layout (product all).
@@ -49,7 +50,7 @@ export type * as ReviewsPublicApi from "./generated/reviews-public-api.js";
 // 2.3.0 (additive): analytics aggregate read and recorded event for the Provider (analytics.event.v1).
 export * from "./analytics-event.js";
 export type * as AnalyticsEventApi from "./generated/analytics-event-api.js";
-// 2.19.0 (additive): consent revoked-scope and records metadata reads for the Provider (consent.revoked-scope.v1, records.metadata.v1; provider handle-reads wave 5).
+// 2.20.0 (additive): consent revoked-scope and records metadata reads for the Provider (consent.revoked-scope.v1, records.metadata.v1; provider handle-reads wave 5).
 export * from "./consent-revoked-scope.js";
 export type * as ConsentScopeApi from "./generated/consent-scope-api.js";
 export * from "./records-metadata.js";
