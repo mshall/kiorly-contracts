@@ -5562,6 +5562,76 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.22.0 (additive). KUXF-18 kill switch for @kiorly/notification-actions (CAP-18). Default ON. Not a safety or readiness flag: quiet payloads carry only static category strings and opaque references with links built only by deep-links build(), unknown actions are refused, and class B acknowledgements stay replay-safe by idempotency key."
+  },
+  {
+    "key": "accounting.period_engine_v1",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared Accounting Period Engine is inert for the product: no period is opened, closed or reopened through it, the period screens and routes are hidden, and posting, amending and the existing daily close and period adjustments behave exactly as before; periods already closed stay stored and nothing is deleted or unlocked",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.24.0 (additive). D-FIN-PERIOD-CLOSE-1 master kill switch for the shared Accounting Period Engine (one engine, many product adapters). Default ON. Not a safety or readiness flag and not an MFA or launch gate: it adds no statutory value, country rules stay INACTIVE while their parameters are empty and UNVALIDATED, and nothing is locked until an operator closes a period through the workflow."
+  },
+  {
+    "key": "accounting.period_guard_shadow",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The closed-period guard stops recording would-refuse decisions: writes proceed as before and no guard audit counters are collected, so a missed write site is no longer found without enforcing",
+    "dependsOn": [
+      "accounting.period_engine_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.24.0 (additive). Shadow mode of the closed-period guard (design section 5.3 step 4). Default ON. In shadow the guard never refuses a write: it records the would-refuse code and the reviewed write-site id as aggregate counters (event accounting.guard.decision_audited.v1) so existing products behave exactly as before the guard exists. Shadow is the effective mode until a tenant is explicitly set to ENFORCE."
+  },
+  {
+    "key": "accounting.period_guard_enforce",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The closed-period guard never refuses a write for any tenant: shadow recording continues if the shadow flag is ON, and a locked period stops protecting posted money rows from direct writes",
+    "dependsOn": [
+      "accounting.period_engine_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.24.0 (additive). Enforcement of the closed-period guard (POSTING_PERIOD_CLOSED, PERIOD_UNDER_REVIEW, PERIOD_NOT_DEFINED, OUTSIDE_REOPEN_SCOPE). Default ON means the switch is permitted, not that anything is enforced: the guard ships in shadow mode first and a tenant is enforced only when its tenant policy guardMode is ENFORCE, which an operator sets after that tenant's shadow run is clean (resolveAccountingGuardMode in contracts). Until a period is closed through the engine nothing is locked, so default behaviour of every existing product is unchanged."
+  },
+  {
+    "key": "accounting.reopen_workflow_v1",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The reopen workflow stops accepting new reopen requests and approvals; locked periods stay locked and corrections go through the adjustment path, and requests already approved keep their scope and window until they expire",
+    "dependsOn": [
+      "accounting.period_engine_v1"
+    ],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.24.0 (additive). D-FIN-PERIOD-CLOSE-1 reopen workflow: maker-checker, scope, time-boxed window, mandatory re-close. Default ON. Not an MFA-gated or launch-locked flag: the fresh step-up check inside the approval is a runtime requirement of the workflow, not a catalogue gate, and the flag cannot lift or weaken it. OFF is the safe direction."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5886,7 +5956,11 @@ export const FLAG_KEYS = [
   "kuxf.media_optimization",
   "kuxf.smart_forms",
   "kuxf.device_capabilities",
-  "kuxf.notification_actions"
+  "kuxf.notification_actions",
+  "accounting.period_engine_v1",
+  "accounting.period_guard_shadow",
+  "accounting.period_guard_enforce",
+  "accounting.reopen_workflow_v1"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6212,6 +6286,10 @@ export const FLAGS = {
   KUXF_SMART_FORMS: "kuxf.smart_forms",
   KUXF_DEVICE_CAPABILITIES: "kuxf.device_capabilities",
   KUXF_NOTIFICATION_ACTIONS: "kuxf.notification_actions",
+  ACCOUNTING_PERIOD_ENGINE_V1: "accounting.period_engine_v1",
+  ACCOUNTING_PERIOD_GUARD_SHADOW: "accounting.period_guard_shadow",
+  ACCOUNTING_PERIOD_GUARD_ENFORCE: "accounting.period_guard_enforce",
+  ACCOUNTING_REOPEN_WORKFLOW_V1: "accounting.reopen_workflow_v1",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

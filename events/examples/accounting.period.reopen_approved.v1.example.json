@@ -1,0 +1,27 @@
+{
+  "eventId": "01JF3ZEVTACCOUNTI",
+  "type": "accounting.period.reopen_approved.v1",
+  "aggregateType": "AccountingPeriod",
+  "aggregateId": "per_01JF3ZP005",
+  "occurredAt": "2027-03-04T09:12:44.000Z",
+  "data": {
+    "tenantId": "ten_01JF3Z0001",
+    "ledgerId": "led_01JF3ZP001",
+    "branchId": "brn_01JF3ZP002",
+    "sourceProduct": "clinic",
+    "periodKind": "MONTH",
+    "correlationId": "cor_01JF3ZP003",
+    "eventVersion": 1,
+    "actorRole": "OWNER",
+    "actorRef": "usr_01JF3ZP004",
+    "periodId": "per_01JF3ZP005",
+    "reopenRequestId": "rop_01JF3ZP007",
+    "approvalCount": 1,
+    "stepUpVerified": true,
+    "windowStart": "2027-04-10T08:00:00.000Z",
+    "windowEnd": "2027-04-11T08:00:00.000Z",
+    "approvedAt": "2027-04-09T12:00:00.000Z",
+    "aggregateType": "AccountingPeriod",
+    "aggregateId": "per_01JF3ZP005"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.kiorly.com/events/accounting.adjustment.posted.v1.schema.json",
+  "title": "accounting.adjustment.posted.v1",
+  "description": "A compensating, reversal or adjustment entry was posted in an OPEN period that references an entry of a locked period. Ids, kind and one signed per-currency amount; the original entry's detail never travels. (2.24.0, additive; D-FIN-PERIOD-CLOSE-1 U6). Opaque ids, closed codes, times, fingerprints and per-currency integer minor-unit totals only: no patient reference, no entry detail, no free text, no names, no statutory or country value. Idempotent on eventId.",
+  "x-producer": "kiorly-platform",
+  "x-status": "v2-draft",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "accounting.adjustment.posted.v1"
+    },
+    "aggregateType": {
+      "const": "AccountingPeriod"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eventVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this event's data. Starts at 1; a breaking change is a new event type or a major."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Provider organisation (tenant) that owns the ledger. Periods never cross tenants."
+        },
+        "orgId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Provider organisation for consolidation reads, where it differs from the tenant key."
+        },
+        "ledgerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Legal-entity ledger that owns the period. One legal-entity owner per ledger."
+        },
+        "branchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Branch scope; absent for an entity-level period."
+        },
+        "sourceProduct": {
+          "enum": [
+            "clinic",
+            "pharmacy",
+            "lab",
+            "radiology",
+            "dental",
+            "nurse",
+            "physio",
+            "pay",
+            "marketplace"
+          ],
+          "description": "Product adapter that emitted the event."
+        },
+        "periodKind": {
+          "enum": [
+            "DAILY_OPERATIONAL",
+            "MONTH",
+            "QUARTER",
+            "FISCAL_YEAR",
+            "CUSTOM"
+          ]
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Carries one business transaction across services and traces."
+        },
+        "actorRole": {
+          "enum": [
+            "OWNER",
+            "FINANCE_MANAGER",
+            "ACCOUNTANT",
+            "BRANCH_MANAGER",
+            "SYSTEM",
+            "SUPPORT",
+            "ADMIN"
+          ],
+          "description": "Closed actor role class; never a name."
+        },
+        "actorRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque id of the acting user or system job; never a name."
+        },
+        "periodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Opaque period id."
+        },
+        "adjustmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "adjustmentKind": {
+          "enum": [
+            "CORRECTION",
+            "REVERSAL",
+            "REFUND",
+            "FEE_CHANGE",
+            "WRITE_OFF",
+            "OTHER"
+          ]
+        },
+        "originalPeriodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "postedPeriodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "signedMinor": {
+          "type": "integer",
+          "description": "Signed integer minor units in `currency`; never converted."
+        },
+        "postedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "aggregateType": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        },
+        "aggregateId": {
+          "type": "string",
+          "description": "Injected by the Kiorly outbox; mirrors the envelope field."
+        }
+      },
+      "required": [
+        "eventVersion",
+        "tenantId",
+        "ledgerId",
+        "periodKind",
+        "correlationId",
+        "periodId",
+        "adjustmentId",
+        "adjustmentKind",
+        "originalPeriodId",
+        "postedPeriodId",
+        "currency",
+        "signedMinor",
+        "postedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "aggregateType",
+    "data"
+  ]
+}
