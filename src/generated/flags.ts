@@ -5514,6 +5514,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.18.0 (additive). KUXF-04 kill switch for @kiorly/media-optimization (CAP-06). Default ON. Not a safety or readiness flag: clinical originals and unknown classes are never transformed by the package, and no encoder or paid service is added."
+  },
+  {
+    "key": "kuxf.smart_forms",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared smart-form helpers stop autosaving local drafts: no new form draft is written through the package and apps use their existing form path; nothing already saved is touched or deleted and a draft is never submitted automatically",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.19.0 (additive). KUXF-11 kill switch for @kiorly/smart-forms (CAP-07). Default ON. Not a safety or readiness flag: drafts stay local class C (encrypted via injected vault port, never auto-submitted), class E and online-only categories stay refused, and conflict parking stays in force when the flag is on."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5835,7 +5851,8 @@ export const FLAG_KEYS = [
   "kuxf.adaptive_layout",
   "kuxf.wallet",
   "kuxf.nfc",
-  "kuxf.media_optimization"
+  "kuxf.media_optimization",
+  "kuxf.smart_forms"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6158,6 +6175,7 @@ export const FLAGS = {
   KUXF_WALLET: "kuxf.wallet",
   KUXF_NFC: "kuxf.nfc",
   KUXF_MEDIA_OPTIMIZATION: "kuxf.media_optimization",
+  KUXF_SMART_FORMS: "kuxf.smart_forms",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
