@@ -5546,6 +5546,22 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.21.0 (additive). KUXF-16 kill switch for @kiorly/device-capabilities (CAP-16 and CAP-29 first slice). Default ON. Not a safety or readiness flag: clipboard read stays restricted to an explicit user-paste gesture token, clipboard content is never logged or placed in errors, and probes report explicit UNKNOWN when unprobed or absent."
+  },
+  {
+    "key": "kuxf.notification_actions",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared notification-action helpers stop building or routing notification actions and ignore action taps through the package; nothing already delivered to a device is deleted or recalled and no acknowledgement is sent",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.22.0 (additive). KUXF-18 kill switch for @kiorly/notification-actions (CAP-18). Default ON. Not a safety or readiness flag: quiet payloads carry only static category strings and opaque references with links built only by deep-links build(), unknown actions are refused, and class B acknowledgements stay replay-safe by idempotency key."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -5869,7 +5885,8 @@ export const FLAG_KEYS = [
   "kuxf.nfc",
   "kuxf.media_optimization",
   "kuxf.smart_forms",
-  "kuxf.device_capabilities"
+  "kuxf.device_capabilities",
+  "kuxf.notification_actions"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6194,6 +6211,7 @@ export const FLAGS = {
   KUXF_MEDIA_OPTIMIZATION: "kuxf.media_optimization",
   KUXF_SMART_FORMS: "kuxf.smart_forms",
   KUXF_DEVICE_CAPABILITIES: "kuxf.device_capabilities",
+  KUXF_NOTIFICATION_ACTIONS: "kuxf.notification_actions",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
