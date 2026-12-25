@@ -98,6 +98,18 @@ jobs:
           sha256sum "kiorly-contracts-$VERSION.tgz" | tee "kiorly-contracts-$VERSION.tgz.sha256"
           cd "$GITHUB_WORKSPACE/src"
           npm sbom --sbom-format cyclonedx --sbom-type library > "$RUNNER_TEMP/out/kiorly-contracts-$VERSION.cdx.json"
+      - name: IP exposure gate on the tarball and SBOM (required, fail closed)
+        run: |
+          cp "$RUNNER_TEMP/out/kiorly-contracts-$VERSION.tgz" ipgate-pack.tgz
+          cp "$RUNNER_TEMP/out/kiorly-contracts-$VERSION.cdx.json" ipgate-sbom.cdx.json
+      - uses: mshall/kiorly-ui-components/.github/actions/ip-exposure-gate@788dc639986447d50edff6e965cb3c0c8b459038
+        with:
+          denylist: ${{ secrets.KIORLY_IP_DENYLIST }}
+          require: 'true'
+          tracked: 'false'
+          tarballs: ipgate-pack.tgz
+          files: ipgate-sbom.cdx.json
+          baseline: src/.github/ip-exposure-baseline-release.json
       - name: dry run artifact (no tag, no release, no attestation)
         if: ${{ inputs.dry_run }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
