@@ -5663,6 +5663,19 @@
       "gate": null,
       "keyPattern": false,
       "note": "Contracts 2.24.0 (additive). D-FIN-PERIOD-CLOSE-1 reopen workflow: maker-checker, scope, time-boxed window, mandatory re-close. Default ON. Not an MFA-gated or launch-locked flag: the fresh step-up check inside the approval is a runtime requirement of the workflow, not a catalogue gate, and the flag cannot lift or weaken it. OFF is the safe direction."
+    },
+    {
+      "key": "provider.market_availability_policy",
+      "product": "all",
+      "scopes": [
+        "global"
+      ],
+      "class": "Module",
+      "whenOff": "AH-C3 slice 1 behaviour restored: provider availability follows the slice 1 supply check only",
+      "dependsOn": [],
+      "launchLocked": false,
+      "gate": null,
+      "keyPattern": false
     }
   ]
 }

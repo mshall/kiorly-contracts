@@ -1,0 +1,12 @@
+{
+ "eventId": "evt-1",
+ "contractId": "provider.availability.v1",
+ "setVersion": 1,
+ "emergencyEpoch": 0,
+ "emergency": false,
+ "scope": {
+  "country": "EG",
+  "product": "CLINIC"
+ },
+ "occurredAt": "2026-12-01T00:00:00.000Z"
+}
