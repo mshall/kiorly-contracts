@@ -6,6 +6,12 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.19.0 (minor, additive; KUXF kill switch)
+
+### Added
+- Flag key `kuxf.smart_forms` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/smart-forms` (KUXF CAP-07). Default ON. Off means no new local form draft is autosaved through the package and apps use their existing form path; nothing already saved is touched or deleted and no draft is submitted automatically.
+- Contract test `test/flags-kuxf-smart-forms.test.ts`.
+
 ## 2.18.0 (minor, additive; KUXF kill switch)
 
 ### Added
