@@ -6,11 +6,18 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
-## 2.20.0 (minor, additive; KUXF kill switch)
+## 2.21.0 (minor, additive; KUXF kill switch)
 
 ### Added
 - Flag key `kuxf.device_capabilities` (class `Module`, product `all`, scopes global, market, org, no launch lock, no gate): kill switch for `@kiorly/device-capabilities` (KUXF CAP-16 and CAP-29 first slice). Default ON. Off means no clipboard copy, user-paste read or permission prompt runs through the package and probes report unknown; nothing already on the clipboard or already granted is read, written, revoked or deleted.
 - Contract test `test/flags-kuxf-device-capabilities.test.ts`.
+
+## 2.20.0 (minor, additive; provider handle-reads wave 5)
+
+### Added
+- Contract `consent.revoked-scope.v1` (1.0.0): OpenAPI `kiorly-consent-scope.v1` (types `ConsentScopeApi`), handle `consentScope` method `isRevoked` on `service-handle-marketplace`, fixtures `fixtures/consent-revoked-scope-v1`, helpers `isSharingBlockedByConsent` and `readConsentRevokedFailClosed` (fail closed: owner down, malformed or too many accounts block), constants `CONSENT_SCOPES`, `CONSENT_SCOPE_LIMITS`. Doc `docs/CONSENT_REVOKED_SCOPE.md`.
+- Contract `records.metadata.v1` (1.0.0): OpenAPI `kiorly-records-metadata.v1` (types `RecordsMetadataApi`), handle `recordsMetadata` methods `describe`, `labReports`, `releasedDocuments`, `resolveLabResult`, fixtures `fixtures/records-metadata-v1`. Vault metadata only: no encrypted payload, storage key, account, patient or clinic reference; a record of another account answers 404 like a missing one. Doc `docs/RECORDS_METADATA.md`.
+- Contract test `test/consent-records-2.20.test.ts`. No event, no flag, no launch gate.
 
 ## 2.19.0 (minor, additive; KUXF kill switch)
 

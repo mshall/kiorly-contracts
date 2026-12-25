@@ -5545,7 +5545,7 @@ export const FLAG_CATALOGUE = [
     "launchLocked": false,
     "gate": null,
     "keyPattern": false,
-    "note": "Contracts 2.20.0 (additive). KUXF-16 kill switch for @kiorly/device-capabilities (CAP-16 and CAP-29 first slice). Default ON. Not a safety or readiness flag: clipboard read stays restricted to an explicit user-paste gesture token, clipboard content is never logged or placed in errors, and probes report explicit UNKNOWN when unprobed or absent."
+    "note": "Contracts 2.21.0 (additive). KUXF-16 kill switch for @kiorly/device-capabilities (CAP-16 and CAP-29 first slice). Default ON. Not a safety or readiness flag: clipboard read stays restricted to an explicit user-paste gesture token, clipboard content is never logged or placed in errors, and probes report explicit UNKNOWN when unprobed or absent."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
