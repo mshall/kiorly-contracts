@@ -69,3 +69,4 @@ export type * as KiorlyPayApi from "./generated/kiorly-pay-api.js";
 export * from "./identity-mapping.js";
 // 1.90.0: the shared four-language contract (also importable as @kiorly/contracts/i18n).
 export * as i18n from "./i18n/index.js";
+export * from "./provider-availability/index.js";

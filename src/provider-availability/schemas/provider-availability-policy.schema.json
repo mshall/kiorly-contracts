@@ -1,0 +1,154 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://contracts.kiorly.com/provider-availability/provider-availability-policy.v1.schema.json",
+ "title": "ProviderAvailabilityPolicy",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "policyId",
+  "version",
+  "setVersion",
+  "scope",
+  "level",
+  "dimension",
+  "modes",
+  "effect",
+  "effectiveFrom",
+  "status",
+  "reasonCode",
+  "authorRef",
+  "createdAt"
+ ],
+ "properties": {
+  "policyId": {
+   "type": "string"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "setVersion": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "scope": {
+   "type": "object"
+  },
+  "level": {
+   "enum": [
+    "GLOBAL",
+    "COUNTRY",
+    "REGION",
+    "PRODUCT",
+    "PROVIDER_ORG",
+    "BRANCH",
+    "CAPABILITY"
+   ]
+  },
+  "dimension": {
+   "enum": [
+    "COUNTRY_ENABLEMENT",
+    "PRODUCT_AVAILABILITY",
+    "SUPPLY_THRESHOLD",
+    "CAPABILITY_REQUIREMENT",
+    "COMPLIANCE_REQUIREMENT",
+    "LICENSING_REQUIREMENT",
+    "SUSPENSION",
+    "MAINTENANCE",
+    "EMERGENCY",
+    "COMMERCIAL_REQUIREMENT"
+   ]
+  },
+  "modes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "enum": [
+     "INTERNAL_TESTING",
+     "PROVIDER_ONBOARDING",
+     "STANDALONE_BUSINESS_OPERATION",
+     "RESTRICTED_PILOT",
+     "PUBLIC_PROVIDER_WEBSITE",
+     "MARKETPLACE_DISCOVERY",
+     "MARKETPLACE_BOOKING",
+     "COMMERCIALLY_LAUNCHED_MARKETPLACE"
+    ]
+   }
+  },
+  "operationClasses": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "C0",
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9",
+     "C10"
+    ]
+   }
+  },
+  "effect": {
+   "enum": [
+    "ENABLE",
+    "DENY",
+    "REQUIRE"
+   ]
+  },
+  "params": {
+   "type": "object"
+  },
+  "effectiveFrom": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "effectiveTo": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "status": {
+   "enum": [
+    "ACTIVE",
+    "RESCINDED",
+    "DRAFT"
+   ]
+  },
+  "reasonCode": {
+   "enum": [
+    "COUNTRY_NOT_ENABLED",
+    "PRODUCT_NOT_AVAILABLE",
+    "CAPABILITY_NOT_READY",
+    "SUPPLY_BELOW_THRESHOLD",
+    "COMPLIANCE_NOT_ELIGIBLE",
+    "LICENSE_NOT_VERIFIED",
+    "OPERATIONAL_SUSPENSION",
+    "MAINTENANCE_MODE",
+    "EMERGENCY_DISABLED",
+    "COMMERCIAL_NOT_AUTHORIZED",
+    "POLICY_UNKNOWN_FAIL_CLOSED",
+    "PROJECTION_STALE_RESTRICTED",
+    "PROJECTION_EXPIRED",
+    "MARKETPLACE_AUTHORIZATION_PENDING",
+    "MODE_NOT_ALLOWED_FOR_OPERATION"
+   ]
+  },
+  "authorRef": {
+   "type": "string"
+  },
+  "approverRef": {
+   "type": "string"
+  },
+  "approvalRef": {
+   "type": "string"
+  },
+  "createdAt": {
+   "type": "string",
+   "format": "date-time"
+  }
+ }
+}

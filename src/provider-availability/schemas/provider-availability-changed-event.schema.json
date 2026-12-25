@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://contracts.kiorly.com/provider-availability/provider-availability-changed-event.v1.schema.json",
+ "title": "ProviderAvailabilityChangedEvent",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "eventId",
+  "contractId",
+  "setVersion",
+  "emergencyEpoch",
+  "emergency",
+  "occurredAt"
+ ],
+ "properties": {
+  "eventId": {
+   "type": "string"
+  },
+  "contractId": {
+   "const": "provider.availability.v1"
+  },
+  "setVersion": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "emergencyEpoch": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "emergency": {
+   "type": "boolean"
+  },
+  "scope": {
+   "type": "object"
+  },
+  "occurredAt": {
+   "type": "string",
+   "format": "date-time"
+  }
+ }
+}

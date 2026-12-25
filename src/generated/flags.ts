@@ -5702,6 +5702,19 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.26.0 (additive). KUXF-20 CAP-25 kill switch for @kiorly/queue. Default ON, no gate named. Not a safety or readiness flag: server queue and clinic.queue_display_v2 stay untouched, patient and lock-screen content is ticket label and position and state only, and the client never creates queue entries (check-in stays online class E)."
+  },
+  {
+    "key": "provider.market_availability_policy",
+    "product": "all",
+    "scopes": [
+      "global"
+    ],
+    "class": "Module",
+    "whenOff": "AH-C3 slice 1 behaviour restored: provider availability follows the slice 1 supply check only",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -6034,7 +6047,8 @@ export const FLAG_KEYS = [
   "accounting.period_guard_shadow",
   "accounting.period_guard_enforce",
   "accounting.reopen_workflow_v1",
-  "kuxf.queue"
+  "kuxf.queue",
+  "provider.market_availability_policy"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6368,6 +6382,7 @@ export const FLAGS = {
   ACCOUNTING_PERIOD_GUARD_ENFORCE: "accounting.period_guard_enforce",
   ACCOUNTING_REOPEN_WORKFLOW_V1: "accounting.reopen_workflow_v1",
   KUXF_QUEUE: "kuxf.queue",
+  PROVIDER_MARKET_AVAILABILITY_POLICY: "provider.market_availability_policy",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */

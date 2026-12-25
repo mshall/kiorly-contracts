@@ -1,0 +1,34 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://contracts.kiorly.com/provider-availability/provider-availability-snapshot.v1.schema.json",
+ "title": "ProviderAvailabilitySnapshot",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "contractId",
+  "setVersion",
+  "emergencyEpoch",
+  "generatedAt",
+  "policies"
+ ],
+ "properties": {
+  "contractId": {
+   "const": "provider.availability.v1"
+  },
+  "setVersion": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "emergencyEpoch": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "generatedAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "policies": {
+   "type": "array"
+  }
+ }
+}
