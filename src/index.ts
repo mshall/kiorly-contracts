@@ -19,7 +19,8 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.25.0";
+export const CONTRACTS_VERSION = "2.26.0";
+// 2.26.0 (additive): KUXF kill switch flag kuxf.queue (product all).
 // 2.24.0 (additive): Accounting Period Engine events (accounting.*), kill-switch flags accounting.period_* and accounting.reopen_workflow_v1, vocabulary and resolveAccountingGuardMode.
 // 2.23.0 (additive): wallet pass issuance vocabulary, per-provider kill switches kuxf.wallet_apple/google/huawei, events WalletPassStateChanged and WalletPassRevoked.
 // 2.22.0 (additive): KUXF kill switch flag kuxf.notification_actions (product all).
