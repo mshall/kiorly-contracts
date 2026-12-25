@@ -46,16 +46,16 @@ jobs:
       DRY_RUN: ${{ inputs.dry_run }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.source_ref || github.sha }}
           fetch-depth: 0
           path: src
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
           path: tools
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: src/.nvmrc
           cache: npm
@@ -100,7 +100,7 @@ jobs:
           npm sbom --sbom-format cyclonedx --sbom-type library > "$RUNNER_TEMP/out/kiorly-contracts-$VERSION.cdx.json"
       - name: dry run artifact (no tag, no release, no attestation)
         if: ${{ inputs.dry_run }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: contracts-${{ inputs.version }}-dry-run
           path: ${{ runner.temp }}/out/*
