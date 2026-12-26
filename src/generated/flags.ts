@@ -5835,6 +5835,70 @@ export const FLAG_CATALOGUE = [
     "gate": null,
     "keyPattern": false,
     "note": "Contracts 2.27.0 (additive). Provider transparency views (balances: available, pending, reserved, held, negative, in transit; recovery schedule; neutral hold status; statements; disputes; appeals), read-only on the ledger. Default ON. The legal parameter gate is the money lock, not this switch: an operation whose legal parameters are not VALIDATED for the provider's country stays INACTIVE whatever this switch says, and this switch never enables, activates or unlocks it."
+  },
+  {
+    "key": "kuxf.widgets",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared widget and shortcut policy helpers stop offering widget or shortcut proposals and apps hide widget action entry points; nothing on the device or server is deleted or changed",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.28.0 (additive). CAP-20 kill switch for the pure widgets policy slice in @kiorly/notification-actions (WIDGETS_FLAG_KEY, BM PR 96). Default ON, no gate named. Not a safety or readiness flag: policy only, no native widget or shortcut adapter and no launch lock."
+  },
+  {
+    "key": "kuxf.medical_devices",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared medical-device client stops offering Bluetooth measurement sessions and apps hide device pairing entry points; already recorded measurements on the server are untouched",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.28.0 (additive). CAP-21 kill switch for @kiorly/medical-devices (MEDICAL_DEVICES_FLAG_KEY, BM PR 95). Default ON, no gate named. Not a safety or readiness flag: SIG GATT parser and BlePort client only, no clinical measurement decision or dosing action is gated by this flag."
+  },
+  {
+    "key": "kuxf.health_data",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared health-data client stops requesting health-platform reads and apps hide health-platform entry points; previously imported and recorded health records are not deleted",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.28.0 (additive). CAP-22 kill switch for @kiorly/health-data 0.1.0 (HEALTH_DATA_FLAG_KEY, BM PR 93). Default ON, no gate named. Not a safety or readiness flag: client metadata and permission-intent helpers only; no native store permission or clinical decision is enabled by this flag."
+  },
+  {
+    "key": "kuxf.wearables",
+    "product": "all",
+    "scopes": [
+      "global",
+      "market",
+      "org"
+    ],
+    "class": "Module",
+    "whenOff": "The shared wearable source summary helpers stop offering wearable freshness or source summaries in consumer-wellness views; recorded history stays untouched",
+    "dependsOn": [],
+    "launchLocked": false,
+    "gate": null,
+    "keyPattern": false,
+    "note": "Contracts 2.28.0 (additive). CAP-23 kill switch for the wearable metadata entry in @kiorly/health-data 0.2.0 (WEARABLES_FLAG_KEY, BM PR 94). Default ON, no gate named. Not a safety or readiness flag: consumer_wellness metadata only, no native watch app and no diagnostic use."
   }
 ] as const satisfies readonly FlagCatalogueEntry[];
 
@@ -6175,7 +6239,11 @@ export const FLAG_KEYS = [
   "pay.holds_v1",
   "pay.holds_autoplace",
   "pay.holds_release",
-  "pay.provider_balance_views_v1"
+  "pay.provider_balance_views_v1",
+  "kuxf.widgets",
+  "kuxf.medical_devices",
+  "kuxf.health_data",
+  "kuxf.wearables"
 ] as const;
 export type FlagKey = (typeof FLAG_KEYS)[number];
 
@@ -6517,6 +6585,10 @@ export const FLAGS = {
   PAY_HOLDS_AUTOPLACE: "pay.holds_autoplace",
   PAY_HOLDS_RELEASE: "pay.holds_release",
   PAY_PROVIDER_BALANCE_VIEWS_V1: "pay.provider_balance_views_v1",
+  KUXF_WIDGETS: "kuxf.widgets",
+  KUXF_MEDICAL_DEVICES: "kuxf.medical_devices",
+  KUXF_HEALTH_DATA: "kuxf.health_data",
+  KUXF_WEARABLES: "kuxf.wearables",
 } as const;
 
 /** Pattern keys: clinic.specialty_templates.<code>, market.<country>.live. */
