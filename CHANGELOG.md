@@ -6,6 +6,12 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.28.0 (minor, additive; KUXF kill switches)
+
+### Added
+- Four Module kill-switch flags (product `all`, scopes global, market, org, default ON, no launch lock, no gate, no `dependsOn`): `kuxf.widgets` (CAP-20 pure widgets policy in `@kiorly/notification-actions`), `kuxf.medical_devices` (CAP-21 `@kiorly/medical-devices`), `kuxf.health_data` (CAP-22 `@kiorly/health-data`) and `kuxf.wearables` (CAP-23 wearable metadata entry). Flag keys match the packages' exported `*_FLAG_KEY` constants exactly. None is a safety, readiness, MFA or money flag; each `whenOff` keeps stored records untouched.
+- Contract tests `test/flags-kuxf-cap20-23.test.ts` (registration shape, `evaluateFlag` default ON and explicit OFF, safety token checks).
+
 ## 2.27.0 (minor, additive; Kiorly Pay refund recovery and payout holds, unit U10 contract stubs)
 
 ### Added
