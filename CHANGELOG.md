@@ -6,6 +6,13 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.29.0 (minor, additive; Admin Control Center pure contracts)
+
+### Added
+- `kc:admin-projection@1` (`src/admin-projection.ts`): `Projection<T>` with states `ok`, `zero`, `unknown`, `unavailable`, `partial`, `stale`, `unauthorized`. `zero` only when the owner answered none. A missing owner answer cannot build `ok` or `zero`.
+- `kc:admin-route-registry@1` (`src/admin-route-registry.ts`): `AdminOperationRecord`, `assertDomainCoverage`, residual gaps, and the emergency-gate catalogue plus pure lookups. `emergencyGateDenial` stays with the control-plane owner because it reads env.
+- `kc:cms-delivery-rules@1` (`src/cms-delivery-rules.ts`): public DAM eligibility from the asset's own state (clinical attachment, scan not CLEAN, status not ACTIVE). `publicBaseUrl` is an argument. No heartbeat, no Admin-silence age-out, no env read, and no claim that a revoke has taken effect.
+
 ## 2.28.0 (minor, additive; KUXF kill switches)
 
 ### Added
