@@ -19,7 +19,8 @@ export type * as WebhooksApi from "./generated/webhooks.js";
 export type * as PartnerIntakeApi from "./generated/partner-intake.js";
 export type * as GrowthApi from "./generated/growth.js";
 export { GROWTH_CONFIG_SCHEMAS, ACQUISITION_BLOCK_SCHEMA } from "./generated/growth-schemas.js";
-export const CONTRACTS_VERSION = "2.28.0";
+export const CONTRACTS_VERSION = "2.29.0";
+// 2.29.0 (additive): Admin Control Center pure contracts L1 kc:admin-projection@1, SM-02 kc:admin-route-registry@1, SM-06 kc:cms-delivery-rules@1.
 // 2.28.0 (additive): KUXF kill switch flags kuxf.widgets, kuxf.medical_devices, kuxf.health_data, kuxf.wearables (product all).
 // 2.27.0 (additive): Kiorly Pay refund recovery and payout holds U10 stubs: 24 pay.* events, kill-switch flags pay.recovery_* / pay.holds_* / pay.provider_balance_views_v1, vocabulary, payKillSwitchFor, OpenAPI route and DTO stubs (PayRecoveryApi).
 // 2.26.0 (additive): KUXF kill switch flag kuxf.queue (product all).
@@ -63,6 +64,9 @@ export type * as ConsentScopeApi from "./generated/consent-scope-api.js";
 export * from "./records-metadata.js";
 export * from "./wallet-issuance.js";
 export * from "./accounting-period.js";
+export * from "./admin-projection.js";
+export * from "./admin-route-registry.js";
+export * from "./cms-delivery-rules.js";
 export * from "./pay-recovery.js";
 export type * as PayRecoveryApi from "./generated/kiorly-pay-recovery-api.js";
 export type * as RecordsMetadataApi from "./generated/records-metadata-api.js";
