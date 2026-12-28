@@ -10,8 +10,8 @@ const snapshotOff = (key: string): SnapshotArg => ({ flags: [{ key, values: { gl
 const snapshotMarketOff = (key: string, market: string): SnapshotArg => ({ flags: [{ key, values: { markets: { [market]: "OFF" } } }] }) as unknown as SnapshotArg;
 
 describe("contracts 2.28.0: four default-ON KUXF Module kill switches", () => {
-  it("CONTRACTS_VERSION is 2.29.0", () => {
-    expect(CONTRACTS_VERSION).toBe("2.29.0");
+  it("CONTRACTS_VERSION is 2.30.0", () => {
+    expect(CONTRACTS_VERSION).toBe("2.30.0");
   });
 
   for (const key of EXPECTED_KEYS) {

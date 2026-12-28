@@ -29,7 +29,7 @@ const classification = read("events/classification.json");
 const note = (k: string): string => read("flags/catalogue.json").flags.find((e: any) => e.key === k).note;
 
 describe("version", () => {
-  it("is superseded by 2.28.0 package and runtime version (spec keeps its 2.27.0 version below)", () => { expect(CONTRACTS_VERSION).toBe("2.29.0"); expect(read("package.json").version).toBe("2.29.0"); });
+  it("is superseded by 2.28.0 package and runtime version (spec keeps its 2.27.0 version below)", () => { expect(CONTRACTS_VERSION).toBe("2.30.0"); expect(read("package.json").version).toBe("2.30.0"); });
 });
 
 describe("the generator vocabulary equals the exported constants (no drift between scripts and src)", () => {

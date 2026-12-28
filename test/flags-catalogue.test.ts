@@ -175,6 +175,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "kuxf.widgets", "kuxf.medical_devices", "kuxf.health_data", "kuxf.wearables",
       // 2.25.0: D-AR Provider Market Availability
       "provider.market_availability_policy",
+      // 2.30.0: Q-440 G3 direct provider-site booking API (W104), launch-locked (see test/clinic-direct-site-api-2.30.test.ts)
+      "clinic.direct_site_api_v1",
 
     ];
     expect(cat.flags.map((f: any) => f.key).sort()).toEqual(expected.sort());
@@ -267,6 +269,8 @@ describe("flag catalogue (KX-08 §09)", () => {
       "platform.i18n_fr", "platform.i18n_es",
       // 1.91.1: Clinic keys the Clinic already enforces, catalogued so super-admin /flags lists them
       "clinic.enterprise_org", "clinic.passport_portal_v1", "clinic.passport_identity_v1",
+      // 2.30.0: Q-440 G3, gate W104-DSITE only
+      "clinic.direct_site_api_v1",
     ].sort());
   });
 });
