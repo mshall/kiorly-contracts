@@ -5876,6 +5876,24 @@
       "gate": null,
       "keyPattern": false,
       "note": "Contracts 2.28.0 (additive). CAP-23 kill switch for the wearable metadata entry in @kiorly/health-data 0.2.0 (WEARABLES_FLAG_KEY, BM PR 94). Default ON, no gate named. Not a safety or readiness flag: consumer_wellness metadata only, no native watch app and no diagnostic use."
+    },
+    {
+      "key": "clinic.direct_site_api_v1",
+      "product": "kiorly-clinic",
+      "scopes": [
+        "global",
+        "market",
+        "org"
+      ],
+      "class": "Launch-locked",
+      "whenOff": "Every /direct/v1 route answers 403 FEATURE_DISABLED; /marketplace/v1 is unchanged",
+      "dependsOn": [],
+      "launchLocked": true,
+      "gate": "Security approval (W104, founder decision 5): the first DIRECT_SITE client, its per-client secret and its clinic allowlist are reviewed and recorded in the control plane before any organisation is enabled",
+      "gateIds": [
+        "W104-DSITE"
+      ],
+      "keyPattern": false
     }
   ]
 }
