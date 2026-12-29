@@ -6,6 +6,12 @@
 
 Semver per contract (KX-09 §07). Additive = minor; removing/renaming a field, type string or path = major with 90-day dual support.
 
+## 2.30.0 (minor, additive; Q-440 G3 direct provider-site booking API flag)
+
+### Added
+- Flag key `clinic.direct_site_api_v1` (product `kiorly-clinic`, class `Launch-locked`, scopes global, market, org, no `dependsOn`, `gateIds: ["W104-DSITE"]`, no `orgScope`). The Clinic already enforces it on every `/direct/v1` route (W104, founder decision 5: a new `DIRECT_SITE` authentication scope). `whenOff` and `gate` text are word for word the Clinic registry and the control-plane catalogue. Until now the key was missing here, so `CATALOGUE_CODE_DEFAULTS` could not mark it launch-locked and evaluation with no snapshot answered ON while the Clinic answered OFF. It now answers OFF everywhere (`no_snapshot_launch_locked`, then `awaiting_gate`) until a snapshot carries the gate recorded on one environment's control plane. The catalogue carries no gate evidence.
+- Contract test `test/clinic-direct-site-api-2.30.test.ts` (entry shape, code default, OFF with no snapshot or an unrecorded gate, any OFF still wins after the gate, additive-only digest against 2.29.0).
+
 ## 2.29.0 (minor, additive; Admin Control Center pure contracts)
 
 ### Added
